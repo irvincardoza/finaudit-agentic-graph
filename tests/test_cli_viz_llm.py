@@ -65,7 +65,18 @@ def test_demo_runs_offline(tmp_path, capsys):
 
 
 def test_help_renders_for_every_command(capsys):
-    for cmd in (None, "data", "demo", "graph", "run", "redflags", "query", "ask", "questions"):
+    for cmd in (None, "data", "demo", "app", "graph", "run", "redflags", "query", "ask", "questions"):
         with pytest.raises(SystemExit) as e:
             main(([cmd] if cmd else []) + ["--help"])
         assert e.value.code == 0
+
+
+def test_web_app_builds_with_flags_rows_and_links(toy_graph, tmp_path):
+    from finaudit.web.build_app import app_data, write_app
+    d = app_data(toy_graph, "Toy company")
+    assert d["flags"] and any(f["kind"] == "numeric" for f in d["flags"]) and d["rows"] and d["stats"]["nodes"] == len(toy_graph.nodes)
+    assert all(n in d["texts"] for f in d["flags"] for n in f["nodes"])
+    out = tmp_path / "app.html"
+    info = write_app(toy_graph, out, "Toy company")
+    html = out.read_text()
+    assert "__DATA__" not in html and "Toy company" in html and info["flags"] == len(d["flags"])

@@ -46,16 +46,37 @@ def cur_prior(g: DocGraph, rid: str, strict: bool = False) -> tuple[float, float
     return vals[0], vals[1]
 
 
-def find_row(g: DocGraph, include: str, exclude: str | None = None, max_label: int = 60) -> str | None:
-    """First row (document order) whose label matches `include`, not `exclude`, and that has two usable numbers."""
+def find_row(g: DocGraph, include: str, exclude: str | None = None, max_label: int = 60, in_table: str | None = None, allow_cashflow: bool = False) -> str | None:
+    """A row whose label matches `include` (and not `exclude`) and that has two usable numbers.
+    Rows in the primary financial statements (Item 8, before the notes) win over the same label elsewhere, such as in
+    Selected Financial Data or a note. `in_table` limits the search to one table (so revenue and cost of revenue come
+    from the same income statement)."""
     inc, exc = re.compile(include, re.I), (re.compile(exclude, re.I) if exclude else None)
+    first = None
     for n in g.nodes.values():
-        if n.type != "ROW":
+        if n.type != "ROW" or (in_table and table_of(g, n.id) != in_table):
             continue
         lab = n.data.get("label", "")
-        if lab and len(lab) <= max_label and inc.search(lab) and not (exc and exc.search(lab)) and cur_prior(g, n.id):
-            return n.id
-    return None
+        if not allow_cashflow and re.search(r"operating activities|cash flows?", g.nodes[table_of(g, n.id) or "F"].data.get("header", ""), re.I):
+            continue  # a cash-flow line ("Receivables (22.7)") is a change in the balance, not the balance
+        if lab and len(lab) <= max_label and inc.search(lab) and not (exc and exc.search(lab)) and cur_prior(g, n.id, strict=True):
+            sec = _sec_title(g, n.id)
+            if re.search(r"^item 8|financial statements", sec, re.I) and not re.search(r"^\d+\.", sec):
+                return n.id
+            first = first or n.id
+    return first
+
+
+def _sec_title(g: DocGraph, nid: str) -> str:
+    cur = nid
+    for _ in range(3):
+        parent = next((o for r, o, d in g.neighbors(cur) if r == "contains" and d == "in"), None)
+        if parent is None:
+            return ""
+        if g.nodes[parent].type == "SECTION":
+            return g.nodes[parent].text
+        cur = parent
+    return ""
 
 
 def growth(cp: tuple[float, float]) -> float | None:

@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 
 from ..graph.build import DocGraph
 from .catalog import BY_ID, RULES
-from .tables import cur_prior, find_row, growth
+from .tables import cur_prior, find_row, growth, table_of
 
 REV = r"^(total )?(net )?(revenues?|sales)\b(?!.*(cost|deferred|percent|%|general|marketing|administrative|and ))"
 COST = r"^(total )?cost of (revenues?|sales|goods sold|products sold)"
@@ -65,9 +65,12 @@ def _mk(g: DocGraph, rule: str, rows: list[str], x: float, detail: str, thr: flo
 
 def numeric_flags(g: DocGraph, thresholds: dict[str, float] | None = None) -> list[Flag]:
     th = {r.id: r.threshold for r in RULES if r.kind == "numeric"} | (thresholds or {})
-    rev, cost, ar = find_row(g, REV), find_row(g, COST), find_row(g, AR, r"allowance|days|sold|securitiz")
-    inv, ni = find_row(g, INV), find_row(g, NI, r"per share|margin|%")
-    cfo, ta, dr = find_row(g, CFO), find_row(g, TA), find_row(g, DEF)
+    rev = find_row(g, REV)
+    cost = find_row(g, COST, in_table=table_of(g, rev)) if rev else None
+    cost = cost or find_row(g, COST)
+    ar = find_row(g, AR, r"allowance|days|sold|securitiz|tax|income|other|related|interest|notes")
+    inv, ni = find_row(g, INV), find_row(g, NI, r"per share|margin|%", allow_cashflow=True)
+    cfo, ta, dr = find_row(g, CFO, allow_cashflow=True), find_row(g, TA), find_row(g, DEF)
     cp = {k: cur_prior(g, v) for k, v in dict(rev=rev, cost=cost, ar=ar, inv=inv, ni=ni, cfo=cfo, ta=ta, dr=dr).items() if v}
     out: list[Flag] = []
     gr = growth(cp["rev"]) if "rev" in cp else None

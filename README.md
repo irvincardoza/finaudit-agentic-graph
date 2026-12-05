@@ -195,6 +195,20 @@ finaudit ask example:ex_case_sncr_aaer4302_t2 "Which line items grew more than 5
 
 An answer that cites something the AI never read, or contains a number that is not in the cited text, is rejected. Details and how to evaluate: [docs/tasks.md](docs/tasks.md).
 
+## Try it in your browser
+
+One command makes a web app for Tasks 4 and 5 on any filing. No server, no key; just open the file.
+
+```bash
+finaudit app example:ex_case_khc_aaer4248_t2 --out app.html --title "Kraft Heinz, original 10-K"
+```
+
+The app has three tabs next to a 3D map of the filing:
+
+- **Overview:** the size of the filing and how many tokens it would take to send it whole.
+- **Task 4, where to look:** the flagged places with the rule, the reason and the source paper. Click one to see the text and light it up in the map.
+- **Task 5, ask the filing:** pick "rose or fell", a percent and an amount, and get the matching table rows instantly; or search the text. Each result lights up in the map. (Asking in plain words needs an AI key, so it is off in the web app.)
+
 ## See the graph in 3D
 
 ```bash

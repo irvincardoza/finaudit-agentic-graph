@@ -152,6 +152,13 @@ def cmd_questions(a) -> None:
     print(f"wrote {len(qs)} starter questions to {a.out} (gold is computed by code: have Nick check it before reporting)")
 
 
+def cmd_app(a) -> None:
+    from .web.build_app import write_app
+    g = load_graph(a.file)
+    info = write_app(g, a.out, a.title or g.source_id)
+    print(f"wrote {a.out} ({info['bytes'] // 1024} KB, {info['flags']} flags, {info['rows']} comparable rows). Open it in a browser.")
+
+
 def cmd_demo(a) -> None:
     """Everything that needs no API key, on one real filing."""
     from .query.tools import QueryTools
@@ -182,6 +189,8 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("data", help="list Nick's reviewed examples"); p.add_argument("--all", action="store_true"); p.set_defaults(f=cmd_data)
     p = sub.add_parser("demo", help="no-key demo on one real filing"); p.add_argument("--out", default="graph3d.html"); p.set_defaults(f=cmd_demo)
+    p = sub.add_parser("app", help="one-file web app for Tasks 4 and 5 on a filing (open it in a browser)")
+    p.add_argument("file"); p.add_argument("--out", default="app.html"); p.add_argument("--title"); p.set_defaults(f=cmd_app)
     p = sub.add_parser("graph", help="build a filing graph; stats, JSON, 3D html, Mermaid")
     p.add_argument("file", help="filing text file, or example:<id>"); p.add_argument("--json"); p.add_argument("--html")
     p.add_argument("--max-nodes", type=int, default=1500); p.add_argument("--mermaid", metavar="NODE_ID"); p.add_argument("--depth", type=int, default=1)
