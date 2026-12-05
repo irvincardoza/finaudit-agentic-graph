@@ -213,7 +213,7 @@ Nothing there is a model-made label. See [data/README.md](data/README.md).
 
 ```bash
 pip install -e .[dev]
-pytest            # 27 tests, offline, about 3 seconds
+pytest            # 28 tests, offline, about 3 seconds
 ```
 
 ## Limits
