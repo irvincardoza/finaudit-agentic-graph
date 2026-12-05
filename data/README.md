@@ -24,7 +24,7 @@ with the supporting quotes and SEC links), **not whole 10-Ks**, and he did not t
 | 2 | 10 | one passage from a filing | `is_misleading` true/false |
 | 3 | 99 | an SEC enforcement description | one of 5 fraud categories |
 
-`fagg data` lists them. Examples Nick rejected or escalated have no `gold_label` and are not run
+`finaudit data` lists them. Examples Nick rejected or escalated have no `gold_label` and are not run
 (`load_examples(reviewed_only=True)`).
 
 Where a review used `label_override`, the label in `task_examples.jsonl` is already Nick's final label.

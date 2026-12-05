@@ -1,8 +1,8 @@
 import json
 
-from fagg.query.agent import ask_filing
-from fagg.query.questions import make_questions, score_answer
-from fagg.query.tools import QueryTools
+from finaudit.query.agent import ask_filing
+from finaudit.query.questions import make_questions, score_answer
+from finaudit.query.tools import QueryTools
 
 
 def test_find_change_only_compares_year_columns(toy_graph):
@@ -52,8 +52,8 @@ def test_questions_and_scoring(toy_graph):
 
 
 def test_percentage_columns_do_not_shift_year_values():
-    from fagg.graph.build import build_docgraph
-    from fagg.redflags.tables import cur_prior
+    from finaudit.graph.build import build_docgraph
+    from finaudit.redflags.tables import cur_prior
     g = build_docgraph("ITEM 7. MD&A\n\n(in thousands)\nYear Ended December 31, | 2016 | 2015 | Change\n"
                        "Net revenues | $ | 476,750 | 100 | % | $ | 428,117 | 100 | % | $ | 48,633 | 11 | %\n", "t_orig")
     row = next(n.id for n in g.nodes.values() if n.type == "ROW" and n.data["label"] == "Net revenues")

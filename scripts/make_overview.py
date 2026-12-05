@@ -12,8 +12,8 @@ import matplotlib.pyplot as plt
 import networkx as nx
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from fagg.cli import load_graph  # noqa: E402
-from fagg.viz.html3d import COLORS  # noqa: E402
+from finaudit.cli import load_graph  # noqa: E402
+from finaudit.viz.html3d import COLORS  # noqa: E402
 
 src = sys.argv[1] if len(sys.argv) > 1 else "example:ex_case_sncr_aaer4302_t2"
 out = sys.argv[2] if len(sys.argv) > 2 else "docs/img/graph_overview.png"

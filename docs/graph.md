@@ -1,10 +1,10 @@
 # The filing graph
 
-`fagg.graph.build.build_docgraph(text, source_id)` turns **one original filing** into a graph with plain rules (no model),
+`finaudit.graph.build.build_docgraph(text, source_id)` turns **one original filing** into a graph with plain rules (no model),
 so the same filing always gives the same graph.
 
 ```python
-from fagg.graph.build import build_docgraph
+from finaudit.graph.build import build_docgraph
 g = build_docgraph(open("filing.txt").read(), "acme_2016_orig")   # the id must end in _orig or _filing
 print(g.stats())            # nodes, edges, counts per type
 g.neighbors("P390")         # [(relation, other node, "out"|"in"), ...]
@@ -63,15 +63,15 @@ built from one.
 ## 3D and 2D pictures
 
 ```bash
-fagg graph example:ex_case_sncr_aaer4302_t2 --html graph3d.html          # interactive 3D, open in a browser
-fagg graph example:ex_case_sncr_aaer4302_t2 --mermaid P390 --depth 1     # a 2D neighbourhood (Mermaid text)
+finaudit graph example:ex_case_sncr_aaer4302_t2 --html graph3d.html          # interactive 3D, open in a browser
+finaudit graph example:ex_case_sncr_aaer4302_t2 --mermaid P390 --depth 1     # a 2D neighbourhood (Mermaid text)
 ```
 
 The 3D page uses the [3d-force-graph](https://github.com/vasturiano/3d-force-graph) library from a CDN (internet
 needed to open it; the graph data is inside the file). From Python:
 
 ```python
-from fagg.viz.html3d import write_html3d
+from finaudit.viz.html3d import write_html3d
 write_html3d(g, "graph3d.html", max_nodes=1500, highlight={"P390": 0, "T116.R5": 1})
 ```
 

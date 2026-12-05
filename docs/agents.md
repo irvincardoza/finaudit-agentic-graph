@@ -56,10 +56,10 @@ GraphReader; the code check on notes and the critic are our additions.
 ## Using it from Python
 
 ```python
-from fagg.agents.walk import run_walk
-from fagg.graph.seeds import seed_nodes
+from finaudit.agents.walk import run_walk
+from finaudit.graph.seeds import seed_nodes
 seeds = seed_nodes(g, example["inputs"])                 # layer 0
-result = run_walk("task2", example["inputs"], g, seeds, client.ask)   # client from fagg.llm.make_client(cfg)
+result = run_walk("task2", example["inputs"], g, seeds, client.ask)   # client from finaudit.llm.make_client(cfg)
 result["final"], result["notebook"], result["layers"]
 ```
 

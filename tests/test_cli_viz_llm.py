@@ -2,11 +2,11 @@ import json
 
 import pytest
 
-from fagg import runner
-from fagg.cli import main
-from fagg.llm import CostCapReached, ScriptedClient, make_client
-from fagg.viz.html3d import graph_payload, write_html3d
-from fagg.viz.mermaid import neighborhood_mermaid
+from finaudit import runner
+from finaudit.cli import main
+from finaudit.llm import CostCapReached, ScriptedClient, make_client
+from finaudit.viz.html3d import graph_payload, write_html3d
+from finaudit.viz.mermaid import neighborhood_mermaid
 
 
 def test_html3d_is_self_contained_and_limited(toy_graph, tmp_path):
@@ -27,7 +27,7 @@ def test_mermaid(toy_graph):
 
 
 def test_cost_cap_and_cache(tmp_path):
-    from fagg.llm import Client
+    from finaudit.llm import Client
 
     class Fake(Client):
         def _call(self, cfg, prompt):
@@ -49,7 +49,7 @@ def test_free_plan_makes_no_calls_and_live_needs_the_plan_id(capsys):
 
 
 def test_task3_and_skips_with_scripted_model(tmp_path):
-    from fagg.data import load_examples
+    from finaudit.data import load_examples
     c = ScriptedClient(lambda role, p: '{"fraud_category": "REVENUE_TIMING", "explanation": "e"}')
     r = runner.run_task("task3", load_examples(task="task3")[:3], c, tmp_path)
     assert len(r["records"]) == 3 and "task3 run" in r["summary"]

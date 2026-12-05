@@ -1,6 +1,6 @@
 import pytest
 
-from fagg.graph.build import build_docgraph
+from finaudit.graph.build import build_docgraph
 
 FILING = """ITEM 7. MANAGEMENT'S DISCUSSION AND ANALYSIS
 

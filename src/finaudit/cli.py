@@ -1,4 +1,4 @@
-"""Command line: `fagg --help`. Every command that can cost money is free until you add --live --confirm-plan <ID>."""
+"""Command line: `finaudit --help`. Every command that can cost money is free until you add --live --confirm-plan <ID>."""
 from __future__ import annotations
 
 import argparse
@@ -21,7 +21,7 @@ def load_graph(arg: str) -> DocGraph:
     if arg.startswith("example:"):
         ex = next((e for e in load_examples(reviewed_only=False) if e["example_id"] == arg[8:]), None)
         if not ex:
-            raise SystemExit(f"no example {arg[8:]!r} (see: fagg data)")
+            raise SystemExit(f"no example {arg[8:]!r} (see: finaudit data)")
         sid, txt = graph_source(DEFAULT_DATASET, ex)
         return build_docgraph(txt, sid, input_source=True)
     p = Path(arg)
@@ -97,7 +97,7 @@ def cmd_redflags(a) -> None:
         return
     if a.file == "score":
         if not a.key:
-            raise SystemExit("fagg redflags score --key KEY.jsonl  (a human-made key; see src/fagg/redflags/score.py)")
+            raise SystemExit("finaudit redflags score --key KEY.jsonl  (a human-made key; see src/finaudit/redflags/score.py)")
         print(json.dumps(score_key(a.key, reviewed_filings(), tuple(a.k)), indent=1))
         return
     g = load_graph(a.file)
@@ -172,7 +172,7 @@ def cmd_demo(a) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="fagg", description="Agentic document graphs for SEC 10-K auditing.")
+    ap = argparse.ArgumentParser(prog="finaudit", description="Agentic document graphs for SEC 10-K auditing.")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     def live(p):

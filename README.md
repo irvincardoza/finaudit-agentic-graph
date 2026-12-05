@@ -23,23 +23,27 @@
 
 ---
 
-## What is this?
+## The project
 
-A 10-K is hundreds of pages. Fin Audit AI turns one into a **map**: every paragraph, table row and note becomes a point, and links connect the pieces that belong together, for example a sentence in the MD&A and the table row that holds the same number. An AI agent can then start at the place a question is about and follow the links, instead of reading the entire filing.
+Public companies file a yearly report with the SEC, the **10-K**. Sometimes a 10-K turns out to be wrong: the company later **restates** (amends) its numbers, and in the worst cases the SEC brings an enforcement action describing what went wrong. Those cases are a rare source of real, confirmed financial misstatements.
 
-The map is built with ordinary code. No AI is used to build it, so the same filing always gives the same map.
+This repository is part of a research project at Simon Fraser University on **finding fraud in 10-K filings**. The research asks: *could an AI, reading only the original 10-K as it was first filed, have caught what was later shown to be wrong?* It builds on the [AuditFraudBench](https://arxiv.org/abs/2606.08345) benchmark, and we rebuild its tasks from real SEC cases, with the answers checked by a human reviewer.
 
-It does five things:
+**The problem this repository solves:** a 10-K is hundreds of pages, and giving the whole thing to an AI for every question is slow, costly and easy to get lost in. Fin Audit AI turns the filing into a **map** (a graph): every paragraph, table row and note becomes a point, and links connect pieces that belong together, such as a sentence in the MD&A and the table row that holds the same number. An AI agent then starts at the place a question is about and follows the links, the way an auditor follows a number from the story to the books. We call this an *agentic graph*.
+
+The map is built with ordinary code, not AI, so the same filing always gives the same map. And it is built only from the **original** filing, never from the restated version or the SEC's order, so the answers cannot leak in.
+
+## What it does
 
 | | Task | In one line |
 |---|---|---|
-| 1 | Is management's explanation right? | Check a company's explanation of a profit change |
+| 1 | Is management's explanation right? | Check a company's explanation of a profit change against the restated numbers |
 | 2 | Is this passage misleading? | Judge one passage of a filing |
 | 3 | What kind of fraud? | Sort an SEC case into one of five patterns |
 | 4 | **Where should I look?** | Flag places in a filing that do not add up |
 | 5 | **Ask the filing** | Ask a question, get an answer with sources |
 
-Tasks 1–3 come from the [AuditFraudBench](https://arxiv.org/abs/2606.08345) research benchmark. Tasks 4 and 5 are our own additions.
+Tasks 1–3 come from AuditFraudBench. Tasks 4 and 5 are our own additions.
 
 ## Quick start
 
@@ -56,7 +60,7 @@ pip install -e .
 Try it. No account or API key needed:
 
 ```bash
-fagg demo
+finaudit demo
 ```
 
 This builds the map of a real 10-K, lists the places an auditor should look at, answers a question about big changes in the numbers, and saves a 3D picture (`graph3d.html`).
@@ -64,9 +68,9 @@ This builds the map of a real 10-K, lists the places an auditor should look at, 
 Use your own filing (plain text, with `|` between table cells). Name it `something_orig.txt` to say it is the original filing, not a restated one:
 
 ```bash
-fagg graph my_company_orig.txt            # build the map and show its size
-fagg redflags my_company_orig.txt         # Task 4: where to look
-fagg query my_company_orig.txt --min-pct 50    # Task 5: rows that grew more than 50%
+finaudit graph my_company_orig.txt            # build the map and show its size
+finaudit redflags my_company_orig.txt         # Task 4: where to look
+finaudit query my_company_orig.txt --min-pct 50    # Task 5: rows that grew more than 50%
 ```
 
 ## How it works
@@ -144,18 +148,18 @@ The tasks are independent: each has its own input, output and checks, and none u
 
 | # | Task | Command |
 |---|---|---|
-| 1 | Is management's explanation of a profit change right? | `fagg run task1` |
-| 2 | Is this passage misleading? | `fagg run task2` |
-| 3 | Which of five fraud patterns is this? (no map: the input is an SEC case description, not a filing) | `fagg run task3` |
-| 4 | Where in the filing do things not add up? | `fagg redflags FILE` |
-| 5 | Ask the filing a question | `fagg query FILE` / `fagg ask FILE "..."` |
+| 1 | Is management's explanation of a profit change right? | `finaudit run task1` |
+| 2 | Is this passage misleading? | `finaudit run task2` |
+| 3 | Which of five fraud patterns is this? (no map: the input is an SEC case description, not a filing) | `finaudit run task3` |
+| 4 | Where in the filing do things not add up? | `finaudit redflags FILE` |
+| 5 | Ask the filing a question | `finaudit query FILE` / `finaudit ask FILE "..."` |
 
 ### Tasks 1–3: run the AuditFraudBench tasks
 
 ```bash
-fagg data                                   # list the reviewed examples
-fagg run task2                              # free: shows the cost estimate and a PLAN ID
-fagg run task2 --live --confirm-plan <PLAN ID>    # paid: actually runs the AI
+finaudit data                                   # list the reviewed examples
+finaudit run task2                              # free: shows the cost estimate and a PLAN ID
+finaudit run task2 --live --confirm-plan <PLAN ID>    # paid: actually runs the AI
 ```
 
 Results go to `runs/`: the answer, every step the agents took, the notes, and a `RESULTS.md` summary.
@@ -165,7 +169,7 @@ Results go to `runs/`: the answer, every step the agents took, the notes, and a 
 Sixteen rules from published research on spotting trouble in financial statements. For example: receivables growing much faster than revenue, profit that is not backed by cash, a material weakness in controls, a change in an accounting estimate.
 
 ```bash
-fagg redflags example:ex_case_sncr_aaer4302_t2 --top 5
+finaudit redflags example:ex_case_sncr_aaer4302_t2 --top 5
 ```
 
 Each flag shows the rule, the paper it comes from, and the exact paragraph or table rows. Add `--triage --live --confirm-plan <ID>` to have an AI rank the flags and explain them in one sentence each. A flag is a place to look, not proof of a problem. The full list of rules and sources: [docs/red-flags.md](docs/red-flags.md).
@@ -175,7 +179,7 @@ Each flag shows the rule, the paper it comes from, and the exact paragraph or ta
 Without an AI, ask structured questions:
 
 ```bash
-fagg query example:ex_case_sncr_aaer4302_t2 --min-pct 50 --direction up --min-abs 50000000
+finaudit query example:ex_case_sncr_aaer4302_t2 --min-pct 50 --direction up --min-abs 50000000
 ```
 
 ```
@@ -186,7 +190,7 @@ T159.R10   Income from discontinued operations ...    64,459,000 ->   141,572,00
 Or ask in plain words. The AI uses the map to find the answer and must cite where it came from:
 
 ```bash
-fagg ask example:ex_case_sncr_aaer4302_t2 "Which line items grew more than 50%?" --live --confirm-plan <ID>
+finaudit ask example:ex_case_sncr_aaer4302_t2 "Which line items grew more than 50%?" --live --confirm-plan <ID>
 ```
 
 An answer that cites something the AI never read, or contains a number that is not in the cited text, is rejected. Details and how to evaluate: [docs/tasks.md](docs/tasks.md).
@@ -194,7 +198,7 @@ An answer that cites something the AI never read, or contains a number that is n
 ## See the graph in 3D
 
 ```bash
-fagg graph example:ex_case_sncr_aaer4302_t2 --html graph3d.html
+finaudit graph example:ex_case_sncr_aaer4302_t2 --html graph3d.html
 ```
 
 Open `graph3d.html` in any browser. Drag to rotate, scroll to zoom, hover over a point to read it, click to fly to it.
@@ -206,8 +210,8 @@ To highlight the path an agent took:
 
 ```python
 import json
-from fagg.cli import load_graph
-from fagg.viz.html3d import write_html3d
+from finaudit.cli import load_graph
+from finaudit.viz.html3d import write_html3d
 
 g = load_graph("example:ex_case_sncr_aaer4302_t2")
 record = json.loads(open("runs/task2_<plan>/records.jsonl").readline())
@@ -215,7 +219,7 @@ path = {node: layer for node, layer in record["layers"].items() if layer is not 
 write_html3d(g, "walk3d.html", highlight=path)
 ```
 
-The page loads a small open-source library ([3d-force-graph](https://github.com/vasturiano/3d-force-graph)) from the internet when you open it. For a flat diagram of one neighbourhood: `fagg graph FILE --mermaid P390`.
+The page loads a small open-source library ([3d-force-graph](https://github.com/vasturiano/3d-force-graph)) from the internet when you open it. For a flat diagram of one neighbourhood: `finaudit graph FILE --mermaid P390`.
 
 ## Data
 
@@ -228,14 +232,14 @@ An AI drafted each label first. Nick then checked it against the SEC record and 
 | Folder or file | What it is |
 |---|---|
 | `data/` | The reviewed examples and filings |
-| `src/fagg/graph/` | Builds the map from a filing |
-| `src/fagg/agents/` | The walking agents and their tools |
-| `src/fagg/tasks/` | The Task 1–3 prompts from AuditFraudBench |
-| `src/fagg/redflags/` | Task 4: the rules and the code that applies them |
-| `src/fagg/query/` | Task 5: questions and answers |
-| `src/fagg/viz/` | The 3D picture and flat diagrams |
-| `src/fagg/llm.py` | Talks to the AI provider, keeps a cost cap |
-| `src/fagg/cli.py` | The `fagg` command |
+| `src/finaudit/graph/` | Builds the map from a filing |
+| `src/finaudit/agents/` | The walking agents and their tools |
+| `src/finaudit/tasks/` | The Task 1–3 prompts from AuditFraudBench |
+| `src/finaudit/redflags/` | Task 4: the rules and the code that applies them |
+| `src/finaudit/query/` | Task 5: questions and answers |
+| `src/finaudit/viz/` | The 3D picture and flat diagrams |
+| `src/finaudit/llm.py` | Talks to the AI provider, keeps a cost cap |
+| `src/finaudit/cli.py` | The `finaudit` command |
 | `configs/default.toml` | Which models to use, their prices, the spending limit |
 | `docs/` | Longer guides for the graph, agents, tasks and red flags |
 | `tests/` | Automatic tests |
@@ -243,9 +247,9 @@ An AI drafted each label first. Nick then checked it against the SEC record and 
 Using the code from Python:
 
 ```python
-from fagg.graph.build import build_docgraph
-from fagg.redflags.localize import localize
-from fagg.query.tools import QueryTools
+from finaudit.graph.build import build_docgraph
+from finaudit.redflags.localize import localize
+from finaudit.query.tools import QueryTools
 
 g = build_docgraph(open("my_company_orig.txt").read(), "my_company_orig")
 print(g.stats())                                   # how big the map is

@@ -1,8 +1,8 @@
 import pytest
 
-from fagg.data import graph_source, input_source_for, load_examples
-from fagg.graph.build import DocGraph, build_docgraph
-from fagg.graph.seeds import seed_nodes
+from finaudit.data import graph_source, input_source_for, load_examples
+from finaudit.graph.build import DocGraph, build_docgraph
+from finaudit.graph.seeds import seed_nodes
 
 
 def test_only_the_original_filing_can_become_a_graph():

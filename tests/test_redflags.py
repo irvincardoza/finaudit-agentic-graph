@@ -1,8 +1,8 @@
-from fagg.redflags.detectors import detect, numeric_flags, text_flags
-from fagg.redflags.localize import localize
+from finaudit.redflags.detectors import detect, numeric_flags, text_flags
+from finaudit.redflags.localize import localize
 import json
 
-from fagg.redflags.score import reviewed_filings, score_key, summarize
+from finaudit.redflags.score import reviewed_filings, score_key, summarize
 
 
 def test_numeric_flags_on_the_toy_filing(toy_graph):

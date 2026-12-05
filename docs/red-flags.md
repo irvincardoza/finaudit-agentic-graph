@@ -1,6 +1,6 @@
 # Red flags (Task 4)
 
-Every rule is in `src/fagg/redflags/catalog.py` with its source. Numeric thresholds are arguments (`fagg.redflags.detectors.numeric_flags(g, thresholds={"N1": 0.3})`), not hidden constants. `weight` orders flags of different rules; it is not a probability. A flag is a place to look, not a finding.
+Every rule is in `src/finaudit/redflags/catalog.py` with its source. Numeric thresholds are arguments (`finaudit.redflags.detectors.numeric_flags(g, thresholds={"N1": 0.3})`), not hidden constants. `weight` orders flags of different rules; it is not a probability. A flag is a place to look, not a finding.
 
 Numeric rules read current and prior-year values from the table header's years. Row finders pick the first matching row in document order, so a filing with several revenue rows can be read from the wrong one: check the cited rows.
 

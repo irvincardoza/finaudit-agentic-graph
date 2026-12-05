@@ -1,8 +1,8 @@
 import json
 
-from fagg.agents.tools import GraphTools
-from fagg.agents.walk import _check_note, run_walk
-from fagg.graph.seeds import seed_nodes
+from finaudit.agents.tools import GraphTools
+from finaudit.agents.walk import _check_note, run_walk
+from finaudit.graph.seeds import seed_nodes
 
 Q = {"management_attribution": "Net revenues increased $120.0 million to $620.0 million in 2016, primarily due to new customers and expansion of services.",
      "reported_financials": {"revenue": {"2016": 620}}, "restated_financials": {"revenue": {"2016": 560}}}
