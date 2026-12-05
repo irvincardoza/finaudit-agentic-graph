@@ -179,7 +179,7 @@ it needs internet when opened; the graph data is inside the file. A flat view of
 
 `data/nick_reviewed_v1/` contains only data reviewed by Nick (Zixi Lian, reviewer BA-1): 4 Task 1, 10 Task 2 and 99
 Task 3 accepted examples, his 119 review decisions, the evidence quotes and the 13 filing texts the agents read.
-Nothing there is a model-made label. See [data/README.md](data/README.md).
+Labels were drafted by an AI assistant and each was accepted, revised or rejected by Nick against the SEC record; he reviewed passages and examples, not whole 10-Ks. See [data/README.md](data/README.md).
 
 ## Code map
 
