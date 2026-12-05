@@ -107,6 +107,21 @@ The "same number" link is the useful one. It ties a sentence to its table row, h
 
 Only the **original** filing is ever turned into a map. Restated filings, SEC orders and 8-Ks are refused, because they would contain the answers. Details: [docs/graph.md](docs/graph.md).
 
+### What a real graph looks like
+
+<p align="center"><img src="docs/img/graph_overview.png" alt="The graph of one real 10-K: 2,074 nodes and 3,665 links" width="100%"/></p>
+
+This is the graph of one real 10-K (Synchronoss Technologies). Each dot is a paragraph, table row, table, section or topic; each line is a link. Most dots are paragraphs (blue) and table rows (teal). The few red lines are "same number" links: the sentences that talk about a figure in a table.
+
+How big are they? Thousands of nodes and thousands of links per filing, not tens of thousands:
+
+| Filing type | Nodes | Links |
+|---|---|---|
+| Annual reports (10-K), 5 reviewed filings | 1,870 to 2,709 | 3,403 to 4,354 |
+| Quarterly reports (10-Q), 4 reviewed filings | 399 to 1,134 | 622 to 1,843 |
+
+Redraw it for any filing: `python scripts/make_overview.py` (needs `pip install matplotlib networkx`, used only for this picture).
+
 ### The agents
 
 For Tasks 1 and 2 the agents start at the passage the question is about and work outward, one link at a time, writing down what they find.
