@@ -1,0 +1,204 @@
+"""Command line: `fagg --help`. Every command that can cost money is free until you add --live --confirm-plan <ID>."""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import tomllib
+from pathlib import Path
+from typing import Any
+
+from . import runner
+from .data import DEFAULT_DATASET, graph_source, load_examples
+from .graph.build import DocGraph, build_docgraph
+from .llm import CostCapReached, make_client
+
+DEFAULT_CFG = Path(__file__).resolve().parents[2] / "configs" / "default.toml"
+
+
+def load_graph(arg: str) -> DocGraph:
+    """`example:<id>` = the original filing behind a reviewed example; otherwise a path to a filing text file."""
+    if arg.startswith("example:"):
+        ex = next((e for e in load_examples(reviewed_only=False) if e["example_id"] == arg[8:]), None)
+        if not ex:
+            raise SystemExit(f"no example {arg[8:]!r} (see: fagg data)")
+        sid, txt = graph_source(DEFAULT_DATASET, ex)
+        return build_docgraph(txt, sid, input_source=True)
+    p = Path(arg)
+    if not p.exists():
+        raise SystemExit(f"{arg}: no such file. Pass a filing text file or example:<id>")
+    # a file you pass is trusted to be the ORIGINAL filing; the leakage guard checks the id, so name restated files *_rest*
+    return build_docgraph(p.read_text(errors="replace"), p.stem if p.stem.endswith(("_orig", "_filing")) else p.stem + "_orig")
+
+
+def _cfg(path: str | None) -> dict[str, Any]:
+    return tomllib.load(open(path or DEFAULT_CFG, "rb"))
+
+
+def _live_gate(a, plan: str, worst: float, cap: float) -> bool:
+    print(f"worst-case cost ${worst:.2f}; cap ${cap}\nPLAN ID: {plan}")
+    if not a.live:
+        print("free plan only. To spend money add:  --live --confirm-plan " + plan)
+        return False
+    if a.confirm_plan != plan:
+        raise SystemExit(f"--confirm-plan must equal {plan}")
+    return True
+
+
+# ------------------------------------------------------------------------------------------------ commands
+def cmd_data(a) -> None:
+    for task in ("task1", "task2", "task3"):
+        rows = load_examples(task=task)
+        print(f"{task}: {len(rows)} reviewed examples")
+        if task != "task3" or a.all:
+            for r in rows:
+                print(f"   {r['example_id']}  gold={r['gold_label']}")
+
+
+def cmd_graph(a) -> None:
+    g = load_graph(a.file)
+    st = g.stats()
+    print(f"{g.source_id}: {st['nodes']} nodes, {st['edges']} edges")
+    print("nodes:", ", ".join(f"{k} {v}" for k, v in sorted(st["node_types"].items(), key=lambda x: -x[1])))
+    print("edges:", ", ".join(f"{k} {v}" for k, v in sorted(st["edge_types"].items(), key=lambda x: -x[1])))
+    if a.json:
+        Path(a.json).write_text(json.dumps(g.to_json()))
+        print("wrote", a.json)
+    if a.html:
+        from .viz.html3d import write_html3d
+        print("wrote", a.html, write_html3d(g, a.html, a.max_nodes))
+    if a.mermaid:
+        from .viz.mermaid import neighborhood_mermaid
+        print(neighborhood_mermaid(g, a.mermaid, a.depth))
+
+
+def cmd_run(a) -> None:
+    cfg = _cfg(a.config)
+    ex = load_examples(DEFAULT_DATASET, a.task, a.examples or None)
+    ids = [e["example_id"] for e in ex]
+    plan = runner.plan_id(cfg, a.task, ids)
+    print(f"{a.task}: {len(ex)} reviewed examples ({'graph-walking agents' if a.task != 'task3' else 'single call, no graph'})")
+    if not _live_gate(a, plan, runner.worst_case_usd(cfg, a.task, len(ex)), cfg["run"]["max_cost_usd"]):
+        return
+    client = make_client(cfg)
+    out = Path("runs") / f"{a.task}_{plan}"
+    try:
+        r = runner.run_task(a.task, ex, client, out)
+    except CostCapReached as e:
+        raise SystemExit(str(e))
+    print(r["summary"][:900], f"\nfull trace: {out}/records.jsonl")
+
+
+def cmd_redflags(a) -> None:
+    from .redflags.localize import localize
+    from .redflags.score import evaluate
+    if a.file == "eval":
+        s = evaluate(ks=tuple(a.k))
+        s.pop("rows")
+        print(json.dumps(s, indent=1))
+        return
+    g = load_graph(a.file)
+    ask = None
+    if a.triage:
+        cfg = _cfg(a.config)
+        plan = runner.plan_id(cfg, "redflags", [g.source_id, a.top])
+        if not _live_gate(a, plan, 0.5, cfg["run"]["max_cost_usd"]):
+            return
+        ask = make_client(cfg).ask
+    out = localize(g, a.top, ask)
+    print(f"{out['source_id']}: {out['n_candidates']} candidate flags ({out['mode']} ranking)")
+    for f in out["flags"]:
+        print(f"{f['rank']:>2}. [{f['rule']}] {f['rule_name']}  nodes {', '.join(f['nodes'][:4])}  | {f['section']}\n      {f['detail'][:150]}")
+        if f["reason"]:
+            print("      why:", f["reason"])
+    if a.json:
+        Path(a.json).write_text(json.dumps(out, indent=1))
+
+
+def cmd_query(a) -> None:
+    from .query.tools import QueryTools
+    g = load_graph(a.file)
+    t = QueryTools(g, [])
+    hits = t.find_change(a.min_pct / 100, a.direction, a.label or "", a.min_abs, a.limit)
+    print(f"{len(hits)} rows changed more than {a.min_pct}% ({a.direction})")
+    for h in hits:
+        print(f"  {h['id']:<10} {h['label'][:48]:<48} {h['prior']:>16,.0f} -> {h['current']:>16,.0f}  {h['change_pct']:>9.1f}%  | {h['section'][:30]}")
+
+
+def cmd_ask(a) -> None:
+    from .query.agent import ask_filing
+    g = load_graph(a.file)
+    cfg = _cfg(a.config)
+    plan = runner.plan_id(cfg, "ask", [g.source_id, a.question])
+    if not _live_gate(a, plan, 0.4, cfg["run"]["max_cost_usd"]):
+        return
+    client = make_client(cfg)
+    r = ask_filing(g, a.question, client.ask)
+    whole = sum(len(n.text) for n in g.nodes.values() if n.type in ("PARAGRAPH", "ROW")) // 4
+    used = sum(u["prompt_tokens"] for u in client.usage.values())
+    print(json.dumps({k: r[k] for k in ("answer", "cited", "valid", "why")}, indent=1))
+    print(f"tokens sent {used:,.0f} vs about {whole:,} to send the whole filing; nodes read {r['nodes_read']}")
+    if a.json:
+        Path(a.json).write_text(json.dumps(r, indent=1))
+
+
+def cmd_questions(a) -> None:
+    from .query.questions import make_questions
+    qs = make_questions(load_graph(a.file))
+    Path(a.out).write_text("\n".join(json.dumps(q) for q in qs) + "\n")
+    print(f"wrote {len(qs)} starter questions to {a.out} (gold is computed by code: have Nick check it before reporting)")
+
+
+def cmd_demo(a) -> None:
+    """Everything that needs no API key, on one real filing."""
+    from .query.tools import QueryTools
+    from .redflags.localize import localize
+    from .viz.html3d import write_html3d
+    g = load_graph("example:ex_case_sncr_aaer4302_t2")
+    st = g.stats()
+    print(f"[1/4] graph: {g.source_id}: {st['nodes']} nodes, {st['edges']} edges")
+    out = localize(g, 5)
+    print(f"[2/4] Task 4 red flags: {out['n_candidates']} candidates, top 5:")
+    for f in out["flags"]:
+        print(f"      [{f['rule']}] {f['rule_name']} at {', '.join(f['nodes'][:3])}: {f['detail'][:90]}")
+    hits = QueryTools(g, []).find_change(0.5, "up", "", 5e7, 5)
+    print("[3/4] Task 5 query 'rows up more than 50% (amounts over $50M)':")
+    for h in hits:
+        print(f"      {h['id']:<10} {h['label'][:40]:<40} {h['change_pct']:.0f}%")
+    print("[4/4] 3D view:", a.out, write_html3d(g, a.out, 1500, {"P390": 0}))
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="fagg", description="Agentic document graphs for SEC 10-K auditing.")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    def live(p):
+        p.add_argument("--config", help="model config (default configs/default.toml)")
+        p.add_argument("--live", action="store_true", help="make paid model calls")
+        p.add_argument("--confirm-plan", help="the PLAN ID printed by the free plan")
+
+    p = sub.add_parser("data", help="list Nick's reviewed examples"); p.add_argument("--all", action="store_true"); p.set_defaults(f=cmd_data)
+    p = sub.add_parser("demo", help="no-key demo on one real filing"); p.add_argument("--out", default="graph3d.html"); p.set_defaults(f=cmd_demo)
+    p = sub.add_parser("graph", help="build a filing graph; stats, JSON, 3D html, Mermaid")
+    p.add_argument("file", help="filing text file, or example:<id>"); p.add_argument("--json"); p.add_argument("--html")
+    p.add_argument("--max-nodes", type=int, default=1500); p.add_argument("--mermaid", metavar="NODE_ID"); p.add_argument("--depth", type=int, default=1)
+    p.set_defaults(f=cmd_graph)
+    p = sub.add_parser("run", help="Tasks 1-3 on Nick's reviewed examples"); p.add_argument("task", choices=["task1", "task2", "task3"])
+    p.add_argument("--examples", nargs="*"); live(p); p.set_defaults(f=cmd_run)
+    p = sub.add_parser("redflags", help="Task 4: red-flag localization ('eval' scores against Nick's labels)")
+    p.add_argument("file", help="filing text file, example:<id>, or the word eval"); p.add_argument("--top", type=int, default=10)
+    p.add_argument("--k", type=int, nargs="*", default=[5, 10, 20]); p.add_argument("--triage", action="store_true", help="model ranks and explains flags")
+    p.add_argument("--json"); live(p); p.set_defaults(f=cmd_redflags)
+    p = sub.add_parser("query", help="Task 5, no model: rows that changed more than X%%")
+    p.add_argument("file"); p.add_argument("--min-pct", type=float, default=25); p.add_argument("--direction", choices=["up", "down", "either"], default="up")
+    p.add_argument("--label"); p.add_argument("--min-abs", type=float, default=0); p.add_argument("--limit", type=int, default=15); p.set_defaults(f=cmd_query)
+    p = sub.add_parser("ask", help="Task 5: ask a filing a question in plain words"); p.add_argument("file"); p.add_argument("question")
+    p.add_argument("--json"); live(p); p.set_defaults(f=cmd_ask)
+    p = sub.add_parser("questions", help="write a starter Task 5 question set"); p.add_argument("file"); p.add_argument("out"); p.set_defaults(f=cmd_questions)
+    a = ap.parse_args(argv)
+    a.f(a)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

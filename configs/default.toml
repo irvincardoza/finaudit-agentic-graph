@@ -1,0 +1,45 @@
+# Default model settings. Prices are USD per million tokens: set them to your current price list.
+# Copy this file to change models, the provider ("anthropic" or "openrouter") or the cost cap.
+# With provider = "openrouter" use model ids like "anthropic/claude-opus-5.5".
+
+[run]
+provider = "anthropic"
+max_cost_usd = 3.0          # the run stops when this is exceeded
+
+# Reasoning roles (planner, judge, Task 5 query agent): the stronger model.
+# Reading roles (explorer, critic, red-flag triage): the cheaper model.
+[models.planner]
+model = "claude-opus-5-5"
+max_tokens = 4000
+prompt_per_mtok = 4.0
+completion_per_mtok = 20.0
+
+[models.judge]
+model = "claude-opus-5-5"
+max_tokens = 4000
+prompt_per_mtok = 4.0
+completion_per_mtok = 20.0
+
+[models.explorer]
+model = "claude-haiku-5-5"
+max_tokens = 2000
+prompt_per_mtok = 0.1
+completion_per_mtok = 0.5
+
+[models.critic]
+model = "claude-haiku-5-5"
+max_tokens = 2000
+prompt_per_mtok = 0.1
+completion_per_mtok = 0.5
+
+[models.triage]
+model = "claude-haiku-5-5"
+max_tokens = 3000
+prompt_per_mtok = 0.1
+completion_per_mtok = 0.5
+
+[models.query]
+model = "claude-haiku-5-5"
+max_tokens = 2000
+prompt_per_mtok = 0.1
+completion_per_mtok = 0.5

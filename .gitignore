@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+*.egg-info/
+runs/
+.pytest_cache/
+graph3d.html
