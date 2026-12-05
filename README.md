@@ -109,6 +109,8 @@ evidence sat. Details, tools and prompts: [docs/agents.md](docs/agents.md).
 
 ## The five tasks
 
+The tasks are **independent of each other**: each has its own input, output and evaluation, and none uses another's labels. Tasks 1–3 come from AuditFraudBench; Task 4 uses red-flag rules from published research on 10-K filings; Task 5 is a query tool. They share only the filing graph.
+
 | # | Task | Source | Graph use | Command |
 |---|---|---|---|---|
 | 1 | Is management's explanation of a profit change right? (`attribution_correct`) | AuditFraudBench | start at the explanation and the reported-figure rows, expand, decide | `fagg run task1` |

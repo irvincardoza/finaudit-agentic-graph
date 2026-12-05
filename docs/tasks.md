@@ -1,6 +1,7 @@
 # Tasks
 
 Tasks 1–3 are the three tasks of **AuditFraudBench** (arXiv:2606.08345). Tasks 4 and 5 are this project's own additions.
+The five tasks are independent of each other: separate inputs, outputs and evaluations, and no task uses another's labels. They share only the filing graph.
 All five run on a filing graph or on the task's own text; none uses a restated filing or an SEC order as model input.
 
 | # | Task | Input | Output | Uses the graph? | Command |
