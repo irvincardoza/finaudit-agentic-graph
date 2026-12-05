@@ -128,7 +128,7 @@ fagg run task2 --live --confirm-plan 351b68e6c7ef9995   # use the ID printed for
 
 ```bash
 fagg redflags example:ex_case_sncr_aaer4302_t2 --top 5
-fagg redflags eval                      # scores the detectors against Nick's labels
+fagg redflags summary                   # flags per rule per filing (no accuracy claim)
 ```
 ```
  1. [T2] Internal-control weakness  nodes P825  | ITEM 9A. CONTROLS AND PROCEDURES
@@ -213,14 +213,14 @@ Labels were drafted by an AI assistant and each was accepted, revised or rejecte
 
 ```bash
 pip install -e .[dev]
-pytest            # 28 tests, offline, about 3 seconds
+pytest            # 29 tests, offline, about 3 seconds
 ```
 
 ## Limits
 
 - The reviewed set is small (4 / 10 / 99); read results as sanity checks, not benchmark scores. No accuracy numbers are committed here.
 - Graph weak spots (unusual note headings, rounded amounts, fixed account list) are listed in [docs/graph.md](docs/graph.md).
-- Task 4 rules are a starting catalogue; thresholds are arguments; a flag is a place to look, not a finding. On Nick's 10 located passages the code-only ranking rarely lands on the exact passage (run `fagg redflags eval`).
+- Task 4 rules are a starting catalogue; thresholds are arguments; a flag is a place to look, not a finding. Task 4 is independent of Tasks 1-3 and has no human answer key yet (`fagg redflags score --key` takes one); no accuracy is claimed.
 - Task 5 starter questions have code-computed gold that a human must verify.
 - Some clean controls were quoted from a *restated* 10-K; they cannot be graphed and are listed in `skipped.json`.
 - Tasks 4 and 5 are new designs pending supervisor and team approval.

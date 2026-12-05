@@ -91,11 +91,14 @@ def cmd_run(a) -> None:
 
 def cmd_redflags(a) -> None:
     from .redflags.localize import localize
-    from .redflags.score import evaluate
-    if a.file == "eval":
-        s = evaluate(ks=tuple(a.k))
-        s.pop("rows")
-        print(json.dumps(s, indent=1))
+    from .redflags.score import reviewed_filings, score_key, summarize
+    if a.file == "summary":
+        print(json.dumps(summarize(), indent=1))
+        return
+    if a.file == "score":
+        if not a.key:
+            raise SystemExit("fagg redflags score --key KEY.jsonl  (a human-made key; see src/fagg/redflags/score.py)")
+        print(json.dumps(score_key(a.key, reviewed_filings(), tuple(a.k)), indent=1))
         return
     g = load_graph(a.file)
     ask = None
@@ -185,10 +188,10 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(f=cmd_graph)
     p = sub.add_parser("run", help="Tasks 1-3 on Nick's reviewed examples"); p.add_argument("task", choices=["task1", "task2", "task3"])
     p.add_argument("--examples", nargs="*"); live(p); p.set_defaults(f=cmd_run)
-    p = sub.add_parser("redflags", help="Task 4: red-flag localization ('eval' scores against Nick's labels)")
-    p.add_argument("file", help="filing text file, example:<id>, or the word eval"); p.add_argument("--top", type=int, default=10)
+    p = sub.add_parser("redflags", help="Task 4: red-flag localization ('summary' = flags per rule, 'score' = against a human key)")
+    p.add_argument("file", help="filing text file, example:<id>, or the word summary or score"); p.add_argument("--top", type=int, default=10)
     p.add_argument("--k", type=int, nargs="*", default=[5, 10, 20]); p.add_argument("--triage", action="store_true", help="model ranks and explains flags")
-    p.add_argument("--json"); live(p); p.set_defaults(f=cmd_redflags)
+    p.add_argument("--json"); p.add_argument("--key", help="JSONL key for `score`"); live(p); p.set_defaults(f=cmd_redflags)
     p = sub.add_parser("query", help="Task 5, no model: rows that changed more than X%%")
     p.add_argument("file"); p.add_argument("--min-pct", type=float, default=25); p.add_argument("--direction", choices=["up", "down", "either"], default="up")
     p.add_argument("--label"); p.add_argument("--min-abs", type=float, default=0); p.add_argument("--limit", type=int, default=15); p.set_defaults(f=cmd_query)

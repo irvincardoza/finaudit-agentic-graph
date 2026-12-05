@@ -1,6 +1,8 @@
 from fagg.redflags.detectors import detect, numeric_flags, text_flags
 from fagg.redflags.localize import localize
-from fagg.redflags.score import evaluate
+import json
+
+from fagg.redflags.score import reviewed_filings, score_key, summarize
 
 
 def test_numeric_flags_on_the_toy_filing(toy_graph):
@@ -39,7 +41,16 @@ def test_localize_code_ranking_and_checked_triage(toy_graph):
     assert len(out2["flags"]) == len(out["flags"])  # triage reorders, never deletes
 
 
-def test_score_against_nicks_labels_runs_offline():
-    s = evaluate(ks=(5,))
-    assert s["examples_scored"] >= 8 and s["positives"]["n"] >= 5
-    assert s["skipped"] and "ctrl" in s["skipped"][0]["example_id"]  # restated-filing control is skipped, with a reason
+def test_summary_is_descriptive_and_needs_no_key():
+    s = summarize()
+    assert s["filings"] >= 6 and s["mean_flags_per_filing"] > 0 and "accuracy" not in json.dumps(s)
+
+
+def test_score_against_a_human_key(toy_graph, tmp_path):
+    top = localize(toy_graph, 5)["flags"][0]["nodes"][0]
+    key = tmp_path / "key.jsonl"
+    key.write_text(json.dumps({"source_id": "toy_orig", "node_ids": [top]}) + "\n"
+                   + json.dumps({"source_id": "toy_orig", "node_ids": ["P99999"]}) + "\n"
+                   + json.dumps({"source_id": "absent_orig", "node_ids": ["P1"]}) + "\n")
+    r = score_key(key, {"toy_orig": toy_graph}, (5,))
+    assert r["located_problems"] == 2 and r["node_hit@5"] == "1/2" and r["missing_filings"] == ["absent_orig"]

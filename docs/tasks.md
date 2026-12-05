@@ -45,13 +45,17 @@ text and never lets the model delete a flag.
 ```bash
 fagg redflags example:ex_case_sncr_aaer4302_t2 --top 10      # code only, no key needed
 fagg redflags my_filing.txt --triage --live --confirm-plan <ID>   # + model ranking and reasons
-fagg redflags eval                                             # score against Nick's labels, offline
+fagg redflags summary                                          # flags per rule per filing, no key
 ```
 
-**Answer key (no new labels):** in Nick's accepted examples, the passage judged misleading (Task 2 true) or whose
-explanation was judged wrong (Task 1 false) is a *positive location*; a passage judged fine (Task 2 false) is a
-*negative location*. We report node hits and section hits in the top-k flags, and flags per filing.
-The key is small (7 positive, 3 negative locations), so it checks that the tool runs and where it stands; it is not a benchmark score.
+**Independent of Tasks 1-3:** Task 4 does not use their labels or examples as an answer key. Nick's reviews cover
+single passages, not whole filings, and a detector that misses his passage may simply have found something else worth a
+look. So no accuracy is claimed for Task 4 yet.
+
+- `fagg redflags summary` is descriptive: how many flags each rule raises per filing (the workload an auditor faces).
+- `fagg redflags score --key KEY.jsonl` scores the top-k flags against a human key you provide, one line per located
+  problem: `{"source_id": "...", "node_ids": ["P123"], "note": "..."}`. The intended source is a reviewer tagging places
+  that do not add up in the full filings (blind to the detector's output first). No such key exists yet.
 
 ## Task 5: queryable 10-K
 
