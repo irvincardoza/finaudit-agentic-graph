@@ -1,4 +1,4 @@
-"""Load examples and the original filing each example's input was quoted from (Nick-reviewed data in data/)."""
+"""Load examples and the original filing each example's input was quoted from (auditor-reviewed data in data/)."""
 from __future__ import annotations
 
 import json
@@ -7,12 +7,12 @@ from typing import Any
 
 from .graph.build import _FORBIDDEN, ALLOWED_SUFFIX
 
-DEFAULT_DATASET = Path(__file__).resolve().parents[2] / "data" / "nick_reviewed_v1"
+DEFAULT_DATASET = Path(__file__).resolve().parents[2] / "data" / "auditor_reviewed_v1"
 
 
 def load_examples(dataset_dir: str | Path = DEFAULT_DATASET, task: str | None = None,
                   ids: list[str] | None = None, reviewed_only: bool = True) -> list[dict[str, Any]]:
-    """Examples of one task. reviewed_only keeps those Nick accepted (gold label present)."""
+    """Examples of one task. reviewed_only keeps those the auditor accepted (gold label present)."""
     rows = [json.loads(l) for l in open(Path(dataset_dir) / "task_examples.jsonl")]
     rows = [r for r in rows if (task is None or r["task"] == task) and (not ids or r["example_id"] in ids)]
     if reviewed_only:

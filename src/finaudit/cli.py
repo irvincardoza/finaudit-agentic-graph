@@ -149,7 +149,7 @@ def cmd_questions(a) -> None:
     from .query.questions import make_questions
     qs = make_questions(load_graph(a.file))
     Path(a.out).write_text("\n".join(json.dumps(q) for q in qs) + "\n")
-    print(f"wrote {len(qs)} starter questions to {a.out} (gold is computed by code: have Nick check it before reporting)")
+    print(f"wrote {len(qs)} starter questions to {a.out} (gold is computed by code: have a person check it before reporting)")
 
 
 def cmd_app(a) -> None:
@@ -187,7 +187,7 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--live", action="store_true", help="make paid model calls")
         p.add_argument("--confirm-plan", help="the PLAN ID printed by the free plan")
 
-    p = sub.add_parser("data", help="list Nick's reviewed examples"); p.add_argument("--all", action="store_true"); p.set_defaults(f=cmd_data)
+    p = sub.add_parser("data", help="list the auditor's reviewed examples"); p.add_argument("--all", action="store_true"); p.set_defaults(f=cmd_data)
     p = sub.add_parser("demo", help="no-key demo on one real filing"); p.add_argument("--out", default="graph3d.html"); p.set_defaults(f=cmd_demo)
     p = sub.add_parser("app", help="one-file web app for Tasks 4 and 5 on a filing (open it in a browser)")
     p.add_argument("file"); p.add_argument("--out", default="app.html"); p.add_argument("--title"); p.set_defaults(f=cmd_app)
@@ -195,7 +195,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("file", help="filing text file, or example:<id>"); p.add_argument("--json"); p.add_argument("--html")
     p.add_argument("--max-nodes", type=int, default=1500); p.add_argument("--mermaid", metavar="NODE_ID"); p.add_argument("--depth", type=int, default=1)
     p.set_defaults(f=cmd_graph)
-    p = sub.add_parser("run", help="Tasks 1-3 on Nick's reviewed examples"); p.add_argument("task", choices=["task1", "task2", "task3"])
+    p = sub.add_parser("run", help="Tasks 1-3 on the auditor's reviewed examples"); p.add_argument("task", choices=["task1", "task2", "task3"])
     p.add_argument("--examples", nargs="*"); live(p); p.set_defaults(f=cmd_run)
     p = sub.add_parser("redflags", help="Task 4: red-flag localization ('summary' = flags per rule, 'score' = against a human key)")
     p.add_argument("file", help="filing text file, example:<id>, or the word summary or score"); p.add_argument("--top", type=int, default=10)

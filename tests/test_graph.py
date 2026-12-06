@@ -40,15 +40,15 @@ def test_seed_nodes_find_the_input_paragraph(toy_graph):
     assert len(seeds) == 1 and toy_graph.nodes[seeds[0]].type == "PARAGRAPH"
 
 
-# ---- real data (Nick's reviewed filings shipped in data/)
+# ---- real data (the auditor's reviewed filings shipped in data/)
 def test_reviewed_filings_build_and_controls_from_restated_filings_are_refused():
     ex = {e["example_id"]: e for e in load_examples(task="task2")}
-    sid, txt = input_source_for("data/nick_reviewed_v1", ex["ex_case_sncr_aaer4302_t2"])
+    sid, txt = input_source_for("data/auditor_reviewed_v1", ex["ex_case_sncr_aaer4302_t2"])
     assert sid == "src_case_sncr_aaer4302_orig10k"  # the SEC order also carries input evidence: skipped
     g = build_docgraph(txt, sid, input_source=True)
     assert g.stats()["nodes"] > 1500 and seed_nodes(g, ex["ex_case_sncr_aaer4302_t2"]["inputs"])
     with pytest.raises((FileNotFoundError, ValueError)):
-        graph_source("data/nick_reviewed_v1", ex["ex_case_sncr_aaer4302_t2_ctrl"])  # quoted from the restated 10-K
+        graph_source("data/auditor_reviewed_v1", ex["ex_case_sncr_aaer4302_t2_ctrl"])  # quoted from the restated 10-K
 
 
 def test_dataset_counts():

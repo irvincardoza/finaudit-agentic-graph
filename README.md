@@ -237,9 +237,9 @@ The page loads a small open-source library ([3d-force-graph](https://github.com/
 
 ## Data
 
-`data/nick_reviewed_v1/` holds the examples reviewed by Nick (Zixi Lian): 4 for Task 1, 10 for Task 2 and 99 for Task 3, plus his 119 review decisions, the supporting quotes, and the 13 filings the agents read.
+`data/auditor_reviewed_v1/` holds reviewed, labeled data from an auditor: 4 examples for Task 1, 10 for Task 2 and 99 for Task 3, with 119 review decisions, the supporting quotes, and the 13 filings the agents read.
 
-An AI drafted each label first. Nick then checked it against the SEC record and accepted, corrected or rejected it, and his decision is the final label. He reviewed individual passages and examples, not whole 10-Ks. More in [data/README.md](data/README.md).
+Each label was checked against the SEC record by the auditor, who accepted, corrected or rejected it. The auditor reviewed individual passages and examples, not whole 10-Ks. More in [data/README.md](data/README.md).
 
 ## Project layout
 

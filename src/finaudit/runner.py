@@ -1,4 +1,4 @@
-"""Run Tasks 1-3 over Nick's reviewed examples, with a free plan first and a cost cap (see docs/tasks.md)."""
+"""Run Tasks 1-3 over the auditor's reviewed examples, with a free plan first and a cost cap (see docs/tasks.md)."""
 from __future__ import annotations
 
 import hashlib

@@ -2,7 +2,7 @@
 
 `make_questions(graph)` writes questions whose gold node IDs are computed by code from the filing's own tables
 (`find_change`, `find_rows`). They test whether an agent can USE the graph to find the right places. They are NOT
-independent truth: a human (Nick) must check or replace the gold before any number is reported. Hand-written questions
+independent truth: a human must check or replace the gold before any number is reported. Hand-written questions
 go in the same JSONL format (`qid, source_id, question, gold_ids`, optional `kind`).
 """
 from __future__ import annotations

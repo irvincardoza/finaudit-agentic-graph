@@ -18,7 +18,7 @@ Tasks 1–3 follow the paper's prompts (Appendix D, only interpolation placehold
 
 Instead of putting the whole 10-K in the prompt, the agents locate the input inside the filing graph (layer 0), then
 expand outward along `same_number`, `refers_to`, `about`, `mentions`, `same_table` and `next` edges to collect clues,
-and decide from cited notes. See [agents.md](agents.md). Examples run are Nick's accepted ones (`finaudit data`).
+and decide from cited notes. See [agents.md](agents.md). Examples run are the ones the auditor accepted (`finaudit data`).
 
 ```bash
 finaudit run task2                                      # free plan: example count, worst-case cost, PLAN ID
@@ -49,7 +49,7 @@ finaudit redflags my_filing.txt --triage --live --confirm-plan <ID>   # + model 
 finaudit redflags summary                                          # flags per rule per filing, no key
 ```
 
-**Independent of Tasks 1-3:** Task 4 does not use their labels or examples as an answer key. Nick's reviews cover
+**Independent of Tasks 1-3:** Task 4 does not use their labels or examples as an answer key. The auditor's reviews cover
 single passages, not whole filings, and a detector that misses his passage may simply have found something else worth a
 look. So no accuracy is claimed for Task 4 yet.
 
@@ -81,7 +81,7 @@ finaudit ask example:ex_case_sncr_aaer4302_t2 "Which line items grew more than 5
 
 **Evaluation:** `finaudit questions FILE out.jsonl` writes a starter question set. Its gold node IDs are computed by code
 from the filing's own tables, so they test whether an agent can *use* the graph; they are **not independent truth**.
-A person (Nick) must check or replace them before any score is reported. Hand-written questions use the same JSONL
+A person must check or replace them before any score is reported. Hand-written questions use the same JSONL
 format (`qid, source_id, question, gold_ids`). `query.questions.score_answer` gives precision and recall of the cited nodes.
 
 ## Honest status
