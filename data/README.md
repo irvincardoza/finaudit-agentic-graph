@@ -12,8 +12,9 @@ questions.
 | `reviews.jsonl` | the auditor's 119 review decisions (`accept` / `revise` / `reject` / `escalate`), with `label_override` and comments |
 | `evidence.jsonl` | the quotes the examples are built from, with `role` (`input_source` = where the input text sits in a filing, `label_support` = support for the label) and character offsets |
 | `sources.jsonl` | one row per source document (original 10-K/10-Q, restated filing, SEC order, ...) with hashes and `text_path` |
-| `cases.jsonl` | one row per enforcement case (company, SEC release, period) |
-| `text/*.txt` | the plain text of the 13 filings the graph agents read (`sources.jsonl` → `text_path`) |
+| `cases.jsonl` | one row per enforcement case (company, SEC release). `fiscal_periods` is filled for only 5 of the 107 cases (the ones behind Tasks 1-2); the other 102 are empty, not missing by mistake |
+| `quality.json` | example ids whose model-visible input has a known extraction defect, with the defect names (`truncated`, `html_residue`, `field_residue`, `heading_tail`); made by `scripts/audit_data_quality.py` from plain rules. The inputs themselves are not edited |
+| `text/*.txt` | 13 plain-text files: 10 original filings (the ones the graph agents read) and 3 SEC orders. `sources.jsonl` has 123 rows and most `text_path` values point at files that are NOT shipped (Task 3's SEC orders, and the restated filings, which are left out on purpose so they cannot leak) |
 
 ## What is in it
 
@@ -39,6 +40,9 @@ the graph, and every run lists them in `skipped.json` with the reason.
 
 - Per example the auditor answered: A, is the label supported by the full SEC record? B, can it be answered from the model-visible input alone? C, does it fit the task (`core` / `boundary` / `out_of_scope`)? Plus a decision and, where he disagreed, a `label_override`.
 - A label becomes gold only when the auditor accepts or corrects it.
+- Known input defects (see `quality.json`): of the 99 accepted Task 3 inputs, 35 end mid-sentence, 7 contain raw HTML or SEC web-page navigation text, and 4 end on a stray `RESPONDENTS` heading; one Task 2 passage carries a `Field: Page; Sequence: 15` marker. `finaudit run ... --skip-flagged` leaves them out, so a result can be reported with and without them.
+- The labels and explanations were first drafted by a language model from verbatim quotes (see `provenance` in `task_examples.jsonl`) and then reviewed. The reviewer saw the draft while reviewing, so agreement with the draft is not independent evidence; a blind second reviewer on a subset is still to do. A literal `DRAFT:` prefix was removed from 79 `gold_explanation` values; `proposed_explanation` keeps the original text.
+- Task 3's decision rules (R1-R5) and Task 1's rule were written after reading disagreements on these same examples, so a score with the rules is partly in-sample. Report `passage` (no rules) next to `passage_rules`, and split the set before freezing rules.
 - The set is small (4 / 10 / 99). Read results as checks that a method works, not as benchmark scores.
 - Filing texts are public SEC filings, converted to plain text; tables keep `|` between cells.
 - More reviews exist outside this repository and have not been added.

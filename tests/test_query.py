@@ -40,7 +40,7 @@ def test_ask_filing_rejects_unread_nodes_and_invented_numbers(toy_graph):
     r = ask_filing(toy_graph, "q", _script([
         {"thought": "t", "action": "find_rows", "args": {"label": "total assets"}},
         {"thought": "t", "action": "answer", "args": {"answer": "assets were 123,456,789", "ids": []}}]))
-    assert not r["valid"] and "not in the cited text" in r["why"]
+    assert not r["valid"] and "no node is cited" in r["why"]  # a numeric answer must cite the rows it rests on
 
 
 def test_questions_and_scoring(toy_graph):

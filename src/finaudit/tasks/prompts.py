@@ -113,8 +113,22 @@ T2_RULE = (
 RULES = {"task1": T1_RULE, "task2": T2_RULE, "task3": T3_RULES}
 
 
-def render_prompt(task: str, inputs: dict[str, Any]) -> str:
-    """The model-visible prompt from model-visible inputs only."""
+_JSON_MARK = "Return your answer as valid JSON"
+
+
+def with_rules(task: str, prompt: str) -> str:
+    """The same prompt with the team's decision rules inserted just before the output instruction (`passage_rules` etc.)."""
+    head, sep, tail = prompt.partition(_JSON_MARK)
+    return head + RULES[task] + sep + tail if sep else prompt + "\n" + RULES[task]
+
+
+def render_prompt(task: str, inputs: dict[str, Any], rules: bool = False) -> str:
+    """The model-visible prompt from model-visible inputs only. rules=True adds the team's decision rules."""
+    text = _render(task, inputs)
+    return with_rules(task, text) if rules else text
+
+
+def _render(task: str, inputs: dict[str, Any]) -> str:
     if task == "task1":
         return TASK1_TEMPLATE.format(reported_financials_json=compact_json(inputs["reported_financials"]),
                                      restated_financials_json=compact_json(inputs["restated_financials"]),

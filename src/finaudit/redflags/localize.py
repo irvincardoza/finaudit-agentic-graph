@@ -12,6 +12,7 @@ import re
 from typing import Any, Callable
 
 from ..graph.build import DocGraph
+from ..verify import source_numbers, unsupported_number
 from .catalog import BY_ID
 from .detectors import Flag, detect
 
@@ -57,10 +58,8 @@ def localize(g: DocGraph, top_k: int = 10, ask: Callable[[str, str], str] | None
             if fid not in ids or fid in picked:
                 dropped.append({"why": f"unknown or repeated flag {fid!r}"})
                 continue
-            cited = " ".join(g.nodes[n].text for n in ids[fid].nodes) + " " + ids[fid].detail
-            cited = re.sub(r"[,\s$]", "", cited)
-            bad = next((n for n in re.findall(r"\d[\d,]*(?:\.\d+)?", str(r.get("reason", "")))
-                        if len(re.sub(r"\D", "", n)) >= 3 and n.replace(",", "") not in cited), None)
+            cited_texts = [g.nodes[n].text for n in ids[fid].nodes] + [ids[fid].detail]
+            bad = unsupported_number(str(r.get("reason", "")), source_numbers(cited_texts, [ids[fid].extra.get("value", 0) * 100]))
             if bad:
                 dropped.append({"why": f"number {bad} in the reason is not in the flag's text", "flag": fid})
                 continue

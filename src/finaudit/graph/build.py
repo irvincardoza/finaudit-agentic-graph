@@ -21,7 +21,8 @@ GRAPH_VERSION = "v2"
 _STOPW = set("""total other less with from that this these those year years ended ending fiscal million millions billion
 thousand thousands increase increased decrease decreased compared respectively which primarily period periods months three
 nine during were have been also related amount amounts approximately result results balance balances share shares
-company company's net before after""".split())
+company company's net before after
+the and for are was its our not but all any may can has had who how per""".split())
 _SENT_SPLIT = re.compile(r"(?<=[.;!?])\s+(?=[A-Z(\"“])")
 _ACC = {k: re.compile(v, re.I) for k, v in ACCOUNTS.items() if k != "OTHER"}
 _PAGE = re.compile(r"^\s*(Field: /?Page.*|\d{1,3}|Table of Contents)\s*$", re.I)
@@ -104,7 +105,14 @@ def _num(cell: str) -> float | None:
 
 def _content(s: str) -> set[str]:
     """Content words, cut to 5 letters so 'revenues'/'revenue' and 'receivable'/'receivables' match."""
-    return {w[:5] for w in re.findall(r"[a-z]{4,}", s.lower()) if w not in _STOPW}
+    return {w[:5] for w in re.findall(r"[a-z]{3,}", s.lower()) if w not in _STOPW}
+
+
+def _sig_digits(written: str) -> int:
+    """Significant digits of a number as written. Zeros after a decimal point count ("100.00" has 5), trailing zeros of a
+    whole number do not ("120,000" has 2): that is how precisely the text states the amount."""
+    digits = re.sub(r"\D", "", written).lstrip("0")
+    return len(digits) if "." in written else len(digits.rstrip("0"))
 
 
 def _first_sentence(s: str) -> str:
@@ -281,7 +289,7 @@ def build_docgraph(text: str, source_id: str, input_source: bool = False) -> Doc
             v = float(m.group(1).replace(",", ""))
             mult = {"million": 1e6, "billion": 1e9, "thousand": 1e3}.get((m.group(2) or "").lower(), 1.0)
             digits = len(re.sub(r"\D", "", m.group(1)).lstrip("0"))
-            sig = len(re.sub(r"\D", "", m.group(1)).strip("0"))
+            sig = _sig_digits(m.group(1))
             if v * mult >= 1e5 and digits >= 3:  # "$1.1 million" is too coarse to identify one table cell
                 money_mentions.append((pid, v * mult, _sentence_at(joined, m.start()), sig))
         for m in _REF_NOTE.finditer(joined):
@@ -297,7 +305,9 @@ def build_docgraph(text: str, source_id: str, input_source: bool = False) -> Doc
             eid = g.add(f"E:{ent}", "ENTITY", ent)
             for n in sorted(set(entity_nodes[ent])):
                 g.link(n, "mentions", eid)
-    # same_number: a $ amount in text equal to a row value, allowing for rounding in the text
+    # same_number: a $ amount in text equal to a row value (compared without sign: text says "decreased by $5.0 million"
+    # where the row holds -5,000), allowing for rounding in the text. Rows sit in $100k buckets; every bucket the
+    # tolerance reaches is probed.
     by_bucket: dict[int, list[tuple[str, float]]] = defaultdict(list)
     for rid, vals in rows_values:
         for v in vals:
@@ -307,7 +317,7 @@ def build_docgraph(text: str, source_id: str, input_source: bool = False) -> Doc
     for pid, amt, sentence, sig in money_mentions:
         decimals_tol = max(0.006 * amt, 0.05e6 if amt >= 1e6 else 500)
         words = _content(sentence)
-        for k in (int(amt // 1e5) - 1, int(amt // 1e5), int(amt // 1e5) + 1):
+        for k in range(int((amt - decimals_tol) // 1e5), int((amt + decimals_tol) // 1e5) + 1):
             for rid, v in by_bucket.get(k, []):
                 if abs(v - amt) > decimals_tol or (pid, rid) in seen:
                     continue

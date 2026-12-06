@@ -10,12 +10,16 @@ import json
 import re
 from typing import Any, Callable
 
+from ..graph.ablate import shuffled, without
 from ..graph.build import DocGraph
+from ..verify import source_numbers, unsupported_number
 from .tools import GraphTools, EDGE_TYPES, HUB_FANOUT, PREVIEW, READ_CAP, NOTE_CAP  # noqa: F401
 
 Ask = Callable[[str, str], str]
 VERDICT_KEY = {"task1": "attribution_correct", "task2": "is_misleading"}
 MAX_SUBQ, MAX_STEPS, MAX_FOLLOW_STEPS, MAX_CHALLENGES = 4, 8, 6, 2
+# Ablations (see run_walk): each switches off or damages ONE part of the pipeline so its contribution can be measured.
+ABLATIONS = ("shuffle_edges", "no_same_number", "no_planner", "no_critic", "no_codecheck")
 
 # ----------------------------------------------------------------------------------------------------------- prompts
 PLANNER = """You plan how to answer a question using ONE company filing that has been turned into a graph of nodes
@@ -105,20 +109,21 @@ def _task_text(task: str, inputs: dict[str, Any]) -> tuple[str, str]:
     return text, RULES[task]
 
 
-_NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
-_NODE_ID = re.compile(r"\b(?:P\d+|T\d+(?:\.R\d+)?|SEC\d+|[AE]:[A-Z&_]+)\b")
 
 
-def _check_note(note: dict, tools: GraphTools) -> str | None:
-    """None if the note passes; otherwise the reason it is dropped."""
+def _check_note(note: dict, tools: GraphTools, verify: bool = True) -> str | None:
+    """None if the note passes; otherwise the reason it is dropped. verify=False (the `no_codecheck` ablation) only
+    requires that cited nodes exist."""
     ids = [i for i in note.get("ids") or [] if isinstance(i, str)]
     if not ids:
         return "no cited node"
     for i in ids:
         if i not in tools.g.nodes:
             return f"{i} does not exist"
-        if i not in tools.read_ids:
+        if verify and i not in tools.read_ids:
             return f"{i} was not read before citing"
+    if not verify:
+        return None
     texts = []
     for i in ids:  # a row is checked together with its table's column header (years, units)
         texts.append(tools.g.nodes[i].text)
@@ -126,17 +131,12 @@ def _check_note(note: dict, tools: GraphTools) -> str | None:
                     and tools.g.nodes[o].type == "TABLE"), None)
         if tbl:
             texts.append(tools.g.nodes[tbl].data.get("header", ""))
-    cited = re.sub(r"[,\s$]", "", " ".join(texts))
-    fact = _NODE_ID.sub(" ", str(note.get("fact", "")))  # "P204" or "T8.R14" is a node ID, not a number
-    for num in _NUM.findall(fact):
-        digits = re.sub(r"\D", "", num)
-        if len(digits) >= 3 and num.replace(",", "") not in cited:
-            return f"number {num} is not in the cited text"
-    return None
+    bad = unsupported_number(str(note.get("fact", "")), source_numbers(texts))
+    return f"number {bad} is not in the cited text" if bad else None
 
 
 def _explore(subq: dict, question: str, tools: GraphTools, ask: Ask, max_steps: int, notebook: list[dict],
-             who: str) -> dict:
+             who: str, verify: bool = True) -> dict:
     history: list[str] = []
     trace = []
     result = {"subq": subq, "steps": trace, "answer": None}
@@ -161,7 +161,7 @@ def _explore(subq: dict, question: str, tools: GraphTools, ask: Ask, max_steps: 
         elif action == "note":
             note = {"id": f"N{len(notebook) + 1}", "fact": str(args.get("fact", ""))[:400], "ids": args.get("ids") or [],
                     "by": who, "subq": subq.get("id")}
-            why = _check_note(note, tools)
+            why = _check_note(note, tools, verify)
             if why or len(notebook) >= NOTE_CAP:
                 obs = {"dropped": why or "notebook full"}
                 rec["dropped_note"] = {**note, "why": obs["dropped"]}
@@ -173,7 +173,7 @@ def _explore(subq: dict, question: str, tools: GraphTools, ask: Ask, max_steps: 
             result["answer"] = {"text": str(args.get("answer", ""))[:600], "ids": args.get("ids") or []}
             concl = {"id": f"N{len(notebook) + 1}", "fact": f"[{subq.get('id')} answer] {result['answer']['text']}",
                      "ids": result["answer"]["ids"], "by": who, "subq": subq.get("id"), "kind": "sub-question answer"}
-            why = _check_note(concl, tools) if concl["ids"] else None
+            why = _check_note(concl, tools, verify) if concl["ids"] else None
             if concl["ids"] and not why and len(notebook) < NOTE_CAP:
                 concl["layers"] = {i: tools.layer.get(i) for i in concl["ids"]}
                 notebook.append(concl)
@@ -201,20 +201,38 @@ def _notebook_text(notebook: list[dict], g: DocGraph) -> str:
     return "\n".join(lines)
 
 
-def run_walk(task: str, inputs: dict[str, Any], g: DocGraph, seeds: list[str], ask: Ask) -> dict[str, Any]:
+def run_walk(task: str, inputs: dict[str, Any], g: DocGraph, seeds: list[str], ask: Ask,
+             ablate: frozenset[str] | set[str] = frozenset(), seed: int = 0) -> dict[str, Any]:
+    """The full pipeline, or the pipeline with parts switched off (`ablate`, any of ABLATIONS):
+    shuffle_edges  content edges re-paired at random, node degrees kept (graph/ablate.py)
+    no_same_number the narrative-to-table edges removed
+    no_planner     one sub-question from the input's own nodes instead of a plan
+    no_critic      no critic and no follow-up explorers: the draft is the final answer
+    no_codecheck   notes are saved without the check that their numbers are in the cited text"""
+    unknown = set(ablate) - set(ABLATIONS)
+    if unknown:
+        raise ValueError(f"unknown ablation {sorted(unknown)}; choose from {ABLATIONS}")
+    if "shuffle_edges" in ablate:
+        g = shuffled(g, seed)
+    if "no_same_number" in ablate:
+        g = without(g, ("same_number",))
+    verify = "no_codecheck" not in ablate
     tools = GraphTools(g, seeds)
     task_text, rule = _task_text(task, inputs)
     question = task_text + ("\n" + rule if rule else "")
-    out: dict[str, Any] = {"seeds": seeds, "graph_stats": g.stats()}
+    out: dict[str, Any] = {"seeds": seeds, "graph_stats": g.stats(), "ablate": sorted(ablate)}
 
     # 1. plan
     seed_text = "\n".join(f"[{s}] {tools._preview(s, 600)}" for s in seeds) or "(not found)"
-    pr = ask("planner", PLANNER.format(question=question, outline=tools.outline()[:6000], seeds=seed_text, k=MAX_SUBQ))
-    try:
-        plan = _json(pr)
-        subqs = [q for q in plan.get("subquestions") or [] if isinstance(q, dict) and q.get("q")][:MAX_SUBQ]
-    except (ValueError, json.JSONDecodeError):
-        plan, subqs = {"error": "unparseable planner reply", "raw": pr[:500]}, []
+    if "no_planner" in ablate:
+        plan, subqs = {"skipped": "no_planner ablation"}, []
+    else:
+        pr = ask("planner", PLANNER.format(question=question, outline=tools.outline()[:6000], seeds=seed_text, k=MAX_SUBQ))
+        try:
+            plan = _json(pr)
+            subqs = [q for q in plan.get("subquestions") or [] if isinstance(q, dict) and q.get("q")][:MAX_SUBQ]
+        except (ValueError, json.JSONDecodeError):
+            plan, subqs = {"error": "unparseable planner reply", "raw": pr[:500]}, []
     if not subqs:  # fall back to one sub-question: the whole question, starting at layer 0
         subqs = [{"id": "Q1", "q": "What in the filing bears on the question, starting from the input's own text?",
                   "start": seeds}]
@@ -222,7 +240,7 @@ def run_walk(task: str, inputs: dict[str, Any], g: DocGraph, seeds: list[str], a
 
     # 2-3. explore, with code-checked notes
     notebook: list[dict] = []
-    out["explorations"] = [_explore(q, question, tools, ask, MAX_STEPS, notebook, f"explorer_{q.get('id', i)}")
+    out["explorations"] = [_explore(q, question, tools, ask, MAX_STEPS, notebook, f"explorer_{q.get('id', i)}", verify)
                            for i, q in enumerate(subqs)]
 
     # 4. judge draft
@@ -240,26 +258,33 @@ def run_walk(task: str, inputs: dict[str, Any], g: DocGraph, seeds: list[str], a
     draft, raw = judge("")
     out["draft"] = {**draft, "raw": raw if not draft else None}
 
-    # 5. critic + follow-up explorers
-    cr = ask("critic", CRITIC.format(question=question, notebook=_notebook_text(notebook, g),
-                                     draft=json.dumps({k: draft.get(k) for k in (vk or "answer", "explanation")})[:1500],
-                                     k=MAX_CHALLENGES))
-    try:
-        chs = [c for c in _json(cr).get("challenges") or [] if isinstance(c, dict) and c.get("text")][:MAX_CHALLENGES]
-    except (ValueError, json.JSONDecodeError):
-        chs = []
+    # 5. critic + follow-up explorers (skipped by the no_critic ablation)
+    chs: list[dict] = []
+    if "no_critic" not in ablate:
+        cr = ask("critic", CRITIC.format(question=question, notebook=_notebook_text(notebook, g),
+                                         draft=json.dumps({k: draft.get(k) for k in (vk or "answer", "explanation")})[:1500],
+                                         k=MAX_CHALLENGES))
+        try:
+            chs = [c for c in _json(cr).get("challenges") or [] if isinstance(c, dict) and c.get("text")][:MAX_CHALLENGES]
+        except (ValueError, json.JSONDecodeError):
+            chs = []
     for i, c in enumerate(chs):
         c["id"] = f"C{i + 1}"
     out["challenges"] = chs
     out["follow_ups"] = [_explore({"id": c["id"], "q": c.get("subq") or c["text"], "start": c.get("start") or seeds},
-                                  question, tools, ask, MAX_FOLLOW_STEPS, notebook, f"explorer_{c['id']}") for c in chs]
+                                  question, tools, ask, MAX_FOLLOW_STEPS, notebook, f"explorer_{c['id']}", verify) for c in chs]
 
-    # 6. final judge
-    ch_text = ("CHALLENGES (reply to every one):\n" + "\n".join(f"{c['id']}: {c['text']}" for c in chs)) if chs else ""
-    final, raw = judge(ch_text)
+    # 6. final judge: only when the critic raised something. With no challenge the draft IS the final answer
+    # (a second identical judge call would cost money and, at temperature 0, return the same text).
+    if chs:
+        ch_text = "CHALLENGES (reply to every one):\n" + "\n".join(f"{c['id']}: {c['text']}" for c in chs)
+        final, raw = judge(ch_text)
+    else:
+        final = draft
     valid = (isinstance(final.get(vk), bool) if vk else bool(final.get("answer")))
     out["final"] = ({k: final.get(k) for k in (vk or "answer", "explanation", "confidence", "reasoning", "replies")}
                     if valid else None)
+    out["judge_calls"] = 2 if chs else 1
     if not valid:
         out["final_raw"] = raw
     out["notebook"] = notebook

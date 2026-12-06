@@ -47,9 +47,11 @@ def _live_gate(a, plan: str, worst: float, cap: float) -> bool:
 
 # ------------------------------------------------------------------------------------------------ commands
 def cmd_data(a) -> None:
+    from .data import quality_flags
+    bad = quality_flags()
     for task in ("task1", "task2", "task3"):
         rows = load_examples(task=task)
-        print(f"{task}: {len(rows)} reviewed examples")
+        print(f"{task}: {len(rows)} reviewed examples, {sum(r['example_id'] in bad for r in rows)} with a known input defect (quality.json)")
         if task != "task3" or a.all:
             for r in rows:
                 print(f"   {r['example_id']}  gold={r['gold_label']}")
@@ -73,20 +75,44 @@ def cmd_graph(a) -> None:
 
 
 def cmd_run(a) -> None:
+    from .agents.walk import ABLATIONS
+    from .baselines import METHODS
     cfg = _cfg(a.config)
-    ex = load_examples(DEFAULT_DATASET, a.task, a.examples or None)
+    if a.temperature is not None:
+        cfg["run"]["temperature"] = a.temperature
+    method = "passage" if a.task == "task3" and a.method == "walk" else a.method
+    ablate = sorted(set(a.ablate or []))
+    bad = [x for x in ablate if x not in ABLATIONS]
+    if bad or (ablate and method not in ("walk", "react")):
+        raise SystemExit(f"--ablate takes {', '.join(ABLATIONS)} and only applies to --method walk or react")
+    if a.task == "task3" and method not in ("passage", "passage_rules"):
+        raise SystemExit("Task 3 has no filing: use --method passage or passage_rules")
+    ex = load_examples(DEFAULT_DATASET, a.task, a.examples or None, skip_flagged=a.skip_flagged)
     ids = [e["example_id"] for e in ex]
-    plan = runner.plan_id(cfg, a.task, ids)
-    print(f"{a.task}: {len(ex)} reviewed examples ({'graph-walking agents' if a.task != 'task3' else 'single call, no graph'})")
-    if not _live_gate(a, plan, runner.worst_case_usd(cfg, a.task, len(ex)), cfg["run"]["max_cost_usd"]):
+    plan = runner.plan_id(cfg, a.task, ids, {"method": method, "ablate": ablate, "runs": a.runs, "seed": a.seed})
+    how = "graph-walking agents" if method == "walk" else ("one generic tool-using agent" if method == "react" else f"baseline '{method}', no graph walking")
+    print(f"{a.task}: {len(ex)} reviewed examples, {how}{' with ablation ' + ', '.join(ablate) if ablate else ''}, {a.runs} run(s)")
+    if not _live_gate(a, plan, a.runs * runner.worst_case_usd(cfg, a.task, len(ex), method), cfg["run"]["max_cost_usd"]):
         return
-    client = make_client(cfg)
-    out = Path("runs") / f"{a.task}_{plan}"
-    try:
-        r = runner.run_task(a.task, ex, client, out)
-    except CostCapReached as e:
-        raise SystemExit(str(e))
-    print(r["summary"][:900], f"\nfull trace: {out}/records.jsonl")
+    base, spent = Path("runs") / f"{a.task}_{method}{'_' + '+'.join(ablate) if ablate else ''}_{plan}", 0.0
+    for k in range(1, a.runs + 1):
+        left = dict(cfg, run={**cfg["run"], "max_cost_usd": float(cfg["run"]["max_cost_usd"]) - spent})
+        # a different cache salt per run: with one shared cache every repeat would replay the first run's replies
+        client = make_client(left, cache_salt=f"{plan}-run{k}", use_cache=not a.no_cache)
+        out = base / f"run{k}" if a.runs > 1 else base
+        try:
+            r = runner.run_task(a.task, ex, client, out, method=method, ablate=ablate, seed=a.seed + k)
+        except CostCapReached as e:
+            raise SystemExit(str(e))
+        spent += client.spent
+        print(r["summary"][:900], f"\nfull trace: {out}/records.jsonl")
+    if a.runs > 1:
+        print(f"compare repeats or methods with: finaudit report {base}")
+
+
+def cmd_report(a) -> None:
+    from .report import report
+    print(report(a.runs))
 
 
 def cmd_redflags(a) -> None:
@@ -196,7 +222,18 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--max-nodes", type=int, default=1500); p.add_argument("--mermaid", metavar="NODE_ID"); p.add_argument("--depth", type=int, default=1)
     p.set_defaults(f=cmd_graph)
     p = sub.add_parser("run", help="Tasks 1-3 on the auditor's reviewed examples"); p.add_argument("task", choices=["task1", "task2", "task3"])
-    p.add_argument("--examples", nargs="*"); live(p); p.set_defaults(f=cmd_run)
+    p.add_argument("--examples", nargs="*"); live(p)
+    p.add_argument("--method", choices=["walk", "react", "passage", "passage_rules", "whole", "bm25"], default="walk",
+                   help="walk = graph agents (default); the rest are baselines (see docs/experiments.md)")
+    p.add_argument("--ablate", nargs="*", metavar="PART", help="switch off a part of the walk: shuffle_edges no_same_number no_planner no_critic no_codecheck")
+    p.add_argument("--runs", type=int, default=1, help="independent repeats; each gets its own cache namespace")
+    p.add_argument("--seed", type=int, default=0, help="seed for shuffle_edges")
+    p.add_argument("--temperature", type=float, help="override the config's sampling temperature (default 0.0)")
+    p.add_argument("--no-cache", action="store_true", help="never read or write the disk cache")
+    p.add_argument("--skip-flagged", action="store_true", help="leave out examples whose input has a known extraction defect (quality.json)")
+    p.set_defaults(f=cmd_run)
+    p = sub.add_parser("report", help="compare finished runs: intervals, exact paired tests, MCC, calibration")
+    p.add_argument("runs", nargs="+", help="run folders (records.jsonl) or folders of repeats (run1/, run2/ ...); the first is the reference"); p.set_defaults(f=cmd_report)
     p = sub.add_parser("redflags", help="Task 4: red-flag localization ('summary' = flags per rule, 'score' = against a human key)")
     p.add_argument("file", help="filing text file, example:<id>, or the word summary or score"); p.add_argument("--top", type=int, default=10)
     p.add_argument("--k", type=int, nargs="*", default=[5, 10, 20]); p.add_argument("--triage", action="store_true", help="model ranks and explains flags")

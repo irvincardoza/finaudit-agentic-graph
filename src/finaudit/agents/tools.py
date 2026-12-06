@@ -84,6 +84,15 @@ class GraphTools:
         for src in ids:
             if src not in self.g.nodes:
                 continue
+            # a section or table is entered through its own children: the planner starts from outline IDs (SEC3, T12)
+            stype = self.g.nodes[src].type
+            kids = [x for r2, x, d2 in self.g.neighbors(src) if r2 == "contains" and d2 == "out"]
+            if stype == "SECTION" and "section" in want:
+                for x in [x for x in kids if self.g.nodes[x].type == "PARAGRAPH"][:6]:
+                    add(x, "section start", src)
+            if stype == "TABLE" and "same_table" in want:
+                for x in [x for x in kids if self.g.nodes[x].type == "ROW"][:8]:
+                    add(x, "table row", src)
             for rel, o, d in self.g.neighbors(src):
                 t = self.g.nodes[o].type
                 if rel in ("same_number", "next") and rel in want:

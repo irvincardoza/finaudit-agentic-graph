@@ -46,18 +46,40 @@ def cur_prior(g: DocGraph, rid: str, strict: bool = False) -> tuple[float, float
     return vals[0], vals[1]
 
 
+_TAIL = re.compile(r"\s*[,(]?\s*\b(?:net of|less\b|allowances? for|of which)\b.*$|(?:\s*\([a-z0-9]\))+$|[*\u2020]+$|\s\d$", re.I)
+
+
+def core_label(lab: str) -> str:
+    """The line item's own name without the clause after it: "Accounts receivable, net of allowance for doubtful accounts of
+    $1,756 and $3,029 at December 31" -> "Accounts receivable"; "Cost of services*" -> "Cost of services"."""
+    return _TAIL.sub("", lab).strip(" ,:")
+
+
+def is_cashflow_table(g: DocGraph, tid: str | None) -> bool:
+    """A table is a cash-flow statement when its header says so or it holds a "net cash provided by/used in" row.
+    (Its "Receivables (22.7)" lines are changes in a balance, not the balance.) Result is cached on the graph."""
+    if tid is None:
+        return False
+    cache = g.__dict__.setdefault("_cf_cache", {})
+    if tid not in cache:
+        cache[tid] = bool(re.search(r"operating activities|cash flows?", g.nodes[tid].data.get("header", ""), re.I)) or any(
+            re.match(r"net cash", g.nodes[o].data.get("label", ""), re.I) for r, o, d in g.neighbors(tid) if r == "contains" and d == "out")
+    return cache[tid]
+
+
 def find_row(g: DocGraph, include: str, exclude: str | None = None, max_label: int = 60, in_table: str | None = None, allow_cashflow: bool = False) -> str | None:
     """A row whose label matches `include` (and not `exclude`) and that has two usable numbers.
     Rows in the primary financial statements (Item 8, before the notes) win over the same label elsewhere, such as in
     Selected Financial Data or a note. `in_table` limits the search to one table (so revenue and cost of revenue come
-    from the same income statement)."""
+    from the same income statement). Labels are matched on their core name (see core_label), so a long label such as
+    "Trade receivables, net of allowance ... of $9,386 and $10,348, respectively" is still a receivables row."""
     inc, exc = re.compile(include, re.I), (re.compile(exclude, re.I) if exclude else None)
     first = None
     for n in g.nodes.values():
         if n.type != "ROW" or (in_table and table_of(g, n.id) != in_table):
             continue
-        lab = n.data.get("label", "")
-        if not allow_cashflow and re.search(r"operating activities|cash flows?", g.nodes[table_of(g, n.id) or "F"].data.get("header", ""), re.I):
+        lab = core_label(n.data.get("label", ""))
+        if not allow_cashflow and is_cashflow_table(g, table_of(g, n.id)):
             continue  # a cash-flow line ("Receivables (22.7)") is a change in the balance, not the balance
         if lab and len(lab) <= max_label and inc.search(lab) and not (exc and exc.search(lab)) and cur_prior(g, n.id, strict=True):
             sec = _sec_title(g, n.id)

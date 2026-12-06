@@ -31,8 +31,15 @@ g.to_json()                 # save;  DocGraph.from_json(...) loads it back
 | `next` | PARAGRAPH→PARAGRAPH | reading order inside a section |
 | `mentions` | ROW/PARAGRAPH→ACCOUNT or ENTITY | a row label (or a paragraph's first sentence) names the account; or the text uses the entity's name |
 | `about` | SECTION→ACCOUNT | the section title names the account |
-| `same_number` | PARAGRAPH→ROW | a dollar amount in a sentence equals a table value (after units and rounding) **and** the row label shares a content word with the sentence, or the amount has ≥5 significant digits |
+| `same_number` | PARAGRAPH→ROW | a dollar amount `a` in a sentence equals a table value `v` with \|a − \|v\|\| ≤ max(0.6% of a, 50,000 (500 if a < 1,000,000)) **and** the row label shares at least min(2, label size) content words with the sentence, or the amount has ≥ 5 significant digits |
 | `refers_to` | PARAGRAPH→SECTION | the text says "Note 5", "Item 1A" or "Risk Factors" |
+
+How `same_number` is computed, exactly: table values are kept by absolute value in buckets of $100,000, and every bucket the
+tolerance can reach is probed (a $26.3 billion sentence is compared with rows within about $158 million, about 3,000 buckets in all).
+An earlier version probed only the two neighbouring buckets, which silently dropped every valid match for amounts above
+$16.7 million; `tests/test_review_fixes.py` guards against it. Signs are ignored on purpose: text says "decreased by
+$5.0 million" where the row holds -5,000. Significant digits are counted as written ("100.00" has 5, "120,000" has 2), and
+content words are lower-cased words of 3+ letters cut to 5 letters, minus a short stop list.
 
 `same_number` is the edge that makes the graph useful: it joins a sentence in the MD&A to the table row it is talking
 about, wherever that row sits in the filing.
@@ -52,11 +59,15 @@ accepts only ids ending in `_orig` / `_filing` (or the filing an example's input
 `data.input_source_for`). A restated filing or an SEC order would contain the answer to the tasks, so no graph is ever
 built from one.
 
+The same rule holds at the data level: an example whose input was quoted from a restated filing (a clean control) raises a
+`ValueError` in `data.graph_source` and is listed in `skipped.json`; it is never paired with the case's original filing.
+
 ## Known weak spots
 
 - Note headings in unusual formats can be missed (the notes then merge into one section).
 - Amounts with only 1–2 significant digits ("$46 million") are too rough to match one table cell: no `same_number` edge.
 - Entity hubs can pick up capitalised heading words.
+- Signs are ignored by `same_number`, so a sentence about a decrease can link to a negative row, and also to an unrelated positive row of the same size that shares enough words.
 - Account hubs come from a fixed word list; a topic described in other words is missed.
 - Year columns are read from the table header (first four header lines); a table whose years sit further down is read as "first two numbers = current, prior".
 

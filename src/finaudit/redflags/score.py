@@ -11,6 +11,7 @@ Two tools, both offline:
 """
 from __future__ import annotations
 
+import hashlib
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -23,8 +24,10 @@ from .localize import localize
 
 
 def reviewed_filings(dataset_dir: str | Path = DEFAULT_DATASET) -> dict[str, DocGraph]:
-    """The original filings in the data folder, as graphs (one per filing; restated filings are never included)."""
+    """The original filings in the data folder, as graphs (restated filings are never included). One graph per distinct
+    TEXT: the same filing can sit in the data under two source ids (Kraft Heinz FY2017 does), and it must count once."""
     out: dict[str, DocGraph] = {}
+    texts: set[str] = set()
     for ex in load_examples(dataset_dir):
         if ex["task"] == "task3":
             continue
@@ -32,7 +35,9 @@ def reviewed_filings(dataset_dir: str | Path = DEFAULT_DATASET) -> dict[str, Doc
             sid, txt = graph_source(dataset_dir, ex)
         except (FileNotFoundError, ValueError):
             continue
-        if sid not in out:
+        digest = hashlib.sha256(txt.encode()).hexdigest()
+        if sid not in out and digest not in texts:
+            texts.add(digest)
             out[sid] = build_docgraph(txt, sid, input_source=True)
     return out
 

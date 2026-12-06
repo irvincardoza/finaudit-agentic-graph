@@ -65,7 +65,7 @@ def test_demo_runs_offline(tmp_path, capsys):
 
 
 def test_help_renders_for_every_command(capsys):
-    for cmd in (None, "data", "demo", "app", "graph", "run", "redflags", "query", "ask", "questions"):
+    for cmd in (None, "data", "demo", "app", "graph", "run", "report", "redflags", "query", "ask", "questions"):
         with pytest.raises(SystemExit) as e:
             main(([cmd] if cmd else []) + ["--help"])
         assert e.value.code == 0

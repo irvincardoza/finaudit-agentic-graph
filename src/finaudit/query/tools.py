@@ -10,6 +10,10 @@ from ..redflags.detectors import _section
 
 
 class QueryTools(GraphTools):
+    def __init__(self, g, seeds):
+        super().__init__(g, seeds)
+        self.computed: dict[str, list[float]] = {}  # row id -> numbers the tools computed for it (current, prior, % change)
+
     def find_change(self, min_pct: float = 0.25, direction: str = "up", label: str = "", min_abs: float = 0.0,
                     limit: int = 15) -> list[dict[str, Any]]:
         """Rows whose current-year value moved by more than min_pct (0.25 = 25%) vs the prior year.
@@ -34,6 +38,7 @@ class QueryTools(GraphTools):
             self.read_ids.add(nid)
             self._seen(nid, None)
             tid = next((o for r, o, d in self.g.neighbors(nid) if r == "contains" and d == "in"), None)
+            self.computed[nid] = [cp[0], cp[1], round(gr * 100, 1)]
             out.append({"id": nid, "label": self.g.nodes[nid].data["label"][:80], "current": cp[0], "prior": cp[1],
                         "change_pct": round(gr * 100, 1), "section": _section(self.g, nid),
                         "columns": (self.g.nodes[tid].data.get("header", "")[:100] if tid else "")})
@@ -46,6 +51,8 @@ class QueryTools(GraphTools):
         for n in self.g.nodes.values():
             if n.type == "ROW" and words and all(w in n.data.get("label", "").lower() for w in words):
                 cp = cur_prior(self.g, n.id)
+                if cp:
+                    self.computed[n.id] = [cp[0], cp[1]]
                 self.read_ids.add(n.id)
                 self._seen(n.id, None)
                 out.append({"id": n.id, "label": n.data["label"][:80], "current": cp[0] if cp else None,

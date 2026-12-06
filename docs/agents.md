@@ -20,13 +20,14 @@ flowchart TD
     J1 --> C[Critic: up to 2 objections]
     C --> F[Follow-up explorers]
     F --> J2[Judge: final answer, replies to each objection]
+    C -->|no objection| FIN[Draft is the final answer]
 ```
 
 | Agent | Default model | Job |
 |---|---|---|
 | Planner | Claude Opus 5.5 | reads the question, the filing outline and layer 0; writes what the question turns on and ≤4 sub-questions |
 | Explorer | Claude Haiku 5.5 | one per sub-question, ≤8 steps (follow-ups ≤6). Tools: `search`, `traverse`, `read`, `note`, `finish` |
-| Code check | none | drops a note whose cited node does not exist or was not read, or whose 3+-digit number is not in the cited text |
+| Code check | none | drops a note whose cited node does not exist or was not read, or whose numbers (3+ digits, decimals, percentages) do not trace to the cited text: same number, rescaled by 1,000 / 1,000,000, or simple arithmetic on cited numbers (`finaudit/verify.py`). Signs, columns and small whole numbers are not checked |
 | Judge | Claude Opus 5.5 | answers from the checked notebook only, with numbered reasoning steps |
 | Critic | Claude Haiku 5.5 | ≤2 objections, each becomes a follow-up sub-question; the judge must accept or rebut each |
 
@@ -62,6 +63,9 @@ seeds = seed_nodes(g, example["inputs"])                 # layer 0
 result = run_walk("task2", example["inputs"], g, seeds, client.ask)   # client from finaudit.llm.make_client(cfg)
 result["final"], result["notebook"], result["layers"]
 ```
+
+Ablations (`run_walk(..., ablate={...})`, see [experiments.md](experiments.md)) switch off one part at a time. When the critic
+raises no challenge the draft is the final answer (the judge is not called a second time).
 
 `ask(role, prompt) -> text` is any function, so tests run the whole pipeline with a scripted fake
 (`tests/test_agents.py`).

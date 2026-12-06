@@ -3,8 +3,9 @@
     answer = ask_filing(graph, "Which line items grew more than 50%?", client.ask)
 
 The reply holds the answer, the node IDs it rests on, and every step (thought, tool, result). Code checks the answer:
-every cited node must exist and have been read or returned by a tool, and every number of 3+ digits in the answer must
-appear in the cited text or in a tool result. A failing answer is returned with `valid: false` and the reason; it is
+every cited node must exist and have been read or returned by a tool, and every number the check covers (finaudit/verify.py:
+3+ digits, decimals, percentages) must come from the cited nodes or from numbers the tools computed for them.
+An answer that gives such a number and cites no node fails. A failing answer is returned with `valid: false` and the reason; it is
 never silently repaired.
 """
 from __future__ import annotations
@@ -15,6 +16,7 @@ from typing import Any, Callable
 
 from ..agents.walk import _json
 from ..graph.build import DocGraph
+from ..verify import source_numbers, unsupported_number
 from .tools import QueryTools
 
 MAX_STEPS = 10
@@ -97,15 +99,24 @@ def ask_filing(g: DocGraph, question: str, ask: Callable[[str, str], str], max_s
     return result
 
 
-def _check(answer: str, ids: list[str], tools: QueryTools, seen_text: list[str]) -> str | None:
+def _check(answer: str, ids: list[str], tools: QueryTools, seen_text: list[str] | None = None) -> str | None:
+    """None if the answer passes. Cited nodes must exist and have been read or returned by a tool. Every number the check
+    covers (see finaudit/verify.py) must come from the CITED nodes (their text and column headers) or from numbers the
+    tools computed for them (current, prior, % change). Numbers seen only in other tool output, or in nodes the answer does
+    not cite, do not count. A numeric answer that cites no node fails."""
     for i in ids:
         if i not in tools.g.nodes:
             return f"{i} does not exist"
         if i not in tools.read_ids:
             return f"{i} was never read or returned by a tool"
-    cited = re.sub(r"[,\s$]", "", " ".join(tools.g.nodes[i].text for i in ids) + " ".join(seen_text))
-    bare = re.sub(r"\b(?:P\d+|T\d+(?:\.R\d+)?|SEC\d+)\b", " ", answer)
-    for num in re.findall(r"\d[\d,]*(?:\.\d+)?", bare):
-        if len(re.sub(r"\D", "", num)) >= 3 and num.replace(",", "") not in cited:
-            return f"number {num} is not in the cited text or any tool result"
-    return None
+    texts = []
+    for i in ids:
+        texts.append(tools.g.nodes[i].text)
+        tbl = next((o for r, o, d in tools.g.neighbors(i) if r == "contains" and d == "in" and tools.g.nodes[o].type == "TABLE"), None)
+        if tbl:
+            texts.append(tools.g.nodes[tbl].data.get("header", ""))
+    extra = [v for i in ids for v in tools.computed.get(i, [])]
+    bad = unsupported_number(answer, source_numbers(texts, extra))
+    if bad and not ids:
+        return f"number {bad} is given but no node is cited"
+    return f"number {bad} is not in the cited nodes or the numbers the tools computed for them" if bad else None

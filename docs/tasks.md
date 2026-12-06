@@ -25,6 +25,9 @@ finaudit run task2                                      # free plan: example cou
 finaudit run task2 --live --confirm-plan <PLAN ID>      # paid run; stops at the cost cap
 ```
 
+Baselines, ablations, repeats and statistics are in [experiments.md](experiments.md):
+`finaudit run task2 --method bm25`, `--ablate shuffle_edges`, `--runs 3`, `finaudit report DIR ...`.
+
 Output: `runs/task2_<plan>/records.jsonl` (the plan, every step with its thought, the notebook, dropped notes, objections,
 draft and final answer, tokens and cost), `RESULTS.md`, and `skipped.json` (examples that could not be run, with the reason).
 
@@ -81,8 +84,19 @@ finaudit ask example:ex_case_sncr_aaer4302_t2 "Which line items grew more than 5
 
 **Evaluation:** `finaudit questions FILE out.jsonl` writes a starter question set. Its gold node IDs are computed by code
 from the filing's own tables, so they test whether an agent can *use* the graph; they are **not independent truth**.
-A person must check or replace them before any score is reported. Hand-written questions use the same JSONL
-format (`qid, source_id, question, gold_ids`). `query.questions.score_answer` gives precision and recall of the cited nodes.
+Two kinds (`change_up`, `change_down`) use the same `find_change` tool the agent has, so they are a partly circular check that
+the tool is used. Three more kinds (`lookup_revenue`, `lookup_net_income`, `lookup_total_assets`) and `margin_change` use the
+red-flag row finder, a different code path: the agent has to find and read the right rows itself, and `gold_values` lets the
+scorer check the numbers it states. All share the table parser, and a person must check or replace the gold before any score
+is reported. A real benchmark needs human-written multi-hop questions; they use the same JSONL format
+(`qid, source_id, question, gold_ids`, optional `gold_values`). `query.questions.score_answer` gives precision and recall of the
+cited nodes and the share of gold values the answer states.
+
+**Answer check:** every cited node must exist and have been read or returned by a tool. Every number the check covers
+(3+ digits, decimals, percentages; see `finaudit/verify.py`) must come from the cited nodes or from numbers the tools computed
+for them; rescaling by 1,000 / 1,000,000 and simple arithmetic on cited numbers (sum, difference, ratio, % change) are accepted.
+A numeric answer that cites no node fails. It does **not** verify signs, which column a number came from, or numbers
+with fewer than 3 digits and no decimal point or % sign.
 
 ## Honest status
 

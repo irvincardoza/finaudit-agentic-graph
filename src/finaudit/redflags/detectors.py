@@ -12,14 +12,15 @@ from ..graph.build import DocGraph
 from .catalog import BY_ID, RULES
 from .tables import cur_prior, find_row, growth, table_of
 
-REV = r"^(total )?(net )?(revenues?|sales)\b(?!.*(cost|deferred|percent|%|general|marketing|administrative|and ))"
-COST = r"^(total )?cost of (revenues?|sales|goods sold|products sold)"
-AR = r"(accounts|trade)? ?receivables?(, net| net)?\b(?!.*(allowance|increase|decrease|change))|^receivables"
+REV = r"^(total )?(net )?(revenues?|sales)\b(?!.*(cost|deferred|percent|%|general|marketing|administrative|and |adjustments))|^customer services$"
+COST = r"^(total )?cost of (revenues?|sales|goods sold|products sold|services?( provided)?)\b|^(total )?(product|service)s? costs?$"
+AR = r"^(accounts |trade )?receivables?(, net| net)?$"
+AR_EXCLUDE = r"^allowance|days|sold|securitiz|tax|income|other|related|interest|notes|financed|loan|increase|decrease|change"
 INV = r"^inventor(y|ies)(, net)?$|^inventor(y|ies)\b(?!.*(increase|decrease|change|reserve))"
 NI = r"^net (income|earnings|loss|\(loss\))"
 CFO = r"net cash (provided by|used in|\(used in\)|from).{0,25}operating"
 TA = r"^total assets$"
-DEF = r"^(total )?deferred revenues?(, current| and customer deposits)?$|^deferred revenues?\b(?!.*(increase|decrease|change))"
+DEF = r"^(total )?(deferred|unearned) revenues?(, current| and customer deposits)?$|^(deferred|unearned) revenues?\b(?!.*(increase|decrease|change))"
 
 
 @dataclass
@@ -68,7 +69,7 @@ def numeric_flags(g: DocGraph, thresholds: dict[str, float] | None = None) -> li
     rev = find_row(g, REV)
     cost = find_row(g, COST, in_table=table_of(g, rev)) if rev else None
     cost = cost or find_row(g, COST)
-    ar = find_row(g, AR, r"allowance|days|sold|securitiz|tax|income|other|related|interest|notes")
+    ar = find_row(g, AR, AR_EXCLUDE)
     inv, ni = find_row(g, INV), find_row(g, NI, r"per share|margin|%", allow_cashflow=True)
     cfo, ta, dr = find_row(g, CFO, allow_cashflow=True), find_row(g, TA), find_row(g, DEF)
     cp = {k: cur_prior(g, v) for k, v in dict(rev=rev, cost=cost, ar=ar, inv=inv, ni=ni, cfo=cfo, ta=ta, dr=dr).items() if v}
@@ -81,7 +82,8 @@ def numeric_flags(g: DocGraph, thresholds: dict[str, float] | None = None) -> li
     if "rev" in cp and "cost" in cp and cp["rev"][0] and cp["rev"][1]:
         gm_c, gm_p = 1 - cp["cost"][0] / cp["rev"][0], 1 - cp["cost"][1] / cp["rev"][1]
         if gm_c > 0 and gm_p / gm_c > th["N3"]:
-            out.append(_mk(g, "N3", [rev, cost], gm_p / gm_c, f"gross margin fell from {gm_p:.1%} to {gm_c:.1%}", th["N3"]))
+            out.append(_mk(g, "N3", [rev, cost], gm_p / gm_c, f"gross margin fell from {gm_p:.1%} to {gm_c:.1%} "
+                                                                  f"(cost row used: '{g.nodes[cost].data.get('label', '')[:40]}')", th["N3"]))
     if gr is not None and 1 + gr > th["N4"]:
         out.append(_mk(g, "N4", [rev], 1 + gr, f"revenue grew {gr:.0%}", th["N4"]))
     if "ni" in cp and "cfo" in cp and "ta" in cp and cp["ta"][0]:

@@ -4,10 +4,11 @@
 
 [run]
 provider = "anthropic"
-max_cost_usd = 3.0          # the run stops when this is exceeded
+max_cost_usd = 3.0          # the run stops when this much has really been spent (cache replays are free)
+temperature = 0.0           # sampling temperature sent to every model; delete the line to use the provider default (1.0 for Anthropic)
 
-# Reasoning roles (planner, judge, Task 5 query agent): the stronger model.
-# Reading roles (explorer, critic, red-flag triage): the cheaper model.
+# Reasoning roles (planner, judge): the stronger model.
+# Reading roles (explorer, critic, red-flag triage, Task 5 query agent): the cheaper model.
 [models.planner]
 model = "claude-opus-5-5"
 max_tokens = 4000

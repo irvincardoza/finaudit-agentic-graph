@@ -8,7 +8,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
-![Tests](https://img.shields.io/badge/tests-30%20passing-brightgreen?style=for-the-badge&logo=pytest&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-59%20passing-brightgreen?style=for-the-badge&logo=pytest&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/dependencies-none-blue?style=for-the-badge)
 
 ![Claude](https://img.shields.io/badge/Claude-D97757?style=flat-square&logo=anthropic&logoColor=white)
@@ -113,7 +113,7 @@ Only the **original** filing is ever turned into a map. Restated filings, SEC or
 
 ### What a real graph looks like
 
-<p align="center"><img src="docs/img/graph_overview.png" alt="The graph of one real 10-K: 2,074 nodes and 3,665 links" width="100%"/></p>
+<p align="center"><img src="docs/img/graph_overview.png" alt="The graph of one real 10-K: 2,074 nodes and 3,680 links" width="100%"/></p>
 
 This is the graph of one real 10-K (Synchronoss Technologies). Each dot is a paragraph, table row, table, section or topic; each line is a link. Most dots are paragraphs (blue) and table rows (teal). The few red lines are "same number" links: the sentences that talk about a figure in a table.
 
@@ -121,8 +121,8 @@ How big are they? Thousands of nodes and thousands of links per filing, not tens
 
 | Filing type | Nodes | Links |
 |---|---|---|
-| Annual reports (10-K), 5 reviewed filings | 1,870 to 2,709 | 3,403 to 4,354 |
-| Quarterly reports (10-Q), 4 reviewed filings | 399 to 1,134 | 622 to 1,843 |
+| Annual reports (10-K), 5 reviewed filings | 1,870 to 2,709 | 3,415 to 4,382 |
+| Quarterly reports (10-Q), 4 reviewed filings | 399 to 1,134 | 622 to 1,903 |
 
 Redraw it for any filing: `python scripts/make_overview.py` (needs `pip install matplotlib networkx`, used only for this picture).
 
@@ -140,7 +140,7 @@ flowchart LR
     K --> F["Final answer"]
 ```
 
-Every note must point to text the agent actually read, and any number in it must appear in that text. Notes that fail are dropped and logged. Every step is saved, so you can read exactly how an answer was reached. Details: [docs/agents.md](docs/agents.md).
+Every note must point to text the agent actually read, and its numbers (3+ digits, decimals, percentages) must trace to that text: the same number, the same number rescaled by 1,000 or 1,000,000, or simple arithmetic on cited numbers. Signs and small whole numbers are not checked. Notes that fail are dropped and logged. Every step is saved, so you can read exactly how an answer was reached. Details: [docs/agents.md](docs/agents.md).
 
 ## The five tasks
 
@@ -163,6 +163,14 @@ finaudit run task2 --live --confirm-plan <PLAN ID>    # paid: actually runs the 
 ```
 
 Results go to `runs/`: the answer, every step the agents took, the notes, and a `RESULTS.md` summary.
+
+To see whether the map is what helps, run the same examples without it and compare (all free to plan; details in [docs/experiments.md](docs/experiments.md)):
+
+```bash
+finaudit run task2 --method bm25                    # baselines: passage, passage_rules, whole, bm25, react
+finaudit run task2 --ablate shuffle_edges --runs 3  # damage one part; each repeat is an independent sample
+finaudit report runs/<A> runs/<B>                   # intervals, exact paired tests, MCC, calibration
+```
 
 ### Task 4: where to look
 
@@ -193,7 +201,7 @@ Or ask in plain words. The AI uses the map to find the answer and must cite wher
 finaudit ask example:ex_case_sncr_aaer4302_t2 "Which line items grew more than 50%?" --live --confirm-plan <ID>
 ```
 
-An answer that cites something the AI never read, or contains a number that is not in the cited text, is rejected. Details and how to evaluate: [docs/tasks.md](docs/tasks.md).
+An answer that cites something the AI never read, or gives a number that does not come from the cited rows, is rejected, and so is a numeric answer that cites nothing. Details and how to evaluate: [docs/tasks.md](docs/tasks.md).
 
 ## Try it in your browser
 
@@ -237,7 +245,7 @@ The page loads a small open-source library ([3d-force-graph](https://github.com/
 
 ## Data
 
-`data/auditor_reviewed_v1/` holds reviewed, labeled data from an auditor: 4 examples for Task 1, 10 for Task 2 and 99 for Task 3, with 119 review decisions, the supporting quotes, and the 13 filings the agents read.
+`data/auditor_reviewed_v1/` holds reviewed, labeled data from an auditor: 4 examples for Task 1, 10 for Task 2 and 99 for Task 3, with 119 review decisions, the supporting quotes, and the 10 original filings the agents read.
 
 Each label was checked against the SEC record by the auditor, who accepted, corrected or rejected it. The auditor reviewed individual passages and examples, not whole 10-Ks. More in [data/README.md](data/README.md).
 
@@ -252,10 +260,14 @@ Each label was checked against the SEC record by the auditor, who accepted, corr
 | `src/finaudit/redflags/` | Task 4: the rules and the code that applies them |
 | `src/finaudit/query/` | Task 5: questions and answers |
 | `src/finaudit/viz/` | The 3D picture and flat diagrams |
-| `src/finaudit/llm.py` | Talks to the AI provider, keeps a cost cap |
+| `src/finaudit/llm.py` | Talks to the AI provider, keeps a cost cap, caches replies per run |
+| `src/finaudit/baselines.py`, `graph/ablate.py` | The no-graph baselines and the graph ablations |
+| `src/finaudit/verify.py` | The check that a number in an answer comes from the cited text |
+| `src/finaudit/stats.py`, `report.py` | Intervals, exact paired tests, MCC and calibration (`finaudit report`) |
 | `src/finaudit/cli.py` | The `finaudit` command |
 | `configs/default.toml` | Which models to use, their prices, the spending limit |
-| `docs/` | Longer guides for the graph, agents, tasks and red flags |
+| `docs/` | Longer guides for the graph, agents, tasks, red flags and experiments |
+| `scripts/` | The overview picture, a data-quality audit, and a double-blind copy maker |
 | `tests/` | Automatic tests |
 
 Using the code from Python:
