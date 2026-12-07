@@ -45,7 +45,7 @@ Panel: gpt-6.2-sol, claude-haiku-5.5, deepseek-v4-flash, gpt-oss-120b, llama-4-s
 ## Caveats that must appear next to these numbers
 - **Task 1 shortcut.** The non-LLM rule "numbers unchanged → holds up" scores 0.833 on irvin_t1 and 0.882 on irvin_t1_v2 under the earlier audit's definition (the explained line is unchanged). Under the stricter definition in `scripts/recon/analysis/summarize_ag2.py` (no restated line changed), it scores 0.849 on irvin_t1_v2. Report both, with their definitions. Only 4 of the 17 holds-up cases have changed numbers. Every Task 1 table must report this shortcut and the numbers-changed subset.
 - **Input sufficiency.** The BA marked all 12 dev50 Task 2 passages "not answerable from the passage alone". Passage-only Task 2 is largely underdetermined.
-- **Single annotator.** Irvin labelled alone, with the LLM draft visible. Nick (the BA) reviewed dev50 alone. No inter-annotator kappa exists yet.
+- **Single annotator.** Irvin labelled alone, with the LLM draft visible. The auditor reviewed dev50 alone. No inter-annotator kappa exists yet.
 
 ## Withdrawn (do not cite)
 

@@ -177,9 +177,9 @@ drafts; re-score them with the imported labels before citing them.
   - **G5, queryable filing:** input a full original filing and an auditor's question; output an answer, the cited nodes and
     the steps. Structured questions ("rows that rose more than X%") are answered by code over table rows whose header names
     two years; free questions by a tool-using agent whose answer is code-checked (cited nodes read, numbers in the text).
-    Starter gold is computed by code and is **unverified** until Nick checks it. Measures: cited-node precision/recall and
+    Starter gold is computed by code and is **unverified** until the auditor checks it. Measures: cited-node precision/recall and
     tokens sent vs whole-filing size.
-  - **Standalone repository:** all graph-track code, only Nick-reviewed data and these two tasks live in
+  - **Standalone repository:** all graph-track code, only auditor-reviewed data and these two tasks live in
     `irvincardoza/finaudit-agentic-graph` (package `finaudit`), which is the intended final submission. This branch keeps the
     graph builder and walking agents; new work goes to that repository to avoid two diverging copies.
   - **Bug found while building it (fixed in both places):** table values written `-15,000` were read as positive; only
