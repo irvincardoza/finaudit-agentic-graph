@@ -13,6 +13,7 @@ dependencies = []          # the core is pure standard library
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+dense = ["sentence-transformers>=2.7"]   # only for the `dense` baseline; runs a local embedding model
 
 [project.scripts]
 finaudit = "finaudit.cli:main"

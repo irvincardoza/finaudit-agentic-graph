@@ -1,7 +1,7 @@
 """Run Tasks 1-3 over the auditor's reviewed examples, with a free plan first and a cost cap (see docs/tasks.md).
 
 `method` picks what answers each example: the graph walk (`walk`), the same walk cut down to one generic agent (`react`),
-or a baseline with no walking (`passage`, `passage_rules`, `whole`, `bm25`; see baselines.py). `ablate` switches off parts of
+or a baseline with no walking (`passage`, `passage_rules`, `whole`, `bm25`, `dense`; see baselines.py). `ablate` switches off parts of
 the walk (agents/walk.py ABLATIONS). Every record carries its method, ablations, latency and the model's stated confidence."""
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ ROLES = ("planner", "explorer", "judge", "critic")
 EST = {"planner": (1, 9000, 800), "explorer": (W.MAX_SUBQ * W.MAX_STEPS + W.MAX_CHALLENGES * W.MAX_FOLLOW_STEPS, 6000, 250),
        "judge": (2, 9000, 900), "critic": (1, 7000, 400)}
 EST_TASK3 = (1, 900, 300)
-EST_ONE_CALL = {"passage": (1, 1500, 400), "passage_rules": (1, 2200, 400), "bm25": (1, 8000, 400),
+EST_ONE_CALL = {"passage": (1, 1500, 400), "passage_rules": (1, 2200, 400), "bm25": (1, 8000, 400), "dense": (1, 8000, 400),
                 "whole": (1, WHOLE_MAX_CHARS // 4, 400)}   # (calls, prompt tokens, completion tokens) per example, worst case
 REACT_ABLATE = frozenset({"no_planner", "no_critic", "no_codecheck"})
 
@@ -59,12 +59,15 @@ def _parse(raw: str, key: str) -> dict[str, Any]:
 
 def run_task(task: str, examples: list[dict[str, Any]], client: Client, out_dir: Path,
              dataset_dir: str | Path = DEFAULT_DATASET, method: str = "walk", ablate: frozenset[str] | set[str] = frozenset(),
-             seed: int = 0) -> dict[str, Any]:
+             seed: int = 0, embedder: Any = None, dense_cfg: dict[str, Any] | None = None) -> dict[str, Any]:
     if method not in METHODS:
         raise ValueError(f"unknown method {method!r}; choose from {METHODS}")
     if task == "task3":
         method = "passage_rules" if method == "passage_rules" else "passage"  # Task 3's input is not part of any filing
     ablate = frozenset(ablate) | (REACT_ABLATE if method == "react" else frozenset())
+    if method == "dense" and embedder is None:
+        from .dense import get_embedder
+        embedder = get_embedder(dense_cfg)      # load the model once for the whole run, not once per example
     out_dir.mkdir(parents=True, exist_ok=True)
     key = LABEL_KEY[task]
     recs, skipped = [], []
@@ -89,7 +92,7 @@ def run_task(task: str, examples: list[dict[str, Any]], client: Client, out_dir:
                 final = res["final"] or {}
                 rec = {**base, "pred": final.get(key), "confidence": final.get("confidence"), **res}
             else:
-                prompt, extra = build_prompt(method, task, ex["inputs"], g, txt)
+                prompt, extra = build_prompt(method, task, ex["inputs"], g, txt, embedder, dense_cfg)
                 raw = client.ask("judge", prompt)
                 parsed = _parse(raw, key)
                 rec = {**base, "pred": parsed.get(key), "confidence": parsed.get("confidence"), "raw": raw, **extra}

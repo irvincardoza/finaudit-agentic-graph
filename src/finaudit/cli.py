@@ -101,7 +101,8 @@ def cmd_run(a) -> None:
         client = make_client(left, cache_salt=f"{plan}-run{k}", use_cache=not a.no_cache)
         out = base / f"run{k}" if a.runs > 1 else base
         try:
-            r = runner.run_task(a.task, ex, client, out, method=method, ablate=ablate, seed=a.seed + k)
+            r = runner.run_task(a.task, ex, client, out, method=method, ablate=ablate, seed=a.seed + k,
+                                 dense_cfg=cfg.get("dense"))
         except CostCapReached as e:
             raise SystemExit(str(e))
         spent += client.spent
@@ -223,7 +224,7 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(f=cmd_graph)
     p = sub.add_parser("run", help="Tasks 1-3 on the auditor's reviewed examples"); p.add_argument("task", choices=["task1", "task2", "task3"])
     p.add_argument("--examples", nargs="*"); live(p)
-    p.add_argument("--method", choices=["walk", "react", "passage", "passage_rules", "whole", "bm25"], default="walk",
+    p.add_argument("--method", choices=["walk", "react", "passage", "passage_rules", "whole", "bm25", "dense"], default="walk",
                    help="walk = graph agents (default); the rest are baselines (see docs/experiments.md)")
     p.add_argument("--ablate", nargs="*", metavar="PART", help="switch off a part of the walk: shuffle_edges no_same_number no_planner no_critic no_codecheck")
     p.add_argument("--runs", type=int, default=1, help="independent repeats; each gets its own cache namespace")

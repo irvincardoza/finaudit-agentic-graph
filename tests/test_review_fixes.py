@@ -1,11 +1,16 @@
 """Regression tests for the issues an outside review found in the code (one test per issue)."""
+import hashlib
 import json
+import math
 import re
+import sys
+import tomllib
 from collections import Counter
+from pathlib import Path
 
 import pytest
 
-from finaudit import baselines, report, runner
+from finaudit import baselines, dense, report, runner
 from finaudit.agents.tools import GraphTools
 from finaudit.agents.walk import ABLATIONS, run_walk
 from finaudit.data import DEFAULT_DATASET, graph_source, input_source_for, load_examples
@@ -238,6 +243,56 @@ def test_bm25_finds_the_matching_paragraph(toy_graph):
     assert baselines.bm25_top(toy_graph, "zzzz qqqq") == []
 
 
+def _fake_embedder(texts, is_query):
+    """Bag of hashed words in 64 dimensions, unit length: similar words give similar vectors, with no model to download."""
+    out = []
+    for t in texts:
+        v = [0.0] * 64
+        for w in re.findall(r"[a-z]{3,}", t.lower()):
+            v[int(hashlib.md5(w.encode()).hexdigest(), 16) % 64] += 1.0
+        n = math.sqrt(sum(x * x for x in v)) or 1.0
+        out.append([x / n for x in v])
+    return out
+
+
+def test_dense_finds_the_matching_paragraph_and_embeds_a_filing_once(toy_graph, tmp_path):
+    calls = []
+
+    def counting(texts, is_query):
+        calls.append((len(texts), is_query))
+        return _fake_embedder(texts, is_query)
+
+    cfg = {"cache_dir": str(tmp_path)}
+    top = dense.dense_top(toy_graph, "company changed its method of accounting for license revenue", counting, cfg=cfg)
+    assert top and "license" in toy_graph.nodes[top[0]].text.lower()
+    again = dense.dense_top(toy_graph, "company changed its method of accounting for license revenue", counting, cfg=cfg)
+    assert again == top
+    assert [c for c in calls if not c[1]] == [calls[0]]            # the filing's texts went to the model once; the second call read the file
+    assert dense.dense_top(toy_graph, "   ", counting, cfg=cfg) == []
+    assert len(dense.dense_top(toy_graph, "revenue", counting, k=2, cfg=cfg)) <= 2
+
+
+def test_dense_cache_is_keyed_on_the_model_and_the_text(toy_graph, tmp_path):
+    seen = []
+    cfg = {"cache_dir": str(tmp_path), "model": "m1"}
+    dense.filing_vectors(toy_graph, lambda t, q: seen.append(len(t)) or _fake_embedder(t, q), cfg)
+    dense.filing_vectors(toy_graph, lambda t, q: seen.append(len(t)) or _fake_embedder(t, q), {**cfg, "model": "m2"})
+    assert len(seen) == 2 and len(list(tmp_path.glob("*.f32"))) == 2
+
+
+def test_dense_without_the_optional_package_says_how_to_install_it(monkeypatch):
+    monkeypatch.setitem(sys.modules, "sentence_transformers", None)    # makes `import sentence_transformers` raise ImportError
+    with pytest.raises(RuntimeError, match=r"pip install -e '\.\[dense\]'"):
+        dense.get_embedder()
+
+
+def test_dense_is_wired_into_the_cli_and_the_plan():
+    assert "dense" in baselines.METHODS and "dense" in baselines.NEEDS_FILING
+    cfg = tomllib.load(open(Path(__file__).parent.parent / "configs" / "default.toml", "rb"))
+    assert cfg["dense"]["model"] == "Qwen/Qwen3-Embedding-0.6B" and cfg["dense"]["k"] == baselines.BM25_K
+    assert runner.worst_case_usd(_CFG, "task2", 4, "dense") == runner.worst_case_usd(_CFG, "task2", 4, "bm25")
+
+
 def test_every_method_runs_offline_and_writes_the_same_fields(tmp_path):
     ex = [e for e in load_examples(task="task2") if not e["example_id"].endswith("ctrl")][:3]
     reply = '{"is_misleading": true, "explanation": "e", "confidence": 0.7}'
@@ -247,11 +302,13 @@ def test_every_method_runs_offline_and_writes_the_same_fields(tmp_path):
                            json.dumps({"subquestions": []}) if role == "planner" else
                            json.dumps({"thought": "t", "action": "finish", "args": {"answer": "n", "ids": []}}) if role == "explorer" else
                            json.dumps({"challenges": []})))
-        r = runner.run_task("task2", ex, c, tmp_path / method, method=method)
+        r = runner.run_task("task2", ex, c, tmp_path / method, method=method, embedder=_fake_embedder,
+                            dense_cfg={"cache_dir": str(tmp_path / "emb")})
         assert len(r["records"]) == 3, method
         assert all(rec["method"] == method and "latency_s" in rec and "pred" in rec for rec in r["records"])
     assert "Decision rule" not in seen_prompts["passage"] and "Judge it as an auditor" in seen_prompts["passage_rules"]
     assert "ORIGINAL FILING (full text)" in seen_prompts["whole"] and "RETRIEVED PASSAGES" in seen_prompts["bm25"]
+    assert "RETRIEVED PASSAGES" in seen_prompts["dense"] and "Decision rule" not in seen_prompts["dense"]
     assert runner.worst_case_usd(json.loads(json.dumps(_CFG)), "task2", 4, "whole") > runner.worst_case_usd(_CFG, "task2", 4, "passage")
 
 

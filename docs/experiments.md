@@ -13,9 +13,20 @@ runs offline in the tests with a scripted model. This repository commits no accu
 | `passage_rules` | the same plus the team's decision rules | no |
 | `whole` | the rules prompt plus the whole original filing (cut at 700,000 characters; the record says if it was cut) | yes |
 | `bm25` | the rules prompt plus the 12 paragraphs / table rows with the best BM25 score for the passage | yes |
+| `dense` | the same, ranked by meaning: cosine similarity of local embeddings (Qwen3-Embedding-0.6B by default) | yes |
 
 Task 3 has no filing, so it only runs `passage` (and `passage_rules`, which adds the Task 3 rules).
-Dense retrieval is not included: it needs an embedding model, and no embedding provider is wired in.
+
+### The `dense` baseline
+
+`dense` is `bm25` with a different ranking: same prompt, same 12 passages, same scoring, so the two differ only in how
+passages are found. The embedding model runs on your own machine (`pip install -e ".[dense]"`, settings in `[dense]` of
+`configs/default.toml`); nothing is sent to a provider, and it costs nothing beyond the one answering call the other
+baselines also make. Each filing is embedded once and the vectors are kept in `runs/embeddings/`, so a repeat run reads
+them from disk. The passage is embedded with the model's query instruction and the filing text without one (`dense.py`).
+The record lists the retrieved node ids and the embedding model. The embedding step has only been run in the tests with a
+stand-in embedder; run it once on a real filing before relying on it. The model is part of the plan ID, so changing it
+changes what `--confirm-plan` expects.
 
 ## Ablations (`--ablate`, for `walk` and `react`)
 
@@ -57,6 +68,7 @@ Examples from one company are not independent, which is why the intervals resamp
 ```bash
 finaudit run task2 --method passage_rules                    # free plan
 finaudit run task2 --method bm25 --live --confirm-plan <ID>
+finaudit run task2 --method dense --live --confirm-plan <ID>      # after: pip install -e ".[dense]"
 finaudit run task2 --ablate shuffle_edges --runs 3 --live --confirm-plan <ID>
 finaudit report runs/task2_passage_rules_<ID> runs/task2_bm25_<ID> runs/task2_shuffle_edges_<ID>
 ```

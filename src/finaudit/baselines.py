@@ -4,6 +4,7 @@
     passage_rules   the same plus the team's decision rules
     whole           the rules prompt plus the whole original filing (cut at WHOLE_MAX_CHARS, and said so in the record)
     bm25            the rules prompt plus the BM25-best paragraphs and table rows of the filing for the passage
+    dense           the same with the paragraphs and rows closest in meaning to the passage (local embedding model, dense.py)
     react           the graph tools with ONE agent: no planner, no critic, no code check on notes (a generic tool-using agent)
 
 Every method returns the same record fields as the graph walk, so the same scorer reads them all.
@@ -15,11 +16,12 @@ import re
 from collections import Counter
 from typing import Any
 
+from . import dense as D
 from .graph.build import DocGraph
 from .tasks.prompts import render_prompt
 
-METHODS = ("walk", "react", "passage", "passage_rules", "whole", "bm25")
-NEEDS_FILING = ("walk", "react", "whole", "bm25")
+METHODS = ("walk", "react", "passage", "passage_rules", "whole", "bm25", "dense")
+NEEDS_FILING = ("walk", "react", "whole", "bm25", "dense")
 WHOLE_MAX_CHARS = 700_000   # about 175k tokens
 BM25_K = 12
 _WS = re.compile(r"\s+")
@@ -50,8 +52,9 @@ def bm25_top(g: DocGraph, query: str, k: int = BM25_K, k1: float = 1.5, b: float
     return [nid for _, nid in sorted(scores)[:k]]
 
 
-def build_prompt(method: str, task: str, inputs: dict[str, Any], g: DocGraph | None = None, filing_text: str = "") -> tuple[str, dict[str, Any]]:
-    """(prompt, extra record fields) for a one-call method."""
+def build_prompt(method: str, task: str, inputs: dict[str, Any], g: DocGraph | None = None, filing_text: str = "",
+                 embedder: D.Embedder | None = None, dense_cfg: dict[str, Any] | None = None) -> tuple[str, dict[str, Any]]:
+    """(prompt, extra record fields) for a one-call method. `embedder` is only used by `dense` (default: the configured local model)."""
     if method == "passage":
         return render_prompt(task, inputs), {}
     if method == "passage_rules":
@@ -62,10 +65,16 @@ def build_prompt(method: str, task: str, inputs: dict[str, Any], g: DocGraph | N
         text = filing_text[:WHOLE_MAX_CHARS]
         ctx = f"ORIGINAL FILING (full text):\n{text}\n\n"
         return head + ctx + sep + tail, {"truncated": len(filing_text) > WHOLE_MAX_CHARS, "filing_chars": len(text)}
-    if method == "bm25":
+    if method in ("bm25", "dense"):
         assert g is not None
-        ids = bm25_top(g, query_text(task, inputs))
+        if method == "bm25":
+            ids = bm25_top(g, query_text(task, inputs))
+        else:
+            ids = D.dense_top(g, query_text(task, inputs), embedder or D.get_embedder(dense_cfg), cfg=dense_cfg)
         lines = [f"[{i}] {_WS.sub(' ', g.nodes[i].text)[:900]}" for i in ids]
         ctx = "RETRIEVED PASSAGES FROM THE ORIGINAL FILING:\n" + "\n".join(lines) + "\n\n"
-        return head + ctx + sep + tail, {"retrieved": ids}
+        extra: dict[str, Any] = {"retrieved": ids}
+        if method == "dense":
+            extra["embedding_model"] = D.settings(dense_cfg)["model"]
+        return head + ctx + sep + tail, extra
     raise ValueError(f"{method!r} is not a one-call method")
