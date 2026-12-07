@@ -1,7 +1,7 @@
 """Run Tasks 1-3 over the auditor's reviewed examples, with a free plan first and a cost cap (see docs/tasks.md).
 
 `method` picks what answers each example: the graph walk (`walk`), the same walk cut down to one generic agent (`react`),
-or a baseline with no walking (`passage`, `passage_rules`, `whole`, `bm25`, `dense`; see baselines.py). `ablate` switches off parts of
+or a baseline with no walking (`passage`, `passage_rules`, `passage_guided`, `whole`, `bm25`, `dense`; see baselines.py). `ablate` switches off parts of
 the walk (agents/walk.py ABLATIONS). Every record carries its method, ablations, latency and the model's stated confidence."""
 from __future__ import annotations
 
@@ -14,8 +14,8 @@ from pathlib import Path
 from typing import Any
 
 from .agents import walk as W
-from .data import DEFAULT_DATASET, graph_source, load_examples
-from .baselines import METHODS, NEEDS_FILING, WHOLE_MAX_CHARS, build_prompt
+from .data import DEFAULT_DATASET, gold_source, graph_source, load_examples
+from .baselines import METHODS, NEEDS_FILING, PASSAGE_ONLY, WHOLE_MAX_CHARS, build_prompt
 from .graph.build import build_docgraph
 from .graph.seeds import seed_nodes
 from .llm import Client
@@ -26,7 +26,7 @@ ROLES = ("planner", "explorer", "judge", "critic")
 EST = {"planner": (1, 9000, 800), "explorer": (W.MAX_SUBQ * W.MAX_STEPS + W.MAX_CHALLENGES * W.MAX_FOLLOW_STEPS, 6000, 250),
        "judge": (2, 9000, 900), "critic": (1, 7000, 400)}
 EST_TASK3 = (1, 900, 300)
-EST_ONE_CALL = {"passage": (1, 1500, 400), "passage_rules": (1, 2200, 400), "bm25": (1, 8000, 400), "dense": (1, 8000, 400),
+EST_ONE_CALL = {"passage": (1, 1500, 400), "passage_rules": (1, 2200, 400), "passage_guided": (1, 2600, 500), "bm25": (1, 8000, 400), "dense": (1, 8000, 400),
                 "whole": (1, WHOLE_MAX_CHARS // 4, 400)}   # (calls, prompt tokens, completion tokens) per example, worst case
 REACT_ABLATE = frozenset({"no_planner", "no_critic", "no_codecheck"})
 
@@ -41,7 +41,7 @@ def plan_id(cfg: dict[str, Any], task: str, ids: list[str], extra: Any = None) -
 
 def worst_case_usd(cfg: dict[str, Any], task: str, n: int, method: str = "walk") -> float:
     m = cfg["models"]
-    if task == "task3":
+    if task == "task3" and method not in PASSAGE_ONLY:
         method = "passage"
     if method in EST_ONE_CALL:
         c, pi, po = EST_ONE_CALL[method]
@@ -63,7 +63,7 @@ def run_task(task: str, examples: list[dict[str, Any]], client: Client, out_dir:
     if method not in METHODS:
         raise ValueError(f"unknown method {method!r}; choose from {METHODS}")
     if task == "task3":
-        method = "passage_rules" if method == "passage_rules" else "passage"  # Task 3's input is not part of any filing
+        method = method if method in PASSAGE_ONLY else "passage"  # Task 3's input is not part of any filing
     ablate = frozenset(ablate) | (REACT_ABLATE if method == "react" else frozenset())
     if method == "dense" and embedder is None:
         from .dense import get_embedder
@@ -76,12 +76,12 @@ def run_task(task: str, examples: list[dict[str, Any]], client: Client, out_dir:
             client.reset_usage()
             t0 = time.time()
             base = {"example_id": ex["example_id"], "case_id": ex.get("case_id"), "gold": ex["gold_label"], "method": method,
-                    "ablate": sorted(ablate)}
+                    "ablate": sorted(ablate), "gold_source": gold_source(ex)}
             g = None
             sid = txt = ""
             if method in NEEDS_FILING:
                 try:
-                    sid, txt = graph_source(dataset_dir, ex)
+                    sid, txt = graph_source(ex.get("_dataset_dir") or dataset_dir, ex)
                     g = build_docgraph(txt, sid, input_source=True)
                 except (FileNotFoundError, ValueError) as e:
                     skipped.append({"example_id": ex["example_id"], "why": str(e)[:200]})

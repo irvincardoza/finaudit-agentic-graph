@@ -8,7 +8,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
-![Tests](https://img.shields.io/badge/tests-63%20passing-brightgreen?style=for-the-badge&logo=pytest&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-72%20passing-brightgreen?style=for-the-badge&logo=pytest&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/dependencies-none-blue?style=for-the-badge)
 
 ![Claude](https://img.shields.io/badge/Claude-D97757?style=flat-square&logo=anthropic&logoColor=white)
@@ -245,7 +245,7 @@ The page loads a small open-source library ([3d-force-graph](https://github.com/
 
 ## Data
 
-`data/auditor_reviewed_v1/` holds reviewed, labeled data from an auditor: 4 examples for Task 1, 10 for Task 2 and 99 for Task 3, with 119 review decisions, the supporting quotes, and the 10 original filings the agents read.
+`data/auditor_reviewed_v1/` holds reviewed, labeled data from an auditor: 4 examples for Task 1, 10 for Task 2 and 99 for Task 3, with 119 review decisions, the supporting quotes, and the 10 original filings the agents read. `data/auditor_sourced_batch3/` adds 104 cases the auditor sourced and labelled himself (passages cut by code, not checked by him), kept apart; passage-level results on all 223 are in [`docs/results_all223/`](docs/results_all223/README.md).
 
 Each label was checked against the SEC record by the auditor, who accepted, corrected or rejected it. The auditor reviewed individual passages and examples, not whole 10-Ks. More in [data/README.md](data/README.md).
 
