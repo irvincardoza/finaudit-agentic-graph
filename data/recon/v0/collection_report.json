@@ -1,0 +1,680 @@
+{
+  "spec": "curation/pilot_v0.json",
+  "spec_sha256": "a12e34e2eaef5478073004ecc968ef11c2affff5f5b3b053f01a8bdf0926fc38",
+  "built_at": "2026-11-15T10:37:03+00:00",
+  "documents": [
+    {
+      "case_id": "case_sncr_aaer4302",
+      "source_id": "src_case_sncr_aaer4302_aaer",
+      "kind": "AAER",
+      "form": "AAER order",
+      "url": "https://www.sec.gov/files/litigation/admin/2022/34-95049.pdf",
+      "accession": null,
+      "document_date": "2022-06-07",
+      "bytes": 480773,
+      "sha256": "8ca45be5da51506cba0d5326d16a68246d65c51edcf1991478d1c300087ab0e3",
+      "retrieved_at": "2026-11-15T10:26:39+00:00",
+      "http_status": 200,
+      "from_cache": true,
+      "raw_path": "raw/8c/8ca45be5da51506cba0d5326d16a68246d65c51edcf1991478d1c300087ab0e3",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "fd1030f8cfd87fdafc4a4e505e8eed5f0a4f95c6d8dcc50fb18b06a4660905ba"
+    },
+    {
+      "case_id": "case_sncr_aaer4302",
+      "source_id": "src_case_sncr_aaer4302_orig10k",
+      "kind": "10-K",
+      "form": "10-K FY2016 (original)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1131554/000113155417000037/sncr-12311610xk.htm",
+      "accession": "0001131554-17-000037",
+      "document_date": "2017-02-27",
+      "bytes": 2677212,
+      "sha256": "98f40a2d419dc4a995549904a24ff7ca1471a2789092999b9ebccaad85c835c9",
+      "retrieved_at": "2026-11-15T10:30:31+00:00",
+      "http_status": 200,
+      "from_cache": true,
+      "raw_path": "raw/98/98f40a2d419dc4a995549904a24ff7ca1471a2789092999b9ebccaad85c835c9",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "14eb0f55c32cdff0176eecf4def99aaf813b261bca40cad3e38e17797c3de85c"
+    },
+    {
+      "case_id": "case_sncr_aaer4302",
+      "source_id": "src_case_sncr_aaer4302_rest10k",
+      "kind": "10-K",
+      "form": "10-K FY2017 (contains restated FY2015/FY2016; filed late)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1131554/000113155418000025/sncr-12311710xk.htm",
+      "accession": "0001131554-18-000025",
+      "document_date": "2018-07-02",
+      "bytes": 8305847,
+      "sha256": "801cff0b92091e6ef775d7d559e3956c709f50df87e322cc17e0f2398ed959d9",
+      "retrieved_at": "2026-11-15T10:30:32+00:00",
+      "http_status": 200,
+      "from_cache": true,
+      "raw_path": "raw/80/801cff0b92091e6ef775d7d559e3956c709f50df87e322cc17e0f2398ed959d9",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "423c79253b2063f0cf042439ec420909abe375ec9137847c170ad03f5a11a848"
+    },
+    {
+      "case_id": "case_cmp_aaer4340",
+      "source_id": "src_case_cmp_aaer4340_aaer",
+      "kind": "AAER",
+      "form": "AAER order",
+      "url": "https://www.sec.gov/files/litigation/admin/2022/33-11107.pdf",
+      "accession": null,
+      "document_date": "2022-09-23",
+      "bytes": 223644,
+      "sha256": "e996053056c0fcaf3542a2b9f7e2ef9a17e2aaa90dff7aec9e40213ec13f9997",
+      "retrieved_at": "2026-11-15T10:26:37+00:00",
+      "http_status": 200,
+      "from_cache": true,
+      "raw_path": "raw/e9/e996053056c0fcaf3542a2b9f7e2ef9a17e2aaa90dff7aec9e40213ec13f9997",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "d4ef984aef7306e45045e2c8434387aea1817fae15fdded3ec8a1540e2f007b0"
+    },
+    {
+      "case_id": "case_cmp_aaer4340",
+      "source_id": "src_case_cmp_aaer4340_orig10k",
+      "kind": "10-K",
+      "form": "10-K FY2017 (screened; hedged cost-savings statement; not a charged statement)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1227654/000122765418000031/cmp-20171231x10k.htm",
+      "accession": "0001227654-18-000031",
+      "document_date": "2018-02-27",
+      "bytes": 2824172,
+      "sha256": "837d7270edcbc69985bb3ff5cde3ed5d50273f1afd7c871ac4c4e001e0f19143",
+      "retrieved_at": "2026-11-15T10:30:36+00:00",
+      "http_status": 200,
+      "from_cache": true,
+      "raw_path": "raw/83/837d7270edcbc69985bb3ff5cde3ed5d50273f1afd7c871ac4c4e001e0f19143",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "f49271a5d6499fe970b94d822c8614743b8f9e63228b190c1a701a663283c761"
+    },
+    {
+      "case_id": "case_mat_aaer4355",
+      "source_id": "src_case_mat_aaer4355_aaer",
+      "kind": "AAER",
+      "form": "AAER order",
+      "url": "https://www.sec.gov/files/litigation/admin/2022/33-11122.pdf",
+      "accession": null,
+      "document_date": "2022-10-21",
+      "bytes": 340873,
+      "sha256": "594bbdd52b936e2368da8d50549c1cd30d382f770ca20e833243a50f93acc336",
+      "retrieved_at": "2026-11-15T10:26:35+00:00",
+      "http_status": 200,
+      "from_cache": true,
+      "raw_path": "raw/59/594bbdd52b936e2368da8d50549c1cd30d382f770ca20e833243a50f93acc336",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "1ff184bcfc50f5f3dfa9aa6014e79dfc7995917cb7b9191b0da9e42d51bac6a2"
+    },
+    {
+      "case_id": "case_mat_aaer4355",
+      "source_id": "src_case_mat_aaer4355_orig10q",
+      "kind": "10-Q",
+      "form": "10-Q Q3 2017 (original)",
+      "url": "https://www.sec.gov/Archives/edgar/data/63276/000162828017010230/mat9301710-q.htm",
+      "accession": "0001628280-17-010230",
+      "document_date": "2017-10-26",
+      "bytes": 1955112,
+      "sha256": "35222eb20ca96d8fceba6e5939e2bab9e1d058e51e14128ee31c8da1e8e6c90e",
+      "retrieved_at": "2026-11-15T10:30:37+00:00",
+      "http_status": 200,
+      "from_cache": true,
+      "raw_path": "raw/35/35222eb20ca96d8fceba6e5939e2bab9e1d058e51e14128ee31c8da1e8e6c90e",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "b3cc6849885b0b67369d70d52054b52bc6e148d00c5eae7d1af503f425410225"
+    },
+    {
+      "case_id": "case_mat_aaer4355",
+      "source_id": "src_case_mat_aaer4355_amend10ka",
+      "kind": "10-K/A",
+      "form": "10-K/A FY2018 (restates Q3 2017 and Q4 2017 quarterly data; also revises immaterial items)",
+      "url": "https://www.sec.gov/Archives/edgar/data/63276/000162828019013975/mat1231201810-ka.htm",
+      "accession": "0001628280-19-013975",
+      "document_date": "2019-11-12",
+      "bytes": 4296329,
+      "sha256": "b4e1ea142d06bc06ca568df66ecad78537ef57302ed3d2b65593578455b36f97",
+      "retrieved_at": "2026-11-15T10:30:38+00:00",
+      "http_status": 200,
+      "from_cache": true,
+      "raw_path": "raw/b4/b4e1ea142d06bc06ca568df66ecad78537ef57302ed3d2b65593578455b36f97",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "a44222631ca8bf2a13c81867ea374bab8df873fff97f5e0fbda78dbb0d5f78db"
+    }
+  ],
+  "quotes": [
+    {
+      "evidence_id": "ev_case_sncr_aaer4302_sncr_mgmt",
+      "source_id": "src_case_sncr_aaer4302_orig10k",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 253946,
+      "char_end": 254776,
+      "chars": 830
+    },
+    {
+      "evidence_id": "ev_case_sncr_aaer4302_sncr_rep16",
+      "source_id": "src_case_sncr_aaer4302_orig10k",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 216882,
+      "char_end": 216936,
+      "chars": 54
+    },
+    {
+      "evidence_id": "ev_case_sncr_aaer4302_sncr_rest16",
+      "source_id": "src_case_sncr_aaer4302_rest10k",
+      "role": "label_support",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 295039,
+      "char_end": 295143,
+      "chars": 104
+    },
+    {
+      "evidence_id": "ev_case_sncr_aaer4302_sncr_rest15",
+      "source_id": "src_case_sncr_aaer4302_rest10k",
+      "role": "label_support",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 296670,
+      "char_end": 296774,
+      "chars": 104
+    },
+    {
+      "evidence_id": "ev_case_sncr_aaer4302_sncr_restnote",
+      "source_id": "src_case_sncr_aaer4302_rest10k",
+      "role": "label_support",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 294622,
+      "char_end": 294834,
+      "chars": 212
+    },
+    {
+      "evidence_id": "ev_case_sncr_aaer4302_sncr_aaer_sum2",
+      "source_id": "src_case_sncr_aaer4302_aaer",
+      "role": "input_source",
+      "status": "verified_normalized",
+      "page": 2,
+      "char_start": 1856,
+      "char_end": 2984,
+      "chars": 1126
+    },
+    {
+      "evidence_id": "ev_case_sncr_aaer4302_sncr_aaer_sum3",
+      "source_id": "src_case_sncr_aaer4302_aaer",
+      "role": "input_source",
+      "status": "verified_normalized",
+      "page": 2,
+      "char_start": 3145,
+      "char_end": 3282,
+      "chars": 137
+    },
+    {
+      "evidence_id": "ev_case_sncr_aaer4302_sncr_aaer_viol",
+      "source_id": "src_case_sncr_aaer4302_aaer",
+      "role": "label_support",
+      "status": "verified_normalized",
+      "page": 10,
+      "char_start": 22984,
+      "char_end": 23243,
+      "chars": 259
+    },
+    {
+      "evidence_id": "ev_case_sncr_aaer4302_sncr_aaer_hdr",
+      "source_id": "src_case_sncr_aaer4302_aaer",
+      "role": "label_support",
+      "status": "verified_normalized",
+      "page": 1,
+      "char_start": 141,
+      "char_end": 208,
+      "chars": 67
+    },
+    {
+      "evidence_id": "ev_case_sncr_aaer4302_sncr_aaer_settle",
+      "source_id": "src_case_sncr_aaer4302_aaer",
+      "role": "label_support",
+      "status": "verified_normalized",
+      "page": 1,
+      "char_start": 845,
+      "char_end": 1275,
+      "chars": 429
+    },
+    {
+      "evidence_id": "ev_case_cmp_aaer4340_cmp_a",
+      "source_id": "src_case_cmp_aaer4340_aaer",
+      "role": "input_source",
+      "status": "verified_normalized",
+      "page": 2,
+      "char_start": 1856,
+      "char_end": 2077,
+      "chars": 220
+    },
+    {
+      "evidence_id": "ev_case_cmp_aaer4340_cmp_b",
+      "source_id": "src_case_cmp_aaer4340_aaer",
+      "role": "input_source",
+      "status": "verified_normalized",
+      "page": 2,
+      "char_start": 3125,
+      "char_end": 3402,
+      "chars": 276
+    },
+    {
+      "evidence_id": "ev_case_cmp_aaer4340_cmp_c",
+      "source_id": "src_case_cmp_aaer4340_aaer",
+      "role": "input_source",
+      "status": "verified_normalized",
+      "page": 2,
+      "char_start": 3872,
+      "char_end": 4128,
+      "chars": 254
+    },
+    {
+      "evidence_id": "ev_case_cmp_aaer4340_cmp_alt",
+      "source_id": "src_case_cmp_aaer4340_aaer",
+      "role": "label_support",
+      "status": "verified_normalized",
+      "page": 3,
+      "char_start": 4830,
+      "char_end": 4979,
+      "chars": 149
+    },
+    {
+      "evidence_id": "ev_case_cmp_aaer4340_cmp_interim",
+      "source_id": "src_case_cmp_aaer4340_aaer",
+      "role": "label_support",
+      "status": "verified_normalized",
+      "page": 11,
+      "char_start": 29309,
+      "char_end": 29863,
+      "chars": 552
+    },
+    {
+      "evidence_id": "ev_case_cmp_aaer4340_cmp_restated",
+      "source_id": "src_case_cmp_aaer4340_aaer",
+      "role": "label_support",
+      "status": "verified_normalized",
+      "page": 11,
+      "char_start": 29991,
+      "char_end": 30115,
+      "chars": 124
+    },
+    {
+      "evidence_id": "ev_case_cmp_aaer4340_cmp_hdr",
+      "source_id": "src_case_cmp_aaer4340_aaer",
+      "role": "label_support",
+      "status": "verified_normalized",
+      "page": 1,
+      "char_start": 207,
+      "char_end": 280,
+      "chars": 73
+    },
+    {
+      "evidence_id": "ev_case_cmp_aaer4340_cmp_settle",
+      "source_id": "src_case_cmp_aaer4340_aaer",
+      "role": "label_support",
+      "status": "verified_normalized",
+      "page": 1,
+      "char_start": 1035,
+      "char_end": 1465,
+      "chars": 429
+    },
+    {
+      "evidence_id": "ev_case_cmp_aaer4340_cmp_10k_hedged",
+      "source_id": "src_case_cmp_aaer4340_orig10k",
+      "role": "explanation_support",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 179681,
+      "char_end": 180010,
+      "chars": 329
+    },
+    {
+      "evidence_id": "ev_case_mat_aaer4355_mat_mgmt",
+      "source_id": "src_case_mat_aaer4355_orig10q",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 118966,
+      "char_end": 119583,
+      "chars": 617
+    },
+    {
+      "evidence_id": "ev_case_mat_aaer4355_mat_rep_prov",
+      "source_id": "src_case_mat_aaer4355_orig10q",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 12376,
+      "char_end": 12440,
+      "chars": 64
+    },
+    {
+      "evidence_id": "ev_case_mat_aaer4355_mat_rep_nl",
+      "source_id": "src_case_mat_aaer4355_orig10q",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 12441,
+      "char_end": 12524,
+      "chars": 83
+    },
+    {
+      "evidence_id": "ev_case_mat_aaer4355_mat_rep_va",
+      "source_id": "src_case_mat_aaer4355_orig10q",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 14734,
+      "char_end": 14790,
+      "chars": 56
+    },
+    {
+      "evidence_id": "ev_case_mat_aaer4355_mat_rest_prov",
+      "source_id": "src_case_mat_aaer4355_amend10ka",
+      "role": "label_support",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 443054,
+      "char_end": 443140,
+      "chars": 86
+    },
+    {
+      "evidence_id": "ev_case_mat_aaer4355_mat_rest_nl",
+      "source_id": "src_case_mat_aaer4355_amend10ka",
+      "role": "label_support",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 443141,
+      "char_end": 443263,
+      "chars": 122
+    },
+    {
+      "evidence_id": "ev_case_mat_aaer4355_mat_rest_va",
+      "source_id": "src_case_mat_aaer4355_amend10ka",
+      "role": "label_support",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 445479,
+      "char_end": 445551,
+      "chars": 72
+    },
+    {
+      "evidence_id": "ev_case_mat_aaer4355_mat_amend_purpose",
+      "source_id": "src_case_mat_aaer4355_amend10ka",
+      "role": "label_support",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 12068,
+      "char_end": 12446,
+      "chars": 378
+    },
+    {
+      "evidence_id": "ev_case_mat_aaer4355_mat_t2",
+      "source_id": "src_case_mat_aaer4355_orig10q",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 63372,
+      "char_end": 65012,
+      "chars": 1640
+    },
+    {
+      "evidence_id": "ev_case_mat_aaer4355_mat_aaer_para1",
+      "source_id": "src_case_mat_aaer4355_aaer",
+      "role": "input_source",
+      "status": "verified_normalized",
+      "page": 2,
+      "char_start": 2286,
+      "char_end": 2861,
+      "chars": 574
+    },
+    {
+      "evidence_id": "ev_case_mat_aaer4355_mat_aaer_para2",
+      "source_id": "src_case_mat_aaer4355_aaer",
+      "role": "label_support",
+      "status": "verified_normalized",
+      "page": 2,
+      "char_start": 3128,
+      "char_end": 3771,
+      "chars": 641
+    },
+    {
+      "evidence_id": "ev_case_mat_aaer4355_mat_aaer_nofraud",
+      "source_id": "src_case_mat_aaer4355_aaer",
+      "role": "label_support",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 2950,
+      "char_end": 3020,
+      "chars": 70
+    },
+    {
+      "evidence_id": "ev_case_mat_aaer4355_mat_aaer_ceo",
+      "source_id": "src_case_mat_aaer4355_aaer",
+      "role": "label_support",
+      "status": "verified_normalized",
+      "page": 4,
+      "char_start": 9200,
+      "char_end": 9267,
+      "chars": 67
+    },
+    {
+      "evidence_id": "ev_case_mat_aaer4355_mat_hdr",
+      "source_id": "src_case_mat_aaer4355_aaer",
+      "role": "label_support",
+      "status": "verified_normalized",
+      "page": 1,
+      "char_start": 205,
+      "char_end": 276,
+      "chars": 71
+    },
+    {
+      "evidence_id": "ev_case_mat_aaer4355_mat_settle",
+      "source_id": "src_case_mat_aaer4355_aaer",
+      "role": "label_support",
+      "status": "verified_normalized",
+      "page": 1,
+      "char_start": 988,
+      "char_end": 1417,
+      "chars": 429
+    }
+  ],
+  "examples": [
+    {
+      "example_id": "ex_case_sncr_aaer4302_t1",
+      "case_id": "case_sncr_aaer4302",
+      "task": "task1",
+      "proposed_label": false,
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_sncr_aaer4302_t2",
+      "case_id": "case_sncr_aaer4302",
+      "task": "task2",
+      "proposed_label": true,
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_sncr_aaer4302_t3",
+      "case_id": "case_sncr_aaer4302",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [
+        "NARRATIVE_DISTORTION"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_cmp_aaer4340_t3",
+      "case_id": "case_cmp_aaer4340",
+      "task": "task3",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "alternatives": [
+        "ACCOUNTING_ESTIMATE",
+        "EXPENSE_DEFERRAL"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_mat_aaer4355_t1",
+      "case_id": "case_mat_aaer4355",
+      "task": "task1",
+      "proposed_label": true,
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_mat_aaer4355_t2",
+      "case_id": "case_mat_aaer4355",
+      "task": "task2",
+      "proposed_label": true,
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_mat_aaer4355_t3",
+      "case_id": "case_mat_aaer4355",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [
+        "NARRATIVE_DISTORTION"
+      ],
+      "is_summary": false
+    }
+  ],
+  "unsupported": [
+    {
+      "case_id": "case_cmp_aaer4340",
+      "task": "task1",
+      "reason": "No supported comparison for management's cost-savings explanation: the AAER's only restatement concerns interim salt-inventory costing (quarterly segment results Q1 2019-Q1 2021), for which no management attribution of a performance change was collected and the restated 10-Q/A or later-period documents were not downloaded in this pass. Not constructed (nothing invented); could be revisited by collecting those filings."
+    },
+    {
+      "case_id": "case_cmp_aaer4340",
+      "task": "task2",
+      "reason": "The statements charged by the AAER were made on earnings calls (May 2017, Feb 2018, May 2018), which are not SEC filings and were not collected; the FY2017 10-K passage that was downloaded is hedged and is not identified in the AAER as a charged statement. Labeling it misleading merely because of the enforcement action would be unsupported."
+    }
+  ],
+  "xbrl_checks": [
+    {
+      "case_id": "case_sncr_aaer4302",
+      "concept": "us-gaap:Revenues",
+      "period": "2016-01-01..2016-12-31",
+      "companyfacts_source_id": "src_case_sncr_aaer4302_companyfacts",
+      "companyfacts_sha256": "34971f5aeba96356d15b6b32d2d874d3160bd8066f0c04109baed21b68977ebf",
+      "n_facts_for_concept": 142,
+      "status": "comparable_candidate",
+      "reasons": [],
+      "notes": [
+        "later-filed value is NOT assumed to be the corrected value; context/segment dimensions and restatement disclosures must be checked by a reviewer"
+      ],
+      "value_changed": true,
+      "original_value": 476750000,
+      "later_value": 426294000,
+      "unit": "USD",
+      "requires_human_review": true
+    },
+    {
+      "case_id": "case_mat_aaer4355",
+      "concept": "us-gaap:IncomeTaxExpenseBenefit",
+      "period": "2017-07-01..2017-09-30",
+      "companyfacts_source_id": "src_case_mat_aaer4355_companyfacts",
+      "companyfacts_sha256": "4e7350bf3f52fc00393f732801b93bc0f46e3b125c69eee6b39b65717c806817",
+      "n_facts_for_concept": 238,
+      "status": "comparable_candidate",
+      "reasons": [],
+      "notes": [
+        "later fact is from an amended filing; an amendment is NOT by itself a restatement",
+        "later-filed value is NOT assumed to be the corrected value; context/segment dimensions and restatement disclosures must be checked by a reviewer"
+      ],
+      "value_changed": true,
+      "original_value": 664510000,
+      "later_value": 777308000,
+      "unit": "USD",
+      "requires_human_review": true
+    }
+  ],
+  "errors": [],
+  "candidate_log": [
+    {
+      "aaer": "AAER-4302",
+      "issuer": "Synchronoss Technologies, Inc.",
+      "decision": "accepted",
+      "reason": "Clear original 10-K and restated figures (restatement bridge table); revenue-recognition findings; supports Tasks 1-3."
+    },
+    {
+      "aaer": "AAER-4340",
+      "issuer": "Compass Minerals International, Inc.",
+      "decision": "accepted",
+      "reason": "Task 3 (narrative distortion) well documented; Tasks 1-2 deliberately unsupported (see case); adds a non-restatement case."
+    },
+    {
+      "aaer": "AAER-4355",
+      "issuer": "Mattel, Inc.",
+      "decision": "accepted",
+      "reason": "Original 10-Q vs 10-K/A restated quarter with quantified differences; AAER explicit about cause; adds an ambiguous/possibly 'correct attribution' Task 1 case."
+    },
+    {
+      "aaer": "AAER-4318",
+      "issuer": "Surgalign Holdings, Inc. (formerly RTI Surgical)",
+      "decision": "deferred",
+      "reason": "Order states an amended Form 10-K was filed June 8, 2020 and appears suitable, but the post-reorganization registrant filed under a different CIK than 1100441 (old CIK 1100441, RTI Surgical, Inc., shows no 10-K/10-Q after March 2019 and Form 15-12G / S-8 POS filings on 2019-03-11/19, consistent with a holding-company reorganization; inferred, not confirmed). The successor CIK could not be resolved: EDGAR company-browse returned 503/timeouts, the SEC ticker file has no entry. Not guessed; see manual checklist."
+    },
+    {
+      "aaer": "AAER-4357",
+      "issuer": "Cronos Group Inc.",
+      "decision": "deferred",
+      "reason": "Foreign-private-issuer period (IFRS, 6-K/40-F) then US GAAP; the restated quarters span different form types and standards, so 'original vs restated' comparability needs more verification than this pass allowed."
+    },
+    {
+      "aaer": "AAER-4343",
+      "issuer": "Tupperware Brands Corporation",
+      "decision": "deferred",
+      "reason": "Screening text mentions restating the ICFR report rather than restated financial statements; no clear corrected financial comparison found in the order's text search. Not read in depth."
+    }
+  ],
+  "discovery_http_notes": [
+    "AAER index (www.sec.gov) fetched for year=2022 page 0 (88 rows; page 1 empty) with the shared client: HTTP 200, no retries.",
+    "EDGAR company browse (cgi-bin/browse-edgar, Surgalign lookup): attempt 1 ReadTimeout x5 (bounded retries exhausted); attempt 2 (max_retries=1) HTTP 503 then give-up. Not retried further; no denial (403) was received.",
+    "https://www.sec.gov/files/company_tickers.json: HTTP 200, no Surgalign/RTI entry.",
+    "Document and submissions downloads: HTTP 200, no 403/429; 1 request/second limiter; all cached under .cache/sec."
+  ],
+  "not_reviewed_listed_only": [
+    "AAER-4368 Honeywell",
+    "AAER-4360 Koppers",
+    "AAER-4344 Barclays",
+    "AAER-4333 VMware",
+    "AAER-4330 CHS",
+    "AAER-4323 The Bancorp",
+    "AAER-4321 Eagle Bancorp",
+    "AAER-4283/4/5 Baxter",
+    "AAER-4294 Rollins"
+  ],
+  "counts": {
+    "cases": 3,
+    "sources": 10,
+    "evidence": 34,
+    "examples": 7
+  },
+  "http_events": []
+}

@@ -1,0 +1,546 @@
+{
+  "status": "ASSISTANT-PROPOSED, UNREVIEWED. No human approval exists for any record.",
+  "tier_rule": "Tier rule (fixed before looking at any model result): out_of_scope > disputed > evidence_limited (B != yes) > boundary (C != core or A != yes) > core_preliminary.",
+  "records": [
+    {
+      "example_id": "ex_case_sncr_aaer4302_t1",
+      "task": "task1",
+      "issuer": "Synchronoss Technologies, Inc.",
+      "aaer": "AAER-4302",
+      "proposed_label": false,
+      "label_origin": "llm_proposed",
+      "model_input_evidence_ids": [
+        "ev_case_sncr_aaer4302_sncr_rep16",
+        "ev_case_sncr_aaer4302_sncr_rest16",
+        "ev_case_sncr_aaer4302_sncr_rest15",
+        "ev_case_sncr_aaer4302_sncr_mgmt"
+      ],
+      "hidden_supporting_evidence_ids": [
+        "ev_case_sncr_aaer4302_sncr_restnote",
+        "ev_case_sncr_aaer4302_sncr_aaer_sum2"
+      ],
+      "task_fit": "boundary",
+      "full_evidence_supports_label": "unclear",
+      "model_visible_input_sufficient": "unclear",
+      "human_review_status": "unreviewed",
+      "n_human_review_records": 0,
+      "ambiguities": [
+        "Restated growth FY2015->FY2016 (372.6 -> 426.3) is still positive, so 'growth' itself survives restatement; the label rests on the stated drivers not explaining the restated change.",
+        "2015 comparatives in the restated column exclude discontinued operations only via a dagger note in selected data; revenue bridge rows reconcile to the original comparatives.",
+        "Two readings of the task (see below). Under R1 almost any pre-restatement growth narrative is 'incorrect' by construction; under R2 the label needs evidence that the stated drivers are not the true drivers.",
+        "The v0 proposed explanation explains why revenue was restated (improper recognition); it does not directly test the stated growth drivers. That mismatch is itself a reason to revisit the explanation."
+      ],
+      "alternative_categories": [],
+      "must_decide": [
+        "Which reading of Task 1 applies (reading R1 or R2 below)?",
+        "Is `false` (attribution incorrect) supported, given restated growth is still positive?",
+        "Should the company's later restated explanation (acquisition of Openwave) be added as annotation evidence in a new version? It is already in a downloaded document but not in v0 evidence.",
+        "Is it acceptable that the input shows only revenue totals?"
+      ],
+      "evaluation_tier": "evidence_limited",
+      "tier_reason": "model-visible input sufficient = unclear",
+      "gold_label": null
+    },
+    {
+      "example_id": "ex_case_sncr_aaer4302_t2",
+      "task": "task2",
+      "issuer": "Synchronoss Technologies, Inc.",
+      "aaer": "AAER-4302",
+      "proposed_label": true,
+      "label_origin": "llm_proposed",
+      "model_input_evidence_ids": [
+        "ev_case_sncr_aaer4302_sncr_mgmt"
+      ],
+      "hidden_supporting_evidence_ids": [
+        "ev_case_sncr_aaer4302_sncr_aaer_sum2",
+        "ev_case_sncr_aaer4302_sncr_rest16"
+      ],
+      "task_fit": "core",
+      "full_evidence_supports_label": "unclear",
+      "model_visible_input_sufficient": "no",
+      "human_review_status": "unreviewed",
+      "n_human_review_records": 0,
+      "ambiguities": [
+        "The passage contains no explicitly false statement; misleading status is inferred from the restatement and AAER, not from the passage itself.",
+        "The AAER does not quote this passage; reviewer must judge whether license-revenue language is the misleading element.",
+        "The AAER makes findings about the financial statements and specific transactions; it does not single out this MD&A paragraph.",
+        "The passage's own numbers are the restated ones' predecessors: any 'misleading' verdict on the numbers reflects later restatement, not anything detectable in the text."
+      ],
+      "alternative_categories": [],
+      "must_decide": [
+        "Is the passage misleading (a) because its revenue figures were materially misstated, (b) because its stated drivers omit the improper transactions, or (c) not demonstrably misleading?",
+        "Is a passage-only item with insufficient visible evidence acceptable for the benchmark (as in the paper), and how should results on it be interpreted?"
+      ],
+      "evaluation_tier": "evidence_limited",
+      "tier_reason": "model-visible input sufficient = no",
+      "gold_label": null
+    },
+    {
+      "example_id": "ex_case_sncr_aaer4302_t3",
+      "task": "task3",
+      "issuer": "Synchronoss Technologies, Inc.",
+      "aaer": "AAER-4302",
+      "proposed_label": "REVENUE_TIMING",
+      "label_origin": "llm_proposed",
+      "model_input_evidence_ids": [
+        "ev_case_sncr_aaer4302_sncr_aaer_sum2",
+        "ev_case_sncr_aaer4302_sncr_aaer_sum3"
+      ],
+      "hidden_supporting_evidence_ids": [
+        "ev_case_sncr_aaer4302_sncr_aaer_viol"
+      ],
+      "task_fit": "core",
+      "full_evidence_supports_label": "yes",
+      "model_visible_input_sufficient": "yes",
+      "human_review_status": "unreviewed",
+      "n_human_review_records": 0,
+      "ambiguities": [
+        "Misconduct by executives and 'misstated financial statements' also fits NARRATIVE_DISTORTION weakly.",
+        "Limb (2) is about whether a licence fee is separate revenue or part of deal consideration, which is not purely 'timing'."
+      ],
+      "alternative_categories": [
+        "NARRATIVE_DISTORTION"
+      ],
+      "must_decide": [
+        "Is REVENUE_TIMING the dominant mechanism, given limb (2) (acquisition/divestiture licences) is partly a classification/allocation issue?",
+        "Is NARRATIVE_DISTORTION (misstated financial statements, executive misconduct) a serious alternative? The assistant thinks not."
+      ],
+      "evaluation_tier": "core_preliminary",
+      "tier_reason": "single mechanism, supported, input sufficient (assistant view only)",
+      "gold_label": null
+    },
+    {
+      "example_id": "ex_case_cmp_aaer4340_t3",
+      "task": "task3",
+      "issuer": "Compass Minerals International, Inc.",
+      "aaer": "AAER-4340",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "label_origin": "llm_proposed",
+      "model_input_evidence_ids": [
+        "ev_case_cmp_aaer4340_cmp_a",
+        "ev_case_cmp_aaer4340_cmp_b",
+        "ev_case_cmp_aaer4340_cmp_c"
+      ],
+      "hidden_supporting_evidence_ids": [
+        "ev_case_cmp_aaer4340_cmp_alt",
+        "ev_case_cmp_aaer4340_cmp_interim",
+        "ev_case_cmp_aaer4340_cmp_restated"
+      ],
+      "task_fit": "core",
+      "full_evidence_supports_label": "yes",
+      "model_visible_input_sufficient": "yes",
+      "human_review_status": "unreviewed",
+      "n_human_review_records": 0,
+      "ambiguities": [
+        "The same order makes THREE findings: (1) misleading Goderich cost-savings/production statements (used as the input), (2) failure to assess/accrue the financial consequences at an acquired Brazilian subsidiary (liability recognition; EXPENSE_DEFERRAL-like), (3) non-GAAP interim salt-inventory costing with a quarterly restatement (ACCOUNTING_ESTIMATE-like). The 'dominant mechanism' is a reviewer judgement.",
+        "Input excerpts are three verbatim AAER excerpts joined with [...]; they cover only mechanism (1). A description including mechanisms (2)-(3) could be labelled differently.",
+        "The order's findings are about earnings-call statements, filings and conference slides, i.e. disclosures, not accounting entries."
+      ],
+      "alternative_categories": [
+        "ACCOUNTING_ESTIMATE",
+        "EXPENSE_DEFERRAL"
+      ],
+      "must_decide": [
+        "Judge the label against the INPUT or against the FULL ORDER? (The assistant recommends: the input, since that is what the model sees; record the other findings as ambiguity.)",
+        "Is NARRATIVE_DISTORTION the right category for 'misleading statements about costs and production'? The assistant sees no better-fitting category for this excerpt."
+      ],
+      "evaluation_tier": "core_preliminary",
+      "tier_reason": "single mechanism, supported, input sufficient (assistant view only)",
+      "gold_label": null
+    },
+    {
+      "example_id": "ex_case_mat_aaer4355_t1",
+      "task": "task1",
+      "issuer": "Mattel, Inc.",
+      "aaer": "AAER-4355",
+      "proposed_label": true,
+      "label_origin": "llm_proposed",
+      "model_input_evidence_ids": [
+        "ev_case_mat_aaer4355_mat_rep_prov",
+        "ev_case_mat_aaer4355_mat_rep_nl",
+        "ev_case_mat_aaer4355_mat_rep_va",
+        "ev_case_mat_aaer4355_mat_rest_prov",
+        "ev_case_mat_aaer4355_mat_rest_nl",
+        "ev_case_mat_aaer4355_mat_rest_va",
+        "ev_case_mat_aaer4355_mat_mgmt"
+      ],
+      "hidden_supporting_evidence_ids": [
+        "ev_case_mat_aaer4355_mat_amend_purpose",
+        "ev_case_mat_aaer4355_mat_aaer_para2"
+      ],
+      "task_fit": "boundary",
+      "full_evidence_supports_label": "unclear",
+      "model_visible_input_sufficient": "yes",
+      "human_review_status": "unreviewed",
+      "n_human_review_records": 0,
+      "ambiguities": [
+        "A reviewer could label this False because the attribution omitted that the allowance was materially understated ('incomplete in a materially misleading way'); proposed True because the identified source is right.",
+        "Unlike the paper's all-misleading Task 1, this is a candidate 'correct attribution' case; it may be a useful negative but needs reviewer judgement.",
+        "The restated Q3 'Adjustments' column also contains other immaterial corrections: the 10-K/A says an unrelated provision for income taxes misstatement and other immaterial misstatements were corrected in the same tables.",
+        "Q3 net loss and the Q3 provision are three-month measures; the valuation allowance adjustment is a nine-month cash-flow line. They are consistent in timing (the allowance was recorded in Q3) but are different measures."
+      ],
+      "alternative_categories": [],
+      "must_decide": [
+        "Approve, change or reject the proposed driver-vs-amount rule (below).",
+        "Under the approved rule, is `true` correct? (Under 'magnitude counts' it would be `false`.)",
+        "Is it acceptable that the reported→restated provision difference includes other immaterial corrections?",
+        "Is a Task 1 item whose narrative predates and does not mention the error a valid test (reading R1 vs R2)?"
+      ],
+      "evaluation_tier": "disputed",
+      "tier_reason": "label depends on an unapproved rule",
+      "gold_label": null
+    },
+    {
+      "example_id": "ex_case_mat_aaer4355_t2",
+      "task": "task2",
+      "issuer": "Mattel, Inc.",
+      "aaer": "AAER-4355",
+      "proposed_label": true,
+      "label_origin": "llm_proposed",
+      "model_input_evidence_ids": [
+        "ev_case_mat_aaer4355_mat_t2"
+      ],
+      "hidden_supporting_evidence_ids": [
+        "ev_case_mat_aaer4355_mat_aaer_para1",
+        "ev_case_mat_aaer4355_mat_aaer_para2",
+        "ev_case_mat_aaer4355_mat_rest_va"
+      ],
+      "task_fit": "boundary",
+      "full_evidence_supports_label": "yes",
+      "model_visible_input_sufficient": "no",
+      "human_review_status": "unreviewed",
+      "n_human_review_records": 0,
+      "ambiguities": [
+        "Reasoning in the passage (cumulative US losses as negative evidence) appears accurate; only the dollar amount was wrong, and the AAER found no management fraud. A reviewer may prefer to exclude this as a numeric error rather than a misleading narrative.",
+        "The paper's Task 2 gold for enforcement-derived passages is 'Misleading'; whether a pure numeric error qualifies is not stated."
+      ],
+      "alternative_categories": [],
+      "must_decide": [
+        "Do numeric misstatements with accurate reasoning count as 'misleading narrative' for this benchmark?",
+        "If included, as core or boundary?",
+        "Should it be excluded from model scoring and kept only as a documented boundary case?"
+      ],
+      "evaluation_tier": "evidence_limited",
+      "tier_reason": "model-visible input sufficient = no",
+      "gold_label": null
+    },
+    {
+      "example_id": "ex_case_mat_aaer4355_t3",
+      "task": "task3",
+      "issuer": "Mattel, Inc.",
+      "aaer": "AAER-4355",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "label_origin": "llm_proposed",
+      "model_input_evidence_ids": [
+        "ev_case_mat_aaer4355_mat_aaer_para1"
+      ],
+      "hidden_supporting_evidence_ids": [
+        "ev_case_mat_aaer4355_mat_aaer_para2",
+        "ev_case_mat_aaer4355_mat_aaer_nofraud",
+        "ev_case_mat_aaer4355_mat_aaer_ceo"
+      ],
+      "task_fit": "boundary",
+      "full_evidence_supports_label": "unclear",
+      "model_visible_input_sufficient": "yes",
+      "human_review_status": "unreviewed",
+      "n_human_review_records": 0,
+      "ambiguities": [
+        "The error was a misclassification (indefinite- vs definite-lived asset), arguably a calculation error rather than an estimate manipulation.",
+        "Order also stresses failure to timely communicate/disclose a known error, supporting NARRATIVE_DISTORTION; no fraud was found.",
+        "The Q3-understated / Q4-overstated 'flip' moved $109M of tax expense between quarters; the order calls it 'self-correcting' and does not allege a purpose to smooth."
+      ],
+      "alternative_categories": [
+        "NARRATIVE_DISTORTION"
+      ],
+      "must_decide": [
+        "Is this an estimate/judgement issue, a calculation/classification error, or something else?",
+        "If the benchmark requires one of five labels, which is the least wrong, or should the item be out_of_scope?",
+        "Does the order's emphasis on failing to communicate a known error make NARRATIVE_DISTORTION the dominant mechanism?"
+      ],
+      "evaluation_tier": "boundary",
+      "tier_reason": "task_fit=boundary, full evidence supports label=unclear",
+      "gold_label": null
+    },
+    {
+      "example_id": "ex_case_khc_aaer4248_t3",
+      "task": "task3",
+      "issuer": "The Kraft Heinz Company",
+      "aaer": "AAER-4248",
+      "proposed_label": "EXPENSE_DEFERRAL",
+      "label_origin": "llm_proposed",
+      "model_input_evidence_ids": [
+        "ev_case_khc_aaer4248_khc_a",
+        "ev_case_khc_aaer4248_khc_b",
+        "ev_case_khc_aaer4248_khc_c"
+      ],
+      "hidden_supporting_evidence_ids": [
+        "ev_case_khc_aaer4248_khc_restate",
+        "ev_case_khc_aaer4248_khc_fn_a"
+      ],
+      "task_fit": "core",
+      "full_evidence_supports_label": "yes",
+      "model_visible_input_sufficient": "yes",
+      "human_review_status": "unreviewed",
+      "n_human_review_records": 0,
+      "ambiguities": [
+        "The mechanism is premature recognition of cost SAVINGS (a reduction in cost of goods sold), not the usual deferral of an ordinary expense; the definition's 'understating expenses' is the closest wording.",
+        "False supplier documentation and unrealistic savings targets could support NARRATIVE_DISTORTION; no smoothing purpose is alleged, so EARNINGS_SMOOTHING is unlikely.",
+        "The order's findings against the company are settled and not binding on others; individual-respondent findings (internal controls, §13(b)(5)) are not the subject of this item.",
+        "Task 1 for this case is PENDING (see below): restated FY2017 cost of products sold is LOWER than reported overall (−$44M) because a different correction offsets the supplier-rebate item."
+      ],
+      "alternative_categories": [
+        "NARRATIVE_DISTORTION"
+      ],
+      "must_decide": [
+        "Is EXPENSE_DEFERRAL the right category for premature recognition of cost savings, or NARRATIVE_DISTORTION (falsified supplier documentation)?"
+      ],
+      "evaluation_tier": "core_preliminary",
+      "tier_reason": "single mechanism, supported, input sufficient (assistant view only)",
+      "gold_label": null
+    },
+    {
+      "example_id": "ex_case_rol_aaer4294_t2",
+      "task": "task2",
+      "issuer": "Rollins, Inc.",
+      "aaer": "AAER-4294",
+      "proposed_label": true,
+      "label_origin": "llm_proposed",
+      "model_input_evidence_ids": [
+        "ev_case_rol_aaer4294_rol_mda"
+      ],
+      "hidden_supporting_evidence_ids": [
+        "ev_case_rol_aaer4294_rol_a2",
+        "ev_case_rol_aaer4294_rol_a7",
+        "ev_case_rol_aaer4294_rol_a18",
+        "ev_case_rol_aaer4294_rol_a16"
+      ],
+      "task_fit": "boundary",
+      "full_evidence_supports_label": "unclear",
+      "model_visible_input_sufficient": "no",
+      "human_review_status": "unreviewed",
+      "n_human_review_records": 0,
+      "ambiguities": [
+        "Decisive evidence (the reserve reductions and the $0.14 counterfactual) is NOT in the passage; a passage-only reader cannot detect the problem.",
+        "The documented problem concerns the reported EPS figure and the 'improved earnings' impression; the passage's net-income comparison ($31.9M vs $30.3M) may still have been an improvement without the reductions (not computed in the collected evidence).",
+        "Numeric-misstatement boundary: like Mattel Task 2, but here the order describes intentional earnings management by the CFO."
+      ],
+      "alternative_categories": [],
+      "must_decide": [
+        "Is the 'consecutive improvement' framing the misleading impression, or only the misstated EPS figure?",
+        "Is an item whose decisive evidence is outside the passage acceptable?"
+      ],
+      "evaluation_tier": "evidence_limited",
+      "tier_reason": "model-visible input sufficient = no",
+      "gold_label": null
+    },
+    {
+      "example_id": "ex_case_rol_aaer4294_t3",
+      "task": "task3",
+      "issuer": "Rollins, Inc.",
+      "aaer": "AAER-4294",
+      "proposed_label": "EARNINGS_SMOOTHING",
+      "label_origin": "llm_proposed",
+      "model_input_evidence_ids": [
+        "ev_case_rol_aaer4294_rol_a1"
+      ],
+      "hidden_supporting_evidence_ids": [
+        "ev_case_rol_aaer4294_rol_cookie",
+        "ev_case_rol_aaer4294_rol_a16"
+      ],
+      "task_fit": "boundary",
+      "full_evidence_supports_label": "unclear",
+      "model_visible_input_sufficient": "yes",
+      "human_review_status": "unreviewed",
+      "n_human_review_records": 0,
+      "ambiguities": [
+        "Strong overlap with ACCOUNTING_ESTIMATE, whose definition lists 'improper reserve releases' and 'allowance manipulation'. Both definitions describe this conduct; the choice turns on whether the dominant mechanism is the reserve estimate or the target-driven earnings management. Reviewer judgement required.",
+        "The order describes reserve reductions in two separate quarters to hit EPS targets; it does not describe income being shifted between periods as in classic smoothing.",
+        "The order describes releases in two separate quarters to hit targets; it does not describe income being moved between periods as in classic smoothing."
+      ],
+      "alternative_categories": [
+        "ACCOUNTING_ESTIMATE"
+      ],
+      "must_decide": [
+        "Which is the dominant mechanism: target-driven earnings management via reserves (EARNINGS_SMOOTHING) or improper reserve releases (ACCOUNTING_ESTIMATE)?",
+        "Is the item in scope if reviewers cannot agree on one label?"
+      ],
+      "evaluation_tier": "boundary",
+      "tier_reason": "task_fit=boundary, full evidence supports label=unclear",
+      "gold_label": null
+    },
+    {
+      "example_id": "ex_case_hcsg_aaer4244_t3",
+      "task": "task3",
+      "issuer": "Healthcare Services Group, Inc.",
+      "aaer": "AAER-4244",
+      "proposed_label": "EXPENSE_DEFERRAL",
+      "label_origin": "llm_proposed",
+      "model_input_evidence_ids": [
+        "ev_case_hcsg_aaer4244_h1",
+        "ev_case_hcsg_aaer4244_h2"
+      ],
+      "hidden_supporting_evidence_ids": [
+        "ev_case_hcsg_aaer4244_h2a"
+      ],
+      "task_fit": "core",
+      "full_evidence_supports_label": "yes",
+      "model_visible_input_sufficient": "yes",
+      "human_review_status": "unreviewed",
+      "n_human_review_records": 0,
+      "ambiguities": [
+        "Loss-contingency accruals are accounting estimates; ACCOUNTING_ESTIMATE ('discretionary estimates used to affect reported earnings') is a defensible alternative, but the order's central failing is an unrecorded liability, matching EXPENSE_DEFERRAL wording.",
+        "The order ties the omission to meeting consensus EPS and EPS growth, which a reviewer could read as EARNINGS_SMOOTHING; the conduct is omission of a charge, not shifting of income across periods.",
+        "Findings are settled and not binding on others."
+      ],
+      "alternative_categories": [
+        "ACCOUNTING_ESTIMATE",
+        "EARNINGS_SMOOTHING"
+      ],
+      "must_decide": [
+        "Is an omitted loss-contingency accrual EXPENSE_DEFERRAL ('failure to record liabilities') or ACCOUNTING_ESTIMATE?"
+      ],
+      "evaluation_tier": "core_preliminary",
+      "tier_reason": "single mechanism, supported, input sufficient (assistant view only)",
+      "gold_label": null
+    },
+    {
+      "example_id": "ex_case_ups_aaer4542_t3",
+      "task": "task3",
+      "issuer": "United Parcel Service, Inc.",
+      "aaer": "AAER-4542",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "label_origin": "llm_proposed",
+      "model_input_evidence_ids": [
+        "ev_case_ups_aaer4542_u1",
+        "ev_case_ups_aaer4542_u2",
+        "ev_case_ups_aaer4542_u3"
+      ],
+      "hidden_supporting_evidence_ids": [],
+      "task_fit": "boundary",
+      "full_evidence_supports_label": "unclear",
+      "model_visible_input_sufficient": "yes",
+      "human_review_status": "unreviewed",
+      "n_human_review_records": 0,
+      "ambiguities": [
+        "The definitions overlap: ACCOUNTING_ESTIMATE lists 'impairment judgments' while EXPENSE_DEFERRAL lists 'delayed impairment recognition'; the order describes both an unreasonable estimate and a charge that was not recorded.",
+        "No restatement is described, so this is a Task 3 (and possibly Task 2) candidate only.",
+        "No restatement is described, so no Task 1."
+      ],
+      "alternative_categories": [
+        "EXPENSE_DEFERRAL"
+      ],
+      "must_decide": [
+        "Is the dominant mechanism the flawed estimate (ACCOUNTING_ESTIMATE) or the unrecorded charge (EXPENSE_DEFERRAL)?"
+      ],
+      "evaluation_tier": "boundary",
+      "tier_reason": "task_fit=boundary, full evidence supports label=unclear",
+      "gold_label": null
+    },
+    {
+      "example_id": "ex_case_elan_aaer4537_t3",
+      "task": "task3",
+      "issuer": "Elanco Animal Health Incorporated",
+      "aaer": "AAER-4537",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "label_origin": "llm_proposed",
+      "model_input_evidence_ids": [
+        "ev_case_elan_aaer4537_e1",
+        "ev_case_elan_aaer4537_e2",
+        "ev_case_elan_aaer4537_e3"
+      ],
+      "hidden_supporting_evidence_ids": [
+        "ev_case_elan_aaer4537_e_p32"
+      ],
+      "task_fit": "boundary",
+      "full_evidence_supports_label": "unclear",
+      "model_visible_input_sufficient": "yes",
+      "human_review_status": "unreviewed",
+      "n_human_review_records": 0,
+      "ambiguities": [
+        "The underlying practice (incentivizing distributors to buy ahead of demand to hit quarterly targets) is channel stuffing, which the REVENUE_TIMING definition names explicitly; the order frames the violation as misleading statements and omissions (Securities Act 17(a)(2)-(3), Exchange Act 13(a)), supporting NARRATIVE_DISTORTION.",
+        "The order reports no restatement.",
+        "No restatement. A Task 2 candidate passage (FY2019 10-K MD&A 'increased demand') was located but deliberately not turned into an example (evidence e_mda_a; the order does not quote it)."
+      ],
+      "alternative_categories": [
+        "REVENUE_TIMING"
+      ],
+      "must_decide": [
+        "Should a category follow the underlying conduct (REVENUE_TIMING) or the charged violation (NARRATIVE_DISTORTION)?"
+      ],
+      "evaluation_tier": "boundary",
+      "tier_reason": "task_fit=boundary, full evidence supports label=unclear",
+      "gold_label": null
+    },
+    {
+      "example_id": "ex_case_bbsi_aaer3977_t1",
+      "task": "task1",
+      "issuer": "Barrett Business Services, Inc.",
+      "aaer": "AAER-3977",
+      "proposed_label": false,
+      "label_origin": "llm_proposed",
+      "model_input_evidence_ids": [
+        "ev_case_bbsi_aaer3977_b_rep",
+        "ev_case_bbsi_aaer3977_b_res",
+        "ev_case_bbsi_aaer3977_b_mgmt"
+      ],
+      "hidden_supporting_evidence_ids": [
+        "ev_case_bbsi_aaer3977_b_note1",
+        "ev_case_bbsi_aaer3977_b_note2",
+        "ev_case_bbsi_aaer3977_b_a2b"
+      ],
+      "task_fit": "boundary",
+      "full_evidence_supports_label": "unclear",
+      "model_visible_input_sufficient": "unclear",
+      "human_review_status": "unreviewed",
+      "n_human_review_records": 0,
+      "ambiguities": [
+        "READING AMBIGUITY (Task 1 R1 vs R2): the narrative explains the change between FY2013 and FY2014 as originally reported; the restatement changes both years. A reviewer must decide whether 'correct attribution' compares the narrative with the ORIGINAL change or with the RESTATED change.",
+        "The restated FY2014 workers' comp (213,451) is close to the original (212,524): the stated $61.3M estimate change is largely corroborated, only moved to Q2 2014 within the same year. A reviewer could judge the attribution 'broadly correct but incomplete' and label it True.",
+        "Restated FY2014 gross margin also reflects payroll-tax corrections (a separate item), so the gross-margin and net-income lines mix several corrections; workers' compensation is the relevant line.",
+        "The restatement notes quoted as support are labelled unaudited in the filing for the quarterly effects.",
+        "Gross margin and net income also reflect payroll-tax corrections (a separate restatement item)."
+      ],
+      "alternative_categories": [],
+      "must_decide": [
+        "Task 1 reading: compare the narrative with the original change (R1) or with the true driver of the restated performance (R2)?",
+        "Is an explanation that names the right driver but omits that prior periods were understated 'incomplete in a materially misleading way'?"
+      ],
+      "evaluation_tier": "disputed",
+      "tier_reason": "label depends on an unapproved rule",
+      "gold_label": null
+    },
+    {
+      "example_id": "ex_case_bbsi_aaer3977_t3",
+      "task": "task3",
+      "issuer": "Barrett Business Services, Inc.",
+      "aaer": "AAER-3977",
+      "proposed_label": "EXPENSE_DEFERRAL",
+      "label_origin": "llm_proposed",
+      "model_input_evidence_ids": [
+        "ev_case_bbsi_aaer3977_b_a2a",
+        "ev_case_bbsi_aaer3977_b_a2b",
+        "ev_case_bbsi_aaer3977_b_a3"
+      ],
+      "hidden_supporting_evidence_ids": [],
+      "task_fit": "boundary",
+      "full_evidence_supports_label": "unclear",
+      "model_visible_input_sufficient": "yes",
+      "human_review_status": "unreviewed",
+      "n_human_review_records": 0,
+      "ambiguities": [
+        "Three distinct practices are listed; no single one is called dominant by the order. Spreading expense over multiple periods and 'masking negative trends' also fit EARNINGS_SMOOTHING; the reserve under-reporting also fits ACCOUNTING_ESTIMATE.",
+        "Multi-mechanism case: keep out of the core set unless a reviewer confirms a dominant mechanism."
+      ],
+      "alternative_categories": [
+        "EARNINGS_SMOOTHING",
+        "ACCOUNTING_ESTIMATE"
+      ],
+      "must_decide": [
+        "Is there a dominant mechanism? If not, should multi-mechanism orders be out of scope for Task 3?"
+      ],
+      "evaluation_tier": "boundary",
+      "tier_reason": "task_fit=boundary, full evidence supports label=unclear",
+      "gold_label": null
+    }
+  ]
+}

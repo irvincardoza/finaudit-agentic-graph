@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+\begin{axis}[ybar, width=\linewidth, height=4.2cm, ymin=0, ymax=1, bar width=7pt,
+  symbolic x coords={baseline,rules,ag2-t3-flat,ag2-t3-norepair,ag2-t3,ag2-t3-shuf,ag2-t3-implied}, xtick=data, x tick label style={rotate=40, anchor=east, font=\scriptsize},
+  ylabel={T3 (dev50)}, ylabel style={font=\scriptsize}]
+\addplot coordinates {(baseline,0.689) (rules,0.824) (ag2-t3-flat,0.780) (ag2-t3-norepair,0.809) (ag2-t3,0.778) (ag2-t3-shuf,0.783) (ag2-t3-implied,0.646)};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,25 @@
+[experiment]
+name = "tns_dev50_c1_graph_facts"
+dataset_dir = "data/recon/dev50"
+dataset_version = "dev50_unreviewed"
+tasks = ["task1", "task2", "task3"]
+mode = "development"
+parse_mode = "strict"
+invalid_policy = "count_as_wrong"
+class_universe = "declared"
+output_dir = "runs"
+
+[method]
+name = "graph_facts"
+
+[model]
+temperature = 0.0
+max_tokens = 700
+seed = 13
+
+[model.provider]
+allow_fallbacks = false
+
+[limits]
+max_requests = 80
+max_cost_usd = 1.00

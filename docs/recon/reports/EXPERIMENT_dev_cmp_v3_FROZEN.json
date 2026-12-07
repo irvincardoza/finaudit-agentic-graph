@@ -1,0 +1,122 @@
+{
+  "status": "COMPLETED EXPERIMENT, FROZEN. Preserved as a NEGATIVE DEVELOPMENT RESULT: no predicted label changed across conditions.",
+  "banner": "REAL MODEL / UNREVIEWED DEVELOPMENT DATA / PROVISIONAL SCORES",
+  "statements": [
+    "No predicted label changed between A and B, A and C, or B and C (0 of 15 each).",
+    "No accuracy improvement was demonstrated: draft-label agreement was 8 of 15 in every condition, on UNREVIEWED draft labels (agreement with a draft is not correctness).",
+    "All 15 labels remain unreviewed; no human approval exists; formal mode rejects all of them.",
+    "B (structured_facts_v2) increased input size: mean prompt tokens per call A 540, B 1,505, C 735 (all 15 calls each; A includes 4 cached originals); B/A about 2.8x, C/A about 1.4x. Compute is not matched.",
+    "Explanation quality has NOT been comprehensively adjudicated. Selected examples showed problems in several conditions; no conclusion that B's explanations are worse (or better) overall is drawn."
+  ],
+  "runs": {
+    "A": {
+      "dir": "runs/dev_cmp_v3_A_baseline_qwen3-30b_live_b25f2298",
+      "plan_id": "b25f2298fb789e74",
+      "n_files": 9,
+      "files_sha256": {
+        "analysis_fence_tolerant.json": "513925259b4f950fe2eaa8e5f62639f3bf13bd4303fd1f01610585ff080b63c9",
+        "analysis_fence_tolerant.md": "26eff8733bc8f6932ec36503219c1dea9ae307538b8832f6dc0286cddca5bdaf",
+        "gold_records.jsonl": "aafcf0e8cdbbd23f083b7fe6d898a91ee89ba6a82ced440b76ad018f86baa17b",
+        "manifest.json": "47698fe1a25bcf0bfb0f04dd463a3aa7c3574047e5ff9b89c16d1b72ac5b8c9b",
+        "metrics.json": "63962fd123d6f6e7f6a5b8fc5b459bf9dc034fb67cb37d24df64d5ca74ccd3e9",
+        "predictions.jsonl": "98df4e986d03085700ecd5c60533933ecd5afdb184680aeeabe461c6a3b9b186",
+        "prompts.jsonl": "480db31fcb72b77724909e4bca55219f3700ba6577f9632b4db1d5ad5b554b0e",
+        "raw_responses.jsonl": "fb066a503f391241a7513e4392fcafc7a7b16619703123f30b9d6434277119a1",
+        "report.md": "edf2878a36a2b3ca79203e18aa2c00c01b27beb8c2cb3a516053bfa5c456de04"
+      },
+      "cache_files": 11,
+      "cache_sha256_of_sorted_hashes": "8081a4250cf1029d14473a513ae1b14fce14d00f33a5dddd2c4466740d0eaac8"
+    },
+    "B": {
+      "dir": "runs/dev_cmp_v3_B_structured_facts_qwen3-30b_live_f945c444",
+      "plan_id": "f945c444d9342ca1",
+      "n_files": 9,
+      "files_sha256": {
+        "analysis_fence_tolerant.json": "e5dc4382b4662a7bdc796290217bb755da874e4670a9a51241de9f72377f430c",
+        "analysis_fence_tolerant.md": "1a170a9e8a51a4a6bef4b5abc5bb3f64c9abf5875d494aa19d9f7b6fb46fae9e",
+        "gold_records.jsonl": "aafcf0e8cdbbd23f083b7fe6d898a91ee89ba6a82ced440b76ad018f86baa17b",
+        "manifest.json": "12bab28eef3b23500f54f755f7963900041b94b02d18bf5a1e41a1a61dd6a2f3",
+        "metrics.json": "42e973993b132cd4131f66e0dfc3b4733ba26d3c11c64b78c4afb6343f6ddd67",
+        "predictions.jsonl": "d3a5a5995efbacd48666666eec1579fb16db9a8043ad6236a793e045c68e0bae",
+        "prompts.jsonl": "ac0398d48cae946d471350073f35e69a28996e7ac7778c2b7891c5347b594d03",
+        "raw_responses.jsonl": "2fc63136c750f638fb46b65203a22ff1a266bfdce6a1f892eac06d947d715a86",
+        "report.md": "3609b28e4114b4e682d120671631c02111683bc0989fd603fef467b8c0c185c2"
+      },
+      "cache_files": 15,
+      "cache_sha256_of_sorted_hashes": "e49ff143776093497597bfdd00b7554fe46372b3f9d04f480fae9f3e75667680"
+    },
+    "C": {
+      "dir": "runs/dev_cmp_v3_C_format_control_qwen3-30b_live_fff0a977",
+      "plan_id": "fff0a9775bea0fc1",
+      "n_files": 9,
+      "files_sha256": {
+        "analysis_fence_tolerant.json": "a341abbf8ca7d38caa3d676b91bb854609fd6be8e3bd90c745ae7ccdfd0f3d70",
+        "analysis_fence_tolerant.md": "4e43a4f498d8d63da60f7ba9a657d27795e7be0baa2e710d7ed5ffa6a1f4279e",
+        "gold_records.jsonl": "aafcf0e8cdbbd23f083b7fe6d898a91ee89ba6a82ced440b76ad018f86baa17b",
+        "manifest.json": "80457be491a9406aa768915b286f2fefb8c7b931b4d00fe516de0a068b62727d",
+        "metrics.json": "5d0af1751baf6f05b02700a9f0e72d83005424cd3bcf80512b1406f3cf183249",
+        "predictions.jsonl": "2823e2ea261f5d419921767003d51299a395c402ea10bc9af245269b8594d8d1",
+        "prompts.jsonl": "409d7b3e319343286eb66a8475c746d5c8867d95c5454a2b83102afad1988677",
+        "raw_responses.jsonl": "65cee3cad571b63a2a0a417b26e106911f7ff4a776c15aa87568cec694599f61",
+        "report.md": "6951ce991c7768b0026387bf2ba89d329e9f5eefd62cac93dd2998509dc54cbf"
+      },
+      "cache_files": 15,
+      "cache_sha256_of_sorted_hashes": "97c76804cef833db7398a642eba17206ea7fb954ae3f0291ac36919dbe73bd28"
+    }
+  },
+  "configs": {
+    "A": {
+      "file": "configs/experiments/dev_cmp_v3_A_baseline_qwen.toml",
+      "sha256": "bec861858f189f07eaf95c4c2298028bfc4383f6026a74cd48050fb46711c0b4"
+    },
+    "B": {
+      "file": "configs/experiments/dev_cmp_v3_B_structured_facts_qwen.toml",
+      "sha256": "bbc6dbe7bd8800244d209259c30bba40e723a48434b3bae0453af28c9963c8cf"
+    },
+    "C": {
+      "file": "configs/experiments/dev_cmp_v3_C_format_control_qwen.toml",
+      "sha256": "a878ca8a14b817f4aacbd18a706c2d82bd6a663cc7d15d52b93486af17bd5af1"
+    }
+  },
+  "dataset": {
+    "path": "data/versions/v3_draft",
+    "manifest_sha256": "cac056afb9882c5d846be104c45d533b6cb3440d4874317583860f9b9d58a410"
+  },
+  "freeze_record_before_run": {
+    "file": "reports/FREEZE_dev_cmp_v3.json",
+    "sha256": "31f5cbdc8d18973f8285513982398cb8fa66628f74cf8bd510822c6246047880"
+  },
+  "approval_record": {
+    "file": "reports/APPROVAL_dev_cmp_v3.json",
+    "sha256": "788b3fd3884435c533dcdd6fa888c97674d77f461342494a12ca018478caf429"
+  },
+  "code": {
+    "run_time_git_commit": "9986750b32ad3ada0f627b45ba81d6cd05a65198",
+    "head_now": "9986750b32ad3ada0f627b45ba81d6cd05a65198",
+    "code_sha256_at_run_time": "be5ae9e6f363fd9f51c85aca061dfb52352ea124e72c88d36ecf964db5d3b15d",
+    "code_sha256_now": "33bb127e1d08a6e3afb5f1b5420ac52c6f09bed77873cebb53b2144ad7e72991",
+    "note": "code_sha256 differs now because the provenance audit was made method-aware and claim_audit.py was added AFTER the run; neither touches prompts, payloads or the structured-facts representation (representation file hash below is unchanged)",
+    "representation_file_sha256_now": "eec94e06c52b07195b2c913f25b35067c067b0d72d164b7617c682a85b3c9882",
+    "representation_file_sha256_at_freeze": "eec94e06c52b07195b2c913f25b35067c067b0d72d164b7617c682a85b3c9882",
+    "uncommitted_paths_now": [
+      "M reports/PROPOSED_CONTROLLED_RUN.md",
+      " M src/afbrecon/cli.py",
+      " M src/afbrecon/experiments/audit.py",
+      "?? reports/APPROVAL_dev_cmp_v3.json",
+      "?? reports/DEV_CMP_v3_FORMAT_ANALYSIS.md",
+      "?? reports/DEV_CMP_v3_RESULTS.json",
+      "?? reports/DEV_CMP_v3_RESULTS.md",
+      "?? reports/PROVENANCE_AUDIT_dev_cmp_v3.md",
+      "?? reports/claim_audit/",
+      "?? scripts/freeze_experiment_results.py",
+      "?? src/afbrecon/evaluation/claim_audit.py",
+      "?? tests/test_claim_audit.py"
+    ]
+  },
+  "reports": {
+    "reports/DEV_CMP_v3_FORMAT_ANALYSIS.md": "30ee9b4ff6490a5e8aea38dc860e0d366d2cf2779a8b30e00aa0bb0a19295973",
+    "reports/DEV_CMP_v3_RESULTS.json": "cd9fc6661ffe931b5a8965dd8076140a22fc4b13a90dc95b94ab84e6ac247547",
+    "reports/DEV_CMP_v3_RESULTS.md": "691b3adb0853b7e16274b0bfdd4630ba8be83bee54bef98ecee75c38aeb905fc",
+    "reports/PROVENANCE_AUDIT_dev_cmp_v3.md": "a8887622a09fb7a2630d473167845b484ce08746b1e0a8bd355440a56f0c5ff9"
+  }
+}

@@ -1,0 +1,5218 @@
+{
+  "spec": "curation\\batch_02\\spec_task3.json",
+  "spec_sha256": "f419da5b6b8102b2eca6cf3b392a6c605337920347d6fb1074c7e6ce4858bda3",
+  "built_at": "2026-11-21T22:29:41+00:00",
+  "documents": [
+    {
+      "case_id": "case_voltinfo_aaer3439",
+      "source_id": "src_case_voltinfo_aaer3439_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-22589",
+      "accession": null,
+      "document_date": "2013-01-11",
+      "bytes": 68656,
+      "sha256": "56cc9dbe830b87a87edb71de18064153d9c511f0eca2e3326a24595801009e61",
+      "retrieved_at": "2026-11-21T22:29:42+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/56/56cc9dbe830b87a87edb71de18064153d9c511f0eca2e3326a24595801009e61",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "ebeb9f7b2523ca93afd27360a5fad5eecd87e4e8816081a26d464543456adae5"
+    },
+    {
+      "case_id": "case_keyuanpe_aaer3447",
+      "source_id": "src_case_keyuanpe_aaer3447_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-22627",
+      "accession": null,
+      "document_date": "2013-02-28",
+      "bytes": 69395,
+      "sha256": "0963283fc4e16ca28a1b6f6b115ce673e6c79d92521dfec8f8abb8145b462803",
+      "retrieved_at": "2026-11-21T22:29:43+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/09/0963283fc4e16ca28a1b6f6b115ce673e6c79d92521dfec8f8abb8145b462803",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "169edf8013d4456c96b0f607cfe0143a0a3306644cf2bb9ba970f420c4cb5ddc"
+    },
+    {
+      "case_id": "case_capitalo_aaer3456",
+      "source_id": "src_case_capitalo_aaer3456_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2013/34-69442.pdf",
+      "accession": null,
+      "document_date": "2013-04-24",
+      "bytes": 125676,
+      "sha256": "8ad55351a66f130cb7973829596d733c06471424360e08c269f8e88c634f455e",
+      "retrieved_at": "2026-11-21T22:29:44+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/8a/8ad55351a66f130cb7973829596d733c06471424360e08c269f8e88c634f455e",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "e5e0ed68db79f99b056d210574b2b4810ffdb68a2acfa7eeed5b05ec58a74154"
+    },
+    {
+      "case_id": "case_subaye_aaer3458",
+      "source_id": "src_case_subaye_aaer3458_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-22698",
+      "accession": null,
+      "document_date": "2013-05-08",
+      "bytes": 69709,
+      "sha256": "52257cf8cdbe25761344d1141e90aa33fd055d786b99254b9ae4ea35febaafe7",
+      "retrieved_at": "2026-11-21T22:29:45+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/52/52257cf8cdbe25761344d1141e90aa33fd055d786b99254b9ae4ea35febaafe7",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "cea905dbe689a94071461c25e4bd53adefcea879d3c5e124c46892175a21c974"
+    },
+    {
+      "case_id": "case_chinanat_aaer3463",
+      "source_id": "src_case_chinanat_aaer3463_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-22719",
+      "accession": null,
+      "document_date": "2013-06-07",
+      "bytes": 66927,
+      "sha256": "31db23c7b2b27ca137f1baacb32b6ea0f4854df3242ea595cd3ed492a68e5c41",
+      "retrieved_at": "2026-11-21T22:29:46+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/31/31db23c7b2b27ca137f1baacb32b6ea0f4854df3242ea595cd3ed492a68e5c41",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "80033dec1d54df70036636be8dd83e944e20754e0e6b3967796b1da0a0b4cbab"
+    },
+    {
+      "case_id": "case_anchorba_aaer3475",
+      "source_id": "src_case_anchorba_aaer3475_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-22778",
+      "accession": null,
+      "document_date": "2013-08-14",
+      "bytes": 67741,
+      "sha256": "7e592160cab3744e8475812adc7d9bf878bad3448792621db5cd8744a15d549b",
+      "retrieved_at": "2026-11-21T22:29:47+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/7e/7e592160cab3744e8475812adc7d9bf878bad3448792621db5cd8744a15d549b",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "dd048f152cc14b9dbd921527a1c68adfc25fbf4b80eb5c0e4a669983b6f94b77"
+    },
+    {
+      "case_id": "case_truenort_aaer3478",
+      "source_id": "src_case_truenort_aaer3478_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-22796",
+      "accession": null,
+      "document_date": "2013-09-11",
+      "bytes": 66190,
+      "sha256": "3f43c8b0f3cbd8ea691da368e75bdd44a0dca1ff2b861c62418dcc6f66bdafbf",
+      "retrieved_at": "2026-11-21T22:29:48+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/3f/3f43c8b0f3cbd8ea691da368e75bdd44a0dca1ff2b861c62418dcc6f66bdafbf",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "7bc2b53d7a285173b3d2814d4e7e0671126c3d1cf580460d35039ab70ae15e08"
+    },
+    {
+      "case_id": "case_chinamed_aaer3479",
+      "source_id": "src_case_chinamed_aaer3479_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-22731",
+      "accession": null,
+      "document_date": "2013-06-20",
+      "bytes": 70262,
+      "sha256": "feb63eae030602dce3f0f1cadab38dd9d3541261635f2fb2b9d4fd4a79d8705b",
+      "retrieved_at": "2026-11-21T22:29:49+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/fe/feb63eae030602dce3f0f1cadab38dd9d3541261635f2fb2b9d4fd4a79d8705b",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "8917300747a3139cd176ecd7f55805340584fe25c542a6ff4c288b1df9fe753c"
+    },
+    {
+      "case_id": "case_rinointe_aaer3482",
+      "source_id": "src_case_rinointe_aaer3482_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-22699",
+      "accession": null,
+      "document_date": "2013-05-15",
+      "bytes": 69665,
+      "sha256": "6cc87105855ed0346f5f02bce78217eddb07a1de7cd74218b0f42da1fe8c4c3c",
+      "retrieved_at": "2026-11-21T22:29:50+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/6c/6cc87105855ed0346f5f02bce78217eddb07a1de7cd74218b0f42da1fe8c4c3c",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "4a8617d73f7085716279603b93871659ab44a1f9cf1f63c2f520640029f8a774"
+    },
+    {
+      "case_id": "case_fuqiinte_aaer3483",
+      "source_id": "src_case_fuqiinte_aaer3483_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-22739",
+      "accession": null,
+      "document_date": "2013-07-01",
+      "bytes": 68854,
+      "sha256": "b3116fdc13b81b7de229f6ade59f251c28882b956e08eddb04932fb391b0c8c7",
+      "retrieved_at": "2026-11-21T22:29:51+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/b3/b3116fdc13b81b7de229f6ade59f251c28882b956e08eddb04932fb391b0c8c7",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "b54fbaf02089c1046ae29fd99c8f54345f8bb36217f6ca08ad0fc01517848255"
+    },
+    {
+      "case_id": "case_chinaint_aaer3484",
+      "source_id": "src_case_chinaint_aaer3484_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-22755",
+      "accession": null,
+      "document_date": "2013-07-22",
+      "bytes": 69385,
+      "sha256": "776ec43dc951bcd62242e2ef82097e46f55ce7470cb53197e6250e126b781cf7",
+      "retrieved_at": "2026-11-21T22:29:52+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/77/776ec43dc951bcd62242e2ef82097e46f55ce7470cb53197e6250e126b781cf7",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "d4dfd0233ff42b5fce7e68cb0d0d2dd4b5557228803b90c9aa87d532196ef97b"
+    },
+    {
+      "case_id": "case_imperial_aaer3485",
+      "source_id": "src_case_imperial_aaer3485_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-22800",
+      "accession": null,
+      "document_date": "2013-09-18",
+      "bytes": 71084,
+      "sha256": "726d4da9ae9b3e311cf1fffd0fb98e14e8f9bfd8b0541e21916c45de9aee67be",
+      "retrieved_at": "2026-11-21T22:29:53+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/72/726d4da9ae9b3e311cf1fffd0fb98e14e8f9bfd8b0541e21916c45de9aee67be",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "3fdb76909a58922e37159396de8b572419adbf60dbc17b2cfc056553e5ca6738"
+    },
+    {
+      "case_id": "case_imagingd_aaer3486",
+      "source_id": "src_case_imagingd_aaer3486_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-22801",
+      "accession": null,
+      "document_date": "2013-09-18",
+      "bytes": 68924,
+      "sha256": "1e7e64670068dd38e19ced2450634f4d8131f0905a75baa9f658f1a21e4e89df",
+      "retrieved_at": "2026-11-21T22:29:54+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/1e/1e7e64670068dd38e19ced2450634f4d8131f0905a75baa9f658f1a21e4e89df",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "d4e15228e19323528c9c0d025489ff72a8c86164641510f2cceacb43e89a6de2"
+    },
+    {
+      "case_id": "case_medifast_aaer3487",
+      "source_id": "src_case_medifast_aaer3487_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2013/34-70448.pdf",
+      "accession": null,
+      "document_date": "2013-09-18",
+      "bytes": 165830,
+      "sha256": "3bdf21fe0c7646e33e1231b276a15f21671f90c9bb8cdbe16cc8c1a01ad5e6c4",
+      "retrieved_at": "2026-11-21T22:29:55+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/3b/3bdf21fe0c7646e33e1231b276a15f21671f90c9bb8cdbe16cc8c1a01ad5e6c4",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "833ec020557e09bb9d614d8676d16afe478b255194e0ba29f5b531b91f138f77"
+    },
+    {
+      "case_id": "case_mercanti_aaer3493",
+      "source_id": "src_case_mercanti_aaer3493_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-22817",
+      "accession": null,
+      "document_date": "2013-09-26",
+      "bytes": 68804,
+      "sha256": "8d9df75924ae7e6702b11f2adc35253f446073395c2732f5cd717f3f15b632dd",
+      "retrieved_at": "2026-11-21T22:29:56+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/8d/8d9df75924ae7e6702b11f2adc35253f446073395c2732f5cd717f3f15b632dd",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "81393156d38145aea8c447928203df3a5b1a7db29ba947eb5c61f16aa2df2a2b"
+    },
+    {
+      "case_id": "case_universa_aaer3494",
+      "source_id": "src_case_universa_aaer3494_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-22823",
+      "accession": null,
+      "document_date": "2013-09-27",
+      "bytes": 68144,
+      "sha256": "fb9f114804afe08f6f3d395eff5878256d0ed1de9db106995bdec85f3fe2159a",
+      "retrieved_at": "2026-11-21T22:29:57+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/fb/fb9f114804afe08f6f3d395eff5878256d0ed1de9db106995bdec85f3fe2159a",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "6d996802c7c82df31341ade04342a1b2ac0dc08bf21af56c1f938744284f0a60"
+    },
+    {
+      "case_id": "case_vitesses_aaer3495",
+      "source_id": "src_case_vitesses_aaer3495_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-22825",
+      "accession": null,
+      "document_date": "2013-09-27",
+      "bytes": 70976,
+      "sha256": "0d381639423450362bd28cafa879b9474c3c00d67001de718197c9b2edca6495",
+      "retrieved_at": "2026-11-21T22:29:58+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/0d/0d381639423450362bd28cafa879b9474c3c00d67001de718197c9b2edca6495",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "5a0392b8275557b53223700dc3ba5144e6698e3d8fc17de86cad4231433dc4aa"
+    },
+    {
+      "case_id": "case_fifththi_aaer3514",
+      "source_id": "src_case_fifththi_aaer3514_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2013/33-9490.pdf",
+      "accession": null,
+      "document_date": "2013-12-04",
+      "bytes": 92932,
+      "sha256": "ae44019c95f0288f7876f57ab5695f5f8dcf3f003f8caca907cf2cd1d6930220",
+      "retrieved_at": "2026-11-21T22:29:59+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/ae/ae44019c95f0288f7876f57ab5695f5f8dcf3f003f8caca907cf2cd1d6930220",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "74f4c4d73f2f3970421ed84fed9b0bd1ac27c5b3c6df2721b0d537bf6350e7bc"
+    },
+    {
+      "case_id": "case_diamondf_aaer3527",
+      "source_id": "src_case_diamondf_aaer3527_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-22902",
+      "accession": null,
+      "document_date": "2014-01-09",
+      "bytes": 71670,
+      "sha256": "64a734e452d5f35dba714d6f5bcd9beb5e72270979417af20812c138916fe22c",
+      "retrieved_at": "2026-11-21T22:30:00+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/64/64a734e452d5f35dba714d6f5bcd9beb5e72270979417af20812c138916fe22c",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "b289d39e40f865e3c6d1da5dc5244f41072a75aa486a00b0e136abe963397a07"
+    },
+    {
+      "case_id": "case_wilmingt_aaer3582",
+      "source_id": "src_case_wilmingt_aaer3582_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2014/33-9646.pdf",
+      "accession": null,
+      "document_date": "2014-09-11",
+      "bytes": 78841,
+      "sha256": "8181d4487c9c380f4c04fdbc0eed97d1c1efe451292c12c477c9b756abbeb8ed",
+      "retrieved_at": "2026-11-21T22:30:01+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/81/8181d4487c9c380f4c04fdbc0eed97d1c1efe451292c12c477c9b756abbeb8ed",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "41173ea36a0dea10e9e3c29b99c576770c381162d8c2b5e33a857757a490c5ef"
+    },
+    {
+      "case_id": "case_sabasoft_aaer3583",
+      "source_id": "src_case_sabasoft_aaer3583_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2014/33-9654.pdf",
+      "accession": null,
+      "document_date": "2014-09-24",
+      "bytes": 283123,
+      "sha256": "758bcc37d25fceaa7028f09b56b1bfb9a52efc00f1b8bd2b09e13ff1e0fc3c98",
+      "retrieved_at": "2026-11-21T22:30:02+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/75/758bcc37d25fceaa7028f09b56b1bfb9a52efc00f1b8bd2b09e13ff1e0fc3c98",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "5c58ca496e3dcfb063641a467238ea9f8937a4b498354a95d39c9db9fdd0d53e"
+    },
+    {
+      "case_id": "case_jdasoftw_aaer3585",
+      "source_id": "src_case_jdasoftw_aaer3585_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2014/34-73209.pdf",
+      "accession": null,
+      "document_date": "2014-09-25",
+      "bytes": 123274,
+      "sha256": "aedfbdaed8dbfecd4ce9f5b7fb3b004684209bc45b1089d1460fea5e93023b02",
+      "retrieved_at": "2026-11-21T22:30:03+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/ae/aedfbdaed8dbfecd4ce9f5b7fb3b004684209bc45b1089d1460fea5e93023b02",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "9a807c17e6ba944a8633bd98166c7d22c81ae9c46dbb8a03cbc930fa5cac7649"
+    },
+    {
+      "case_id": "case_greatlak_aaer3593",
+      "source_id": "src_case_greatlak_aaer3593_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2014/34-73434.pdf",
+      "accession": null,
+      "document_date": "2014-10-27",
+      "bytes": 64556,
+      "sha256": "597bf0970739e1888d81994f8df39d930cd3ed7b9984ccbc9865f249da6052f8",
+      "retrieved_at": "2026-11-21T22:30:04+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/59/597bf0970739e1888d81994f8df39d930cd3ed7b9984ccbc9865f249da6052f8",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "d4ef5ed00dbaf2818b8af1e6cdea843f70389bf3fcb187d2c00abfdc2734b030"
+    },
+    {
+      "case_id": "case_hamptonr_aaer3600",
+      "source_id": "src_case_hamptonr_aaer3600_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2014/34-73750.pdf",
+      "accession": null,
+      "document_date": "2014-12-05",
+      "bytes": 190476,
+      "sha256": "df6dbad9770ea91f1b9372cd6c680cd52b324acd33d088a93fed1bf904e050b9",
+      "retrieved_at": "2026-11-21T22:30:05+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/df/df6dbad9770ea91f1b9372cd6c680cd52b324acd33d088a93fed1bf904e050b9",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "2adb4f90a1722a847e88c1f50868e0e55d6b15e42e7941312f27a9df83dc9678"
+    },
+    {
+      "case_id": "case_canadian_aaer3613",
+      "source_id": "src_case_canadian_aaer3613_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2014/34-73839.pdf",
+      "accession": null,
+      "document_date": "2014-12-15",
+      "bytes": 192043,
+      "sha256": "9e46d45084089cb750b9c02bf4ac8d880167525ad4c7466dfd5f4581013a6cfd",
+      "retrieved_at": "2026-11-21T22:30:06+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/9e/9e46d45084089cb750b9c02bf4ac8d880167525ad4c7466dfd5f4581013a6cfd",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "2d7128dd60f00ad4e2d9a8d5ccd087cc46de8a5bb2bb87270570016a3f039f09"
+    },
+    {
+      "case_id": "case_firstnat_aaer3622",
+      "source_id": "src_case_firstnat_aaer3622_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2015/33-9714.pdf",
+      "accession": null,
+      "document_date": "2015-01-28",
+      "bytes": 196428,
+      "sha256": "796d3caf6ddbebbe5d3fe471d7b8bdd8f645492dee4d17c1af3740054ed74081",
+      "retrieved_at": "2026-11-21T22:30:07+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/79/796d3caf6ddbebbe5d3fe471d7b8bdd8f645492dee4d17c1af3740054ed74081",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "c5025f2b2ecf95fd1d2c23934994be105d8ab77100605f75f454745cbabd2e49"
+    },
+    {
+      "case_id": "case_firstban_aaer3660",
+      "source_id": "src_case_firstban_aaer3660_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2015/34-75086.pdf",
+      "accession": null,
+      "document_date": "2015-06-01",
+      "bytes": 384158,
+      "sha256": "2a95f6bc70f707f992f710440d523db9ae21933ec61724468148dc494c56a3ea",
+      "retrieved_at": "2026-11-21T22:30:08+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/2a/2a95f6bc70f707f992f710440d523db9ae21933ec61724468148dc494c56a3ea",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "0b7f2499f3bf41d4f829fea06273af22f233fdbbbbfe40b54f256da9d13e4097"
+    },
+    {
+      "case_id": "case_computer_aaer3662",
+      "source_id": "src_case_computer_aaer3662_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2015/33-9804.pdf",
+      "accession": null,
+      "document_date": "2015-06-05",
+      "bytes": 390396,
+      "sha256": "bc2c16443c50b487e13372f7ad2ae66f3453598f30a5577244c13bea434a1bee",
+      "retrieved_at": "2026-11-21T22:30:09+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/bc/bc2c16443c50b487e13372f7ad2ae66f3453598f30a5577244c13bea434a1bee",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "accd5d28dfb6418fba44269771f7334e317a7279a09d8177ef303bf33e622753"
+    },
+    {
+      "case_id": "case_steinmar_aaer3704",
+      "source_id": "src_case_steinmar_aaer3704_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2015/34-75958.pdf",
+      "accession": null,
+      "document_date": "2015-09-22",
+      "bytes": 72282,
+      "sha256": "3a527981f3df2f898f82f53f71248c722cfb4ac036b67fdc264ed17f974e7afb",
+      "retrieved_at": "2026-11-21T22:30:11+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/3a/3a527981f3df2f898f82f53f71248c722cfb4ac036b67fdc264ed17f974e7afb",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "aa108967b1f8222235cd5f939ee3d93580d05de0203ce27c2ec47bbae8cd41e9"
+    },
+    {
+      "case_id": "case_trinityc_aaer3706",
+      "source_id": "src_case_trinityc_aaer3706_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2015/33-9930.pdf",
+      "accession": null,
+      "document_date": "2015-09-28",
+      "bytes": 197070,
+      "sha256": "d6dfef59a2a8abc6c3a8fd00e878dc7e07ff700d7bcd61c96f6165842ddc23f5",
+      "retrieved_at": "2026-11-21T22:30:12+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/d6/d6dfef59a2a8abc6c3a8fd00e878dc7e07ff700d7bcd61c96f6165842ddc23f5",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "ef908f18a533f2629f5a98ff29fa27516105f2b9e12121a1ab779cde2ace5970"
+    },
+    {
+      "case_id": "case_homeloan_aaer3713",
+      "source_id": "src_case_homeloan_aaer3713_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2015/34-76074.pdf",
+      "accession": null,
+      "document_date": "2015-10-05",
+      "bytes": 378746,
+      "sha256": "5b1d366cb4d0f90f85c6e472eff52a8328a092f3f5f72123e46bf0c51de8cfa4",
+      "retrieved_at": "2026-11-21T22:30:13+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/5b/5b1d366cb4d0f90f85c6e472eff52a8328a092f3f5f72123e46bf0c51de8cfa4",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "cbbf070bab9916b9ce1cbd31301dc17abee3348374420e559833fae9dc57dcc0"
+    },
+    {
+      "case_id": "case_thestjoe_aaer3716",
+      "source_id": "src_case_thestjoe_aaer3716_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2015/33-9967.pdf",
+      "accession": null,
+      "document_date": "2015-10-27",
+      "bytes": 86039,
+      "sha256": "5a230af837a89ac0de614bd9b150fde76626ccffd9e8074492348c4082b5d60b",
+      "retrieved_at": "2026-11-21T22:30:14+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/5a/5a230af837a89ac0de614bd9b150fde76626ccffd9e8074492348c4082b5d60b",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "65b284814f83b79ac182fa987d7214dd9844a8e7adc467e4e9b82daa035f96a2"
+    },
+    {
+      "case_id": "case_ocwenfin_aaer3733",
+      "source_id": "src_case_ocwenfin_aaer3733_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2016/34-76938.pdf",
+      "accession": null,
+      "document_date": "2016-01-20",
+      "bytes": 296320,
+      "sha256": "7c343086f8f089619efb858dde176f0d0739ad2142b105fa325139f4b56b5e4e",
+      "retrieved_at": "2026-11-21T22:30:15+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/7c/7c343086f8f089619efb858dde176f0d0739ad2142b105fa325139f4b56b5e4e",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "00a55140d9946580b12dca55c8af90782741817b292f7b4b082f59586c1277f6"
+    },
+    {
+      "case_id": "case_intlfcst_aaer3764",
+      "source_id": "src_case_intlfcst_aaer3764_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2016/34-77596.pdf",
+      "accession": null,
+      "document_date": "2016-04-12",
+      "bytes": 175951,
+      "sha256": "145de43e50c268dc8ebeb23f41cc95e31e549ce32c2c20a5050dd3bbf8517781",
+      "retrieved_at": "2026-11-21T22:30:16+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/14/145de43e50c268dc8ebeb23f41cc95e31e549ce32c2c20a5050dd3bbf8517781",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "c7476385d29aa9b7672e8c5b86e376ef6ba5490d2e48f86705625533501521da"
+    },
+    {
+      "case_id": "case_ener1_aaer3766",
+      "source_id": "src_case_ener1_aaer3766_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2016/33-10068.pdf",
+      "accession": null,
+      "document_date": "2016-04-19",
+      "bytes": 331546,
+      "sha256": "501d01d887d3dfbe54b83e6ecf3631da0bb69ca58d7c4281c0ed35f91b88a02c",
+      "retrieved_at": "2026-11-21T22:30:17+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/50/501d01d887d3dfbe54b83e6ecf3631da0bb69ca58d7c4281c0ed35f91b88a02c",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "777a4a9632ae3fc2eebdf5b2aa90f596c536d4cf73a6d3c946db460b3b4e91bb"
+    },
+    {
+      "case_id": "case_swisherh_aaer3775",
+      "source_id": "src_case_swisherh_aaer3775_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2016/33-10081.pdf",
+      "accession": null,
+      "document_date": "2016-05-24",
+      "bytes": 326282,
+      "sha256": "74a38862a4e16568a87b55ae08f1434151b58d72d24edd8e3d90f09151fca55d",
+      "retrieved_at": "2026-11-21T22:30:18+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/74/74a38862a4e16568a87b55ae08f1434151b58d72d24edd8e3d90f09151fca55d",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "7670df9d5cd9bdd27895cde912ff6c48553e76342a891919049ecc9c3bc73768"
+    },
+    {
+      "case_id": "case_thephoen_aaer3789",
+      "source_id": "src_case_thephoen_aaer3789_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2016/34-78341.pdf",
+      "accession": null,
+      "document_date": "2016-07-15",
+      "bytes": 193923,
+      "sha256": "e3a4f4ccb65d8862642102390527b1f5bff2c60eb714217f6c11b1ac1cea8aae",
+      "retrieved_at": "2026-11-21T22:30:19+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/e3/e3a4f4ccb65d8862642102390527b1f5bff2c60eb714217f6c11b1ac1cea8aae",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "5c2d7d75b0c857ce3c3cfb1df072cde0247ffc1c4890edbaf78e03ef12e87a05"
+    },
+    {
+      "case_id": "case_parknati_aaer3804",
+      "source_id": "src_case_parknati_aaer3804_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2016/34-78896.pdf",
+      "accession": null,
+      "document_date": "2016-09-21",
+      "bytes": 268152,
+      "sha256": "1ebc2065a420f013e86d3b769a7e58fba4ac8502c2177facadfdb52341dd88a1",
+      "retrieved_at": "2026-11-21T22:30:20+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/1e/1ebc2065a420f013e86d3b769a7e58fba4ac8502c2177facadfdb52341dd88a1",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "7946cda8557305dc22fe21434377649a29c78ce0df14ec3cb829793db33f777f"
+    },
+    {
+      "case_id": "case_weatherf_aaer3806",
+      "source_id": "src_case_weatherf_aaer3806_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2016/33-10221.pdf",
+      "accession": null,
+      "document_date": "2016-09-27",
+      "bytes": 407862,
+      "sha256": "06ece23b0d319dc59084ec1457b478e4e10ca832d479e3457abfc315fcf7a55f",
+      "retrieved_at": "2026-11-21T22:30:21+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/06/06ece23b0d319dc59084ec1457b478e4e10ca832d479e3457abfc315fcf7a55f",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "f7cd654f28ed442e2c0b7822e76d774fd71e9f89553447a51b27c192b4b97826"
+    },
+    {
+      "case_id": "case_orrstown_aaer3807",
+      "source_id": "src_case_orrstown_aaer3807_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2016/33-10222.pdf",
+      "accession": null,
+      "document_date": "2016-09-27",
+      "bytes": 266816,
+      "sha256": "90a8d377e37c58061860b525cf16519293cfdc8cf6a4a67bbe1a89a35597173e",
+      "retrieved_at": "2026-11-21T22:30:22+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/90/90a8d377e37c58061860b525cf16519293cfdc8cf6a4a67bbe1a89a35597173e",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "4f311d42cdb19ae2ace03ba50dbdb0eff0da1fbaa9d0c965b95284ddab626214"
+    },
+    {
+      "case_id": "case_l3techno_aaer3844",
+      "source_id": "src_case_l3techno_aaer3844_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2017/34-79772.pdf",
+      "accession": null,
+      "document_date": "2017-01-11",
+      "bytes": 253543,
+      "sha256": "c92552bc1c8b8406189073d65d513a7e305d43a89614354fd85886835af608a6",
+      "retrieved_at": "2026-11-21T22:30:23+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/c9/c92552bc1c8b8406189073d65d513a7e305d43a89614354fd85886835af608a6",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "7ce72990a5b3c37e58e36fef56bf3e4534b2242063097a3f6ea7e10550e4b0cc"
+    },
+    {
+      "case_id": "case_mdcpartn_aaer3849",
+      "source_id": "src_case_mdcpartn_aaer3849_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2017/33-10283.pdf",
+      "accession": null,
+      "document_date": "2017-01-18",
+      "bytes": 184706,
+      "sha256": "28de374a1806ae99d2f0c8e650f60f78f8e29a4ebc03e2676cc0defc506d0d26",
+      "retrieved_at": "2026-11-21T22:30:24+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/28/28de374a1806ae99d2f0c8e650f60f78f8e29a4ebc03e2676cc0defc506d0d26",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "58bfe44e33f34777e5f8d2b9724e422e2db8242641fbcc18fbb3072f08bc299a"
+    },
+    {
+      "case_id": "case_homestre_aaer3852",
+      "source_id": "src_case_homestre_aaer3852_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2017/34-79844.pdf",
+      "accession": null,
+      "document_date": "2017-01-19",
+      "bytes": 268523,
+      "sha256": "bbc884db461878d25b7bcd11184632e791d46985886a78b3aaa2bba477ebb2d8",
+      "retrieved_at": "2026-11-21T22:30:25+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/bb/bbc884db461878d25b7bcd11184632e791d46985886a78b3aaa2bba477ebb2d8",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "86463ea814b9815de4d1cbe7ef930f37524c658c13f455588d93b9aefbb3c81a"
+    },
+    {
+      "case_id": "case_overseas_aaer3855",
+      "source_id": "src_case_overseas_aaer3855_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2017/33-10286.pdf",
+      "accession": null,
+      "document_date": "2017-01-23",
+      "bytes": 375776,
+      "sha256": "81ecc4859f8809e27d19e2bb9bc05e217846ea5bbd1bf834afd1b45dc4a5c724",
+      "retrieved_at": "2026-11-21T22:30:26+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/81/81ecc4859f8809e27d19e2bb9bc05e217846ea5bbd1bf834afd1b45dc4a5c724",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "0098d2bad5933d5424d97b95e3be3ad0b7e5b70b5b9908bf11b8fabfe48e1240"
+    },
+    {
+      "case_id": "case_desarrol_aaer3862",
+      "source_id": "src_case_desarrol_aaer3862_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-23765",
+      "accession": null,
+      "document_date": "2017-03-03",
+      "bytes": 67973,
+      "sha256": "e2a9c3be162487596e08410d12c35823042c7a7f8bcb4ebab4b0c2f4bb62a3a1",
+      "retrieved_at": "2026-11-21T22:30:27+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/e2/e2a9c3be162487596e08410d12c35823042c7a7f8bcb4ebab4b0c2f4bb62a3a1",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "52de50307f10023cacd87aec6b333567ebde557a372bf8b693240d19860d4c6b"
+    },
+    {
+      "case_id": "case_osiristh_aaer3905",
+      "source_id": "src_case_osiristh_aaer3905_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-23978",
+      "accession": null,
+      "document_date": "2017-11-03",
+      "bytes": 67291,
+      "sha256": "cae9d0f6c0c3c1ce53a327a29cdd62d9deac56507c0aa6316694066a93e0d2bb",
+      "retrieved_at": "2026-11-21T22:30:28+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/ca/cae9d0f6c0c3c1ce53a327a29cdd62d9deac56507c0aa6316694066a93e0d2bb",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "a903d5e0f566ad09e86b249066c8a0bf043dce467ffbff972c06c739ee66c4f2"
+    },
+    {
+      "case_id": "case_maxwellt_aaer3932",
+      "source_id": "src_case_maxwellt_aaer3932_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2018/33-10472.pdf",
+      "accession": null,
+      "document_date": "2018-03-27",
+      "bytes": 318903,
+      "sha256": "c928f7da7a8c80c9bc0b8fc4c964277e1625f39dfc80a3eac55b4dc8bada5813",
+      "retrieved_at": "2026-11-21T22:30:29+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/c9/c928f7da7a8c80c9bc0b8fc4c964277e1625f39dfc80a3eac55b4dc8bada5813",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "b97adbed8fe0f20b3f64d981c8a30a22b24f9d7b95a0df6d2f64bcb86af73531"
+    },
+    {
+      "case_id": "case_axesstel_aaer3945",
+      "source_id": "src_case_axesstel_aaer3945_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-24181",
+      "accession": null,
+      "document_date": "2018-07-02",
+      "bytes": 68993,
+      "sha256": "ba25f1019e73e24925bf1e0655821da3cc9a58f7a0068cf74bab2e5b2b6687c6",
+      "retrieved_at": "2026-11-21T22:30:30+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/ba/ba25f1019e73e24925bf1e0655821da3cc9a58f7a0068cf74bab2e5b2b6687c6",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "88ce894d98330cb534c09c91aadf27459127a222f0d190fbcd643ddfb68926fe"
+    },
+    {
+      "case_id": "case_primoris_aaer3978",
+      "source_id": "src_case_primoris_aaer3978_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2018/34-84251.pdf",
+      "accession": null,
+      "document_date": "2018-09-21",
+      "bytes": 250609,
+      "sha256": "a3431d3599cca066a1656d71e0511d63cc5d242feb0252f457bc58be12038ecf",
+      "retrieved_at": "2026-11-21T22:30:31+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/a3/a3431d3599cca066a1656d71e0511d63cc5d242feb0252f457bc58be12038ecf",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "d9dad4d54a5fddc0b2b117ca80173182dc99294b460932c55614ab45588d6e08"
+    },
+    {
+      "case_id": "case_motagrou_aaer3991",
+      "source_id": "src_case_motagrou_aaer3991_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2018/33-10564.pdf",
+      "accession": null,
+      "document_date": "2018-09-28",
+      "bytes": 189481,
+      "sha256": "42ef59ec1d5a4195cba5ad07bcf4e6cd9c85066f0b1b99e08454d751604fa638",
+      "retrieved_at": "2026-11-21T22:30:32+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/42/42ef59ec1d5a4195cba5ad07bcf4e6cd9c85066f0b1b99e08454d751604fa638",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "97af698de33c0433a8bbdd090326baaab909f76644f0c43b681a9a6e4db2b58a"
+    },
+    {
+      "case_id": "case_pyxusint_aaer3993",
+      "source_id": "src_case_pyxusint_aaer3993_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2018/34-84562.pdf",
+      "accession": null,
+      "document_date": "2018-11-09",
+      "bytes": 176125,
+      "sha256": "b21e831dc3c32b3d81aa50e7e7f8b595f3596322ae0f1025fa1c7b2981bff9bc",
+      "retrieved_at": "2026-11-21T22:30:33+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/b2/b21e831dc3c32b3d81aa50e7e7f8b595f3596322ae0f1025fa1c7b2981bff9bc",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "34b0846736c428ee7b61a0dea3a97eb2d124224db99bc259a22e383d95068771"
+    },
+    {
+      "case_id": "case_kcapfina_aaer3995",
+      "source_id": "src_case_kcapfina_aaer3995_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2018/34-84718.pdf",
+      "accession": null,
+      "document_date": "2018-12-04",
+      "bytes": 188959,
+      "sha256": "b9b818f664a376d29666b11927f4a7765a93b705dd43773614381d4ffb9febc5",
+      "retrieved_at": "2026-11-21T22:30:34+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/b9/b9b818f664a376d29666b11927f4a7765a93b705dd43773614381d4ffb9febc5",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "0b2ac0391f358a481f34545ed563d51169db5756ab47d53401c7abeec1fed654"
+    },
+    {
+      "case_id": "case_santande_aaer4002",
+      "source_id": "src_case_santande_aaer4002_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2018/34-84829.pdf",
+      "accession": null,
+      "document_date": "2018-12-17",
+      "bytes": 115615,
+      "sha256": "582df504866fd1cdc93f888eead75d40003c5105c6144d24b1d1827c57bdbf14",
+      "retrieved_at": "2026-11-21T22:30:35+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/58/582df504866fd1cdc93f888eead75d40003c5105c6144d24b1d1827c57bdbf14",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "aaade4ceeb4c812056b88fa5cfed16eb6fd9d0247224b9ed314242580c2851b3"
+    },
+    {
+      "case_id": "case_adtinc_aaer4009",
+      "source_id": "src_case_adtinc_aaer4009_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2018/34-84956.pdf",
+      "accession": null,
+      "document_date": "2018-12-26",
+      "bytes": 104847,
+      "sha256": "77abcd4bf741ac60508a9b2de5077cb84e145651de6d63d6d059418bd39f4c0f",
+      "retrieved_at": "2026-11-21T22:30:36+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/77/77abcd4bf741ac60508a9b2de5077cb84e145651de6d63d6d059418bd39f4c0f",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "df5f4a1ab8db875e8f233153a0883f51f296d9d8ba7d905d0b7ce6fa7881a9b4"
+    },
+    {
+      "case_id": "case_hertzglo_aaer4012",
+      "source_id": "src_case_hertzglo_aaer4012_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2018/33-10601.pdf",
+      "accession": null,
+      "document_date": "2018-12-31",
+      "bytes": 344484,
+      "sha256": "5a7b25fe2d1c66af9b96b3346a4b953bec2a858d2bb159d688a1cbc650d459c7",
+      "retrieved_at": "2026-11-21T22:30:37+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/5a/5a7b25fe2d1c66af9b96b3346a4b953bec2a858d2bb159d688a1cbc650d459c7",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "8561e62ab97560478e5d9b7087177728a5dd5c32a45915b9e8ff9100baacb829"
+    },
+    {
+      "case_id": "case_gtadvanc_aaer4045",
+      "source_id": "src_case_gtadvanc_aaer4045_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2019/33-10636.pdf",
+      "accession": null,
+      "document_date": "2019-05-03",
+      "bytes": 262058,
+      "sha256": "6f4bbe91e3455b22be836f04ea2be0af8dff150ab5efd11f50184a3e23b7ec81",
+      "retrieved_at": "2026-11-21T22:30:38+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/6f/6f4bbe91e3455b22be836f04ea2be0af8dff150ab5efd11f50184a3e23b7ec81",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "d95ecdc1c86bbbec3ae716c430c6c2fa32a9526a1072268c67e950d8fb00d873"
+    },
+    {
+      "case_id": "case_brixmorp_aaer4061",
+      "source_id": "src_case_brixmorp_aaer4061_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2019/34-86538.pdf",
+      "accession": null,
+      "document_date": "2019-08-01",
+      "bytes": 501434,
+      "sha256": "54ea9ac54b479937f48e6a1dbcccdfddc4c8a4bee31008b1e1ec65ce2e75f903",
+      "retrieved_at": "2026-11-21T22:30:39+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/54/54ea9ac54b479937f48e6a1dbcccdfddc4c8a4bee31008b1e1ec65ce2e75f903",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "85050f134b2ab1fe0d16ee1b82390113ea7d5295686eba271c36e9e040e151c3"
+    },
+    {
+      "case_id": "case_comscore_aaer4091",
+      "source_id": "src_case_comscore_aaer4091_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2019/33-10692.pdf",
+      "accession": null,
+      "document_date": "2019-09-24",
+      "bytes": 348293,
+      "sha256": "a8a8e021874a16a5acce7272adf46da6e6ee6909c3511f0d7c42cb9f73dba18a",
+      "retrieved_at": "2026-11-21T22:30:40+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/a8/a8a8e021874a16a5acce7272adf46da6e6ee6909c3511f0d7c42cb9f73dba18a",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "76b5b5eb6559478fc33e43bf98826ef99083cc76cb7aca6f5c6d7e7d1473a3e1"
+    },
+    {
+      "case_id": "case_ppgindus_aaer4094",
+      "source_id": "src_case_ppgindus_aaer4094_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2019/33-10701.pdf",
+      "accession": null,
+      "document_date": "2019-09-26",
+      "bytes": 196742,
+      "sha256": "4a5400e1ee8cb5eadd7c9ad5269e0e08933659d8be8f737a29915733691d9272",
+      "retrieved_at": "2026-11-21T22:30:41+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/4a/4a5400e1ee8cb5eadd7c9ad5269e0e08933659d8be8f737a29915733691d9272",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "9cc661fef6f04e296bdadcb863fd63dae8868dc5416cfd7cb8351c49ce02083a"
+    },
+    {
+      "case_id": "case_stonemor_aaer4107",
+      "source_id": "src_case_stonemor_aaer4107_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2019/34-87732.pdf",
+      "accession": null,
+      "document_date": "2019-12-12",
+      "bytes": 634064,
+      "sha256": "ce873ed9fea697a07b4ad7c6ce01b0ff59787e124f88e0336e42bfb70d379ce0",
+      "retrieved_at": "2026-11-21T22:30:42+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/ce/ce873ed9fea697a07b4ad7c6ce01b0ff59787e124f88e0336e42bfb70d379ce0",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "7b8a01d2ba7fa10fcdbf91935bb99ed5509bd9458586a2ec10c0379feaadb03b"
+    },
+    {
+      "case_id": "case_quantumc_aaer4110",
+      "source_id": "src_case_quantumc_aaer4110_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2019/34-87812.pdf",
+      "accession": null,
+      "document_date": "2019-12-20",
+      "bytes": 269036,
+      "sha256": "e977644b71513bf6806cbe26510a2bed637cfeaa47b587b62154b6c8fab6b296",
+      "retrieved_at": "2026-11-21T22:30:43+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/e9/e977644b71513bf6806cbe26510a2bed637cfeaa47b587b62154b6c8fab6b296",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "0bfddfa6d2b71ef445a25d321b5776a090a06e5dfe077d0838d19975de6076bb"
+    },
+    {
+      "case_id": "case_supermic_aaer4161",
+      "source_id": "src_case_supermic_aaer4161_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2020/33-10822.pdf",
+      "accession": null,
+      "document_date": "2020-08-25",
+      "bytes": 463293,
+      "sha256": "a0ab23f25ff83ef6ba1f47f50857ee80c748ba2e01db210e3e96bd6ef28d095c",
+      "retrieved_at": "2026-11-21T22:30:44+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/a0/a0ab23f25ff83ef6ba1f47f50857ee80c748ba2e01db210e3e96bd6ef28d095c",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "09a4a592bbadcd14a9d25b679799d86fecc0e304451a458fbbe38533233b3016"
+    },
+    {
+      "case_id": "case_borgwarn_aaer4164",
+      "source_id": "src_case_borgwarn_aaer4164_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2020/34-89677.pdf",
+      "accession": null,
+      "document_date": "2020-08-26",
+      "bytes": 158815,
+      "sha256": "f48d89b6a8f417955a16abeeb2fe8ed902025e810aa00cab01509a3d12e361ab",
+      "retrieved_at": "2026-11-21T22:30:45+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/f4/f48d89b6a8f417955a16abeeb2fe8ed902025e810aa00cab01509a3d12e361ab",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "ba2cc9cf13f2adcede17ebc5f0f70c94fbb7769e617feedbe7ee59108d2dd00d"
+    },
+    {
+      "case_id": "case_powersol_aaer4169",
+      "source_id": "src_case_powersol_aaer4169_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2020/34-89984.pdf",
+      "accession": null,
+      "document_date": "2020-09-24",
+      "bytes": 1036692,
+      "sha256": "d57ac5e87add3b4dd1dcfde1c4efe2e4881b8f16e9c26293d4a05c0a81e36626",
+      "retrieved_at": "2026-11-21T22:30:46+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/d5/d57ac5e87add3b4dd1dcfde1c4efe2e4881b8f16e9c26293d4a05c0a81e36626",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "e077348a4b904c28df6e24762964b9142d9ece895727dfc4d6c67cda8a450908"
+    },
+    {
+      "case_id": "case_revoluti_aaer4170",
+      "source_id": "src_case_revoluti_aaer4170_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-24915",
+      "accession": null,
+      "document_date": "2020-09-24",
+      "bytes": 69313,
+      "sha256": "c42422d936b77551fae0251f2470241025c12ca7e9892033fc89833d3e3ff6eb",
+      "retrieved_at": "2026-11-21T22:30:48+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/c4/c42422d936b77551fae0251f2470241025c12ca7e9892033fc89833d3e3ff6eb",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "72971fe5aba88e45e6338afd0fd9675df1ac214bacc9de1fb41cb2b43ae3a1e4"
+    },
+    {
+      "case_id": "case_interfac_aaer4175",
+      "source_id": "src_case_interfac_aaer4175_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2020/33-10854.pdf",
+      "accession": null,
+      "document_date": "2020-09-28",
+      "bytes": 317368,
+      "sha256": "9719d8245c7ecf5640c2dec2317c680c1cfd9993c8e68f345e00eb15c1da5967",
+      "retrieved_at": "2026-11-21T22:30:49+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/97/9719d8245c7ecf5640c2dec2317c680c1cfd9993c8e68f345e00eb15c1da5967",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "a324841d6beff17c309cd64986f986006e6b605bd4aa68b63938a1b845e33d79"
+    },
+    {
+      "case_id": "case_manitexi_aaer4177",
+      "source_id": "src_case_manitexi_aaer4177_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2020/33-10860.pdf",
+      "accession": null,
+      "document_date": "2020-09-29",
+      "bytes": 321190,
+      "sha256": "299cc79193c8c8e07ea33e156f5d91e535dea9300f3ec442a544f1ed25fd5d67",
+      "retrieved_at": "2026-11-21T22:30:50+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/29/299cc79193c8c8e07ea33e156f5d91e535dea9300f3ec442a544f1ed25fd5d67",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "6ef0381a32320759a7dac9873a264191160c41f3d934d7e173c294709ecb016b"
+    },
+    {
+      "case_id": "case_hillinte_aaer4185",
+      "source_id": "src_case_hillinte_aaer4185_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-24939",
+      "accession": null,
+      "document_date": "2020-10-05",
+      "bytes": 66877,
+      "sha256": "6ddbc9cc420131fdd0d0210ba4a6b8f05ad90c7ab44b8c37a304337c0899db54",
+      "retrieved_at": "2026-11-21T22:30:51+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/6d/6ddbc9cc420131fdd0d0210ba4a6b8f05ad90c7ab44b8c37a304337c0899db54",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "01021dc5cc49475c62de56c269bebbc352e130de8d9cd346775aae1d04ab4691"
+    },
+    {
+      "case_id": "case_apexglob_aaer4199",
+      "source_id": "src_case_apexglob_aaer4199_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2020/33-10907.pdf",
+      "accession": null,
+      "document_date": "2020-12-17",
+      "bytes": 272001,
+      "sha256": "977d73bebd83a34798a9903f0964e7c0051032686e7a86900dde810687713ca6",
+      "retrieved_at": "2026-11-21T22:30:52+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/97/977d73bebd83a34798a9903f0964e7c0051032686e7a86900dde810687713ca6",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "85bb83925e774a413ad5f40aaa19a0f485f080cb770e9b28eabe7ba7e1674694"
+    },
+    {
+      "case_id": "case_underarm_aaer4220",
+      "source_id": "src_case_underarm_aaer4220_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2021/33-10940.pdf",
+      "accession": null,
+      "document_date": "2021-05-03",
+      "bytes": 287112,
+      "sha256": "9cc04d3b74635267ad69d31c905762b30e044fbc393a1a69f716af88332788d7",
+      "retrieved_at": "2026-11-21T22:30:53+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/9c/9cc04d3b74635267ad69d31c905762b30e044fbc393a1a69f716af88332788d7",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "243feac3c0f9e5139555f06fe199774d11b4e83c055f90bfcd3ea1f400c9dfc2"
+    },
+    {
+      "case_id": "case_pareteum_aaer4247",
+      "source_id": "src_case_pareteum_aaer4247_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2021/33-10975.pdf",
+      "accession": null,
+      "document_date": "2021-09-02",
+      "bytes": 292668,
+      "sha256": "fba8898754365e4db36d454d1a2a7730bb6355d4767ea00dd7743c7f7fec5cd7",
+      "retrieved_at": "2026-11-21T22:30:54+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/fb/fba8898754365e4db36d454d1a2a7730bb6355d4767ea00dd7743c7f7fec5cd7",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "e5dc18a20891806873fda7d63c6ad745e9a3d505844c14bdce3a5e923d34bd8c"
+    },
+    {
+      "case_id": "case_amyris_aaer4264",
+      "source_id": "src_case_amyris_aaer4264_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2021/34-93341.pdf",
+      "accession": null,
+      "document_date": "2021-10-15",
+      "bytes": 162907,
+      "sha256": "6fe368dec94bf006238118f7e0676177d3bcd99ff12ac66a8097b2bcf453a492",
+      "retrieved_at": "2026-11-21T22:30:55+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/6f/6fe368dec94bf006238118f7e0676177d3bcd99ff12ac66a8097b2bcf453a492",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "ddf8c9e3612bfca022a10b27f936aa4ba5a8d404040ece72dafbe504902eaafa"
+    },
+    {
+      "case_id": "case_sequenti_aaer4277",
+      "source_id": "src_case_sequenti_aaer4277_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-25289",
+      "accession": null,
+      "document_date": "2021-12-15",
+      "bytes": 67627,
+      "sha256": "6521b5aac3b85bca5065d28ef4e7a41076e4904ecaf29343313e2eb73f43da46",
+      "retrieved_at": "2026-11-21T22:30:56+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/65/6521b5aac3b85bca5065d28ef4e7a41076e4904ecaf29343313e2eb73f43da46",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "e7cf48787d1e512674a1a06ff52288ad1b25edadcad20319af6b16fa7e047578"
+    },
+    {
+      "case_id": "case_baxterin_aaer4283",
+      "source_id": "src_case_baxterin_aaer4283_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2022/33-11032.pdf",
+      "accession": null,
+      "document_date": "2022-02-22",
+      "bytes": 262843,
+      "sha256": "351d381aa91fd200089173cc1f453cc99edb176a20b4e51222b01160a2a60cfd",
+      "retrieved_at": "2026-11-21T22:30:57+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/35/351d381aa91fd200089173cc1f453cc99edb176a20b4e51222b01160a2a60cfd",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "e9e69d245274dd52e8a8441bfd20baa32e07564e20ba5e91894c7daa7960ca8b"
+    },
+    {
+      "case_id": "case_surgalig_aaer4318",
+      "source_id": "src_case_surgalig_aaer4318_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2022/33-11088.pdf",
+      "accession": null,
+      "document_date": "2022-08-03",
+      "bytes": 311882,
+      "sha256": "1eb70635f4624fc13d871bcd7edd395472c9114ba96ea97d76f1cac2d1afa8ef",
+      "retrieved_at": "2026-11-21T22:30:58+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/1e/1eb70635f4624fc13d871bcd7edd395472c9114ba96ea97d76f1cac2d1afa8ef",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "373a371a2f942b2df86fbef868985d3c5f92160d11b1d6cd77b6dcf03c405921"
+    },
+    {
+      "case_id": "case_taronist_aaer4328",
+      "source_id": "src_case_taronist_aaer4328_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-25484",
+      "accession": null,
+      "document_date": "2022-08-25",
+      "bytes": 70604,
+      "sha256": "58851fe04be5034e4fd7839c5caa27c2dbdbd77dba8ba97bf3d8cc16bac32300",
+      "retrieved_at": "2026-11-21T22:30:59+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/58/58851fe04be5034e4fd7839c5caa27c2dbdbd77dba8ba97bf3d8cc16bac32300",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "dac6e2bd248df2d5112de0d5ac7e248b26df7b7efff693f5a233616306a63fb2"
+    },
+    {
+      "case_id": "case_chsinc_aaer4330",
+      "source_id": "src_case_chsinc_aaer4330_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2022/34-95663.pdf",
+      "accession": null,
+      "document_date": "2022-09-02",
+      "bytes": 239729,
+      "sha256": "dfa3b0883945fa21581cc882477e6349878fce372bc2bd139c17f5bbdabba6b1",
+      "retrieved_at": "2026-11-21T22:31:00+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/df/dfa3b0883945fa21581cc882477e6349878fce372bc2bd139c17f5bbdabba6b1",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "e19194194960fbdba9855291f850e981f2dbcc9eb5c3ca13a2e32a9bfa203a48"
+    },
+    {
+      "case_id": "case_vmware_aaer4333",
+      "source_id": "src_case_vmware_aaer4333_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2022/33-11099.pdf",
+      "accession": null,
+      "document_date": "2022-09-12",
+      "bytes": 283427,
+      "sha256": "ef4990e3fca2b87d977eb36a1ec3d34db230e58b74d901ad31cfad22cfdbaea3",
+      "retrieved_at": "2026-11-21T22:31:01+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/ef/ef4990e3fca2b87d977eb36a1ec3d34db230e58b74d901ad31cfad22cfdbaea3",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "6c00038935e45f603e6aa2371966a43d68ecf0d628a82f3660b7811d443fe468"
+    },
+    {
+      "case_id": "case_tupperwa_aaer4343",
+      "source_id": "src_case_tupperwa_aaer4343_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2022/34-95943.pdf",
+      "accession": null,
+      "document_date": "2022-09-29",
+      "bytes": 166021,
+      "sha256": "5e14c17ff08c550767f3b345b282db8acd20006bdb681eb9a7de01bf3fb67c43",
+      "retrieved_at": "2026-11-21T22:31:02+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/5e/5e14c17ff08c550767f3b345b282db8acd20006bdb681eb9a7de01bf3fb67c43",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "389cd67ee8f04103238ff982fd3ab25cbbd1196c9abd3ad83e543e4ab234cd92"
+    },
+    {
+      "case_id": "case_cronosgr_aaer4357",
+      "source_id": "src_case_cronosgr_aaer4357_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2022/33-11123.pdf",
+      "accession": null,
+      "document_date": "2022-10-24",
+      "bytes": 274843,
+      "sha256": "8d99c8a8f1decffa61e57db0edc96890933836f4da0bcc3d8481201648c97fcb",
+      "retrieved_at": "2026-11-21T22:31:03+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/8d/8d99c8a8f1decffa61e57db0edc96890933836f4da0bcc3d8481201648c97fcb",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "2f84c21c08c7ea59b48378d69a99ac3ecdce15e5cc5f53874c2fd635998fc02a"
+    },
+    {
+      "case_id": "case_gentexco_aaer4373",
+      "source_id": "src_case_gentexco_aaer4373_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2023/34-96819.pdf",
+      "accession": null,
+      "document_date": "2023-02-07",
+      "bytes": 270763,
+      "sha256": "e877bc15b12ed57b20e561b51847bf487198735a145b4deb69ce4c377b32d54b",
+      "retrieved_at": "2026-11-21T22:31:04+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/e8/e877bc15b12ed57b20e561b51847bf487198735a145b4deb69ce4c377b32d54b",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "03808f2496fe1d6f07c15061c8491a04804089d4ee3f8127dfb23486ac981d5b"
+    },
+    {
+      "case_id": "case_roadrunn_aaer4375",
+      "source_id": "src_case_roadrunn_aaer4375_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2023/33-11156.pdf",
+      "accession": null,
+      "document_date": "2023-02-14",
+      "bytes": 233068,
+      "sha256": "59cbe77039febf58f143eece5021d21da42d5ec0da9dcef7cc6a76df5dda1d57",
+      "retrieved_at": "2026-11-21T22:31:05+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/59/59cbe77039febf58f143eece5021d21da42d5ec0da9dcef7cc6a76df5dda1d57",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "83bba123da4b72d6298da5ab20567f3d1d1defff2aa83ec08e82cdcfc05f5e5a"
+    },
+    {
+      "case_id": "case_evoquawa_aaer4390",
+      "source_id": "src_case_evoquawa_aaer4390_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-25662",
+      "accession": null,
+      "document_date": "2023-03-13",
+      "bytes": 70310,
+      "sha256": "d35870dd8a537f3d55626baafb408b2402f89cc2a9837e85c1fdc3d89adc4a6e",
+      "retrieved_at": "2026-11-21T22:31:06+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/d3/d35870dd8a537f3d55626baafb408b2402f89cc2a9837e85c1fdc3d89adc4a6e",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "207a59855b02f93cc268f54ee67a9d76a881fabf2d4185ca08439b5118dc2ab6"
+    },
+    {
+      "case_id": "case_saexplor_aaer4402",
+      "source_id": "src_case_saexplor_aaer4402_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-25700",
+      "accession": null,
+      "document_date": "2023-04-25",
+      "bytes": 68094,
+      "sha256": "3f2be55e022bd5501e3d962f1ef730a535dd136a15638ca13ef292a26102e793",
+      "retrieved_at": "2026-11-21T22:31:07+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/3f/3f2be55e022bd5501e3d962f1ef730a535dd136a15638ca13ef292a26102e793",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "8fa74299fd1890f175be0b4819eda084c7eb0bde964bb638bd568fa3ab614dd0"
+    },
+    {
+      "case_id": "case_cantalou_aaer4417",
+      "source_id": "src_case_cantalou_aaer4417_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2023/33-11202.pdf",
+      "accession": null,
+      "document_date": "2023-06-05",
+      "bytes": 182481,
+      "sha256": "f8f9936a7a3b7ee4e44f43b724eb4e76b69df83bd153052ffc5a6a305287a84f",
+      "retrieved_at": "2026-11-21T22:31:08+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/f8/f8f9936a7a3b7ee4e44f43b724eb4e76b69df83bd153052ffc5a6a305287a84f",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "8c17dbbfe4bcb2e8ceeb3c9bb848f829110db6787ca67d61e4fb5d43ab9926a0"
+    },
+    {
+      "case_id": "case_futurefi_aaer4425",
+      "source_id": "src_case_futurefi_aaer4425_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2023/33-11206.pdf",
+      "accession": null,
+      "document_date": "2023-07-03",
+      "bytes": 145437,
+      "sha256": "87b71668823e91c8305676de9f9d18dbff98c9cab88fb783b0181b8764b35dc9",
+      "retrieved_at": "2026-11-21T22:31:09+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/87/87b71668823e91c8305676de9f9d18dbff98c9cab88fb783b0181b8764b35dc9",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "16ce9950570e9ea1cd210bdf05934731fd5681f283e0721aa9e927a5abe3ee12"
+    },
+    {
+      "case_id": "case_codiagno_aaer4428",
+      "source_id": "src_case_codiagno_aaer4428_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2023/33-11209.pdf",
+      "accession": null,
+      "document_date": "2023-07-05",
+      "bytes": 169887,
+      "sha256": "40c2cb461444455afa190b514c5f62e5f2664654e2156ff8af9479c405fd5b85",
+      "retrieved_at": "2026-11-21T22:31:10+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/40/40c2cb461444455afa190b514c5f62e5f2664654e2156ff8af9479c405fd5b85",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "5b4e759a4c6cb30eead0a5e92436e126e1e712cd0cc3ae5dd864b64c458d1535"
+    },
+    {
+      "case_id": "case_malvernb_aaer4441",
+      "source_id": "src_case_malvernb_aaer4441_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2023/33-11223.pdf",
+      "accession": null,
+      "document_date": "2023-08-15",
+      "bytes": 148208,
+      "sha256": "7cbf5c4c72c69172f5fe6158ef956e4d849cf9ed940f16a89c04a40201bb5046",
+      "retrieved_at": "2026-11-21T22:31:11+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/7c/7cbf5c4c72c69172f5fe6158ef956e4d849cf9ed940f16a89c04a40201bb5046",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "cee8d8c9e868dffa7affe4a6ec45f952e7cb0068112481dc38f73bf92f777862"
+    },
+    {
+      "case_id": "case_plugpowe_aaer4452",
+      "source_id": "src_case_plugpowe_aaer4452_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2023/34-98243.pdf",
+      "accession": null,
+      "document_date": "2023-08-30",
+      "bytes": 209443,
+      "sha256": "b937c24f58ca6ebb401dc80cded5fad361d02ac128f530bed91543673bb0317e",
+      "retrieved_at": "2026-11-21T22:31:12+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/b9/b937c24f58ca6ebb401dc80cded5fad361d02ac128f530bed91543673bb0317e",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "eac24e481fc64877c627a46f0202792346110968f46b858f9d4bd23fa93f74e8"
+    },
+    {
+      "case_id": "case_gttcommu_aaer4459",
+      "source_id": "src_case_gttcommu_aaer4459_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2023/33-11241.pdf",
+      "accession": null,
+      "document_date": "2023-09-25",
+      "bytes": 230528,
+      "sha256": "93f1bbcf518489e2648893e765649a7ade95a56740650c539a3f263b5aa338ce",
+      "retrieved_at": "2026-11-21T22:31:13+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/93/93f1bbcf518489e2648893e765649a7ade95a56740650c539a3f263b5aa338ce",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "e18d5a7d9a156ddbb5ee4eb14a711f8a6febbe762b864fa716c197598185ce15"
+    },
+    {
+      "case_id": "case_newellbr_aaer4469",
+      "source_id": "src_case_newellbr_aaer4469_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2023/33-11251.pdf",
+      "accession": null,
+      "document_date": "2023-09-29",
+      "bytes": 306104,
+      "sha256": "689f113182b9f54daa09ce0878f9e43b29104c82743a01732f0ae0cf6d27af99",
+      "retrieved_at": "2026-11-21T22:31:14+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/68/689f113182b9f54daa09ce0878f9e43b29104c82743a01732f0ae0cf6d27af99",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "f3930cf648425245f62b5e73d745797f14c03d93f1c21aca30e890d6083d6bfc"
+    },
+    {
+      "case_id": "case_lordstow_aaer4490",
+      "source_id": "src_case_lordstow_aaer4490_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2024/33-11274.pdf",
+      "accession": null,
+      "document_date": "2024-02-29",
+      "bytes": 277552,
+      "sha256": "a8bbd14217aed1faa8aff4eebd94c2b102d91e4427bd9c2ab7fb9e80072ff057",
+      "retrieved_at": "2026-11-21T22:31:15+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/a8/a8bbd14217aed1faa8aff4eebd94c2b102d91e4427bd9c2ab7fb9e80072ff057",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "51fedc091f86ae4289e43cb52594a4cccb0f4eae16cc8e50cec81a8f1ede33f3"
+    },
+    {
+      "case_id": "case_hffoodsg_aaer4506",
+      "source_id": "src_case_hffoodsg_aaer4506_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2024/33-11289.pdf",
+      "accession": null,
+      "document_date": "2024-06-06",
+      "bytes": 225830,
+      "sha256": "b504e5af4683da6cc687686b0ab0792164af6b070ca39787267fedd14835596b",
+      "retrieved_at": "2026-11-21T22:31:16+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/b5/b504e5af4683da6cc687686b0ab0792164af6b070ca39787267fedd14835596b",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "8e984cdc8d068c8fdbf47a97826898d7a32c93c95a8434486a1bb5b36c931822"
+    },
+    {
+      "case_id": "case_cpiaeros_aaer4510",
+      "source_id": "src_case_cpiaeros_aaer4510_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2024/34-100389.pdf",
+      "accession": null,
+      "document_date": "2024-06-20",
+      "bytes": 285480,
+      "sha256": "53b267c81c23ce3c9db1c840f390cc80bac56ec6739346d0d6cb6ac5f77f91a2",
+      "retrieved_at": "2026-11-21T22:31:17+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/53/53b267c81c23ce3c9db1c840f390cc80bac56ec6739346d0d6cb6ac5f77f91a2",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "9f22acbf5b3e7cfe9a76b5479ecb279d33530764d674850c9ed4e1b7e6716a01"
+    },
+    {
+      "case_id": "case_ideanomi_aaer4512",
+      "source_id": "src_case_ideanomi_aaer4512_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2024/33-11296.pdf",
+      "accession": null,
+      "document_date": "2024-08-09",
+      "bytes": 329115,
+      "sha256": "402c027b663253989d33a6d41d105ad3b792c82bdcbe3a3aff1479cad0c88cc6",
+      "retrieved_at": "2026-11-21T22:31:18+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/40/402c027b663253989d33a6d41d105ad3b792c82bdcbe3a3aff1479cad0c88cc6",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "32acba59cd5b6ddffdf7917dcc37ce4fb568aa60d35c135e0063b0b8a2552d0a"
+    },
+    {
+      "case_id": "case_elancoan_aaer4537",
+      "source_id": "src_case_elancoan_aaer4537_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2024/33-11326.pdf",
+      "accession": null,
+      "document_date": "2024-11-12",
+      "bytes": 203605,
+      "sha256": "3f2f754a668b395db4e688f4adde81118e40aa715df876fecb48872fea0383e8",
+      "retrieved_at": "2026-11-21T22:31:19+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/3f/3f2f754a668b395db4e688f4adde81118e40aa715df876fecb48872fea0383e8",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "793da1c862a51cdb3f3e43d33610c10991c0baf29bd9504491e10b82e59b80c2"
+    },
+    {
+      "case_id": "case_unitedpa_aaer4542",
+      "source_id": "src_case_unitedpa_aaer4542_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2024/33-11328.pdf",
+      "accession": null,
+      "document_date": "2024-11-22",
+      "bytes": 256517,
+      "sha256": "4f58080bf91bfd6877fe6af190d14d811c3ef00e766120919a1d76db8346470d",
+      "retrieved_at": "2026-11-21T22:31:20+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/4f/4f58080bf91bfd6877fe6af190d14d811c3ef00e766120919a1d76db8346470d",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "3d86a4f41b762342e1f783510b1fc18f16f788fe0b3c891cbac289929ea9efab"
+    },
+    {
+      "case_id": "case_dmkpharm_aaer4555",
+      "source_id": "src_case_dmkpharm_aaer4555_aaer",
+      "kind": "AAER",
+      "form": "AAER order / release",
+      "url": "https://www.sec.gov/files/litigation/admin/2025/33-11353.pdf",
+      "accession": null,
+      "document_date": "2025-01-14",
+      "bytes": 209636,
+      "sha256": "6da58d9e9ef154700d04ba9185efbf8b264abf4a40b18a1970a0aa8f25b76b69",
+      "retrieved_at": "2026-11-21T22:31:21+00:00",
+      "http_status": 200,
+      "from_cache": false,
+      "raw_path": "raw/6d/6da58d9e9ef154700d04ba9185efbf8b264abf4a40b18a1970a0aa8f25b76b69",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "c03c75a134344f7b895617a64f9041e95562a4aee5efc0431de759c23946fb97"
+    }
+  ],
+  "quotes": [
+    {
+      "evidence_id": "ev_case_voltinfo_aaer3439_t3_0",
+      "source_id": "src_case_voltinfo_aaer3439_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 4019,
+      "char_end": 6484,
+      "chars": 2465
+    },
+    {
+      "evidence_id": "ev_case_keyuanpe_aaer3447_t3_0",
+      "source_id": "src_case_keyuanpe_aaer3447_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 3810,
+      "char_end": 6337,
+      "chars": 2527
+    },
+    {
+      "evidence_id": "ev_case_capitalo_aaer3456_t3_0",
+      "source_id": "src_case_capitalo_aaer3456_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1748,
+      "char_end": 5747,
+      "chars": 3999
+    },
+    {
+      "evidence_id": "ev_case_subaye_aaer3458_t3_0",
+      "source_id": "src_case_subaye_aaer3458_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 3512,
+      "char_end": 5507,
+      "chars": 1995
+    },
+    {
+      "evidence_id": "ev_case_chinanat_aaer3463_t3_0",
+      "source_id": "src_case_chinanat_aaer3463_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 3837,
+      "char_end": 6826,
+      "chars": 2989
+    },
+    {
+      "evidence_id": "ev_case_anchorba_aaer3475_t3_0",
+      "source_id": "src_case_anchorba_aaer3475_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 3852,
+      "char_end": 6616,
+      "chars": 2764
+    },
+    {
+      "evidence_id": "ev_case_truenort_aaer3478_t3_0",
+      "source_id": "src_case_truenort_aaer3478_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 3859,
+      "char_end": 6089,
+      "chars": 2230
+    },
+    {
+      "evidence_id": "ev_case_chinamed_aaer3479_t3_0",
+      "source_id": "src_case_chinamed_aaer3479_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 3910,
+      "char_end": 6615,
+      "chars": 2705
+    },
+    {
+      "evidence_id": "ev_case_rinointe_aaer3482_t3_0",
+      "source_id": "src_case_rinointe_aaer3482_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 3596,
+      "char_end": 6407,
+      "chars": 2811
+    },
+    {
+      "evidence_id": "ev_case_fuqiinte_aaer3483_t3_0",
+      "source_id": "src_case_fuqiinte_aaer3483_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 3909,
+      "char_end": 6617,
+      "chars": 2708
+    },
+    {
+      "evidence_id": "ev_case_chinaint_aaer3484_t3_0",
+      "source_id": "src_case_chinaint_aaer3484_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 4041,
+      "char_end": 6983,
+      "chars": 2942
+    },
+    {
+      "evidence_id": "ev_case_imperial_aaer3485_t3_0",
+      "source_id": "src_case_imperial_aaer3485_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 3907,
+      "char_end": 6155,
+      "chars": 2248
+    },
+    {
+      "evidence_id": "ev_case_imagingd_aaer3486_t3_0",
+      "source_id": "src_case_imagingd_aaer3486_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 3959,
+      "char_end": 6032,
+      "chars": 2073
+    },
+    {
+      "evidence_id": "ev_case_medifast_aaer3487_t3_0",
+      "source_id": "src_case_medifast_aaer3487_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1667,
+      "char_end": 3367,
+      "chars": 1700
+    },
+    {
+      "evidence_id": "ev_case_mercanti_aaer3493_t3_0",
+      "source_id": "src_case_mercanti_aaer3493_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 3865,
+      "char_end": 6697,
+      "chars": 2832
+    },
+    {
+      "evidence_id": "ev_case_universa_aaer3494_t3_0",
+      "source_id": "src_case_universa_aaer3494_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 3972,
+      "char_end": 6849,
+      "chars": 2877
+    },
+    {
+      "evidence_id": "ev_case_vitesses_aaer3495_t3_0",
+      "source_id": "src_case_vitesses_aaer3495_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 4343,
+      "char_end": 6612,
+      "chars": 2269
+    },
+    {
+      "evidence_id": "ev_case_fifththi_aaer3514_t3_0",
+      "source_id": "src_case_fifththi_aaer3514_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 2370,
+      "char_end": 4580,
+      "chars": 2210
+    },
+    {
+      "evidence_id": "ev_case_diamondf_aaer3527_t3_0",
+      "source_id": "src_case_diamondf_aaer3527_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 3839,
+      "char_end": 6043,
+      "chars": 2204
+    },
+    {
+      "evidence_id": "ev_case_wilmingt_aaer3582_t3_0",
+      "source_id": "src_case_wilmingt_aaer3582_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1878,
+      "char_end": 3689,
+      "chars": 1811
+    },
+    {
+      "evidence_id": "ev_case_sabasoft_aaer3583_t3_0",
+      "source_id": "src_case_sabasoft_aaer3583_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1919,
+      "char_end": 4063,
+      "chars": 2144
+    },
+    {
+      "evidence_id": "ev_case_sabasoft_aaer3583_t3_1",
+      "source_id": "src_case_sabasoft_aaer3583_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 4233,
+      "char_end": 4917,
+      "chars": 684
+    },
+    {
+      "evidence_id": "ev_case_jdasoftw_aaer3585_t3_0",
+      "source_id": "src_case_jdasoftw_aaer3585_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1698,
+      "char_end": 4256,
+      "chars": 2558
+    },
+    {
+      "evidence_id": "ev_case_jdasoftw_aaer3585_t3_1",
+      "source_id": "src_case_jdasoftw_aaer3585_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 4422,
+      "char_end": 5696,
+      "chars": 1274
+    },
+    {
+      "evidence_id": "ev_case_greatlak_aaer3593_t3_0",
+      "source_id": "src_case_greatlak_aaer3593_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1703,
+      "char_end": 3470,
+      "chars": 1767
+    },
+    {
+      "evidence_id": "ev_case_hamptonr_aaer3600_t3_0",
+      "source_id": "src_case_hamptonr_aaer3600_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1735,
+      "char_end": 3357,
+      "chars": 1622
+    },
+    {
+      "evidence_id": "ev_case_canadian_aaer3613_t3_0",
+      "source_id": "src_case_canadian_aaer3613_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1725,
+      "char_end": 2379,
+      "chars": 654
+    },
+    {
+      "evidence_id": "ev_case_firstnat_aaer3622_t3_0",
+      "source_id": "src_case_firstnat_aaer3622_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1888,
+      "char_end": 4542,
+      "chars": 2654
+    },
+    {
+      "evidence_id": "ev_case_firstnat_aaer3622_t3_1",
+      "source_id": "src_case_firstnat_aaer3622_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 4712,
+      "char_end": 5887,
+      "chars": 1175
+    },
+    {
+      "evidence_id": "ev_case_firstban_aaer3660_t3_0",
+      "source_id": "src_case_firstban_aaer3660_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1492,
+      "char_end": 3769,
+      "chars": 2277
+    },
+    {
+      "evidence_id": "ev_case_computer_aaer3662_t3_0",
+      "source_id": "src_case_computer_aaer3662_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 2177,
+      "char_end": 3915,
+      "chars": 1738
+    },
+    {
+      "evidence_id": "ev_case_computer_aaer3662_t3_1",
+      "source_id": "src_case_computer_aaer3662_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 4498,
+      "char_end": 6176,
+      "chars": 1678
+    },
+    {
+      "evidence_id": "ev_case_steinmar_aaer3704_t3_0",
+      "source_id": "src_case_steinmar_aaer3704_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1622,
+      "char_end": 3981,
+      "chars": 2359
+    },
+    {
+      "evidence_id": "ev_case_steinmar_aaer3704_t3_1",
+      "source_id": "src_case_steinmar_aaer3704_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 4344,
+      "char_end": 5621,
+      "chars": 1277
+    },
+    {
+      "evidence_id": "ev_case_trinityc_aaer3706_t3_0",
+      "source_id": "src_case_trinityc_aaer3706_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1855,
+      "char_end": 4041,
+      "chars": 2186
+    },
+    {
+      "evidence_id": "ev_case_homeloan_aaer3713_t3_0",
+      "source_id": "src_case_homeloan_aaer3713_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1674,
+      "char_end": 4512,
+      "chars": 2838
+    },
+    {
+      "evidence_id": "ev_case_homeloan_aaer3713_t3_1",
+      "source_id": "src_case_homeloan_aaer3713_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 4787,
+      "char_end": 5848,
+      "chars": 1061
+    },
+    {
+      "evidence_id": "ev_case_thestjoe_aaer3716_t3_0",
+      "source_id": "src_case_thestjoe_aaer3716_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 2498,
+      "char_end": 3270,
+      "chars": 772
+    },
+    {
+      "evidence_id": "ev_case_ocwenfin_aaer3733_t3_0",
+      "source_id": "src_case_ocwenfin_aaer3733_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1777,
+      "char_end": 5847,
+      "chars": 4070
+    },
+    {
+      "evidence_id": "ev_case_intlfcst_aaer3764_t3_0",
+      "source_id": "src_case_intlfcst_aaer3764_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1612,
+      "char_end": 2439,
+      "chars": 827
+    },
+    {
+      "evidence_id": "ev_case_ener1_aaer3766_t3_0",
+      "source_id": "src_case_ener1_aaer3766_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1984,
+      "char_end": 3414,
+      "chars": 1430
+    },
+    {
+      "evidence_id": "ev_case_swisherh_aaer3775_t3_0",
+      "source_id": "src_case_swisherh_aaer3775_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1755,
+      "char_end": 3458,
+      "chars": 1703
+    },
+    {
+      "evidence_id": "ev_case_swisherh_aaer3775_t3_1",
+      "source_id": "src_case_swisherh_aaer3775_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 4151,
+      "char_end": 4561,
+      "chars": 410
+    },
+    {
+      "evidence_id": "ev_case_thephoen_aaer3789_t3_0",
+      "source_id": "src_case_thephoen_aaer3789_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1645,
+      "char_end": 3329,
+      "chars": 1684
+    },
+    {
+      "evidence_id": "ev_case_thephoen_aaer3789_t3_1",
+      "source_id": "src_case_thephoen_aaer3789_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 4480,
+      "char_end": 4694,
+      "chars": 214
+    },
+    {
+      "evidence_id": "ev_case_parknati_aaer3804_t3_0",
+      "source_id": "src_case_parknati_aaer3804_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1652,
+      "char_end": 4176,
+      "chars": 2524
+    },
+    {
+      "evidence_id": "ev_case_weatherf_aaer3806_t3_0",
+      "source_id": "src_case_weatherf_aaer3806_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 2172,
+      "char_end": 4453,
+      "chars": 2281
+    },
+    {
+      "evidence_id": "ev_case_weatherf_aaer3806_t3_1",
+      "source_id": "src_case_weatherf_aaer3806_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 4885,
+      "char_end": 6171,
+      "chars": 1286
+    },
+    {
+      "evidence_id": "ev_case_orrstown_aaer3807_t3_0",
+      "source_id": "src_case_orrstown_aaer3807_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 2565,
+      "char_end": 4192,
+      "chars": 1627
+    },
+    {
+      "evidence_id": "ev_case_orrstown_aaer3807_t3_1",
+      "source_id": "src_case_orrstown_aaer3807_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 4543,
+      "char_end": 6300,
+      "chars": 1757
+    },
+    {
+      "evidence_id": "ev_case_l3techno_aaer3844_t3_0",
+      "source_id": "src_case_l3techno_aaer3844_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1634,
+      "char_end": 4076,
+      "chars": 2442
+    },
+    {
+      "evidence_id": "ev_case_l3techno_aaer3844_t3_1",
+      "source_id": "src_case_l3techno_aaer3844_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 4463,
+      "char_end": 5633,
+      "chars": 1170
+    },
+    {
+      "evidence_id": "ev_case_mdcpartn_aaer3849_t3_0",
+      "source_id": "src_case_mdcpartn_aaer3849_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1793,
+      "char_end": 3239,
+      "chars": 1446
+    },
+    {
+      "evidence_id": "ev_case_homestre_aaer3852_t3_0",
+      "source_id": "src_case_homestre_aaer3852_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1673,
+      "char_end": 3850,
+      "chars": 2177
+    },
+    {
+      "evidence_id": "ev_case_overseas_aaer3855_t3_0",
+      "source_id": "src_case_overseas_aaer3855_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1986,
+      "char_end": 4911,
+      "chars": 2925
+    },
+    {
+      "evidence_id": "ev_case_overseas_aaer3855_t3_1",
+      "source_id": "src_case_overseas_aaer3855_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 5254,
+      "char_end": 5985,
+      "chars": 731
+    },
+    {
+      "evidence_id": "ev_case_desarrol_aaer3862_t3_0",
+      "source_id": "src_case_desarrol_aaer3862_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 3850,
+      "char_end": 6793,
+      "chars": 2943
+    },
+    {
+      "evidence_id": "ev_case_osiristh_aaer3905_t3_0",
+      "source_id": "src_case_osiristh_aaer3905_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 3852,
+      "char_end": 6845,
+      "chars": 2993
+    },
+    {
+      "evidence_id": "ev_case_maxwellt_aaer3932_t3_0",
+      "source_id": "src_case_maxwellt_aaer3932_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1863,
+      "char_end": 4138,
+      "chars": 2275
+    },
+    {
+      "evidence_id": "ev_case_maxwellt_aaer3932_t3_1",
+      "source_id": "src_case_maxwellt_aaer3932_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 5082,
+      "char_end": 7594,
+      "chars": 2512
+    },
+    {
+      "evidence_id": "ev_case_axesstel_aaer3945_t3_0",
+      "source_id": "src_case_axesstel_aaer3945_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 3575,
+      "char_end": 6169,
+      "chars": 2594
+    },
+    {
+      "evidence_id": "ev_case_primoris_aaer3978_t3_0",
+      "source_id": "src_case_primoris_aaer3978_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1657,
+      "char_end": 4461,
+      "chars": 2804
+    },
+    {
+      "evidence_id": "ev_case_primoris_aaer3978_t3_1",
+      "source_id": "src_case_primoris_aaer3978_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 4626,
+      "char_end": 5656,
+      "chars": 1030
+    },
+    {
+      "evidence_id": "ev_case_motagrou_aaer3991_t3_0",
+      "source_id": "src_case_motagrou_aaer3991_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1685,
+      "char_end": 3244,
+      "chars": 1559
+    },
+    {
+      "evidence_id": "ev_case_pyxusint_aaer3993_t3_0",
+      "source_id": "src_case_pyxusint_aaer3993_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1685,
+      "char_end": 4286,
+      "chars": 2601
+    },
+    {
+      "evidence_id": "ev_case_pyxusint_aaer3993_t3_1",
+      "source_id": "src_case_pyxusint_aaer3993_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 4597,
+      "char_end": 5684,
+      "chars": 1087
+    },
+    {
+      "evidence_id": "ev_case_kcapfina_aaer3995_t3_0",
+      "source_id": "src_case_kcapfina_aaer3995_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1760,
+      "char_end": 4262,
+      "chars": 2502
+    },
+    {
+      "evidence_id": "ev_case_kcapfina_aaer3995_t3_1",
+      "source_id": "src_case_kcapfina_aaer3995_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 4534,
+      "char_end": 5758,
+      "chars": 1224
+    },
+    {
+      "evidence_id": "ev_case_santande_aaer4002_t3_0",
+      "source_id": "src_case_santande_aaer4002_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1638,
+      "char_end": 3319,
+      "chars": 1681
+    },
+    {
+      "evidence_id": "ev_case_adtinc_aaer4009_t3_0",
+      "source_id": "src_case_adtinc_aaer4009_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 1,
+      "char_start": 1575,
+      "char_end": 2254,
+      "chars": 679
+    },
+    {
+      "evidence_id": "ev_case_hertzglo_aaer4012_t3_0",
+      "source_id": "src_case_hertzglo_aaer4012_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1952,
+      "char_end": 4309,
+      "chars": 2357
+    },
+    {
+      "evidence_id": "ev_case_hertzglo_aaer4012_t3_1",
+      "source_id": "src_case_hertzglo_aaer4012_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 4476,
+      "char_end": 5626,
+      "chars": 1150
+    },
+    {
+      "evidence_id": "ev_case_gtadvanc_aaer4045_t3_0",
+      "source_id": "src_case_gtadvanc_aaer4045_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1828,
+      "char_end": 4549,
+      "chars": 2721
+    },
+    {
+      "evidence_id": "ev_case_gtadvanc_aaer4045_t3_1",
+      "source_id": "src_case_gtadvanc_aaer4045_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 4840,
+      "char_end": 6469,
+      "chars": 1629
+    },
+    {
+      "evidence_id": "ev_case_brixmorp_aaer4061_t3_0",
+      "source_id": "src_case_brixmorp_aaer4061_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1622,
+      "char_end": 2458,
+      "chars": 836
+    },
+    {
+      "evidence_id": "ev_case_comscore_aaer4091_t3_0",
+      "source_id": "src_case_comscore_aaer4091_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1817,
+      "char_end": 4720,
+      "chars": 2903
+    },
+    {
+      "evidence_id": "ev_case_comscore_aaer4091_t3_1",
+      "source_id": "src_case_comscore_aaer4091_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 5559,
+      "char_end": 5816,
+      "chars": 257
+    },
+    {
+      "evidence_id": "ev_case_ppgindus_aaer4094_t3_0",
+      "source_id": "src_case_ppgindus_aaer4094_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1820,
+      "char_end": 3881,
+      "chars": 2061
+    },
+    {
+      "evidence_id": "ev_case_stonemor_aaer4107_t3_0",
+      "source_id": "src_case_stonemor_aaer4107_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1627,
+      "char_end": 3755,
+      "chars": 2128
+    },
+    {
+      "evidence_id": "ev_case_quantumc_aaer4110_t3_0",
+      "source_id": "src_case_quantumc_aaer4110_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1604,
+      "char_end": 2986,
+      "chars": 1382
+    },
+    {
+      "evidence_id": "ev_case_supermic_aaer4161_t3_0",
+      "source_id": "src_case_supermic_aaer4161_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1834,
+      "char_end": 3343,
+      "chars": 1509
+    },
+    {
+      "evidence_id": "ev_case_supermic_aaer4161_t3_1",
+      "source_id": "src_case_supermic_aaer4161_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 4358,
+      "char_end": 5125,
+      "chars": 767
+    },
+    {
+      "evidence_id": "ev_case_borgwarn_aaer4164_t3_0",
+      "source_id": "src_case_borgwarn_aaer4164_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1612,
+      "char_end": 3425,
+      "chars": 1813
+    },
+    {
+      "evidence_id": "ev_case_powersol_aaer4169_t3_0",
+      "source_id": "src_case_powersol_aaer4169_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1567,
+      "char_end": 3906,
+      "chars": 2339
+    },
+    {
+      "evidence_id": "ev_case_powersol_aaer4169_t3_1",
+      "source_id": "src_case_powersol_aaer4169_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 4074,
+      "char_end": 5205,
+      "chars": 1131
+    },
+    {
+      "evidence_id": "ev_case_revoluti_aaer4170_t3_0",
+      "source_id": "src_case_revoluti_aaer4170_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 3634,
+      "char_end": 5604,
+      "chars": 1970
+    },
+    {
+      "evidence_id": "ev_case_interfac_aaer4175_t3_0",
+      "source_id": "src_case_interfac_aaer4175_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 2602,
+      "char_end": 2782,
+      "chars": 180
+    },
+    {
+      "evidence_id": "ev_case_interfac_aaer4175_t3_1",
+      "source_id": "src_case_interfac_aaer4175_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 5002,
+      "char_end": 5726,
+      "chars": 724
+    },
+    {
+      "evidence_id": "ev_case_manitexi_aaer4177_t3_0",
+      "source_id": "src_case_manitexi_aaer4177_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1880,
+      "char_end": 5092,
+      "chars": 3212
+    },
+    {
+      "evidence_id": "ev_case_manitexi_aaer4177_t3_1",
+      "source_id": "src_case_manitexi_aaer4177_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 5615,
+      "char_end": 5879,
+      "chars": 264
+    },
+    {
+      "evidence_id": "ev_case_hillinte_aaer4185_t3_0",
+      "source_id": "src_case_hillinte_aaer4185_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 3637,
+      "char_end": 6525,
+      "chars": 2888
+    },
+    {
+      "evidence_id": "ev_case_apexglob_aaer4199_t3_0",
+      "source_id": "src_case_apexglob_aaer4199_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1871,
+      "char_end": 3872,
+      "chars": 2001
+    },
+    {
+      "evidence_id": "ev_case_underarm_aaer4220_t3_0",
+      "source_id": "src_case_underarm_aaer4220_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1807,
+      "char_end": 4632,
+      "chars": 2825
+    },
+    {
+      "evidence_id": "ev_case_underarm_aaer4220_t3_1",
+      "source_id": "src_case_underarm_aaer4220_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 5156,
+      "char_end": 5395,
+      "chars": 239
+    },
+    {
+      "evidence_id": "ev_case_pareteum_aaer4247_t3_0",
+      "source_id": "src_case_pareteum_aaer4247_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1826,
+      "char_end": 4286,
+      "chars": 2460
+    },
+    {
+      "evidence_id": "ev_case_pareteum_aaer4247_t3_1",
+      "source_id": "src_case_pareteum_aaer4247_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 4467,
+      "char_end": 5012,
+      "chars": 545
+    },
+    {
+      "evidence_id": "ev_case_amyris_aaer4264_t3_0",
+      "source_id": "src_case_amyris_aaer4264_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1589,
+      "char_end": 3028,
+      "chars": 1439
+    },
+    {
+      "evidence_id": "ev_case_sequenti_aaer4277_t3_0",
+      "source_id": "src_case_sequenti_aaer4277_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 3618,
+      "char_end": 6432,
+      "chars": 2814
+    },
+    {
+      "evidence_id": "ev_case_baxterin_aaer4283_t3_0",
+      "source_id": "src_case_baxterin_aaer4283_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1832,
+      "char_end": 3814,
+      "chars": 1982
+    },
+    {
+      "evidence_id": "ev_case_surgalig_aaer4318_t3_0",
+      "source_id": "src_case_surgalig_aaer4318_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 2721,
+      "char_end": 3672,
+      "chars": 951
+    },
+    {
+      "evidence_id": "ev_case_surgalig_aaer4318_t3_1",
+      "source_id": "src_case_surgalig_aaer4318_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 4501,
+      "char_end": 5277,
+      "chars": 776
+    },
+    {
+      "evidence_id": "ev_case_taronist_aaer4328_t3_0",
+      "source_id": "src_case_taronist_aaer4328_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 3595,
+      "char_end": 5379,
+      "chars": 1784
+    },
+    {
+      "evidence_id": "ev_case_chsinc_aaer4330_t3_0",
+      "source_id": "src_case_chsinc_aaer4330_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1754,
+      "char_end": 2531,
+      "chars": 777
+    },
+    {
+      "evidence_id": "ev_case_vmware_aaer4333_t3_0",
+      "source_id": "src_case_vmware_aaer4333_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1812,
+      "char_end": 4306,
+      "chars": 2494
+    },
+    {
+      "evidence_id": "ev_case_tupperwa_aaer4343_t3_0",
+      "source_id": "src_case_tupperwa_aaer4343_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1621,
+      "char_end": 4561,
+      "chars": 2940
+    },
+    {
+      "evidence_id": "ev_case_cronosgr_aaer4357_t3_0",
+      "source_id": "src_case_cronosgr_aaer4357_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1769,
+      "char_end": 4812,
+      "chars": 3043
+    },
+    {
+      "evidence_id": "ev_case_cronosgr_aaer4357_t3_1",
+      "source_id": "src_case_cronosgr_aaer4357_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 5725,
+      "char_end": 5768,
+      "chars": 43
+    },
+    {
+      "evidence_id": "ev_case_gentexco_aaer4373_t3_0",
+      "source_id": "src_case_gentexco_aaer4373_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1708,
+      "char_end": 4273,
+      "chars": 2565
+    },
+    {
+      "evidence_id": "ev_case_roadrunn_aaer4375_t3_0",
+      "source_id": "src_case_roadrunn_aaer4375_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1896,
+      "char_end": 2865,
+      "chars": 969
+    },
+    {
+      "evidence_id": "ev_case_evoquawa_aaer4390_t3_0",
+      "source_id": "src_case_evoquawa_aaer4390_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 3637,
+      "char_end": 6530,
+      "chars": 2893
+    },
+    {
+      "evidence_id": "ev_case_saexplor_aaer4402_t3_0",
+      "source_id": "src_case_saexplor_aaer4402_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 3522,
+      "char_end": 6504,
+      "chars": 2982
+    },
+    {
+      "evidence_id": "ev_case_cantalou_aaer4417_t3_0",
+      "source_id": "src_case_cantalou_aaer4417_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1896,
+      "char_end": 3952,
+      "chars": 2056
+    },
+    {
+      "evidence_id": "ev_case_futurefi_aaer4425_t3_0",
+      "source_id": "src_case_futurefi_aaer4425_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1806,
+      "char_end": 2341,
+      "chars": 535
+    },
+    {
+      "evidence_id": "ev_case_codiagno_aaer4428_t3_0",
+      "source_id": "src_case_codiagno_aaer4428_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1813,
+      "char_end": 3901,
+      "chars": 2088
+    },
+    {
+      "evidence_id": "ev_case_malvernb_aaer4441_t3_0",
+      "source_id": "src_case_malvernb_aaer4441_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1929,
+      "char_end": 3602,
+      "chars": 1673
+    },
+    {
+      "evidence_id": "ev_case_plugpowe_aaer4452_t3_0",
+      "source_id": "src_case_plugpowe_aaer4452_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1609,
+      "char_end": 3752,
+      "chars": 2143
+    },
+    {
+      "evidence_id": "ev_case_gttcommu_aaer4459_t3_0",
+      "source_id": "src_case_gttcommu_aaer4459_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1793,
+      "char_end": 4657,
+      "chars": 2864
+    },
+    {
+      "evidence_id": "ev_case_newellbr_aaer4469_t3_0",
+      "source_id": "src_case_newellbr_aaer4469_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1943,
+      "char_end": 3874,
+      "chars": 1931
+    },
+    {
+      "evidence_id": "ev_case_lordstow_aaer4490_t3_0",
+      "source_id": "src_case_lordstow_aaer4490_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1824,
+      "char_end": 4268,
+      "chars": 2444
+    },
+    {
+      "evidence_id": "ev_case_hffoodsg_aaer4506_t3_0",
+      "source_id": "src_case_hffoodsg_aaer4506_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1803,
+      "char_end": 4460,
+      "chars": 2657
+    },
+    {
+      "evidence_id": "ev_case_cpiaeros_aaer4510_t3_0",
+      "source_id": "src_case_cpiaeros_aaer4510_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1619,
+      "char_end": 2573,
+      "chars": 954
+    },
+    {
+      "evidence_id": "ev_case_ideanomi_aaer4512_t3_0",
+      "source_id": "src_case_ideanomi_aaer4512_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 3004,
+      "char_end": 4293,
+      "chars": 1289
+    },
+    {
+      "evidence_id": "ev_case_elancoan_aaer4537_t3_0",
+      "source_id": "src_case_elancoan_aaer4537_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1828,
+      "char_end": 5826,
+      "chars": 3998
+    },
+    {
+      "evidence_id": "ev_case_unitedpa_aaer4542_t3_0",
+      "source_id": "src_case_unitedpa_aaer4542_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 1835,
+      "char_end": 4868,
+      "chars": 3033
+    },
+    {
+      "evidence_id": "ev_case_unitedpa_aaer4542_t3_1",
+      "source_id": "src_case_unitedpa_aaer4542_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 3,
+      "char_start": 5843,
+      "char_end": 6999,
+      "chars": 1156
+    },
+    {
+      "evidence_id": "ev_case_dmkpharm_aaer4555_t3_0",
+      "source_id": "src_case_dmkpharm_aaer4555_aaer",
+      "role": "input_source",
+      "status": "verified_exact",
+      "page": 2,
+      "char_start": 2716,
+      "char_end": 3771,
+      "chars": 1055
+    }
+  ],
+  "examples": [
+    {
+      "example_id": "ex_case_voltinfo_aaer3439_t3",
+      "case_id": "case_voltinfo_aaer3439",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_keyuanpe_aaer3447_t3",
+      "case_id": "case_keyuanpe_aaer3447",
+      "task": "task3",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_capitalo_aaer3456_t3",
+      "case_id": "case_capitalo_aaer3456",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_subaye_aaer3458_t3",
+      "case_id": "case_subaye_aaer3458",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [
+        "NARRATIVE_DISTORTION"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_chinanat_aaer3463_t3",
+      "case_id": "case_chinanat_aaer3463",
+      "task": "task3",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_anchorba_aaer3475_t3",
+      "case_id": "case_anchorba_aaer3475",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [
+        "EARNINGS_SMOOTHING"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_truenort_aaer3478_t3",
+      "case_id": "case_truenort_aaer3478",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_chinamed_aaer3479_t3",
+      "case_id": "case_chinamed_aaer3479",
+      "task": "task3",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "alternatives": [
+        "REVENUE_TIMING"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_rinointe_aaer3482_t3",
+      "case_id": "case_rinointe_aaer3482",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_fuqiinte_aaer3483_t3",
+      "case_id": "case_fuqiinte_aaer3483",
+      "task": "task3",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_chinaint_aaer3484_t3",
+      "case_id": "case_chinaint_aaer3484",
+      "task": "task3",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_imperial_aaer3485_t3",
+      "case_id": "case_imperial_aaer3485",
+      "task": "task3",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "alternatives": [
+        "REVENUE_TIMING"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_imagingd_aaer3486_t3",
+      "case_id": "case_imagingd_aaer3486",
+      "task": "task3",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_medifast_aaer3487_t3",
+      "case_id": "case_medifast_aaer3487",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [
+        "REVENUE_TIMING",
+        "EXPENSE_DEFERRAL"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_mercanti_aaer3493_t3",
+      "case_id": "case_mercanti_aaer3493",
+      "task": "task3",
+      "proposed_label": "EXPENSE_DEFERRAL",
+      "alternatives": [
+        "ACCOUNTING_ESTIMATE"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_universa_aaer3494_t3",
+      "case_id": "case_universa_aaer3494",
+      "task": "task3",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_vitesses_aaer3495_t3",
+      "case_id": "case_vitesses_aaer3495",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_fifththi_aaer3514_t3",
+      "case_id": "case_fifththi_aaer3514",
+      "task": "task3",
+      "proposed_label": "EXPENSE_DEFERRAL",
+      "alternatives": [
+        "ACCOUNTING_ESTIMATE"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_diamondf_aaer3527_t3",
+      "case_id": "case_diamondf_aaer3527",
+      "task": "task3",
+      "proposed_label": "EXPENSE_DEFERRAL",
+      "alternatives": [
+        "EARNINGS_SMOOTHING"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_wilmingt_aaer3582_t3",
+      "case_id": "case_wilmingt_aaer3582",
+      "task": "task3",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "alternatives": [
+        "ACCOUNTING_ESTIMATE"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_sabasoft_aaer3583_t3",
+      "case_id": "case_sabasoft_aaer3583",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_jdasoftw_aaer3585_t3",
+      "case_id": "case_jdasoftw_aaer3585",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_greatlak_aaer3593_t3",
+      "case_id": "case_greatlak_aaer3593",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_hamptonr_aaer3600_t3",
+      "case_id": "case_hamptonr_aaer3600",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_canadian_aaer3613_t3",
+      "case_id": "case_canadian_aaer3613",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_firstnat_aaer3622_t3",
+      "case_id": "case_firstnat_aaer3622",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_firstban_aaer3660_t3",
+      "case_id": "case_firstban_aaer3660",
+      "task": "task3",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_computer_aaer3662_t3",
+      "case_id": "case_computer_aaer3662",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [
+        "EARNINGS_SMOOTHING",
+        "EXPENSE_DEFERRAL"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_steinmar_aaer3704_t3",
+      "case_id": "case_steinmar_aaer3704",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [
+        "EXPENSE_DEFERRAL"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_trinityc_aaer3706_t3",
+      "case_id": "case_trinityc_aaer3706",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_homeloan_aaer3713_t3",
+      "case_id": "case_homeloan_aaer3713",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [
+        "NARRATIVE_DISTORTION"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_thestjoe_aaer3716_t3",
+      "case_id": "case_thestjoe_aaer3716",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [
+        "EXPENSE_DEFERRAL"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_ocwenfin_aaer3733_t3",
+      "case_id": "case_ocwenfin_aaer3733",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [
+        "NARRATIVE_DISTORTION"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_intlfcst_aaer3764_t3",
+      "case_id": "case_intlfcst_aaer3764",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_ener1_aaer3766_t3",
+      "case_id": "case_ener1_aaer3766",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [
+        "EXPENSE_DEFERRAL",
+        "REVENUE_TIMING"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_swisherh_aaer3775_t3",
+      "case_id": "case_swisherh_aaer3775",
+      "task": "task3",
+      "proposed_label": "EARNINGS_SMOOTHING",
+      "alternatives": [
+        "ACCOUNTING_ESTIMATE"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_thephoen_aaer3789_t3",
+      "case_id": "case_thephoen_aaer3789",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_parknati_aaer3804_t3",
+      "case_id": "case_parknati_aaer3804",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_weatherf_aaer3806_t3",
+      "case_id": "case_weatherf_aaer3806",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [
+        "EARNINGS_SMOOTHING"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_orrstown_aaer3807_t3",
+      "case_id": "case_orrstown_aaer3807",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [
+        "NARRATIVE_DISTORTION"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_l3techno_aaer3844_t3",
+      "case_id": "case_l3techno_aaer3844",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_mdcpartn_aaer3849_t3",
+      "case_id": "case_mdcpartn_aaer3849",
+      "task": "task3",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_homestre_aaer3852_t3",
+      "case_id": "case_homestre_aaer3852",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [
+        "EARNINGS_SMOOTHING"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_overseas_aaer3855_t3",
+      "case_id": "case_overseas_aaer3855",
+      "task": "task3",
+      "proposed_label": "EXPENSE_DEFERRAL",
+      "alternatives": [
+        "ACCOUNTING_ESTIMATE"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_desarrol_aaer3862_t3",
+      "case_id": "case_desarrol_aaer3862",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_osiristh_aaer3905_t3",
+      "case_id": "case_osiristh_aaer3905",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_maxwellt_aaer3932_t3",
+      "case_id": "case_maxwellt_aaer3932",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_axesstel_aaer3945_t3",
+      "case_id": "case_axesstel_aaer3945",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_primoris_aaer3978_t3",
+      "case_id": "case_primoris_aaer3978",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_motagrou_aaer3991_t3",
+      "case_id": "case_motagrou_aaer3991",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_pyxusint_aaer3993_t3",
+      "case_id": "case_pyxusint_aaer3993",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [
+        "EXPENSE_DEFERRAL",
+        "REVENUE_TIMING"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_kcapfina_aaer3995_t3",
+      "case_id": "case_kcapfina_aaer3995",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [
+        "REVENUE_TIMING"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_santande_aaer4002_t3",
+      "case_id": "case_santande_aaer4002",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_adtinc_aaer4009_t3",
+      "case_id": "case_adtinc_aaer4009",
+      "task": "task3",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_hertzglo_aaer4012_t3",
+      "case_id": "case_hertzglo_aaer4012",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_gtadvanc_aaer4045_t3",
+      "case_id": "case_gtadvanc_aaer4045",
+      "task": "task3",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_brixmorp_aaer4061_t3",
+      "case_id": "case_brixmorp_aaer4061",
+      "task": "task3",
+      "proposed_label": "EARNINGS_SMOOTHING",
+      "alternatives": [
+        "NARRATIVE_DISTORTION"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_comscore_aaer4091_t3",
+      "case_id": "case_comscore_aaer4091",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [
+        "NARRATIVE_DISTORTION"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_ppgindus_aaer4094_t3",
+      "case_id": "case_ppgindus_aaer4094",
+      "task": "task3",
+      "proposed_label": "EXPENSE_DEFERRAL",
+      "alternatives": [
+        "EARNINGS_SMOOTHING"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_stonemor_aaer4107_t3",
+      "case_id": "case_stonemor_aaer4107",
+      "task": "task3",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_quantumc_aaer4110_t3",
+      "case_id": "case_quantumc_aaer4110",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_supermic_aaer4161_t3",
+      "case_id": "case_supermic_aaer4161",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [
+        "EXPENSE_DEFERRAL"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_borgwarn_aaer4164_t3",
+      "case_id": "case_borgwarn_aaer4164",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_powersol_aaer4169_t3",
+      "case_id": "case_powersol_aaer4169",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_revoluti_aaer4170_t3",
+      "case_id": "case_revoluti_aaer4170",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_interfac_aaer4175_t3",
+      "case_id": "case_interfac_aaer4175",
+      "task": "task3",
+      "proposed_label": "EARNINGS_SMOOTHING",
+      "alternatives": [
+        "ACCOUNTING_ESTIMATE"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_manitexi_aaer4177_t3",
+      "case_id": "case_manitexi_aaer4177",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [
+        "NARRATIVE_DISTORTION"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_hillinte_aaer4185_t3",
+      "case_id": "case_hillinte_aaer4185",
+      "task": "task3",
+      "proposed_label": "EARNINGS_SMOOTHING",
+      "alternatives": [
+        "EXPENSE_DEFERRAL"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_apexglob_aaer4199_t3",
+      "case_id": "case_apexglob_aaer4199",
+      "task": "task3",
+      "proposed_label": "EXPENSE_DEFERRAL",
+      "alternatives": [
+        "ACCOUNTING_ESTIMATE"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_underarm_aaer4220_t3",
+      "case_id": "case_underarm_aaer4220",
+      "task": "task3",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "alternatives": [
+        "REVENUE_TIMING"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_pareteum_aaer4247_t3",
+      "case_id": "case_pareteum_aaer4247",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_amyris_aaer4264_t3",
+      "case_id": "case_amyris_aaer4264",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [
+        "ACCOUNTING_ESTIMATE"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_sequenti_aaer4277_t3",
+      "case_id": "case_sequenti_aaer4277",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [
+        "EXPENSE_DEFERRAL"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_baxterin_aaer4283_t3",
+      "case_id": "case_baxterin_aaer4283",
+      "task": "task3",
+      "proposed_label": "EARNINGS_SMOOTHING",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_surgalig_aaer4318_t3",
+      "case_id": "case_surgalig_aaer4318",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [
+        "NARRATIVE_DISTORTION"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_taronist_aaer4328_t3",
+      "case_id": "case_taronist_aaer4328",
+      "task": "task3",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_chsinc_aaer4330_t3",
+      "case_id": "case_chsinc_aaer4330",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_vmware_aaer4333_t3",
+      "case_id": "case_vmware_aaer4333",
+      "task": "task3",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_tupperwa_aaer4343_t3",
+      "case_id": "case_tupperwa_aaer4343",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [
+        "ACCOUNTING_ESTIMATE"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_cronosgr_aaer4357_t3",
+      "case_id": "case_cronosgr_aaer4357",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_gentexco_aaer4373_t3",
+      "case_id": "case_gentexco_aaer4373",
+      "task": "task3",
+      "proposed_label": "EARNINGS_SMOOTHING",
+      "alternatives": [
+        "ACCOUNTING_ESTIMATE"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_roadrunn_aaer4375_t3",
+      "case_id": "case_roadrunn_aaer4375",
+      "task": "task3",
+      "proposed_label": "EXPENSE_DEFERRAL",
+      "alternatives": [
+        "EARNINGS_SMOOTHING",
+        "ACCOUNTING_ESTIMATE"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_evoquawa_aaer4390_t3",
+      "case_id": "case_evoquawa_aaer4390",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_saexplor_aaer4402_t3",
+      "case_id": "case_saexplor_aaer4402",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_cantalou_aaer4417_t3",
+      "case_id": "case_cantalou_aaer4417",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_futurefi_aaer4425_t3",
+      "case_id": "case_futurefi_aaer4425",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_codiagno_aaer4428_t3",
+      "case_id": "case_codiagno_aaer4428",
+      "task": "task3",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_malvernb_aaer4441_t3",
+      "case_id": "case_malvernb_aaer4441",
+      "task": "task3",
+      "proposed_label": "EXPENSE_DEFERRAL",
+      "alternatives": [
+        "ACCOUNTING_ESTIMATE"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_plugpowe_aaer4452_t3",
+      "case_id": "case_plugpowe_aaer4452",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [
+        "EXPENSE_DEFERRAL"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_gttcommu_aaer4459_t3",
+      "case_id": "case_gttcommu_aaer4459",
+      "task": "task3",
+      "proposed_label": "EXPENSE_DEFERRAL",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_newellbr_aaer4469_t3",
+      "case_id": "case_newellbr_aaer4469",
+      "task": "task3",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "alternatives": [
+        "REVENUE_TIMING"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_lordstow_aaer4490_t3",
+      "case_id": "case_lordstow_aaer4490",
+      "task": "task3",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_hffoodsg_aaer4506_t3",
+      "case_id": "case_hffoodsg_aaer4506",
+      "task": "task3",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_cpiaeros_aaer4510_t3",
+      "case_id": "case_cpiaeros_aaer4510",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [
+        "ACCOUNTING_ESTIMATE"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_ideanomi_aaer4512_t3",
+      "case_id": "case_ideanomi_aaer4512",
+      "task": "task3",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_elancoan_aaer4537_t3",
+      "case_id": "case_elancoan_aaer4537",
+      "task": "task3",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_unitedpa_aaer4542_t3",
+      "case_id": "case_unitedpa_aaer4542",
+      "task": "task3",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "alternatives": [
+        "EXPENSE_DEFERRAL"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_dmkpharm_aaer4555_t3",
+      "case_id": "case_dmkpharm_aaer4555",
+      "task": "task3",
+      "proposed_label": "REVENUE_TIMING",
+      "alternatives": [
+        "NARRATIVE_DISTORTION"
+      ],
+      "is_summary": false
+    }
+  ],
+  "unsupported": [
+    {
+      "case_id": "case_voltinfo_aaer3439",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_voltinfo_aaer3439",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_keyuanpe_aaer3447",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_keyuanpe_aaer3447",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_capitalo_aaer3456",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_capitalo_aaer3456",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_subaye_aaer3458",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_subaye_aaer3458",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_chinanat_aaer3463",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_chinanat_aaer3463",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_anchorba_aaer3475",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_anchorba_aaer3475",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_truenort_aaer3478",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_truenort_aaer3478",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_chinamed_aaer3479",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_chinamed_aaer3479",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_rinointe_aaer3482",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_rinointe_aaer3482",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_fuqiinte_aaer3483",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_fuqiinte_aaer3483",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_chinaint_aaer3484",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_chinaint_aaer3484",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_imperial_aaer3485",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_imperial_aaer3485",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_imagingd_aaer3486",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_imagingd_aaer3486",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_medifast_aaer3487",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_medifast_aaer3487",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_mercanti_aaer3493",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_mercanti_aaer3493",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_universa_aaer3494",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_universa_aaer3494",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_vitesses_aaer3495",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_vitesses_aaer3495",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_fifththi_aaer3514",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_fifththi_aaer3514",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_diamondf_aaer3527",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_diamondf_aaer3527",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_wilmingt_aaer3582",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_wilmingt_aaer3582",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_sabasoft_aaer3583",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_sabasoft_aaer3583",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_jdasoftw_aaer3585",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_jdasoftw_aaer3585",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_greatlak_aaer3593",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_greatlak_aaer3593",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_hamptonr_aaer3600",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_hamptonr_aaer3600",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_canadian_aaer3613",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_canadian_aaer3613",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_firstnat_aaer3622",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_firstnat_aaer3622",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_firstban_aaer3660",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_firstban_aaer3660",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_computer_aaer3662",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_computer_aaer3662",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_steinmar_aaer3704",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_steinmar_aaer3704",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_trinityc_aaer3706",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_trinityc_aaer3706",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_homeloan_aaer3713",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_homeloan_aaer3713",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_thestjoe_aaer3716",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_thestjoe_aaer3716",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_ocwenfin_aaer3733",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_ocwenfin_aaer3733",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_intlfcst_aaer3764",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_intlfcst_aaer3764",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_ener1_aaer3766",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_ener1_aaer3766",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_swisherh_aaer3775",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_swisherh_aaer3775",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_thephoen_aaer3789",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_thephoen_aaer3789",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_parknati_aaer3804",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_parknati_aaer3804",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_weatherf_aaer3806",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_weatherf_aaer3806",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_orrstown_aaer3807",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_orrstown_aaer3807",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_l3techno_aaer3844",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_l3techno_aaer3844",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_mdcpartn_aaer3849",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_mdcpartn_aaer3849",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_homestre_aaer3852",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_homestre_aaer3852",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_overseas_aaer3855",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_overseas_aaer3855",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_desarrol_aaer3862",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_desarrol_aaer3862",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_osiristh_aaer3905",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_osiristh_aaer3905",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_maxwellt_aaer3932",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_maxwellt_aaer3932",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_axesstel_aaer3945",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_axesstel_aaer3945",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_primoris_aaer3978",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_primoris_aaer3978",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_motagrou_aaer3991",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_motagrou_aaer3991",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_pyxusint_aaer3993",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_pyxusint_aaer3993",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_kcapfina_aaer3995",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_kcapfina_aaer3995",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_santande_aaer4002",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_santande_aaer4002",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_adtinc_aaer4009",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_adtinc_aaer4009",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_hertzglo_aaer4012",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_hertzglo_aaer4012",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_gtadvanc_aaer4045",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_gtadvanc_aaer4045",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_brixmorp_aaer4061",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_brixmorp_aaer4061",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_comscore_aaer4091",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_comscore_aaer4091",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_ppgindus_aaer4094",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_ppgindus_aaer4094",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_stonemor_aaer4107",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_stonemor_aaer4107",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_quantumc_aaer4110",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_quantumc_aaer4110",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_supermic_aaer4161",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_supermic_aaer4161",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_borgwarn_aaer4164",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_borgwarn_aaer4164",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_powersol_aaer4169",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_powersol_aaer4169",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_revoluti_aaer4170",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_revoluti_aaer4170",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_interfac_aaer4175",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_interfac_aaer4175",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_manitexi_aaer4177",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_manitexi_aaer4177",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_hillinte_aaer4185",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_hillinte_aaer4185",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_apexglob_aaer4199",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_apexglob_aaer4199",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_underarm_aaer4220",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_underarm_aaer4220",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_pareteum_aaer4247",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_pareteum_aaer4247",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_amyris_aaer4264",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_amyris_aaer4264",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_sequenti_aaer4277",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_sequenti_aaer4277",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_baxterin_aaer4283",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_baxterin_aaer4283",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_surgalig_aaer4318",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_surgalig_aaer4318",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_taronist_aaer4328",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_taronist_aaer4328",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_chsinc_aaer4330",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_chsinc_aaer4330",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_vmware_aaer4333",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_vmware_aaer4333",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_tupperwa_aaer4343",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_tupperwa_aaer4343",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_cronosgr_aaer4357",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_cronosgr_aaer4357",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_gentexco_aaer4373",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_gentexco_aaer4373",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_roadrunn_aaer4375",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_roadrunn_aaer4375",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_evoquawa_aaer4390",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_evoquawa_aaer4390",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_saexplor_aaer4402",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_saexplor_aaer4402",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_cantalou_aaer4417",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_cantalou_aaer4417",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_futurefi_aaer4425",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_futurefi_aaer4425",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_codiagno_aaer4428",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_codiagno_aaer4428",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_malvernb_aaer4441",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_malvernb_aaer4441",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_plugpowe_aaer4452",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_plugpowe_aaer4452",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_gttcommu_aaer4459",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_gttcommu_aaer4459",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_newellbr_aaer4469",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_newellbr_aaer4469",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_lordstow_aaer4490",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_lordstow_aaer4490",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_hffoodsg_aaer4506",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_hffoodsg_aaer4506",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_cpiaeros_aaer4510",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_cpiaeros_aaer4510",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_ideanomi_aaer4512",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_ideanomi_aaer4512",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_elancoan_aaer4537",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_elancoan_aaer4537",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_unitedpa_aaer4542",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_unitedpa_aaer4542",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    },
+    {
+      "case_id": "case_dmkpharm_aaer4555",
+      "task": "task1",
+      "reason": "not attempted in this batch (needs original and restated filings)"
+    },
+    {
+      "case_id": "case_dmkpharm_aaer4555",
+      "task": "task2",
+      "reason": "not attempted in this batch (needs a passage from the original filing)"
+    }
+  ],
+  "xbrl_checks": [],
+  "errors": [],
+  "candidate_log": [
+    {
+      "aaer": "AAER-3462",
+      "respondent": "PACCAR Inc, et al.",
+      "reason": "Segment reporting and cash-flow presentation deficiencies; none of the five categories describes the mechanism."
+    },
+    {
+      "aaer": "AAER-3466",
+      "respondent": "JBI, Inc., John Bordynuik and Ronald Baldwin, Jr.",
+      "reason": "Downloaded source is an SEC web page shell without the release text; unusable input."
+    },
+    {
+      "aaer": "AAER-3504",
+      "respondent": "China Ruitai International Holdings Co., Ltd. Ma, Dian Min Ma, Gang Tian, Jin",
+      "reason": "Order summary not located in the extracted text (respondent section only); needs a person to read the order."
+    },
+    {
+      "aaer": "AAER-3508",
+      "respondent": "JBI, Inc., John Bordynuik and Ronald Baldwin, Jr.",
+      "reason": "Duplicate of the JBI matter (final judgment notice for one defendant)."
+    },
+    {
+      "aaer": "AAER-3540",
+      "respondent": "China MediaExpress Holdings, Inc. and Zheng Cheng",
+      "reason": "Duplicate of the China MediaExpress matter (default judgment notice)."
+    },
+    {
+      "aaer": "AAER-3569",
+      "respondent": "Volt Information Sciences, Inc. and Debra L. Hobbs; Jack J. Egan, Jr.",
+      "reason": "Duplicate of the Volt matter (final judgment notice)."
+    },
+    {
+      "aaer": "AAER-3615",
+      "respondent": "Baker Tilly Hong Kong Limited, et al.",
+      "reason": "Auditor misconduct case (audit firm respondent); no issuer reporting mechanism to classify."
+    },
+    {
+      "aaer": "AAER-3705",
+      "respondent": "Idle Media, Inc., and Marcus Frasier",
+      "reason": "Consolidation and omitted-subsidiary errors; none of the five categories describes the mechanism."
+    },
+    {
+      "aaer": "AAER-3730",
+      "respondent": "New Stream Capital, LLC, et al.",
+      "reason": "Hedge fund adviser case; not an issuer financial-reporting mechanism."
+    },
+    {
+      "aaer": "AAER-3739",
+      "respondent": "SciClone Pharmaceuticals, Inc.",
+      "reason": "FCPA bribery case; not one of the five financial-reporting categories."
+    },
+    {
+      "aaer": "AAER-3756",
+      "respondent": "Magnum Hunter Resources Corporation",
+      "reason": "Internal-control evaluation failures only; no misstatement mechanism to classify."
+    },
+    {
+      "aaer": "AAER-3794",
+      "respondent": "Key Energy Services, Inc.",
+      "reason": "FCPA books-and-records case; not one of the five financial-reporting categories."
+    },
+    {
+      "aaer": "AAER-3822",
+      "respondent": "Powersecure International, Inc.",
+      "reason": "Segment identification and reporting only; none of the five categories describes the mechanism."
+    },
+    {
+      "aaer": "AAER-3899",
+      "respondent": "Paritz & Company, P.A., et al.",
+      "reason": "Auditor misconduct case (audit firm respondent)."
+    },
+    {
+      "aaer": "AAER-3938",
+      "respondent": "Panasonic Corporation",
+      "reason": "FCPA bribery is the first-listed finding; not one of the five financial-reporting categories."
+    },
+    {
+      "aaer": "AAER-3981",
+      "respondent": "Cardiff Lexington Corporation (f/k/a Cardiff International, Inc.)",
+      "reason": "Interim review requirement violation only; no misstatement mechanism."
+    },
+    {
+      "aaer": "AAER-3982",
+      "respondent": "Cool Technologies, Inc.",
+      "reason": "Interim review requirement violation only; no misstatement mechanism."
+    },
+    {
+      "aaer": "AAER-3983",
+      "respondent": "Dasan Zhone Solutions, Inc.",
+      "reason": "Interim review requirement violation only; no misstatement mechanism."
+    },
+    {
+      "aaer": "AAER-3984",
+      "respondent": "First Hartford Corporation",
+      "reason": "Interim review requirement violation only; no misstatement mechanism."
+    },
+    {
+      "aaer": "AAER-3985",
+      "respondent": "Infrax Systems, Inc.",
+      "reason": "Interim review requirement violation only; no misstatement mechanism."
+    },
+    {
+      "aaer": "AAER-3997",
+      "respondent": "The Hain Celestial Group, Inc.",
+      "reason": "No restatement was required; the finding is about controls over sales incentives, not a misstatement."
+    },
+    {
+      "aaer": "AAER-3998",
+      "respondent": "Auscrete Corporation",
+      "reason": "Interim review requirement violation only; no misstatement mechanism."
+    },
+    {
+      "aaer": "AAER-3999",
+      "respondent": "Eastgate Biotech Corporation",
+      "reason": "Interim review requirement violation only; no misstatement mechanism."
+    },
+    {
+      "aaer": "AAER-4000",
+      "respondent": "Frontier Oilfield Services, Inc.",
+      "reason": "Interim review requirement violation only; no misstatement mechanism."
+    },
+    {
+      "aaer": "AAER-4001",
+      "respondent": "Lotus Bio-Technology Development Corporation",
+      "reason": "Interim review requirement violation only; no misstatement mechanism."
+    },
+    {
+      "aaer": "AAER-4016",
+      "respondent": "Lifeway Foods, Inc.",
+      "reason": "Internal-control (ICFR) failures only; no misstatement mechanism described."
+    },
+    {
+      "aaer": "AAER-4018",
+      "respondent": "Digital Turbine, Inc.",
+      "reason": "Internal-control (ICFR) failures only; no misstatement mechanism described."
+    },
+    {
+      "aaer": "AAER-4099",
+      "respondent": "Northwest Biotherapeutics, Inc.",
+      "reason": "Internal-control (ICFR) failures only; no misstatement mechanism described."
+    },
+    {
+      "aaer": "AAER-4171",
+      "respondent": "Aeon Global Health Corp.",
+      "reason": "Internal-control (ICFR) failures only; no misstatement mechanism described."
+    },
+    {
+      "aaer": "AAER-4212",
+      "respondent": "Fortem Resources, Inc.",
+      "reason": "Form 12b-25 late-filing notice violation only; no misstatement mechanism."
+    },
+    {
+      "aaer": "AAER-4213",
+      "respondent": "Trutankless, Inc.",
+      "reason": "Form 12b-25 late-filing notice violation only; no misstatement mechanism."
+    },
+    {
+      "aaer": "AAER-4214",
+      "respondent": "ShiftPixy, Inc.",
+      "reason": "Form 12b-25 late-filing notice violation only; no misstatement mechanism."
+    },
+    {
+      "aaer": "AAER-4215",
+      "respondent": "Asta Funding, Inc.",
+      "reason": "Form 12b-25 late-filing notice violation only; no misstatement mechanism."
+    },
+    {
+      "aaer": "AAER-4216",
+      "respondent": "Igen Networks Corp.",
+      "reason": "Form 12b-25 late-filing notice violation only; no misstatement mechanism."
+    },
+    {
+      "aaer": "AAER-4217",
+      "respondent": "Rokk3r, Inc.",
+      "reason": "Form 12b-25 late-filing notice violation only; no misstatement mechanism."
+    },
+    {
+      "aaer": "AAER-4219",
+      "respondent": "HQDA Elderly Life Network, Inc. (Corrected)",
+      "reason": "Form 12b-25 late-filing notice violation only; no misstatement mechanism."
+    },
+    {
+      "aaer": "AAER-4444",
+      "respondent": "Alpine 4 Holdings, Inc.",
+      "reason": "Form 12b-25 late-filing notice violation only; no misstatement mechanism."
+    },
+    {
+      "aaer": "AAER-4446",
+      "respondent": "Omnia Wellness Inc.",
+      "reason": "Form 12b-25 late-filing notice violation only; no misstatement mechanism."
+    },
+    {
+      "aaer": "AAER-4447",
+      "respondent": "ReShape Lifesciences Inc.",
+      "reason": "Form 12b-25 late-filing notice violation only; no misstatement mechanism."
+    },
+    {
+      "aaer": "AAER-4448",
+      "respondent": "Vivic Corp.",
+      "reason": "Form 12b-25 late-filing notice violation only; no misstatement mechanism."
+    },
+    {
+      "aaer": "AAER-4474",
+      "respondent": "SAExploration Holdings, Inc., et al.",
+      "reason": "Duplicate of the SAExploration matter (final judgment notice)."
+    },
+    {
+      "aaer": "AAER-4493",
+      "respondent": "Evoqua Water Technologies Corp. and Imran Parekh",
+      "reason": "Duplicate of the Evoqua matter (final judgment notice)."
+    },
+    {
+      "aaer": "AAER-4513",
+      "respondent": "SAExploration Holdings, Inc., et al.",
+      "reason": "Downloaded source is an SEC web page shell; duplicate of the SAExploration matter."
+    }
+  ],
+  "discovery_http_notes": [],
+  "not_reviewed_listed_only": [],
+  "counts": {
+    "cases": 98,
+    "sources": 98,
+    "evidence": 126,
+    "examples": 98
+  },
+  "http_events": []
+}

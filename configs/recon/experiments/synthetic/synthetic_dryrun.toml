@@ -1,0 +1,21 @@
+# SOFTWARE TEST ONLY: offline dry run on the SYNTHETIC fixture. Not a research configuration.
+[experiment]
+name = "synthetic_dryrun"
+dataset_dir = "data/recon/fixtures/synthetic"
+tasks = ["task1", "task2", "task3"]
+mode = "development"            # synthetic data is never formal-eligible
+max_examples_per_task = 10
+selection_seed = 13
+parse_mode = "strict"
+invalid_policy = "count_as_wrong"
+class_universe = "declared"
+rouge_primary_stemmer = false
+output_dir = "runs"
+
+[model]                         # dry run uses a stub; no model id needed
+temperature = 0.0
+max_tokens = 400
+
+[limits]
+max_requests = 40
+max_cost_usd = 0.10

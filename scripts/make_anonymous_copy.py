@@ -22,9 +22,22 @@ TEXT = {".py", ".md", ".toml", ".txt", ".json", ".jsonl", ".html", ".yml", ".yam
 REPLACE = [("finaudit-agentic-graph", "anonymous-repo"), ("finaudit_agentic_graph", "anonymous_repo"), ("Fin Audit AI", "Anonymous Project"),
            ("Fin Audit", "Anonymous Project"), ("Simon Fraser University", "Anonymous University"), ("SFU", "Anonymous University"),
            ("irvincardoza", "anonymous"), ("Irvin Cardoza", "Anonymous Author"), ("Cardoza", "Author"), ("finaudit", "anonpkg"),
-           ("FINAUDIT", "ANONPKG")]
+           ("FINAUDIT", "ANONPKG"),
+           # the afbrecon reconstruction (src/anonpkg/recon, data/recon, docs/recon): team names, its repository, related projects.
+           # Applied to file and folder names too (configs/recon/experiments/irvin_t1/ ...), so paths and code stay consistent.
+           ("auditfraudbench-recon", "reconstruction-repo"), ("FinAudit", "Anonymous Project"), ("IntelliAudit", "Prior System"), ("PreState", "Prior System 2"), ("Prestate", "Prior System 2"), ("prestate", "prior-system-2"),
+           ("Irvin", "Author1"), ("irvin", "author1"), ("IRVIN", "AUTHOR1"),
+           ("Manish Madishetty", "Author 2"), ("Madishetty", "Author2"), ("Manish", "Author2"), ("manish", "author2"),
+           ("manmad-web", "anonymous"),
+           ("Daksh Kashyap", "Author 3"), ("Kashyap", "Author3"), ("Daksh", "Author3"), ("daksh", "author3")]
 IDENTIFIERS = [r"irvin", r"cardoza", r"finaudit", r"fin audit", r"\bSFU\b", r"simon fraser", r"prestate", r"auditfraudbench-recon",
-               r"intelliaudit", r"noreply\.github\.com"]
+               r"intelliaudit", r"noreply\.github\.com", r"manish", r"madishetty", r"manmad-web", r"daksh", r"kashyap"]
+
+
+def _anon(text: str) -> str:
+    for a, b in REPLACE:
+        text = text.replace(a, b)
+    return text
 
 
 def copy(out: Path) -> list[Path]:
@@ -33,13 +46,10 @@ def copy(out: Path) -> list[Path]:
         rel = p.relative_to(ROOT)
         if p.is_dir() or set(rel.parts) & SKIP_DIRS or p.name in SKIP_FILES or p.suffix in (".pyc",):
             continue
-        dest = out / Path(*[("anonpkg" if part == "finaudit" else part) for part in rel.parts])
+        dest = out / Path(*[("anonpkg" if part == "finaudit" else _anon(part)) for part in rel.parts])
         dest.parent.mkdir(parents=True, exist_ok=True)
         if p.suffix in TEXT or p.name in ("LICENSE", ".gitignore"):
-            t = p.read_text(errors="replace")
-            for a, b in REPLACE:
-                t = t.replace(a, b)
-            dest.write_text(t)
+            dest.write_text(_anon(p.read_text(errors="replace")))
         else:
             shutil.copyfile(p, dest)
         files.append(dest)

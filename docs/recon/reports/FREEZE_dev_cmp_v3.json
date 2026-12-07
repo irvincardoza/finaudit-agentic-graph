@@ -1,0 +1,85 @@
+{
+  "status": "FROZEN before any comparison result exists. Any change to the representation, lexicon, templates, configs or parser policy is a new version and a new plan ID.",
+  "dataset": {
+    "path": "data/versions/v3_draft",
+    "manifest_sha256": "cac056afb9882c5d846be104c45d533b6cb3440d4874317583860f9b9d58a410",
+    "n_examples": 15,
+    "all_unreviewed": true
+  },
+  "representation": {
+    "version": "structured_facts_v2",
+    "control_version": "facts_format_control_v2",
+    "lexicon_sha256": "1ddc65d0d0ef1cede2fecdf3a2745cb86e7095de223a59ab254ae98410a00c99",
+    "method_template_hash": "d02a87deecac075336889526f9a0b4d7db0437fd6644580df31e4b49227e038e",
+    "code_file_sha256": "eec94e06c52b07195b2c913f25b35067c067b0d72d164b7617c682a85b3c9882",
+    "extra_inference_calls": 0
+  },
+  "baseline_prompt_template_hash": "964166d36c0689b42d400fbb09ba2a4789cf553cb219901ca165a50e035576d8",
+  "parser_policy": {
+    "primary": "strict",
+    "secondary_offline": "fence_tolerant (one outer fence only)",
+    "available_modes": [
+      "strict",
+      "fence_tolerant",
+      "lenient"
+    ],
+    "invalid_policy": "count_as_wrong",
+    "repair": "off"
+  },
+  "model": {
+    "id": "qwen/qwen3-30b-a3b-instruct-2507",
+    "provider_only": "nebius/fp8",
+    "decoding": "temperature 0, max_tokens 400, seed 13, no reasoning setting, no tools/plugins/web"
+  },
+  "code": {
+    "code_sha256": "be5ae9e6f363fd9f51c85aca061dfb52352ea124e72c88d36ecf964db5d3b15d",
+    "git_commit_at_freeze": "844b700075bd7663a5e55b8af823aab7dc86f83f",
+    "git_tracked_code_dirty": false
+  },
+  "conditions": {
+    "A_baseline": {
+      "config": "configs/experiments/dev_cmp_v3_A_baseline_qwen.toml",
+      "config_file_sha256": "bec861858f189f07eaf95c4c2298028bfc4383f6026a74cd48050fb46711c0b4",
+      "config_hash": "6afe428473fd839ffe2c08634e4cc1b6b68f160a1f5f7f6beed0c88c87e994f4",
+      "plan_id": "b25f2298fb789e74",
+      "method": "baseline",
+      "response_format": "none",
+      "approved_for_this_run": true,
+      "n_examples": 15,
+      "prompt_set_sha256": "37aeb830b8dbc4314b712c3bf6f3f540655219f2d542ba077c2f56fe12b34482"
+    },
+    "B_structured_facts": {
+      "config": "configs/experiments/dev_cmp_v3_B_structured_facts_qwen.toml",
+      "config_file_sha256": "bbc6dbe7bd8800244d209259c30bba40e723a48434b3bae0453af28c9963c8cf",
+      "config_hash": "ddb7bd8c910f03779b77cefb973a4fbb05c688f94035a10c8664513f8b8a57a8",
+      "plan_id": "f945c444d9342ca1",
+      "method": "structured_facts",
+      "response_format": "none",
+      "approved_for_this_run": true,
+      "n_examples": 15,
+      "prompt_set_sha256": "0650ec8302211bc191b73aa476b76d5a7d27fed0172ffcdf21fca311c1d93807"
+    },
+    "C_format_control": {
+      "config": "configs/experiments/dev_cmp_v3_C_format_control_qwen.toml",
+      "config_file_sha256": "a878ca8a14b817f4aacbd18a706c2d82bd6a663cc7d15d52b93486af17bd5af1",
+      "config_hash": "eba1fc4cf730d7083615a9364a51c7e40acc6481bb256fe33fe69793dc730430",
+      "plan_id": "fff0a9775bea0fc1",
+      "method": "facts_format_control",
+      "response_format": "none",
+      "approved_for_this_run": true,
+      "n_examples": 15,
+      "prompt_set_sha256": "37043106d77262703ce969c6dc1780fd9117ab9cca27d3b95af56bb6fda06044"
+    },
+    "D_schema_output": {
+      "config": "configs/experiments/dev_cmp_v3_D_schema_output_qwen.toml",
+      "config_file_sha256": "b755272edf1ac0f630a8a5f50e6ed1607e398ff3a508c31f9b5113ce3d06b1b7",
+      "config_hash": "f45a28335701276238260689f3c9acd9491bd7103a48370e2ec4aabbf5c68b0f",
+      "plan_id": "3576a4037bfcf434",
+      "method": "baseline",
+      "response_format": "json_schema",
+      "approved_for_this_run": false,
+      "n_examples": 15,
+      "prompt_set_sha256": "37aeb830b8dbc4314b712c3bf6f3f540655219f2d542ba077c2f56fe12b34482"
+    }
+  }
+}

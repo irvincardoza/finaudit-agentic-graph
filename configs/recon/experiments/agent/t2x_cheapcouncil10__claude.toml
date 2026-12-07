@@ -1,0 +1,96 @@
+# BASELINE (protocol item 11): graph council, cheaper settings
+# (max 4 rounds, Claude Haiku 5.5 critic). 10 cases never looked at before. Original filing only.
+[run]
+mode = "council"
+dataset_dir = "data/recon/irvin_t2"
+task = "task2"
+example_ids = ["ex_case_irv_t2vmw_t2", "ex_case_irv_t2gtat_t2", "ex_case_irv_t2ocn_t2", "ex_case_irv_t2elan_t2", "ex_case_irv_t2ua_t2", "ex_case_irv_t2ctxs_t2", "ex_case_irv_t2asys_t2", "ex_case_irv_t2zts_t2", "ex_case_irv_t2lulu_t2", "ex_case_irv_t2chd_t2"]
+threshold = 0.8
+max_rounds = 4
+min_rounds = 2
+max_cost_usd = 6.0
+
+[judge]
+model = "anthropic/claude-opus-5.5"
+temperature = 0.0
+omit_temperature = true
+omit_seed = true
+max_tokens = 4000
+seed = 13
+response_format = "none"
+strict_model_match = true
+max_retries = 5
+backoff_base = 4.0
+timeout_s = 600.0
+accepted_returned_models = ["anthropic/claude-opus-5.5-20260921"]
+prompt_per_mtok = 4
+completion_per_mtok = 20
+[judge.provider]
+only = ["anthropic"]
+allow_fallbacks = false
+require_parameters = true
+data_collection = "deny"
+
+[critic]
+model = "anthropic/claude-haiku-5.5"
+temperature = 0.0
+omit_temperature = true
+omit_seed = true
+max_tokens = 2500
+seed = 13
+response_format = "none"
+strict_model_match = true
+max_retries = 5
+backoff_base = 4.0
+timeout_s = 600.0
+accepted_returned_models = ["anthropic/claude-haiku-5.5-20261007"]
+prompt_per_mtok = 0.1
+completion_per_mtok = 0.5
+[critic.provider]
+only = ["anthropic"]
+allow_fallbacks = false
+require_parameters = true
+data_collection = "deny"
+
+[extractor]
+model = "anthropic/claude-haiku-5.5"
+temperature = 0.0
+omit_temperature = true
+omit_seed = true
+max_tokens = 2000
+seed = 13
+response_format = "none"
+strict_model_match = true
+max_retries = 5
+backoff_base = 4.0
+timeout_s = 600.0
+accepted_returned_models = ["anthropic/claude-haiku-5.5-20261007"]
+prompt_per_mtok = 0.1
+completion_per_mtok = 0.5
+[extractor.provider]
+only = ["anthropic"]
+allow_fallbacks = false
+require_parameters = true
+data_collection = "deny"
+
+[analyst]
+model = "anthropic/claude-opus-5.5"
+temperature = 0.0
+omit_temperature = true
+omit_seed = true
+max_tokens = 1500
+seed = 13
+response_format = "none"
+strict_model_match = true
+max_retries = 5
+backoff_base = 4.0
+timeout_s = 600.0
+accepted_returned_models = ["anthropic/claude-opus-5.5-20260921"]
+prompt_per_mtok = 4
+completion_per_mtok = 20
+[analyst.provider]
+only = ["anthropic"]
+allow_fallbacks = false
+require_parameters = true
+data_collection = "deny"
+

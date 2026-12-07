@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+\begin{axis}[ybar, width=\linewidth, height=4.2cm, ymin=0, ymax=1, bar width=7pt,
+  symbolic x coords={baseline,rules,rules-doc,rules-doc2,ag2-flat-det,ag2-flat,ag2-norepair,ag2,ag2-shuf}, xtick=data, x tick label style={rotate=40, anchor=east, font=\scriptsize},
+  ylabel={T1-X + T2-X (cross-section)}, ylabel style={font=\scriptsize}]
+\addplot coordinates {(baseline,0.562) (rules,0.679) (rules-doc,0.678) (rules-doc2,0.691) (ag2-flat-det,0.693) (ag2-flat,0.682) (ag2-norepair,0.682) (ag2,0.631) (ag2-shuf,0.701)};
+\end{axis}
+\end{tikzpicture}

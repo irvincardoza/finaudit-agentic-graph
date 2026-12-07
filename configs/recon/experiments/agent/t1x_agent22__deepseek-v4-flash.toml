@@ -1,0 +1,82 @@
+# Agentic full-filing graph (protocol item 9, 2026-12-04): judge + extractor + failure analyst, all deepseek-v4-flash.
+# task1: 22 examples. Context = the ORIGINAL filing only (sources ending _orig / _filing).
+[run]
+dataset_dir = "data/recon/irvin_t1_v2"
+task = "task1"
+example_ids = ["ex_case_irv_aaer3806_t1", "ex_case_irv_aaer4283_t1", "ex_case_irv_aaer4247_t1", "ex_case_irv_aaer4510_t1", "ex_case_irv_aaer4264_t1", "ex_case_irv_aaer4091_t1", "ex_case_irv_aaer4169_t1", "ex_case_irv_aaer3932_t1", "ex_case_irv_aaer3527_t1", "ex_case_irv_aaer4161_t1", "ex_case_irv_aaer4452_t1", "ex_case_irv_aaer3600_t1", "ex_case_irv_aaer3593ctrl_t1", "ex_case_irv_aaer4330ctrl_t1", "ex_case_irv_aaer4417ctrl_t1", "ex_case_irv_xdkng_t1", "ex_case_irv_xtwnk_t1", "ex_case_irv_xbbcp_t1", "ex_case_irv_xhtco_t1", "ex_case_irv_xlfus_t1", "ex_case_irv_xalsk_t1", "ex_case_irv_xcabo_t1"]
+threshold = 0.8
+max_rounds = 10
+min_rounds = 2
+max_cost_usd = 0.5
+
+[judge]
+prompt_per_mtok = 0.09
+completion_per_mtok = 0.18
+model = "deepseek/deepseek-v4-flash"
+temperature = 0.0
+omit_temperature = false
+omit_seed = false
+max_tokens = 1500
+seed = 13
+response_format = "none"
+strict_model_match = true
+max_retries = 5
+backoff_base = 4.0
+timeout_s = 600.0
+accepted_returned_models = ["deepseek/deepseek-v4-flash-20260423"]
+[judge.reasoning]
+enabled = false
+[judge.provider]
+only = ["deepinfra/fp8"]
+allow_fallbacks = false
+require_parameters = true
+data_collection = "deny"
+
+
+[extractor]
+prompt_per_mtok = 0.09
+completion_per_mtok = 0.18
+model = "deepseek/deepseek-v4-flash"
+temperature = 0.0
+omit_temperature = false
+omit_seed = false
+max_tokens = 1200
+seed = 13
+response_format = "none"
+strict_model_match = true
+max_retries = 5
+backoff_base = 4.0
+timeout_s = 600.0
+accepted_returned_models = ["deepseek/deepseek-v4-flash-20260423"]
+[extractor.reasoning]
+enabled = false
+[extractor.provider]
+only = ["deepinfra/fp8"]
+allow_fallbacks = false
+require_parameters = true
+data_collection = "deny"
+
+
+[analyst]
+prompt_per_mtok = 0.09
+completion_per_mtok = 0.18
+model = "deepseek/deepseek-v4-flash"
+temperature = 0.0
+omit_temperature = false
+omit_seed = false
+max_tokens = 800
+seed = 13
+response_format = "none"
+strict_model_match = true
+max_retries = 5
+backoff_base = 4.0
+timeout_s = 600.0
+accepted_returned_models = ["deepseek/deepseek-v4-flash-20260423"]
+[analyst.reasoning]
+enabled = false
+[analyst.provider]
+only = ["deepinfra/fp8"]
+allow_fallbacks = false
+require_parameters = true
+data_collection = "deny"
+

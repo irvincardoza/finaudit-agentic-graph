@@ -1,0 +1,201 @@
+{
+  "afbrecon_version": "0.1.0",
+  "created_at": "2026-12-07T02:42:08+00:00",
+  "run_name": "a223_task2_deepseek-v4-flash__ag2",
+  "mode": "development",
+  "banner": [
+    "UNREVIEWED DEVELOPMENT RESULTS",
+    "REAL MODEL / UNREVIEWED DEVELOPMENT DATA / PROVISIONAL SCORES",
+    "EVIDENCE-AUGMENTED CONDITION (E: ag2): uses contemporaneous original-filing context beyond task-visible inputs; NEVER pool into primary comparison"
+  ],
+  "dry_run": false,
+  "plan_id": "6a1485c877a93a84",
+  "config_hash": "5693a0a24fb7f44af78a0e613950a4dbfdb509fabb98bbc8cb6329e015790403",
+  "model_config": {
+    "model": "deepseek/deepseek-v4-flash",
+    "temperature": 0.0,
+    "max_tokens": 3000,
+    "seed": 13,
+    "response_format": "none",
+    "provider": {
+      "only": [
+        "deepinfra/fp8"
+      ],
+      "allow_fallbacks": false,
+      "require_parameters": true,
+      "data_collection": "deny"
+    },
+    "reasoning": {
+      "enabled": false
+    },
+    "accepted_returned_models": [
+      "deepseek/deepseek-v4-flash-20260423"
+    ],
+    "strict_model_match": true
+  },
+  "model_config_hash": "e3533cad04db25231dd3f4159ce85582555747a024e292fd635ddae2c4ead4dd",
+  "prompt_template_hash": "964166d36c0689b42d400fbb09ba2a4789cf553cb219901ca165a50e035576d8",
+  "method": {
+    "name": "ag2",
+    "votes": 1,
+    "vote_temperature": 0.7,
+    "revise": true,
+    "rule_hint": true,
+    "template_hash": "76abb8d973ba926bc0f94c9e404314d2aedc2e1531fdf2dffa8a778a97e513d8",
+    "ag2_version": "auditgraph-v2.0",
+    "ag2_hash": "48a8d6846c45a9e76be12f0715a619248ef9e6eeb5beaaa0e18e6909ee90d54e",
+    "rules_hash": "d1c69db55219db9f7ac0ca9f8ff1670235193fa3956a7ecba218ff0c64e53c59",
+    "t4_hash": "a74b182929eb4ff77b814987bd83ca0d49d25b7972dc5db9e14433429e731a24",
+    "max_revision_rounds": 1,
+    "evidence_augmented": true,
+    "reuse_extraction_run": null
+  },
+  "method_template_hash": "76abb8d973ba926bc0f94c9e404314d2aedc2e1531fdf2dffa8a778a97e513d8",
+  "dataset_selection_sha": "df8a99b1a65c1d25745b2ca0d8c5516f85eb366b3a82a194819d29de132a5c53",
+  "n_examples": 30,
+  "selection_notes": [
+    "task2: 70 development-eligible (0 excluded by quality checks)"
+  ],
+  "estimate": {
+    "model": "deepseek/deepseek-v4-flash",
+    "n_requests_planned": 90,
+    "n_requests_worst_case_with_retries": 540,
+    "prompt_tokens_expected": 336384,
+    "prompt_tokens_conservative": 448261,
+    "completion_tokens_expected": 13500,
+    "completion_tokens_hard_cap": 270000,
+    "token_estimation_method": "chars/4 (expected), chars/3 (conservative) + overhead; NOT a tokenizer count",
+    "pricing": {
+      "prompt_per_mtok": 0.09,
+      "completion_per_mtok": 0.18,
+      "source": "openrouter /models/deepseek/deepseek-v4-flash/endpoints (tag deepinfra/fp8), read 2026-11-21",
+      "model_id": "deepseek/deepseek-v4-flash"
+    },
+    "cost_usd_expected": 0.03270456,
+    "cost_usd_worst_case_no_retries": 0.08894348999999999,
+    "cost_status": "estimated",
+    "limits": {
+      "max_requests": 90,
+      "max_cost_usd": 0.1,
+      "max_tokens_per_request": 3000
+    },
+    "controls": {
+      "enforced_by_this_client": [
+        "max_tokens=3000 sent with every request (strict per-response completion cap)",
+        "refuses to start if planned requests > max_requests (90)",
+        "refuses to start if worst-case cost estimate > max_cost_usd, or if pricing is unknown",
+        "stops after a response whose reported cost pushes cumulative spend >= max_cost_usd (can overshoot by the in-flight request; cost is only known after the call)",
+        "bounded retries (max_retries=5); 401/402/403 abort the run"
+      ],
+      "NOT_enforceable_client_side": [
+        "provider price changes between estimate and call",
+        "hidden reasoning tokens (counted inside max_tokens by OpenRouter, but billing details vary by provider)",
+        "responses with missing usage.cost (cost then unknown, never assumed zero)"
+      ],
+      "recommended_account_side": [
+        "set a per-key credit limit in the OpenRouter dashboard BEFORE the run (GET /api/v1/key shows limit/limit_remaining)",
+        "use a dedicated, revocable key for the pilot and fund only the amount you accept to lose"
+      ]
+    },
+    "estimate_id": "32759d81813fdf55",
+    "method": {
+      "name": "ag2",
+      "votes": 1,
+      "vote_temperature": 0.7,
+      "revise": true,
+      "rule_hint": true,
+      "template_hash": "76abb8d973ba926bc0f94c9e404314d2aedc2e1531fdf2dffa8a778a97e513d8",
+      "ag2_version": "auditgraph-v2.0",
+      "ag2_hash": "48a8d6846c45a9e76be12f0715a619248ef9e6eeb5beaaa0e18e6909ee90d54e",
+      "rules_hash": "d1c69db55219db9f7ac0ca9f8ff1670235193fa3956a7ecba218ff0c64e53c59",
+      "t4_hash": "a74b182929eb4ff77b814987bd83ca0d49d25b7972dc5db9e14433429e731a24",
+      "max_revision_rounds": 1,
+      "evidence_augmented": true,
+      "reuse_extraction_run": null
+    },
+    "n_examples": 30,
+    "max_calls_per_example": {
+      "task2": 3
+    },
+    "request_count_note": "n_requests_planned is the WORST CASE over all examples (every vote and revision round each)",
+    "ag2_spine_sha256": "67fba824e9ed0b5956cd3a220a9d8dbf0930ea9ddc2a8a064f6620fee4ad8866"
+  },
+  "stop_reason": null,
+  "dataset_version": "reviewed_v2",
+  "code_sha256": "735fc748331b3cea76eea8ce0044eb630235abfb097eb91cad391c9e3e3aee66",
+  "code_identification": "content hash of src/**/*.py + uv.lock",
+  "example_ids": [
+    "ex_case_broogeen_aaer4480_b3_t2new_brooge_fy20_pos",
+    "ex_case_celsiush_aaer4559_b3_t2new_celsius_stock_comp_pos",
+    "ex_case_cmp_aaer4340_x_t2_cap_fy2017",
+    "ex_case_cpiaeros_aaer4510_b3_t2a_cpiaero_fy2018_pos",
+    "ex_case_greatlak_aaer3593_b3_t2a_gldd_q32012_pos",
+    "ex_case_homeloan_aaer3713_b3_t2a_hlss_fy2013_pos",
+    "ex_case_kbrinc_aaer3946_b3_t2new_kbr_backlog_pos",
+    "ex_case_kcapfina_aaer3995_b3_t2a_kcap_fy2013_pos",
+    "ex_case_khc_aaer4248_t2",
+    "ex_case_khc_aaer4248_x_t2_ctrl_us_fy2021",
+    "ex_case_khc_aaer4248_x_t2_ebitda_fy2017",
+    "ex_case_l3techno_aaer3844_b3_t2b_l3_2013_c12_pos",
+    "ex_case_latchinc_aaer4604_b3_t2new_latch_revenue_pos",
+    "ex_case_marvellt_aaer4076_b3_t2new_marvell_pull_ins_pos",
+    "ex_case_maxwellt_aaer3932_b3_t2b_maxwell_2012_q3_receivables_pos",
+    "ex_case_ocwenfin_aaer3733_b3_t2b_ocwen_2013_hlss_pos",
+    "ex_case_overseas_aaer3855_b3_t2a_osg_fy2011_pos",
+    "ex_case_pareteum_aaer4247_b3_t2b_pareteum_2018_revenue_pos",
+    "ex_case_parknati_aaer3804_b3_t2b_park_2010_vision_reserve_pos",
+    "ex_case_rol_aaer4294_t2",
+    "ex_case_rol_aaer4294_x_t2_ctrl_q1_2019",
+    "ex_case_rol_aaer4294_x_t2_q2_2017",
+    "ex_case_saexplor_aaer4402_b3_t2b_saexploration_2018_receivable_pos",
+    "ex_case_sequenti_aaer4277_b3_t2b_sequential_2017_q3_goodwill_pos",
+    "ex_case_sncr_aaer4302_t2",
+    "ex_case_sncr_aaer4302_t2_ctrl",
+    "ex_case_sncr_aaer4302_x_t2_ctrl_rev_fy2021",
+    "ex_case_stonemor_aaer4107_b3_t2b_stonemor_2016_h1_cash_pos",
+    "ex_case_unitedpa_aaer4542_b3_t2b_ups_2020_q3_freight_goodwill_pos",
+    "ex_case_weatherf_aaer3806_b3_t2b_weatherford_2011_tax_pos"
+  ],
+  "review_status_of_examples": {
+    "ex_case_greatlak_aaer3593_b3_t2a_gldd_q32012_pos": "unreviewed",
+    "ex_case_sncr_aaer4302_t2_ctrl": "accepted",
+    "ex_case_unitedpa_aaer4542_b3_t2b_ups_2020_q3_freight_goodwill_pos": "unreviewed",
+    "ex_case_latchinc_aaer4604_b3_t2new_latch_revenue_pos": "unreviewed",
+    "ex_case_celsiush_aaer4559_b3_t2new_celsius_stock_comp_pos": "unreviewed",
+    "ex_case_overseas_aaer3855_b3_t2a_osg_fy2011_pos": "unreviewed",
+    "ex_case_sequenti_aaer4277_b3_t2b_sequential_2017_q3_goodwill_pos": "unreviewed",
+    "ex_case_sncr_aaer4302_x_t2_ctrl_rev_fy2021": "accepted",
+    "ex_case_stonemor_aaer4107_b3_t2b_stonemor_2016_h1_cash_pos": "unreviewed",
+    "ex_case_khc_aaer4248_x_t2_ctrl_us_fy2021": "accepted",
+    "ex_case_khc_aaer4248_x_t2_ebitda_fy2017": "accepted",
+    "ex_case_weatherf_aaer3806_b3_t2b_weatherford_2011_tax_pos": "unreviewed",
+    "ex_case_kbrinc_aaer3946_b3_t2new_kbr_backlog_pos": "unreviewed",
+    "ex_case_homeloan_aaer3713_b3_t2a_hlss_fy2013_pos": "unreviewed",
+    "ex_case_saexplor_aaer4402_b3_t2b_saexploration_2018_receivable_pos": "unreviewed",
+    "ex_case_ocwenfin_aaer3733_b3_t2b_ocwen_2013_hlss_pos": "unreviewed",
+    "ex_case_cpiaeros_aaer4510_b3_t2a_cpiaero_fy2018_pos": "unreviewed",
+    "ex_case_rol_aaer4294_t2": "accepted",
+    "ex_case_kcapfina_aaer3995_b3_t2a_kcap_fy2013_pos": "unreviewed",
+    "ex_case_broogeen_aaer4480_b3_t2new_brooge_fy20_pos": "unreviewed",
+    "ex_case_pareteum_aaer4247_b3_t2b_pareteum_2018_revenue_pos": "unreviewed",
+    "ex_case_cmp_aaer4340_x_t2_cap_fy2017": "accepted",
+    "ex_case_rol_aaer4294_x_t2_q2_2017": "accepted",
+    "ex_case_rol_aaer4294_x_t2_ctrl_q1_2019": "accepted",
+    "ex_case_maxwellt_aaer3932_b3_t2b_maxwell_2012_q3_receivables_pos": "unreviewed",
+    "ex_case_sncr_aaer4302_t2": "accepted",
+    "ex_case_khc_aaer4248_t2": "accepted",
+    "ex_case_l3techno_aaer3844_b3_t2b_l3_2013_c12_pos": "unreviewed",
+    "ex_case_parknati_aaer3804_b3_t2b_park_2010_vision_reserve_pos": "unreviewed",
+    "ex_case_marvellt_aaer4076_b3_t2new_marvell_pull_ins_pos": "unreviewed"
+  },
+  "provider_controls": {
+    "only": [
+      "deepinfra/fp8"
+    ],
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "data_collection": "deny"
+  },
+  "requested_model": "deepseek/deepseek-v4-flash",
+  "limit_semantics": "--limit counts examples for method runs"
+}

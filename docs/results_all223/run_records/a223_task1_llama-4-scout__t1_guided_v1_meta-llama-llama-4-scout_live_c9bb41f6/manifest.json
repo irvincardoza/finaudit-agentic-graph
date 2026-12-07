@@ -1,0 +1,151 @@
+{
+  "afbrecon_version": "0.1.0",
+  "created_at": "2026-12-07T03:24:01+00:00",
+  "run_name": "a223_task1_llama-4-scout__t1_guided_v1",
+  "mode": "development",
+  "banner": [
+    "UNREVIEWED DEVELOPMENT RESULTS",
+    "REAL MODEL / UNREVIEWED DEVELOPMENT DATA / PROVISIONAL SCORES"
+  ],
+  "dry_run": false,
+  "plan_id": "c9bb41f6d9bb29f8",
+  "config_hash": "a3e015c9b836b1be76a57b38af335f1007f6a4cf7c2975896f375e04da5d9704",
+  "model_config": {
+    "model": "meta-llama/llama-4-scout",
+    "temperature": 0.0,
+    "max_tokens": 3000,
+    "seed": 13,
+    "response_format": "none",
+    "provider": {
+      "only": [
+        "deepinfra/fp8"
+      ],
+      "allow_fallbacks": false,
+      "require_parameters": true,
+      "data_collection": "deny"
+    },
+    "reasoning": null,
+    "accepted_returned_models": [
+      "meta-llama/llama-4-scout",
+      "meta-llama/llama-4-scout-17b-16e-instruct"
+    ],
+    "strict_model_match": true
+  },
+  "model_config_hash": "ece660a7e81d9c156be302177f5488e5693c5d5c2508549aa5b35422b743e4d4",
+  "prompt_template_hash": "964166d36c0689b42d400fbb09ba2a4789cf553cb219901ca165a50e035576d8",
+  "dataset_selection_sha": "7e5be66b2c944504d234ff6afcc43993b00d1c6250422f70a756c5630c8b3f15",
+  "n_examples": 20,
+  "selection_notes": [
+    "task1: 20 development-eligible (0 excluded by quality checks)"
+  ],
+  "estimate": {
+    "model": "meta-llama/llama-4-scout",
+    "n_requests_planned": 20,
+    "n_requests_worst_case_with_retries": 120,
+    "prompt_tokens_expected": 15758,
+    "prompt_tokens_conservative": 20953,
+    "completion_tokens_expected": 3000,
+    "completion_tokens_hard_cap": 60000,
+    "token_estimation_method": "chars/4 (expected), chars/3 (conservative) + overhead; NOT a tokenizer count",
+    "pricing": {
+      "prompt_per_mtok": 0.09999999999999999,
+      "completion_per_mtok": 0.3,
+      "source": "openrouter /models/meta-llama/llama-4-scout/endpoints (tag deepinfra/fp8), read 2026-11-21",
+      "model_id": "meta-llama/llama-4-scout"
+    },
+    "cost_usd_expected": 0.0024758000000000002,
+    "cost_usd_worst_case_no_retries": 0.0200953,
+    "cost_status": "estimated",
+    "limits": {
+      "max_requests": 20,
+      "max_cost_usd": 0.03,
+      "max_tokens_per_request": 3000
+    },
+    "controls": {
+      "enforced_by_this_client": [
+        "max_tokens=3000 sent with every request (strict per-response completion cap)",
+        "refuses to start if planned requests > max_requests (20)",
+        "refuses to start if worst-case cost estimate > max_cost_usd, or if pricing is unknown",
+        "stops after a response whose reported cost pushes cumulative spend >= max_cost_usd (can overshoot by the in-flight request; cost is only known after the call)",
+        "bounded retries (max_retries=5); 401/402/403 abort the run"
+      ],
+      "NOT_enforceable_client_side": [
+        "provider price changes between estimate and call",
+        "hidden reasoning tokens (counted inside max_tokens by OpenRouter, but billing details vary by provider)",
+        "responses with missing usage.cost (cost then unknown, never assumed zero)"
+      ],
+      "recommended_account_side": [
+        "set a per-key credit limit in the OpenRouter dashboard BEFORE the run (GET /api/v1/key shows limit/limit_remaining)",
+        "use a dedicated, revocable key for the pilot and fund only the amount you accept to lose"
+      ]
+    },
+    "estimate_id": "37c0c52a547b9b74"
+  },
+  "stop_reason": null,
+  "dataset_version": "reviewed_v2",
+  "code_sha256": "735fc748331b3cea76eea8ce0044eb630235abfb097eb91cad391c9e3e3aee66",
+  "git": {
+    "commit": "ec1c16bef785d1e1e0add8d83b783f19ad55d70e",
+    "tracked_code_or_configs_dirty": true
+  },
+  "code_identification": "content hash of src/**/*.py + uv.lock (code_sha256); git commit recorded under 'git'",
+  "example_ids": [
+    "ex_case_archerda_aaer4582_b3_t1_adm_01",
+    "ex_case_barrettb_aaer3977_b3_t1_bbsi_01",
+    "ex_case_barrettb_aaer3977_b3_t1_bbsi_02",
+    "ex_case_cpiaeros_aaer4510_b3_t1_cpi_01",
+    "ex_case_cpiaeros_aaer4510_b3_t1_cpi_02",
+    "ex_case_cpiaeros_aaer4510_b3_t1_cpi_03",
+    "ex_case_fluorcor_rel3498292_b3_t1_flr_02",
+    "ex_case_granitec_aaer4325_b3_t1b_gva_2017_materials_revenue",
+    "ex_case_granitec_aaer4325_b3_t1b_gva_2018_transportation_gross_profit",
+    "ex_case_khc_aaer4248_t1",
+    "ex_case_mat_aaer4355_t1",
+    "ex_case_mat_aaer4355_t1_ctrl",
+    "ex_case_maxwellt_aaer3932_b3_t1_mxwl_01",
+    "ex_case_pareteum_aaer4247_b3_t1_pare_01",
+    "ex_case_plugpowe_aaer4452_b3_t1_plug_03",
+    "ex_case_plugpowe_aaer4452_b3_t1_plug_04",
+    "ex_case_powersol_aaer4169_b3_t1_psi_02",
+    "ex_case_pyxusint_aaer3993_b3_t1_pyx_02",
+    "ex_case_singular_aaer4557_b3_t1b_sing_2021_doubtful_accounts",
+    "ex_case_sncr_aaer4302_t1"
+  ],
+  "review_status_of_examples": {
+    "ex_case_cpiaeros_aaer4510_b3_t1_cpi_01": "unreviewed",
+    "ex_case_singular_aaer4557_b3_t1b_sing_2021_doubtful_accounts": "unreviewed",
+    "ex_case_khc_aaer4248_t1": "accepted",
+    "ex_case_sncr_aaer4302_t1": "accepted",
+    "ex_case_powersol_aaer4169_b3_t1_psi_02": "unreviewed",
+    "ex_case_barrettb_aaer3977_b3_t1_bbsi_01": "unreviewed",
+    "ex_case_plugpowe_aaer4452_b3_t1_plug_03": "unreviewed",
+    "ex_case_granitec_aaer4325_b3_t1b_gva_2017_materials_revenue": "unreviewed",
+    "ex_case_pareteum_aaer4247_b3_t1_pare_01": "unreviewed",
+    "ex_case_cpiaeros_aaer4510_b3_t1_cpi_03": "unreviewed",
+    "ex_case_granitec_aaer4325_b3_t1b_gva_2018_transportation_gross_profit": "unreviewed",
+    "ex_case_barrettb_aaer3977_b3_t1_bbsi_02": "unreviewed",
+    "ex_case_pyxusint_aaer3993_b3_t1_pyx_02": "unreviewed",
+    "ex_case_archerda_aaer4582_b3_t1_adm_01": "unreviewed",
+    "ex_case_maxwellt_aaer3932_b3_t1_mxwl_01": "unreviewed",
+    "ex_case_cpiaeros_aaer4510_b3_t1_cpi_02": "unreviewed",
+    "ex_case_mat_aaer4355_t1_ctrl": "accepted",
+    "ex_case_fluorcor_rel3498292_b3_t1_flr_02": "unreviewed",
+    "ex_case_plugpowe_aaer4452_b3_t1_plug_04": "unreviewed",
+    "ex_case_mat_aaer4355_t1": "accepted"
+  },
+  "provider_controls": {
+    "only": [
+      "deepinfra/fp8"
+    ],
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "data_collection": "deny"
+  },
+  "requested_model": "meta-llama/llama-4-scout",
+  "output_mode": "prompt_only_json (paper-style)",
+  "parse_mode": "lenient",
+  "method": "t1_guided_v1",
+  "method_template_hash": "daac4e097fc9263472ccb7c2a96010cf751cbf5e45320e032cada186a683d093",
+  "method_lexicon_sha256": "1ddc65d0d0ef1cede2fecdf3a2745cb86e7095de223a59ab254ae98410a00c99",
+  "extra_inference_calls_for_method": 0
+}

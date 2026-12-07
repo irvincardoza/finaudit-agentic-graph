@@ -1,0 +1,28 @@
+%% Editable architecture diagram (Mermaid). PROPOSED design, not implemented. See EXTENSION_DESIGN.md
+flowchart TD
+  subgraph TASKVIS["Task-visible evidence (identical in all primary conditions)"]
+    T1["Task 1: reported + restated figures + management explanation"]
+    T2["Task 2: supplied passage only"]
+    T3["Task 3: misconduct description"]
+  end
+
+  subgraph EXTRA["Evidence-augmented condition E (separately labelled, never pooled)"]
+    X1["other sections / filings"]
+    X2["XBRL facts (checked for comparability)"]
+    X3["restatement / AAER text"]
+  end
+
+  H["Hierarchy: Document > Section > Subsection > Passage/Table > Fact/Claim\n(offsets into versioned extracted text)"]
+  E1["1. Entity extraction\nPerson, Org, Subsidiary, Account, Transaction, Amount, Date, Period, Policy, Disclosure"]
+  R1["2. Relation construction\nstated (quote) | normalized (deterministic rule)"]
+  C1["3. Candidate implicit connections\nhypotheses (<= K), tier = hypothesis"]
+  V1["4. Evidence verification + task decision\nbaseline output schema + evidence_used + unsupported_hypotheses"]
+  L1["5. Bounded revision loop (<= R rounds)\nonly if verifier found a concrete defect"]
+  OUT["Task JSON (same schema as baseline)"]
+  EVAL["Same frozen examples, same metrics as baseline"]
+
+  TASKVIS --> H --> E1 --> R1 --> C1 --> V1 --> L1 --> OUT --> EVAL
+  V1 -->|accept| OUT
+  EXTRA -. "E conditions only" .-> H
+  BUD["Budgets: calls/example, max_tokens, max_cost_usd, K, R"] -.-> E1 & C1 & V1 & L1
+  CMP["Comparisons: C0 original prompt | C1 structured facts | C2 hierarchy | C3 bounded agent"] -.-> EVAL

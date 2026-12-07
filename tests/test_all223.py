@@ -1,0 +1,84 @@
+"""passage_guided, the batch 3 folder (auditor_sourced_batch3) and --dataset / --split. Offline."""
+import json
+
+import pytest
+
+from finaudit import data as Dm
+from finaudit.baselines import METHODS, build_prompt
+from finaudit.runner import run_task, worst_case_usd
+from finaudit.tasks.prompts import GUIDED_BLOCKS, render_guided, render_prompt
+
+
+def _ex(task):
+    return next(r for r in Dm.load_dataset("all223", task))
+
+
+@pytest.mark.parametrize("task", ["task1", "task2", "task3"])
+def test_guided_is_paper_prompt_plus_one_block(task):
+    ex = _ex(task)
+    paper, guided = render_prompt(task, ex["inputs"]), render_guided(task, ex["inputs"])
+    assert guided.replace(GUIDED_BLOCKS[task] + "\n", "", 1) == paper     # paper template kept word for word
+    assert guided.index(GUIDED_BLOCKS[task]) < guided.index("Task:\n")
+    assert build_prompt("passage_guided", task, ex["inputs"])[0] == guided
+    assert "passage_guided" in METHODS
+
+
+def test_dataset_counts_and_frozen_test():
+    n = {ds: {t: len(Dm.load_dataset(ds, t)) for t in ("task1", "task2", "task3")} for ds in Dm.DATASETS}
+    assert n["reviewed_v1"] == {"task1": 4, "task2": 10, "task3": 99}
+    assert n["sourced_batch3"] == {"task1": 16, "task2": 58, "task3": 30}
+    assert n["all223"] == {"task1": 20, "task2": 68, "task3": 129}
+    test = Dm.load_dataset("all223", "task3", split="test_t3")
+    assert len(test) == 67 and all(Dm.gold_source(r) == "auditor_reviewed" for r in test)
+    assert Dm.load_dataset("all223", "task1", split="test_t3") == []
+    with pytest.raises(ValueError):
+        Dm.load_split("all223", "no_such_split")
+
+
+def test_batch3_is_marked_and_never_called_reviewed():
+    rows = Dm.load_dataset("sourced_batch3")
+    assert rows and all(r["review_status"] == "auditor_sourced" and Dm.gold_source(r) == "auditor_sourced" for r in rows)
+    assert all(r["gold_label"] == r["proposed_label"] and r["annotation_origin"] == "human" for r in rows)
+    assert not any(r["review_status"] == "accepted" for r in rows)
+    # the reviewed set alone is unchanged by the new folder
+    assert all(Dm.gold_source(r) == "auditor_reviewed" for r in Dm.load_dataset("reviewed_v1"))
+
+
+@pytest.mark.parametrize("task", ["task1", "task2"])
+def test_batch3_has_no_filing_for_graph_methods(task):
+    ex = next(r for r in Dm.load_dataset("sourced_batch3", task))
+    with pytest.raises((FileNotFoundError, ValueError)):
+        Dm.graph_source(ex["_dataset_dir"], ex)
+
+
+class _Scripted:
+    """A stand-in client: answers every call with the same JSON and records the prompts."""
+    spent = replayed = 0.0
+
+    def __init__(self, answer):
+        self.answer, self.prompts = answer, []
+
+    def reset_usage(self):
+        pass
+
+    def snapshot(self):
+        return {}
+
+    def ask(self, role, prompt):
+        self.prompts.append(prompt)
+        return json.dumps(self.answer)
+
+
+def test_run_records_gold_source_and_guided_prompt(tmp_path):
+    ex = Dm.load_dataset("all223", "task3")
+    ex = [next(r for r in ex if Dm.gold_source(r) == s) for s in ("auditor_reviewed", "auditor_sourced")]
+    client = _Scripted({"fraud_category": "EXPENSE_DEFERRAL", "explanation": "x"})
+    out = run_task("task3", ex, client, tmp_path, method="passage_guided")
+    assert [r["gold_source"] for r in out["records"]] == ["auditor_reviewed", "auditor_sourced"]
+    assert all(r["method"] == "passage_guided" for r in out["records"])
+    assert client.prompts == [render_guided("task3", e["inputs"]) for e in ex]
+
+
+def test_task3_guided_cost_is_not_the_plain_passage_estimate():
+    cfg = {"models": {"judge": {"prompt_per_mtok": 1.0, "completion_per_mtok": 1.0}}}
+    assert worst_case_usd(cfg, "task3", 10, "passage_guided") > worst_case_usd(cfg, "task3", 10, "passage")

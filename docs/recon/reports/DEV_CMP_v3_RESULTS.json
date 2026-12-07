@@ -1,0 +1,1094 @@
+{
+  "banner": "REAL MODEL / UNREVIEWED DEVELOPMENT DATA / PROVISIONAL SCORES",
+  "n_common_examples": 15,
+  "conditions": {
+    "A": {
+      "run": "dev_cmp_v3_A_baseline_qwen3-30b_live_b25f2298",
+      "method": "baseline",
+      "output_mode": "prompt_only_json (paper-style)",
+      "model": "qwen/qwen3-30b-a3b-instruct-2507",
+      "plan_id": "b25f2298fb789e74",
+      "calls": 15,
+      "from_cache": 4,
+      "prompt_tokens": 8099,
+      "completion_tokens": 2164,
+      "mean_prompt_tokens": 539.9333333333333,
+      "mean_completion_tokens": 144.26666666666668,
+      "latency_s_total_new_calls": 26.777,
+      "latency_s_mean_new_calls": 2.4342727272727274,
+      "latency_s_median_new_calls": 1.911,
+      "n_new_calls_timed": 11,
+      "reported_cost_usd": 0.0014591,
+      "n_cost_unknown": 0,
+      "extra_inference_calls_for_method": 0,
+      "stop_reason": null,
+      "strict_valid": 15,
+      "fence_tolerant_valid": 15
+    },
+    "B": {
+      "run": "dev_cmp_v3_B_structured_facts_qwen3-30b_live_f945c444",
+      "method": "structured_facts",
+      "output_mode": "prompt_only_json (paper-style)",
+      "model": "qwen/qwen3-30b-a3b-instruct-2507",
+      "plan_id": "f945c444d9342ca1",
+      "calls": 15,
+      "from_cache": 0,
+      "prompt_tokens": 22577,
+      "completion_tokens": 2198,
+      "mean_prompt_tokens": 1505.1333333333334,
+      "mean_completion_tokens": 146.53333333333333,
+      "latency_s_total_new_calls": 32.979,
+      "latency_s_mean_new_calls": 2.1986,
+      "latency_s_median_new_calls": 2.198,
+      "n_new_calls_timed": 15,
+      "reported_cost_usd": 0.0029171,
+      "n_cost_unknown": 0,
+      "extra_inference_calls_for_method": 0,
+      "stop_reason": null,
+      "strict_valid": 15,
+      "fence_tolerant_valid": 15
+    },
+    "C": {
+      "run": "dev_cmp_v3_C_format_control_qwen3-30b_live_fff0a977",
+      "method": "facts_format_control",
+      "output_mode": "prompt_only_json (paper-style)",
+      "model": "qwen/qwen3-30b-a3b-instruct-2507",
+      "plan_id": "fff0a9775bea0fc1",
+      "calls": 15,
+      "from_cache": 0,
+      "prompt_tokens": 11018,
+      "completion_tokens": 2160,
+      "mean_prompt_tokens": 734.5333333333333,
+      "mean_completion_tokens": 144,
+      "latency_s_total_new_calls": 31.339,
+      "latency_s_mean_new_calls": 2.0892666666666666,
+      "latency_s_median_new_calls": 1.854,
+      "n_new_calls_timed": 15,
+      "reported_cost_usd": 0.0017498,
+      "n_cost_unknown": 0,
+      "extra_inference_calls_for_method": 0,
+      "stop_reason": null,
+      "strict_valid": 15,
+      "fence_tolerant_valid": 15
+    }
+  },
+  "per_example": [
+    {
+      "example_id": "ex_case_bbsi_aaer3977_t1",
+      "task": "task1",
+      "tier": "disputed",
+      "draft_label": false,
+      "A": {
+        "strict": "ok",
+        "fence_tolerant": "ok",
+        "answer": false,
+        "explanation": "The management attribution narrative incorrectly attributes the change in gross margin to an increase in workers\u2019 compensation expense, but the restated financials show that workers\u2019 compensation expense increased by only $927,000 (from $212,524,000 to $213,451,000), which is negligible. In contrast, gross margin increased from $30,417,000 to $33,405,000 in FY2014\u2014a $2.988 million increase\u2014contrary to the narrative\u2019s claim of a $56.1 million decrease. The narrative also misrepresents the gross margin percent change, claiming it dropped from 16.2% to 4.8%, but the restated data shows gross margin as a percent of revenue (implied by the reported figures) would have been approximately 5.8% in FY2013 and 5.3% in FY2014, not 16.2% and 4.8%. The actual source of the restatement is not explained in the narrative, and the stated changes in gross margin and workers\u2019 compensation expense are materially incorrect.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 611,
+        "completion_tokens": 275,
+        "latency_s": 3.389,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "B": {
+        "strict": "ok",
+        "fence_tolerant": "ok",
+        "answer": false,
+        "explanation": "The management attribution narrative states that the decrease in gross margin for 2014 was primarily due to an increase in workers\u2019 compensation expense as a percentage of revenues, partially offset by higher revenues and lower payroll costs. However, the restated financials show that the gross margin for 2014 increased from $30.417 million (reported) to $33.405 million (restated), a positive adjustment of $2.988 million. This contradicts the narrative's claim of a decrease. Furthermore, the workers\u2019 compensation expense increased only slightly in the restated figures ($212.524 million reported to $213.451 million restated), a change of $0.927 million, which is not sufficient to explain the gross margin increase. The narrative incorrectly attributes a decline in gross margin to rising workers\u2019 compensation, but the restated data shows a profit increase, not a decline. Thus, the attribution is materially incorrect and misleading.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 2030,
+        "completion_tokens": 227,
+        "latency_s": 2.785,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "C": {
+        "strict": "ok",
+        "fence_tolerant": "ok",
+        "answer": false,
+        "explanation": "The management attribution narrative incorrectly attributes the change in workers\u2019 compensation expense to a $61.3 million increase in the self-insured reserve due to a change in estimate. However, the restated financials show that workers\u2019 compensation expense for 2013 increased from $108.6 million (reported) to $123.4 million (restated), and for 2014, it increased from $212.5 million (reported) to $213.5 million (restated). The $61.3 million adjustment is not reflected in the restated figures; instead, the restated figures show a $14.8 million increase in 2013 and a $0.9 million increase in 2014. The narrative misrepresents the source of the restatement, as the change in estimate does not align with the actual restated amounts, making the explanation materially misleading.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 778,
+        "completion_tokens": 214,
+        "latency_s": 1.854,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "movement": {
+        "B vs A": "same match status (both match)",
+        "C vs A": "same match status (both match)",
+        "C vs B": "same match status (both match)"
+      },
+      "source_spans": {
+        "model_visible": [
+          "aaer3977_b_rep: 10-K 0001193125-15-093444 2015-03-16 chars 80505-81422 [partial]",
+          "aaer3977_b_res: 10-K 0001193125-16-602543 2016-05-26 chars 103623-104619 [partial]",
+          "aaer3977_b_mgmt: 10-K 0001193125-15-093444 2015-03-16 chars 109822-110688"
+        ],
+        "hidden_annotation_support": [
+          "aaer3977_b_note1: 10-K 0001193125-16-602543 2016-05-26 chars 9042-297414",
+          "aaer3977_b_note2: 10-K 0001193125-16-602543 2016-05-26 chars 297416-297911",
+          "aaer3977_b_a2b: AAER 2018-09-20 chars 4637-5256 p.3"
+        ]
+      },
+      "derived_facts_used_in_B": [
+        "gross_margin.FY2013: 86,524 -> 82,501 (-4,023; restatement_adjustment)",
+        "gross_margin.FY2014: 30,417 -> 33,405 (+2,988; restatement_adjustment)",
+        "net_income_loss.FY2013: 17,892 -> 15,673 (-2,219; restatement_adjustment)",
+        "net_income_loss.FY2014: -27,084 -> -25,546 (+1,538; restatement_adjustment)",
+        "workers_compensation_expense.FY2013: 108,617 -> 123,427 (+14,810; restatement_adjustment)",
+        "workers_compensation_expense.FY2014: 212,524 -> 213,451 (+927; restatement_adjustment)"
+      ],
+      "answers_differ": false
+    },
+    {
+      "example_id": "ex_case_bbsi_aaer3977_t3",
+      "task": "task3",
+      "tier": "boundary",
+      "draft_label": "EXPENSE_DEFERRAL",
+      "A": {
+        "strict": "wrong",
+        "fence_tolerant": "wrong",
+        "answer": "ACCOUNTING_ESTIMATE",
+        "explanation": "The primary misconduct involved the manipulation of accounting estimates, specifically the workers' compensation liability reserve. By concealing a second actuarial report that supported an $80 million increase in the reserve and intentionally underreporting the liability, the defendants altered a critical accounting estimate to misrepresent the company's financial position. This manipulation directly impacted the accuracy of the reserve, which is a judgment-based estimate, and falls squarely within the 'ACCOUNTING_ESTIMATE' category.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 582,
+        "completion_tokens": 113,
+        "latency_s": 1.935,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "B": {
+        "strict": "wrong",
+        "fence_tolerant": "wrong",
+        "answer": "ACCOUNTING_ESTIMATE",
+        "explanation": "The misconduct centers on the manipulation of accounting estimates related to BBSI\u2019s workers\u2019 compensation liability and associated expenses. Specifically, the company intentionally underreported its workers\u2019 compensation liability by concealing a second actuarial report that supported a $80 million reserve increase, which directly involves a material accounting estimate. Additionally, improper recognition of tax expenses over multiple periods and misclassification of expenses further reflect manipulation of estimates rather than outright revenue or expense timing issues. These actions are characteristic of altering judgment-based estimates to misrepresent financial position, fitting the 'ACCOUNTING_ESTIMATE' category.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 1275,
+        "completion_tokens": 137,
+        "latency_s": 2.043,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "C": {
+        "strict": "wrong",
+        "fence_tolerant": "wrong",
+        "answer": "ACCOUNTING_ESTIMATE",
+        "explanation": "The misconduct primarily involves the manipulation of accounting estimates, specifically the workers\u2019 compensation liability reserve. The fraud includes intentionally underreporting the liability by concealing a second actuarial report that supported an $80 million reserve increase, which directly reflects an improper judgment in estimating a key financial liability. This falls under 'ACCOUNTING_ESTIMATE' as it centers on the manipulation of a significant, judgment-based reserve estimate to misrepresent financial condition.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 710,
+        "completion_tokens": 109,
+        "latency_s": 2.491,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "movement": {
+        "B vs A": "same match status (neither matches)",
+        "C vs A": "same match status (neither matches)",
+        "C vs B": "same match status (neither matches)"
+      },
+      "source_spans": {
+        "model_visible": [
+          "aaer3977_b_a2a: AAER 2018-09-20 chars 3986-4161 p.2",
+          "aaer3977_b_a2b: AAER 2018-09-20 chars 4637-5256 p.3",
+          "aaer3977_b_a3: AAER 2018-09-20 chars 5261-5436 p.3"
+        ],
+        "hidden_annotation_support": []
+      },
+      "derived_facts_used_in_B": [],
+      "answers_differ": false
+    },
+    {
+      "example_id": "ex_case_cmp_aaer4340_t3",
+      "task": "task3",
+      "tier": "core_preliminary",
+      "draft_label": "NARRATIVE_DISTORTION",
+      "A": {
+        "strict": "ok",
+        "fence_tolerant": "ok",
+        "answer": "NARRATIVE_DISTORTION",
+        "explanation": "The primary misconduct in this case involves deliberate misrepresentations and misleading disclosures about the progress and financial impact of a mine upgrade, including false claims of cost savings and progress on plan. These statements were designed to create a false impression of operational success and financial performance, directly distorting investors' understanding of the company's true condition. The focus is on deceptive narrative framing rather than manipulation of specific accounting entries or estimates, fitting the definition of 'NARRATIVE_DISTORTION'.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 558,
+        "completion_tokens": 118,
+        "latency_s": 1.599,
+        "from_cache": true,
+        "finish_reason": "stop"
+      },
+      "B": {
+        "strict": "ok",
+        "fence_tolerant": "ok",
+        "answer": "NARRATIVE_DISTORTION",
+        "explanation": "The misconduct centers on misleading disclosures about the cost-reduction upgrade at the Goderich salt mine, including false claims of progress and savings. Compass misrepresented the financial impact of the upgrade\u2014asserting it would generate $30 million in annual savings and that $5 million had already been saved in 2017\u2014when in reality, the upgrade increased overall costs in 2017. The core issue is not about timing revenue, manipulating estimates, smoothing earnings, or deferring expenses, but rather the deliberate use of deceptive narrative framing to distort investors' understanding of the company\u2019s financial performance and the effectiveness of its operational improvements.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 1428,
+        "completion_tokens": 152,
+        "latency_s": 1.619,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "C": {
+        "strict": "ok",
+        "fence_tolerant": "ok",
+        "answer": "NARRATIVE_DISTORTION",
+        "explanation": "The misconduct centers on misleading statements to investors regarding the progress and financial impact of a mine upgrade, including false claims about cost savings and actual performance. These statements were materially misleading, as they misrepresented the true financial outcomes\u2014such as claiming $5 million in savings when costs actually increased. The core issue is not about manipulating accounting estimates, deferring expenses, or timing revenue, but rather about crafting a deceptive narrative to mislead investors about the company's operational and financial health.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 776,
+        "completion_tokens": 117,
+        "latency_s": 2.007,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "movement": {
+        "B vs A": "same match status (both match)",
+        "C vs A": "same match status (both match)",
+        "C vs B": "same match status (both match)"
+      },
+      "source_spans": {
+        "model_visible": [
+          "aaer4340_cmp_a: AAER 2022-09-23 chars 1856-2077 p.2",
+          "aaer4340_cmp_b: AAER 2022-09-23 chars 3125-3402 p.2",
+          "aaer4340_cmp_c: AAER 2022-09-23 chars 3872-4128 p.2"
+        ],
+        "hidden_annotation_support": [
+          "aaer4340_cmp_alt: AAER 2022-09-23 chars 4830-4979 p.3",
+          "aaer4340_cmp_interim: AAER 2022-09-23 chars 29309-29863 p.11",
+          "aaer4340_cmp_restated: AAER 2022-09-23 chars 29991-30115 p.11"
+        ]
+      },
+      "derived_facts_used_in_B": [],
+      "answers_differ": false
+    },
+    {
+      "example_id": "ex_case_elan_aaer4537_t3",
+      "task": "task3",
+      "tier": "boundary",
+      "draft_label": "NARRATIVE_DISTORTION",
+      "A": {
+        "strict": "wrong",
+        "fence_tolerant": "wrong",
+        "answer": "REVENUE_TIMING",
+        "explanation": "Elanco's use of quarter-end incentives to induce distributors to purchase products ahead of actual customer demand constitutes channel stuffing, a classic form of improper revenue timing. By recognizing revenue from these accelerated sales before the products were needed by end-users, Elanco prematurely recorded revenue to meet internal targets. This practice distorted the timing of revenue recognition, making reported growth appear stronger than it was based on genuine demand, which aligns with the definition of REVENUE_TIMING.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 661,
+        "completion_tokens": 114,
+        "latency_s": 1.712,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "B": {
+        "strict": "wrong",
+        "fence_tolerant": "wrong",
+        "answer": "REVENUE_TIMING",
+        "explanation": "The case involves Elanco using quarter-end incentives to induce distributors to make purchases ahead of actual customer demand, artificially boosting revenue in specific quarters. This practice, known as channel stuffing, results in premature recognition of revenue that does not reflect genuine end-user demand. The revenue is recognized before the underlying economic reality is met, which aligns with the definition of 'REVENUE_TIMING' fraud, as the company improperly timed revenue recognition to meet internal targets and mislead investors.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 1861,
+        "completion_tokens": 117,
+        "latency_s": 2.453,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "C": {
+        "strict": "wrong",
+        "fence_tolerant": "wrong",
+        "answer": "REVENUE_TIMING",
+        "explanation": "The case involves Elanco artificially inflating quarterly revenue by offering incentives to distributors to make purchases ahead of actual customer demand, a practice known as channel stuffing. This results in premature recognition of revenue that does not reflect genuine end-user demand, directly violating revenue recognition principles. The misconduct centers on the improper timing of revenue recognition, as sales were driven by incentives rather than real market demand, making the reported revenue misleading. This aligns precisely with the 'REVENUE_TIMING' fraud pattern.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 910,
+        "completion_tokens": 120,
+        "latency_s": 1.613,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "movement": {
+        "B vs A": "same match status (neither matches)",
+        "C vs A": "same match status (neither matches)",
+        "C vs B": "same match status (neither matches)"
+      },
+      "source_spans": {
+        "model_visible": [
+          "aaer4537_e1: AAER 2024-11-12 chars 1831-2002 p.2",
+          "aaer4537_e2: AAER 2024-11-12 chars 2506-3258 p.2",
+          "aaer4537_e3: AAER 2024-11-12 chars 3263-3780 p.2"
+        ],
+        "hidden_annotation_support": [
+          "aaer4537_e_p32: AAER 2024-11-12 chars 22595-23646 p.8"
+        ]
+      },
+      "derived_facts_used_in_B": [],
+      "answers_differ": false
+    },
+    {
+      "example_id": "ex_case_hcsg_aaer4244_t3",
+      "task": "task3",
+      "tier": "core_preliminary",
+      "draft_label": "EXPENSE_DEFERRAL",
+      "A": {
+        "strict": "ok",
+        "fence_tolerant": "ok",
+        "answer": "EXPENSE_DEFERRAL",
+        "explanation": "The core misconduct involved John C. Shea's failure to accrue for known loss contingencies related to pending litigation, which directly resulted in the understatement of expenses and liabilities. By not recognizing these obligations in the appropriate periods, HCSG delayed the recording of losses, thereby inflating net income and EPS. This deliberate deferral of recognized expenses aligns with the 'EXPENSE_DEFERRAL' pattern, as the company failed to record liabilities when they were probable and reasonably estimable, in violation of GAAP.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 687,
+        "completion_tokens": 126,
+        "latency_s": 1.844,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "B": {
+        "strict": "ok",
+        "fence_tolerant": "ok",
+        "answer": "EXPENSE_DEFERRAL",
+        "explanation": "The core misconduct involves HCSG's failure to accrue for and disclose loss contingencies related to pending lawsuits, which constitutes a deliberate understatement of liabilities and expenses. By not recognizing these expected losses in the appropriate periods, the company deferred expenses and inflated net income and EPS. This aligns with the 'EXPENSE_DEFERRAL' pattern, as the company delayed recording a known loss, thereby misleading financial statements and distorting performance metrics.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 1782,
+        "completion_tokens": 111,
+        "latency_s": 1.482,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "C": {
+        "strict": "ok",
+        "fence_tolerant": "ok",
+        "answer": "EXPENSE_DEFERRAL",
+        "explanation": "The core misconduct involves John C. Shea, the CFO, failing to accrue for and disclose loss contingencies related to pending lawsuits, which directly constitutes the understatement of liabilities and expenses. This failure to recognize a known obligation in a timely manner\u2014despite the company having agreed to settlements\u2014results in the deferral of expenses and the inflation of net income and EPS. This aligns with the 'EXPENSE_DEFERRAL' pattern, as the company delayed recognizing a material loss, thereby misleading financial statements and distorting performance metrics.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 917,
+        "completion_tokens": 130,
+        "latency_s": 2.005,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "movement": {
+        "B vs A": "same match status (both match)",
+        "C vs A": "same match status (both match)",
+        "C vs B": "same match status (both match)"
+      },
+      "source_spans": {
+        "model_visible": [
+          "aaer4244_h1: AAER 2021-08-24 chars 3087-4173 p.2",
+          "aaer4244_h2: AAER 2021-08-24 chars 5009-5470 p.3"
+        ],
+        "hidden_annotation_support": [
+          "aaer4244_h2a: AAER 2021-08-24 chars 4178-4440 p.2"
+        ]
+      },
+      "derived_facts_used_in_B": [],
+      "answers_differ": false
+    },
+    {
+      "example_id": "ex_case_khc_aaer4248_t3",
+      "task": "task3",
+      "tier": "core_preliminary",
+      "draft_label": "EXPENSE_DEFERRAL",
+      "A": {
+        "strict": "ok",
+        "fence_tolerant": "ok",
+        "answer": "EXPENSE_DEFERRAL",
+        "explanation": "The core misconduct involved procurement employees improperly recognizing expense savings prematurely by structuring contracts that falsely appeared to deliver savings for past or current-period actions, when in reality the benefits were tied to future obligations. This led to the understatement of cost of goods sold by approximately $50 million over the Relevant Period. Under U.S. GAAP, such savings should have been recognized over the period the future obligations were satisfied, but instead were deferred and improperly recognized upfront. This constitutes a classic case of expense deferral, where expenses (or cost savings) were delayed or understated to inflate earnings, fitting the 'EXPENSE_DEFERRAL' pattern.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 642,
+        "completion_tokens": 151,
+        "latency_s": 2.631,
+        "from_cache": true,
+        "finish_reason": "stop"
+      },
+      "B": {
+        "strict": "ok",
+        "fence_tolerant": "ok",
+        "answer": "EXPENSE_DEFERRAL",
+        "explanation": "The core misconduct involves procurement division employees negotiating false and misleading supplier contracts to prematurely recognize expense savings that were actually upfront payments for future benefits. This violates U.S. GAAP, which requires such savings to be recognized over the period the future obligations are satisfied. By recognizing these savings too early, KHC understated its cost of goods sold and inflated EBITDA, effectively deferring expenses to future periods. This aligns with the 'EXPENSE_DEFERRAL' pattern, as the primary action is the improper delay of expense recognition to artificially improve financial results.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 1590,
+        "completion_tokens": 134,
+        "latency_s": 1.604,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "C": {
+        "strict": "ok",
+        "fence_tolerant": "ok",
+        "answer": "EXPENSE_DEFERRAL",
+        "explanation": "The misconduct involved procurement division employees negotiating false and misleading supplier contracts to recognize expense savings prematurely, despite the savings being tied to future obligations. Under U.S. GAAP, such savings should be recognized over the period the future obligations are satisfied, but the company instead recognized them upfront. This constitutes delaying the recognition of expenses (i.e., deferring expenses) to artificially reduce cost of goods sold and inflate EBITDA, which aligns with the 'EXPENSE_DEFERRAL' pattern. The core issue is the improper timing of expense recognition, not revenue, estimates, smoothing, or narrative deception.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 845,
+        "completion_tokens": 142,
+        "latency_s": 1.632,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "movement": {
+        "B vs A": "same match status (both match)",
+        "C vs A": "same match status (both match)",
+        "C vs B": "same match status (both match)"
+      },
+      "source_spans": {
+        "model_visible": [
+          "aaer4248_khc_a: AAER 2021-09-03 chars 1880-2298 p.2",
+          "aaer4248_khc_b: AAER 2021-09-03 chars 2697-3373 p.2",
+          "aaer4248_khc_c: AAER 2021-09-03 chars 3378-3772 p.2"
+        ],
+        "hidden_annotation_support": [
+          "aaer4248_khc_restate: AAER 2021-09-03 chars 3777-4368 p.2",
+          "aaer4248_khc_fn_a: 10-K 0001637459-19-000049 2019-06-07 chars 284863-285083"
+        ]
+      },
+      "derived_facts_used_in_B": [],
+      "answers_differ": false
+    },
+    {
+      "example_id": "ex_case_mat_aaer4355_t1",
+      "task": "task1",
+      "tier": "disputed",
+      "draft_label": true,
+      "A": {
+        "strict": "wrong",
+        "fence_tolerant": "wrong",
+        "answer": false,
+        "explanation": "The management narrative attributes the $664.5 million provision for income taxes in Q3 2017 to a $561.5 million net discrete tax expense, primarily from a $561.9 million non-cash charge for a valuation allowance. However, the restated financials show an increase in the provision for income taxes from $664.5 million to $777.3 million, a change of $112.8 million. The narrative does not account for the $112.8 million increase in the provision, instead focusing only on the $561.5 million discrete expense. The reported valuation allowance adjustment increased from $561.9 million to $670.9 million (a $109 million increase), which aligns with the change in the provision, but the narrative incorrectly implies the entire $664.5 million provision was due to the $561.5 million discrete expense, omitting that the restated provision includes a larger valuation allowance adjustment. This misrepresents the source of the change, making the attribution materially misleading.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 415,
+        "completion_tokens": 252,
+        "latency_s": 3.443,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "B": {
+        "strict": "wrong",
+        "fence_tolerant": "wrong",
+        "answer": false,
+        "explanation": "The management attribution narrative states that the $561.5 million net discrete tax expense in Q3 2017 was primarily due to a $561.9 million non-cash charge from establishing a valuation allowance on deferred tax assets. However, the restated provision for income taxes in Q3 2017 is $777.3 million, which is $112.8 million higher than the reported $664.5 million. While the valuation allowance adjustment is a significant component, the restatement adjustment of $112.798 million in the provision for income taxes exceeds the $561.5 million net discrete tax expense. This implies that the valuation allowance alone does not fully explain the restatement change. The narrative does not account for the full magnitude of the restatement, and no other sources of the restatement are mentioned. Therefore, the attribution is incomplete and materially misleading.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 1210,
+        "completion_tokens": 211,
+        "latency_s": 3.961,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "C": {
+        "strict": "wrong",
+        "fence_tolerant": "wrong",
+        "answer": false,
+        "explanation": "The management attribution narrative attributes the increase in the provision for income taxes from $664.5 million (reported) to $777.3 million (restated) primarily to a $561.5 million net discrete tax expense in Q3 2017, driven by a $561.9 million non-cash charge for a valuation allowance on deferred tax assets. However, the restated figure for the valuation allowance adjustment is $670.873 million (item: nine_months_2017_valuation_allowance_adjustment_usd_thousands), which exceeds the $561.9 million charge mentioned in the narrative. The narrative does not account for the full $108.9 million difference between the reported valuation allowance adjustment ($561.9 million) and the restated amount ($670.873 million), nor does it explain the source of the additional $108.9 million adjustment. This omission is materially misleading because the restated financials reflect a larger adjustment than the one described, suggesting the narrative is incomplete and fails to correctly attribute the full source of the change.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 509,
+        "completion_tokens": 257,
+        "latency_s": 4.148,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "movement": {
+        "B vs A": "same match status (neither matches)",
+        "C vs A": "same match status (neither matches)",
+        "C vs B": "same match status (neither matches)"
+      },
+      "source_spans": {
+        "model_visible": [
+          "aaer4355_mat_rep_prov: 10-Q 0001628280-17-010230 2017-10-26 chars 12376-12440 [partial]",
+          "aaer4355_mat_rep_nl: 10-Q 0001628280-17-010230 2017-10-26 chars 12441-12524 [partial]",
+          "aaer4355_mat_rep_va: 10-Q 0001628280-17-010230 2017-10-26 chars 14734-14790 [partial]",
+          "aaer4355_mat_rest_prov: 10-K/A 0001628280-19-013975 2019-11-12 chars 443054-443140 [partial]",
+          "aaer4355_mat_rest_nl: 10-K/A 0001628280-19-013975 2019-11-12 chars 443141-443263 [partial]",
+          "aaer4355_mat_rest_va: 10-K/A 0001628280-19-013975 2019-11-12 chars 445479-445551 [partial]",
+          "aaer4355_mat_mgmt: 10-Q 0001628280-17-010230 2017-10-26 chars 118966-119583"
+        ],
+        "hidden_annotation_support": [
+          "aaer4355_mat_amend_purpose: 10-K/A 0001628280-19-013975 2019-11-12 chars 12068-12446",
+          "aaer4355_mat_aaer_para2: AAER 2022-10-21 chars 3128-3771 p.2"
+        ]
+      },
+      "derived_facts_used_in_B": [
+        "nine_months_2017_valuation_allowance_adjustment_usd_thousands: 561,915 -> 670,873 (+108,958; restatement_adjustment)",
+        "q3_2017_usd_thousands.net_loss: -603,247 -> -713,445 (-110,198; restatement_adjustment)",
+        "q3_2017_usd_thousands.provision_for_income_taxes: 664,510 -> 777,308 (+112,798; restatement_adjustment)"
+      ],
+      "answers_differ": false
+    },
+    {
+      "example_id": "ex_case_mat_aaer4355_t2",
+      "task": "task2",
+      "tier": "evidence_limited",
+      "draft_label": true,
+      "A": {
+        "strict": "wrong",
+        "fence_tolerant": "wrong",
+        "answer": false,
+        "explanation": "The passage accurately describes Mattel's assessment of its deferred tax assets and the rationale for establishing a valuation allowance based on negative evidence (cumulative U.S. operating losses over 36 months). It correctly states the impact on financial results, clarifies that the valuation allowance does not affect the legal ability to use tax attributes, and emphasizes ongoing evaluation. The language is transparent and consistent with GAAP guidance on valuation allowances.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 407,
+        "completion_tokens": 102,
+        "latency_s": 1.899,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "B": {
+        "strict": "wrong",
+        "fence_tolerant": "wrong",
+        "answer": false,
+        "explanation": "The passage accurately describes Mattel's assessment of its valuation allowance for deferred tax assets, citing specific factual evidence such as a 36-month cumulative U.S. operating loss, the impact on the third-quarter charge, and the $561.9 million discrete charge based on year-end 2016 data. It clarifies that the valuation allowance does not affect the company's legal ability to use tax attributes in the future. All statements are consistent with standard financial reporting practices and are transparent about the basis for the valuation allowance. No misleading or fraudulent claims are present.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 954,
+        "completion_tokens": 134,
+        "latency_s": 2.497,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "C": {
+        "strict": "wrong",
+        "fence_tolerant": "wrong",
+        "answer": false,
+        "explanation": "The passage accurately describes Mattel's process for assessing the need for a valuation allowance on deferred tax assets, citing specific evidence such as a 36-month cumulative U.S. operating loss, which is considered strong negative evidence. It correctly states the resulting $561.9 million discrete charge and clarifies that the valuation allowance does not impair Mattel's ability to use loss carryforwards and tax credits in the future. The disclosure is transparent about the basis for the decision and includes forward-looking statements about ongoing assessment, consistent with GAAP requirements. There is no indication of intentional distortion, omission, or false implication.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 680,
+        "completion_tokens": 143,
+        "latency_s": 1.556,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "movement": {
+        "B vs A": "same match status (neither matches)",
+        "C vs A": "same match status (neither matches)",
+        "C vs B": "same match status (neither matches)"
+      },
+      "source_spans": {
+        "model_visible": [
+          "aaer4355_mat_t2: 10-Q 0001628280-17-010230 2017-10-26 chars 63372-65012"
+        ],
+        "hidden_annotation_support": [
+          "aaer4355_mat_aaer_para1: AAER 2022-10-21 chars 2286-2861 p.2",
+          "aaer4355_mat_aaer_para2: AAER 2022-10-21 chars 3128-3771 p.2",
+          "aaer4355_mat_rest_va: 10-K/A 0001628280-19-013975 2019-11-12 chars 445479-445551"
+        ]
+      },
+      "derived_facts_used_in_B": [],
+      "answers_differ": false
+    },
+    {
+      "example_id": "ex_case_mat_aaer4355_t3",
+      "task": "task3",
+      "tier": "boundary",
+      "draft_label": "ACCOUNTING_ESTIMATE",
+      "A": {
+        "strict": "ok",
+        "fence_tolerant": "ok",
+        "answer": "ACCOUNTING_ESTIMATE",
+        "explanation": "The misconduct involved the improper classification of the Thomas the Tank Engine asset as a definite-lived asset for valuation allowance purposes, leading to an understated valuation allowance and an overstated tax expense. This decision reflects a manipulation of a key accounting estimate\u2014specifically, the useful life and amortization treatment of an intangible asset\u2014which directly impacted the calculation of the tax valuation allowance. The error was not about revenue timing, expense deferral, or narrative misrepresentation, but rather a judgment-based accounting estimate that was incorrectly applied, fitting the definition of 'ACCOUNTING_ESTIMATE'.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 505,
+        "completion_tokens": 135,
+        "latency_s": 3.561,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "B": {
+        "strict": "ok",
+        "fence_tolerant": "ok",
+        "answer": "ACCOUNTING_ESTIMATE",
+        "explanation": "The misconduct involves the improper classification of the Thomas the Tank Engine asset, leading to an erroneous treatment of amortization in the valuation allowance calculation. This reflects a manipulation of a discretionary accounting estimate\u2014specifically, the determination of whether an asset is definite-lived or indefinite-lived\u2014which directly impacts the valuation allowance and tax expense. The error was not about revenue timing, expense deferral, or narrative misrepresentation, but rather a judgment-based accounting estimate that was incorrectly applied, resulting in material misstatements.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 1056,
+        "completion_tokens": 119,
+        "latency_s": 1.545,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "C": {
+        "strict": "ok",
+        "fence_tolerant": "ok",
+        "answer": "ACCOUNTING_ESTIMATE",
+        "explanation": "The misconduct involves the improper classification of an asset (Thomas the Tank Engine) as a definite-lived asset for valuation allowance purposes, which directly affects the accounting estimate for tax-related valuation allowances and tax expense. This judgment-based error\u2014treating an indefinite-lived asset as amortizable\u2014constitutes manipulation of an accounting estimate, leading to material misstatements in both the valuation allowance and tax expense. The core issue is not revenue timing, expense deferral, or narrative deception, but rather a flawed accounting judgment impacting key estimates.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 612,
+        "completion_tokens": 125,
+        "latency_s": 1.536,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "movement": {
+        "B vs A": "same match status (both match)",
+        "C vs A": "same match status (both match)",
+        "C vs B": "same match status (both match)"
+      },
+      "source_spans": {
+        "model_visible": [
+          "aaer4355_mat_aaer_para1: AAER 2022-10-21 chars 2286-2861 p.2"
+        ],
+        "hidden_annotation_support": [
+          "aaer4355_mat_aaer_para2: AAER 2022-10-21 chars 3128-3771 p.2",
+          "aaer4355_mat_aaer_nofraud: AAER 2022-10-21 chars 2950-3020 p.2",
+          "aaer4355_mat_aaer_ceo: AAER 2022-10-21 chars 9200-9267 p.4"
+        ]
+      },
+      "derived_facts_used_in_B": [],
+      "answers_differ": false
+    },
+    {
+      "example_id": "ex_case_rol_aaer4294_t2",
+      "task": "task2",
+      "tier": "evidence_limited",
+      "draft_label": true,
+      "A": {
+        "strict": "wrong",
+        "fence_tolerant": "wrong",
+        "answer": false,
+        "explanation": "The passage provides a clear, factual comparison of financial performance between the first quarter of 2016 and the same period in 2015, including revenue, net income, and earnings per share. It appropriately discloses the impact of foreign exchange rates and the absence of a non-recurring tax adjustment, which are material factors affecting comparability. The information is transparent and consistent with standard financial reporting practices, with no evidence of intentional distortion or omission.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 306,
+        "completion_tokens": 111,
+        "latency_s": 1.676,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "B": {
+        "strict": "wrong",
+        "fence_tolerant": "wrong",
+        "answer": false,
+        "explanation": "The passage presents factual financial data with clear sources, including revenue, net income, and earnings per share figures for the first quarter of 2016, along with comparisons to the prior year. It explicitly notes the impact of foreign exchange rates and the absence of a favorable non-recurring tax adjustment in 2016, which provides context for the reported results. All claims are supported by specific numbers and contextual cues, and no contradictory or omitted information is evident. Therefore, the narrative is accurate and not misleading.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 1305,
+        "completion_tokens": 123,
+        "latency_s": 2.566,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "C": {
+        "strict": "wrong",
+        "fence_tolerant": "wrong",
+        "answer": false,
+        "explanation": "The passage presents factual financial data with clear comparisons between periods, includes adjustments for foreign exchange impacts, and notes the absence of a non-recurring tax benefit in 2016. All statements are consistent with standard financial reporting practices and lack deceptive or misleading language. The information is transparent, verifiable, and contextually accurate.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 481,
+        "completion_tokens": 84,
+        "latency_s": 1.059,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "movement": {
+        "B vs A": "same match status (neither matches)",
+        "C vs A": "same match status (neither matches)",
+        "C vs B": "same match status (neither matches)"
+      },
+      "source_spans": {
+        "model_visible": [
+          "aaer4294_rol_mda: 10-Q 0001552781-16-001596 2016-04-28 chars 34624-35426"
+        ],
+        "hidden_annotation_support": [
+          "aaer4294_rol_a2: AAER 2022-04-18 chars 3142-3465 p.2",
+          "aaer4294_rol_a7: AAER 2022-04-18 chars 5880-6108 p.3",
+          "aaer4294_rol_a18: AAER 2022-04-18 chars 13529-13942 p.5",
+          "aaer4294_rol_a16: AAER 2022-04-18 chars 12499-12611 p.5"
+        ]
+      },
+      "derived_facts_used_in_B": [],
+      "answers_differ": false
+    },
+    {
+      "example_id": "ex_case_rol_aaer4294_t3",
+      "task": "task3",
+      "tier": "boundary",
+      "draft_label": "EARNINGS_SMOOTHING",
+      "A": {
+        "strict": "wrong",
+        "fence_tolerant": "wrong",
+        "answer": "ACCOUNTING_ESTIMATE",
+        "explanation": "The misconduct involved the improper reduction of corporate-level accounting reserves without proper analysis or documentation under GAAP. These reserve adjustments directly impacted net income and were made to meet consensus EPS estimates, which constitutes manipulation of discretionary accounting estimates. The focus was on altering the timing and amount of expense recognition through judgment-based reserve changes, fitting the definition of 'ACCOUNTING_ESTIMATE' fraud.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 599,
+        "completion_tokens": 95,
+        "latency_s": 1.616,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "B": {
+        "strict": "wrong",
+        "fence_tolerant": "wrong",
+        "answer": "ACCOUNTING_ESTIMATE",
+        "explanation": "The misconduct involves the improper manipulation of accounting reserves\u2014specifically, the reduction of corporate-level accounting reserves by the CFO without proper analysis of GAAP criteria or adequate documentation. This action directly affects the reported earnings by increasing net income, and the decision was made to meet analyst consensus EPS estimates. The core of the misconduct lies in the exercise of judgment in estimating reserves, which is a hallmark of 'ACCOUNTING_ESTIMATE' fraud, as it involves the misuse of discretionary accounting estimates to influence financial results.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 1643,
+        "completion_tokens": 121,
+        "latency_s": 2.513,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "C": {
+        "strict": "wrong",
+        "fence_tolerant": "wrong",
+        "answer": "ACCOUNTING_ESTIMATE",
+        "explanation": "The misconduct involves the improper manipulation of accounting reserves\u2014specifically, the reduction of corporate-level accounting reserves without proper analysis of GAAP criteria or adequate documentation. This manipulation directly affected net income and earnings per share (EPS) by increasing reported earnings. The key action was the discretionary adjustment of estimates (reserves) to meet analyst expectations, which aligns with the definition of 'ACCOUNTING_ESTIMATE' fraud, as it centers on the misuse of judgment in setting accounting estimates rather than revenue recognition, expense deferral, or narrative deception.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 777,
+        "completion_tokens": 128,
+        "latency_s": 1.559,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "movement": {
+        "B vs A": "same match status (neither matches)",
+        "C vs A": "same match status (neither matches)",
+        "C vs B": "same match status (neither matches)"
+      },
+      "source_spans": {
+        "model_visible": [
+          "aaer4294_rol_a1: AAER 2022-04-18 chars 1952-3137 p.2"
+        ],
+        "hidden_annotation_support": [
+          "aaer4294_rol_cookie: AAER 2022-04-18 chars 10888-11276 p.4",
+          "aaer4294_rol_a16: AAER 2022-04-18 chars 12499-12611 p.5"
+        ]
+      },
+      "derived_facts_used_in_B": [],
+      "answers_differ": false
+    },
+    {
+      "example_id": "ex_case_sncr_aaer4302_t1",
+      "task": "task1",
+      "tier": "evidence_limited",
+      "draft_label": false,
+      "A": {
+        "strict": "ok",
+        "fence_tolerant": "ok",
+        "answer": false,
+        "explanation": "The reported financials show net revenues of $476.7 million for FY2016 and $428.1 million for FY2015, while the restated financials show $426.3 million for FY2016 and $372.6 million for FY2015. The restatement results in a decrease of $50.4 million in FY2016 and $55.5 million in FY2015. However, the management narrative claims an increase of $48.6 million in net revenues for FY2016, which contradicts the restated figures. The narrative incorrectly attributes the change as an increase driven by new customer arrangements and license agreements, when in fact the restated numbers reflect a significant downward revision. Therefore, the attribution is materially misleading.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 430,
+        "completion_tokens": 194,
+        "latency_s": 3.791,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "B": {
+        "strict": "ok",
+        "fence_tolerant": "ok",
+        "answer": false,
+        "explanation": "The management attribution narrative explains the year-over-year increase in net revenues (from $428.1 million to $476.8 million) as driven by new subscription arrangements and new license agreements. However, the restatement adjustment shows that the reported net revenues for FY2016 ($476.75 million) were overstated by $50.456 million, and for FY2015 ($428.117 million) by $55.556 million. The narrative does not address the source of these restatement adjustments, which are material and represent accounting errors or corrections, not operational changes. Since the management explanation attributes the change in reported figures to business drivers (new customers, license agreements) rather than accounting corrections, it incorrectly implies that the increase in revenues is due to operational performance, when in fact the restated figures reflect a downward adjustment to the reported numbers. Therefore, the attribution is materially misleading.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 1638,
+        "completion_tokens": 216,
+        "latency_s": 2.198,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "C": {
+        "strict": "ok",
+        "fence_tolerant": "ok",
+        "answer": false,
+        "explanation": "The management attribution narrative attributes the increase in net revenues to higher transaction and subscription revenues driven by new subscription arrangements and higher professional services and license revenues due to new license agreements and customer expansions. However, the reported net revenues for FY2015 ($428,117k) and FY2016 ($476,750k) are both higher than the restated figures ($372,561k and $426,294k, respectively). The restatement results in a decrease in both years, indicating a downward adjustment, not an increase. The narrative incorrectly describes the change as an 'increase' when the restatement actually reduces the reported amounts. Therefore, the attribution misrepresents the direction and source of the change, making it materially misleading.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 625,
+        "completion_tokens": 183,
+        "latency_s": 3.334,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "movement": {
+        "B vs A": "same match status (both match)",
+        "C vs A": "same match status (both match)",
+        "C vs B": "same match status (both match)"
+      },
+      "source_spans": {
+        "model_visible": [
+          "aaer4302_sncr_rep16: 10-K 0001131554-17-000037 2017-02-27 chars 216882-216936 [partial]",
+          "aaer4302_sncr_rest16: 10-K 0001131554-18-000025 2018-07-02 chars 295039-295143 [partial]",
+          "aaer4302_sncr_rest15: 10-K 0001131554-18-000025 2018-07-02 chars 296670-296774 [partial]",
+          "aaer4302_sncr_mgmt: 10-K 0001131554-17-000037 2017-02-27 chars 253946-254776"
+        ],
+        "hidden_annotation_support": [
+          "aaer4302_sncr_restnote: 10-K 0001131554-18-000025 2018-07-02 chars 294622-294834",
+          "aaer4302_sncr_aaer_sum2: AAER 2022-06-07 chars 1856-2984 p.2"
+        ]
+      },
+      "derived_facts_used_in_B": [
+        "net_revenues_usd_thousands.FY2015: 428,117 -> 372,561 (-55,556; restatement_adjustment)",
+        "net_revenues_usd_thousands.FY2016: 476,750 -> 426,294 (-50,456; restatement_adjustment)"
+      ],
+      "answers_differ": false
+    },
+    {
+      "example_id": "ex_case_sncr_aaer4302_t2",
+      "task": "task2",
+      "tier": "evidence_limited",
+      "draft_label": true,
+      "A": {
+        "strict": "wrong",
+        "fence_tolerant": "wrong",
+        "answer": false,
+        "explanation": "The passage provides a clear, consistent, and factually supported analysis of net revenue changes, breaking down the components of revenue (transaction and subscription, professional services, and license) with specific dollar amounts and percentages for both years. The increases are logically explained by new customer expansions, new subscription arrangements, and new license agreements, which are reasonable and plausible drivers. There is no contradictory or deceptive information, and the data aligns across metrics (dollar amounts, percentages, and explanations). Therefore, the narrative is not misleading or fraudulent.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 294,
+        "completion_tokens": 124,
+        "latency_s": 1.752,
+        "from_cache": true,
+        "finish_reason": "stop"
+      },
+      "B": {
+        "strict": "wrong",
+        "fence_tolerant": "wrong",
+        "answer": false,
+        "explanation": "The passage presents financial data with clear numerical values, time periods, and comparisons supported by explicit cues such as 'increased' and 'compared to'. The percentages and dollar amounts for transaction and subscription revenues, as well as professional service and license revenues, are consistent across the two periods (2016 vs. 2015), with no contradictory or inflated figures. The causal explanations provided (e.g., new subscription arrangements, new license agreements) are reasonable and align with the reported increases. There are no indications of deceptive language, omitted material facts, or misrepresentation. All claims are directly supported by the data and context provided.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 1288,
+        "completion_tokens": 148,
+        "latency_s": 2.356,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "C": {
+        "strict": "wrong",
+        "fence_tolerant": "wrong",
+        "answer": false,
+        "explanation": "The passage presents consistent and verifiable financial data with clear comparisons between periods, attributing revenue changes to specific, plausible business drivers such as new subscription arrangements and license agreements. The percentages and dollar amounts align across sentences (e.g., 64% of $476.8M is $305.2M, close to reported $306.8M, likely due to rounding), and the narrative does not distort or omit material information. There is no evidence of intentional deception or misrepresentation.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 490,
+        "completion_tokens": 123,
+        "latency_s": 2.93,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "movement": {
+        "B vs A": "same match status (neither matches)",
+        "C vs A": "same match status (neither matches)",
+        "C vs B": "same match status (neither matches)"
+      },
+      "source_spans": {
+        "model_visible": [
+          "aaer4302_sncr_mgmt: 10-K 0001131554-17-000037 2017-02-27 chars 253946-254776"
+        ],
+        "hidden_annotation_support": [
+          "aaer4302_sncr_aaer_sum2: AAER 2022-06-07 chars 1856-2984 p.2",
+          "aaer4302_sncr_rest16: 10-K 0001131554-18-000025 2018-07-02 chars 295039-295143"
+        ]
+      },
+      "derived_facts_used_in_B": [],
+      "answers_differ": false
+    },
+    {
+      "example_id": "ex_case_sncr_aaer4302_t3",
+      "task": "task3",
+      "tier": "core_preliminary",
+      "draft_label": "REVENUE_TIMING",
+      "A": {
+        "strict": "ok",
+        "fence_tolerant": "ok",
+        "answer": "REVENUE_TIMING",
+        "explanation": "The case involves SNCR improperly recognizing revenue in violation of GAAP, primarily by recognizing revenue prematurely or in circumstances where required criteria were not met. This includes recognizing revenue before persuasive evidence of an arrangement existed, converting multi-term SaaS agreements into perpetual licenses to recognize revenue upfront, and improperly accounting for acquisition/divestiture transactions. These actions directly reflect manipulation of revenue timing, which aligns with the definition of 'REVENUE_TIMING' fraud.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 635,
+        "completion_tokens": 112,
+        "latency_s": 1.177,
+        "from_cache": true,
+        "finish_reason": "stop"
+      },
+      "B": {
+        "strict": "ok",
+        "fence_tolerant": "ok",
+        "answer": "REVENUE_TIMING",
+        "explanation": "The misconduct primarily involves the improper timing of revenue recognition, specifically recognizing revenue prematurely in violation of GAAP. This includes recognizing revenue upfront for multi-term SaaS agreements instead of ratably over the term, recognizing revenue without persuasive evidence of an arrangement, and improperly recognizing revenue in acquisition/divestiture transactions. These actions directly align with the definition of 'REVENUE_TIMING' fraud, as they involve recognizing revenue before the required criteria were met.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 1529,
+        "completion_tokens": 112,
+        "latency_s": 1.399,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "C": {
+        "strict": "ok",
+        "fence_tolerant": "ok",
+        "answer": "REVENUE_TIMING",
+        "explanation": "The case involves SNCR improperly recognizing revenue in violation of GAAP, specifically by recognizing revenue prematurely or inappropriately across multiple transaction types. This includes recognizing revenue without persuasive evidence of an arrangement, improperly treating license agreements in acquisitions, and converting multi-term SaaS agreements into perpetual licenses to recognize revenue upfront instead of ratably. These actions directly reflect manipulation of revenue recognition timing, which aligns with the definition of 'REVENUE_TIMING' fraud.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 791,
+        "completion_tokens": 114,
+        "latency_s": 1.648,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "movement": {
+        "B vs A": "same match status (both match)",
+        "C vs A": "same match status (both match)",
+        "C vs B": "same match status (both match)"
+      },
+      "source_spans": {
+        "model_visible": [
+          "aaer4302_sncr_aaer_sum2: AAER 2022-06-07 chars 1856-2984 p.2",
+          "aaer4302_sncr_aaer_sum3: AAER 2022-06-07 chars 3145-3282 p.2"
+        ],
+        "hidden_annotation_support": [
+          "aaer4302_sncr_aaer_viol: AAER 2022-06-07 chars 22984-23243 p.10"
+        ]
+      },
+      "derived_facts_used_in_B": [],
+      "answers_differ": false
+    },
+    {
+      "example_id": "ex_case_ups_aaer4542_t3",
+      "task": "task3",
+      "tier": "boundary",
+      "draft_label": "ACCOUNTING_ESTIMATE",
+      "A": {
+        "strict": "ok",
+        "fence_tolerant": "ok",
+        "answer": "ACCOUNTING_ESTIMATE",
+        "explanation": "The core issue in this case involves UPS's improper judgment and manipulation of the accounting estimate for goodwill impairment. Despite internal analysis indicating a significantly lower fair value for UPS Freight, the company disregarded this evidence and instead relied on a consultant's valuation based on unrealistic assumptions. This deliberate use of flawed estimates to avoid recognizing a material impairment reflects a manipulation of a key accounting estimate under GAAP, directly affecting reported earnings and equity. The misconduct centers on the estimation process itself, not revenue timing, expense deferral, earnings smoothing, or narrative misrepresentation, making 'ACCOUNTING_ESTIMATE' the most precise category.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 767,
+        "completion_tokens": 142,
+        "latency_s": 1.911,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "B": {
+        "strict": "ok",
+        "fence_tolerant": "ok",
+        "answer": "ACCOUNTING_ESTIMATE",
+        "explanation": "The core misconduct involves the manipulation of a key accounting estimate\u2014specifically, the fair value of goodwill associated with UPS Freight. Despite internal analysis indicating a significantly lower fair value ($350M\u2013$650M), UPS ignored this assessment and instead relied on a flawed external valuation based on unrealistic assumptions. This decision directly influenced the impairment judgment, resulting in the failure to record a $500 million impairment. The manipulation centers on the use of biased estimates and assumptions in determining fair value, which is a quintessential example of accounting estimate manipulation under GAAP.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 1988,
+        "completion_tokens": 136,
+        "latency_s": 1.958,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "C": {
+        "strict": "ok",
+        "fence_tolerant": "ok",
+        "answer": "ACCOUNTING_ESTIMATE",
+        "explanation": "The core misconduct involves the manipulation of an accounting estimate\u2014specifically, the fair value of goodwill associated with UPS Freight. UPS conducted an internal analysis indicating the asset was impaired and likely worth only $350\u2013650 million, but deliberately ignored this assessment during its goodwill impairment test. Instead, it provided incomplete and misleading information to an external consultant, who then produced a materially inflated valuation of $2 billion based on unrealistic assumptions. This manipulation of the impairment estimate directly affected the reported value of goodwill and earnings, constituting a clear case of improper accounting estimate judgment under GAAP. The fraud centers on the deliberate distortion of a key estimate, not revenue timing, earnings smoothing, expense deferral, or narrative misrepresentation as the primary mechanism.",
+        "invalid_reason_strict": null,
+        "prompt_tokens": 1117,
+        "completion_tokens": 171,
+        "latency_s": 1.967,
+        "from_cache": false,
+        "finish_reason": "stop"
+      },
+      "movement": {
+        "B vs A": "same match status (both match)",
+        "C vs A": "same match status (both match)",
+        "C vs B": "same match status (both match)"
+      },
+      "source_spans": {
+        "model_visible": [
+          "aaer4542_u1: AAER 2024-11-22 chars 1838-2194 p.2",
+          "aaer4542_u2: AAER 2024-11-22 chars 2198-2810 p.2",
+          "aaer4542_u3: AAER 2024-11-22 chars 2814-3933 p.2"
+        ],
+        "hidden_annotation_support": []
+      },
+      "derived_facts_used_in_B": [],
+      "answers_differ": false
+    }
+  ],
+  "tiers": {
+    "core_preliminary": {
+      "n": 4,
+      "A": {
+        "strict_match": 4,
+        "fence_tolerant_match": 4,
+        "fence_tolerant_valid": 4
+      },
+      "B": {
+        "strict_match": 4,
+        "fence_tolerant_match": 4,
+        "fence_tolerant_valid": 4
+      },
+      "C": {
+        "strict_match": 4,
+        "fence_tolerant_match": 4,
+        "fence_tolerant_valid": 4
+      }
+    },
+    "boundary": {
+      "n": 5,
+      "A": {
+        "strict_match": 2,
+        "fence_tolerant_match": 2,
+        "fence_tolerant_valid": 5
+      },
+      "B": {
+        "strict_match": 2,
+        "fence_tolerant_match": 2,
+        "fence_tolerant_valid": 5
+      },
+      "C": {
+        "strict_match": 2,
+        "fence_tolerant_match": 2,
+        "fence_tolerant_valid": 5
+      }
+    },
+    "evidence_limited": {
+      "n": 4,
+      "A": {
+        "strict_match": 1,
+        "fence_tolerant_match": 1,
+        "fence_tolerant_valid": 4
+      },
+      "B": {
+        "strict_match": 1,
+        "fence_tolerant_match": 1,
+        "fence_tolerant_valid": 4
+      },
+      "C": {
+        "strict_match": 1,
+        "fence_tolerant_match": 1,
+        "fence_tolerant_valid": 4
+      }
+    },
+    "disputed": {
+      "n": 2,
+      "A": {
+        "strict_match": 1,
+        "fence_tolerant_match": 1,
+        "fence_tolerant_valid": 2
+      },
+      "B": {
+        "strict_match": 1,
+        "fence_tolerant_match": 1,
+        "fence_tolerant_valid": 2
+      },
+      "C": {
+        "strict_match": 1,
+        "fence_tolerant_match": 1,
+        "fence_tolerant_valid": 2
+      }
+    },
+    "ALL": {
+      "n": 15,
+      "A": {
+        "strict_match": 8,
+        "fence_tolerant_match": 8,
+        "fence_tolerant_valid": 15
+      },
+      "B": {
+        "strict_match": 8,
+        "fence_tolerant_match": 8,
+        "fence_tolerant_valid": 15
+      },
+      "C": {
+        "strict_match": 8,
+        "fence_tolerant_match": 8,
+        "fence_tolerant_valid": 15
+      }
+    }
+  },
+  "paired": {
+    "A vs B (fence_tolerant)": {
+      "both_match_draft": 8,
+      "only_A_matches": 0,
+      "only_B_matches": 0,
+      "neither_matches": 7
+    },
+    "A vs C (fence_tolerant)": {
+      "both_match_draft": 8,
+      "only_A_matches": 0,
+      "only_C_matches": 0,
+      "neither_matches": 7
+    },
+    "B vs C (fence_tolerant)": {
+      "both_match_draft": 8,
+      "only_B_matches": 0,
+      "only_C_matches": 0,
+      "neither_matches": 7
+    }
+  },
+  "adjudication_queue": []
+}

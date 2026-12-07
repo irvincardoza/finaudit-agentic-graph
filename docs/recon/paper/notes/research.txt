@@ -1,0 +1,557 @@
+#################### 0
+MODEL-PANEL RECOMMENDATION (read-only analysis, 2026-11-28)
+
+SOURCES AND HOW EACH NUMBER WAS OBTAINED
+- [CAT] OpenRouter public catalogue, GET https://openrouter.ai/api/v1/models. 476 models, fetched 2026-11-28 18:57 UTC with no key and a generic User-Agent. Gives id, context length, created date and reasoning config (mandatory, default effort).
+- [EP] OpenRouter per-model endpoints, GET /api/v1/models/<id>/endpoints, for 44 candidates, fetched 2026-11-28 about 19:00 UTC. All prices below are the price of the PINNED provider tag, in USD per 1M tokens (input/output).
+- Throughput from OpenRouter is not available. latency_last_30m and throughput_last_30m came back null on all 461 endpoint rows, and the provider web page showed no speed figures either. Every speed number below is therefore [RUNS]: our own measured latencies.
+- [RUNS] Aggregated from 191 run dirs under <local path> Fields used: response.latency_s, usage.*_tokens, reasoning_tokens, cost_usd and finish_reason. Cache hits and dry runs were excluded. Invalid-output rates come from predictions.jsonl (invalid_reason).
+  - These latencies were measured at about 0.8-1.3k prompt tokens, not 3k.
+  - The runner is sequential: grep found no ThreadPool, asyncio or concurrency in src/afbrecon. So "hours" means wall-clock per model, and separate models can run as parallel processes.
+- [AFB] <local path>, Sec. 3.1 (p.7).
+- Related papers were read via arXiv on 2026-11-28 (listed below).
+
+COST FORMULA
+- Ceiling run size: 3,600 calls per model (300 examples x 4 conditions x 3 calls).
+- Scenario A (your spec): 3k input + 600 output tokens per call, so cost = 10.8M x input price + 2.16M x output price.
+- Scenario B (measured): 3k input + that model's MEASURED mean completion tokens, reasoning included. B is lower or higher than A depending on how verbose the model is.
+
+MEASURED BEHAVIOUR [RUNS]
+Columns: OK calls; mean / p90 latency (s); mean completion tokens (reasoning tokens); median tokens/s; % finish=length; strict-parse invalid %; $/call measured.
+- gpt-6.2-sol: 243 calls; 2.57 / 4.09 s; 135 (18); 44 tok/s; 0% length; 0% invalid; $0.00311.
+- gpt-6-luna: 950 calls; 5.86 / 14.1 s; 542 (343); 77 tok/s; 0% length; 0% invalid; $0.00037.
+- claude-haiku-5.5: 330 calls; 4.30 / 6.95 s; 791 (479); 192 tok/s; 9.4% length at max_tokens 1500; 68.4% invalid, almost all ```json fences; $0.00053.
+- gpt-4.1: 685 calls; 1.39 / 1.78 s; 125 (0); 0% invalid; $0.00252.
+- gpt-5.5: 194 calls; 4.92 s; $0.01157/call.
+- deepseek-v4-flash (reasoning off): 1,085 calls; 2.81 / 6.14 s; 271 (0); 91 tok/s; 5.8% length; 17.4% not_json.
+- deepseek-v4-pro (reasoning on): 382 calls; 36.8 / 83.1 s; 2,469 (2,359); 9.2% length; 7.8% invalid; $0.00664.
+- gpt-oss-120b: 988 calls; 3.83 / 6.97 s; 860 (585); 224 tok/s; 0.8% invalid.
+- gpt-oss-20b: 9.22 / 25.1 s; 1,620; 9.9% length; 36.8% invalid.
+- nemotron-3-super-120b (reasoning on): 4.23 / 9.88 s; 1,687 (1,503); 368 tok/s; 19.6% length at 4500; 0% invalid.
+- qwen3-32b (reasoning off): 8.25 / 28.3 s; 265; 89.1% invalid (fences).
+- qwen3-32b-R: 21.6 / 38.4 s; 800; 5.2% invalid.
+- qwen3.5-9b (reasoning off): 5.01 s; 267; 0.4% invalid.
+- qwen3.5-9b-R: 54.8 / 106.6 s; 3,982; 26.9% length; 16.8% API errors (HTTP 429); 19.9% truncated-empty. This confirms why it "took forever".
+- gemma-4-26b (reasoning on): 36.6 / 68.8 s; 2,588; 26.7% length; 100% invalid.
+- mistral-small-2603 (reasoning on): 12.7 s; 2,471; 28.3% length; 100% invalid.
+- llama-4-scout: 6.86 / 13.9 s; 497; 100% invalid (fences).
+
+The 100%/89%/68% invalid rates are not model failures. They are ```json fences rejected by strict parsing (sample raw_text checked; parse.py has a lenient fence mode). See action 1.
+
+COMPARABILITY EVIDENCE
+- [AFB] §3.1 lists the reasoning models GPT-5.5, DeepSeek-V4-Pro and "Qwen3.5" 8B-R/32B-R, and the non-reasoning models GPT-4.1, DeepSeek-V4-flash and Qwen 8B/32B. Temperature was 0 with other settings at default, and open models ran locally on 2x L40S. The tables label the Qwen models "Qwen3-8b/32b", which conflicts with the "Qwen3.5" wording in §3.1. This needs a footnote in our paper.
+- EDINET-Bench (ICLR 2026, arXiv 2506.08762): GPT-4o, o4-mini, GPT-5, Claude 3.5 Haiku, 3.5 Sonnet and 3.7 Sonnet, Kimi-K2, DeepSeek-V3 and R1, Llama 3.3 70B, and a Llama-3.2-1B SFT model. Temperature 0, max 4096 tokens.
+- Fin-RATE (KDD'26, arXiv 2602.07294): GPT-4.1, GPT-5 with web search, MiMo-V2-Flash, DeepSeek V3/V3.2/R1, GPT-OSS-20B, Llama-3.3-70B, Qwen3-8B/14B/30B-A3B/235B, and four finance-specific models.
+- FinVerBench (arXiv 2605.29586, SEC 10-K XBRL): Claude Sonnet 4/4.6, Opus 4.6, GPT-4.1, GPT-5.5/5.4/5.2, DeepSeek V3.2/R1, Qwen3-235B, Llama 4 Maverick and Scout, Gemma 3 27B, MiniMax M2.5. Temperature 0. A Gemini 2.5 Pro run via OpenRouter was dropped because 40 of 108 calls failed.
+- AuditAgent (ICAIF 2025, arXiv 2510.00156): Qwen2.5-32B, DeepSeek-V3, DianJin-R1-32B, QwQ-32B, DeepSeek-R1.
+- The common pattern: 1-3 closed frontier models plus several open families (Qwen and DeepSeek in every paper, Llama in 3 of 4), reasoning/non-reasoning pairs, temperature 0, and GPT-4.1 as a recurring anchor.
+
+(a) BUDGET PANEL (6 models, mixed), ranked
+Prices are [EP] 2026-11-28; speeds [RUNS]; cost shown as A / B.
+1. openai/gpt-6.2-sol
+   - Pin `openai`; $2 / $10. Do not use openai/fast ($4/$20) or ultrafast ($6/$30). The Google and Azure endpoints also exist, so the pin matters.
+   - Reasoning is mandatory, default effort medium [CAT]. Measured mean is only 18 reasoning tokens per call, so it is effectively light. Keep the default and record effort=medium explicitly.
+   - Speed: 2.57 s mean, about 2.6 h for the ceiling run. 0% invalid.
+   - Cost: $43.20 / $26.46. This is the panel's main cost.
+   - Why: the cheap frontier tier and the successor of AFB's GPT-5.5 line, at 1/2.5 of GPT-5.5's $5/$30 [CAT].
+2. anthropic/claude-haiku-5.5
+   - Pin `anthropic`; $0.1 / $0.5 (created 2026-10-07 [CAT]).
+   - Reasoning is optional (efforts none to max, default medium). Measured default: 479 reasoning tokens per call. Pin effort=none, or low, explicitly.
+   - Speed: 4.30 s, about 4.3 h. Cost: $2.16 / $2.50.
+   - Must use response_format/structured outputs (endpoint supports it) or the lenient parse, because of the 68% fence invalids. Raise max_tokens from 1500 to 4000 or more (9.4% were truncated).
+   - Why: second closed lab at open-weight prices.
+3. deepseek/deepseek-v4-flash
+   - Pin `deepinfra/fp8`; $0.09 / $0.18; seed supported.
+   - Reasoning {enabled:false}. That matches AFB, which treats it as non-reasoning; the catalogue default is effort high.
+   - Speed: 2.81 s, about 2.8 h. Cost: $1.36 / $1.15.
+   - Why: the exact model AFB evaluated.
+4. openai/gpt-oss-120b
+   - Pin `crusoe/bf16` (measured); $0.05 / $0.25. deepinfra/bf16 is $0.037/$0.17 but was not measured by us.
+   - Reasoning is mandatory, effort medium (default).
+   - Speed: 3.83 s, about 3.8 h. 0.8% invalid. Cost: $1.08 / $1.31.
+   - Why: open-weight reasoning model with the largest E-C3 gains in docs/recon/reports/results_tns_dev50.
+5. nvidia/nemotron-3-super-120b-a12b
+   - Pin `deepinfra/bf16` (the only endpoint); $0.075 / $0.4.
+   - Reasoning on, effort medium. Its catalogue default temperature is 1, so send temperature 0 explicitly. Raise max_tokens to 8000 or use effort low (19.6% were truncated at 4500).
+   - Speed: 4.23 s, about 4.2 h; 368 tok/s, the fastest we measured. 0% invalid. Cost: $1.67 / $3.24.
+   - Why: a different lab (NVIDIA), hybrid MoE.
+6. qwen/qwen3-32b, reasoning OFF
+   - Pin `deepinfra/fp8`; $0.08 / $0.28.
+   - Speed: 8.25 s, about 8.2 h. Cost: $1.47 / $1.13.
+   - Why: AFB anchor model. 89% strict-invalid from fences, so it needs the lenient parse; deepinfra rf=True, so structured outputs are possible.
+   - Optional reasoning-ON twin for an AFB-style reasoning ablation: +$1.47 / $1.67, but 21.6 s mean, about 21.6 h at the ceiling. Run it only on the 1-call conditions (C0 plus the final method), about 600 calls and about 3.6 h.
+
+Panel (a) total: A ≈ $50.94, B ≈ $35.79. Adding qwen3-32b-R on the full ceiling gives about $52.4 / $37.5. About 70% of the cost is gpt-6.2-sol; without it the other five cost under $10.
+
+Optional 7th, chosen for lab diversity (unmeasured, needs a 20-call smoke test for speed):
+- google/gemini-3.5-flash-lite: pin `google-ai-studio`, $0.3 / $2.5, A $8.64. The /flex tier is $0.15/$1.25 but slower. Reasoning is mandatory with default effort minimal.
+- Measured fallback instead: openai/gpt-6-luna, pin `openai`, $0.1/$0.5, A $2.16 / B $2.06, 5.9 h, 0% invalid. It is the same lab as Sol, though.
+
+Optional AFB anchor: openai/gpt-4.1 ($2 / $8 [CAT], 1.39 s, 0% invalid) on C0 only. That is 300 calls, about $3.24 under the A token budget.
+
+(b) OPEN-WEIGHT-ONLY PANEL, ranked
+Six labs, 9B to 120B, dense and MoE, reasoning on and off.
+1. gpt-oss-120b: crusoe/bf16, reasoning medium. $1.08 / $1.31; 3.8 h.
+2. deepseek-v4-flash: deepinfra/fp8, reasoning off. $1.36 / $1.15; 2.8 h. AFB-exact.
+3. nemotron-3-super-120b-a12b: deepinfra/bf16, reasoning on. $1.67 / $3.24; 4.2 h.
+4. qwen3-32b: deepinfra/fp8, reasoning off. $1.47 / $1.13; 8.2 h. AFB-exact. Optional R-on twin on the subset described above.
+5. meta-llama/llama-4-scout
+   - Pin deepinfra/fp8; $0.1 / $0.3; no reasoning.
+   - Speed: 6.86 s, about 6.9 h. Cost: $1.73 / $1.62.
+   - deepinfra does not support response_format for this model (rf=False [EP]), so the lenient parse is required.
+   - Why: Meta family, used in FinVerBench. llama-4-maverick on parasail/fp8 ($0.35 / $1, rf=True, A $5.94) is the unmeasured upgrade.
+6. qwen/qwen3.5-9b, reasoning OFF
+   - Pin deepinfra/bf16; $0.1 / $0.15.
+   - Speed: 5.01 s, about 5.0 h; 0.4% invalid. Cost: $1.40 / $1.22.
+   - Why: the small-model point, analogous to AFB's 8B. Do NOT enable reasoning.
+
+Panel (b) total: A ≈ $8.71, B ≈ $9.67; about $10.2 / $11.3 with the qwen3-32b-R twin.
+
+Optional frontier-scale open 7th (all unmeasured; smoke-test speed first):
+- qwen/qwen3.5-397b-a17b: alibaba, $0.39 / $2.34, A $9.27, reasoning configurable.
+- deepseek/deepseek-v4.1-flash: deepinfra/fp8, $0.14 / $0.42, A $2.42. Its default effort is high, so set none or low.
+- xiaomi/mimo-v2.6-flash: xiaomi/fp8, $0.14 / $0.28, A $2.12. Fin-RATE used MiMo-V2-Flash.
+
+EXCLUDED, WITH REASONS
+- deepseek-v4-pro: 36.8 s mean, about 37 h and B $37 at the ceiling. The GMICloud endpoint used in the dev50 runs is no longer listed [EP]. Novita is $1.28/$2.56 and deepinfra $1.3/$2.6.
+- qwen3.5-9b-R: 54.8 s mean, HTTP 429s, truncation.
+- gemma-4-26b and mistral-small-2603 with reasoning on: 12.7-36.6 s, 27-28% truncated. If kept, run them with reasoning off.
+- gpt-5.5: $5 / $30.
+- GLM-5.3-flash and MiniMax-M3.1-flash: reasoning is mandatory with default effort "max" [CAT], so they are a slowness risk unless effort is set to low.
+- kimi-k2.6 (A $18.9), grok-4.3 (A $18.9), gemini-3.8-flash (A $16.2): too costly for the diversity they add.
+- Opus and Fable tiers: excluded, as you asked.
+
+ACTIONS THAT CHANGE RESULTS MORE THAN MODEL CHOICE
+1. The strict parser rejects ```json fences, so the "invalid" columns measure formatting. Pre-register one parse convention: structured outputs where the pinned endpoint has rf=True, plus lenient fence-stripping as primary, with strict reported as secondary. Doing this openly keeps us within AGENTS.md rule 7 (no silent pick of the highest-scoring convention).
+2. Pin the reasoning effort explicitly for every model, including "default" ones. reasoning:null on gpt-6-luna still produced 343 reasoning tokens on average.
+3. Raise max_tokens for the non-reasoning configs from 1200 to about 2000; 5.8-8.7% currently hit finish=length.
+4. Pin providers with allow_fallbacks=false and data_collection=deny, as the existing configs already do. Re-read [EP] prices on run day, because they drift: v4-pro's catalogue headline price is $0.89/$1.51 while its listed endpoints run $0.21 to $1.65.
+
+Scratch files (not in the repo):
+- <local path> (catalogue)
+- <local path> (endpoint JSONs)
+- <local path> (latency/token aggregation)
+- <local path> (invalid rates)
+- <local path> (cost table)
+- <local path> and edinet.txt (PDF text)
+
+Sources: https://openrouter.ai/api/v1/models ; https://openrouter.ai/api/v1/models/<id>/endpoints ; https://arxiv.org/abs/2506.08762 ; https://arxiv.org/html/2602.07294 ; https://arxiv.org/html/2605.29586 ; https://arxiv.org/html/2510.00156v1 ; local <local path>
+KEY:
+ - Budget panel, ranked: gpt-6.2-sol (pin openai, $2/$10, mandatory reasoning at default medium but only 18 reasoning tokens per call measured, 2.6 s); claude-haiku-5.5 (anthropic, $0.1/$0.5); deepseek-v4-flash (deepinfra/fp8, reasoning off, AFB-exact); gpt-oss-120b (crusoe/bf16); nemotron-3-super-120b (deepinfra/bf16, reasoning on); qwen3-32b (deepinfra/fp8, reasoning off, AFB-exact, optional reasoning-on twin). Ceiling cost about $51 (your 3k/600 token spec) or $36 (measured output lengths); about 70% of that is gpt-6.2-sol.
+ - Open-weight panel, ranked: gpt-oss-120b, deepseek-v4-flash, nemotron-3-super-120b, qwen3-32b (off, plus optional reasoning-on twin), llama-4-scout, qwen3.5-9b (reasoning off). Total about $8.7 (spec) or $9.7 (measured); about $10-11 with the qwen3-32b reasoning-on twin. Optional 7th: qwen3.5-397b-a17b ($9.27), deepseek-v4.1-flash ($2.42) or mimo-v2.6-flash ($2.12), all unmeasured.
+ - Prices are from the OpenRouter catalogue and per-model endpoints, fetched 2026-11-28 about 19:00 UTC. OpenRouter returned null latency and throughput on all 461 endpoint rows, so every speed number comes from our own runs (191 run dirs). The runner is sequential, so the hours shown are wall-clock per model.
+ - Exclude deepseek-v4-pro (36.8 s mean, about 37 h and $37 at the ceiling, and its GMICloud endpoint is no longer listed), qwen3.5-9b-R (54.8 s mean, 429 errors, 27% truncated), gemma-4-26b and mistral-small with reasoning on (12.7-36.6 s, about 27% truncated), and gpt-5.5 ($5/$30). GLM-5.3-flash and MiniMax-M3.1-flash default to reasoning effort 'max', so they risk being slow.
+ - The high strict-invalid rates (haiku 68%, qwen3-32b 89%, llama, gemma and mistral 100%) are ```json fences, not wrong answers. Pre-register structured outputs or the lenient parse as the primary convention, with strict as secondary (AGENTS.md rule 7). Pin reasoning effort explicitly for every model, and raise max_tokens for the non-reasoning configs from 1200 to about 2000.
+ - Comparability: AFB used GPT-5.5, GPT-4.1, DeepSeek-V4-Pro/Flash and Qwen 8B/32B with and without reasoning, at temperature 0. Its §3.1 says 'Qwen3.5' while its tables say 'Qwen3', which needs a footnote. The related papers (EDINET-Bench, Fin-RATE, FinVerBench, AuditAgent) also pair 1-3 closed models with Qwen, DeepSeek and Llama open models and use GPT-4.1 as an anchor. Option: run gpt-4.1 on the baseline condition only, about $3.24.
+#################### 1
+## 0. Scope and method
+I did not modify anything. I extracted the AuditFraudBench (AFB) PDF to scratch with the repo venv (pypdf, 17 pages), then opened every paper listed below with WebFetch on its arXiv, ACL Anthology, RePEc or publisher page. Three papers came up in search but I could not open them, so they are listed separately in section 4 and should not be cited until someone checks them. Today is 2026-11-28, so the 2026 arXiv items are recent preprints.
+
+## 1. AuditFraudBench (Liu, He, Ou, Zhu, Guo, Peng, Ananiadou; arXiv:2606.08345v1, cs.CE, 6 Jun 2026)
+
+**Tasks (Sec 2.1, Fig. 1)**
+- **Task 1, Profit Source Attribution.** Input is F_orig, F_rest and the management attribution A_m. Output is attribution_correct (bool) plus an explanation of the true driver.
+- **Task 2, Misleading Narrative Detection.** Input is the passage D only. Output is is_misleading (bool) plus an explanation. The gold explanation is grounded in restatement or AAER evidence the model never sees.
+- **Task 3, Fraud Pattern Classification.** Input is the misconduct description M taken from AAERs. Output is one of 5 classes: Revenue Timing, Accounting Estimate, Earnings Smoothing, Expense Deferral, Narrative Distortion.
+
+**Data (Sec 2.2 and Table 1)**
+- Pipeline: crawl the AAER index, then keyword rules plus DeepSeek case classification and field extraction, then LLM "structured enhancement", then hard filters and confidence ranking.
+- Cases are mapped to EDGAR 10-K and 10-K/A, and XBRL companyfacts give the numeric deltas. Pre-2009 cases have no XBRL numbers.
+- When no restatement is found, Task 2 is filled with a "structured placeholder".
+- QC is "automated rule-based quality inspection + manual spot checking". No annotator count, IAA, temporal split or contamination analysis is reported.
+- Counts: 84 companies and 84 AAER cases; 143 10-K, 136 10-Q and 16 20-F filings. Task 1 n=34, Task 2 n=294, Task 3 n=295 (RT 110, AE 107, ED 37, ND 23, ES 18).
+- The paper states explicitly that all Task 1 instances are attribution errors and all Task 2 narratives are misleading (p.6), so both tasks are single-class.
+
+**Models (Sec 3.1)**
+- Models: GPT-5.5, GPT-4.1, DeepSeek-V4-Pro and V4-Flash, and Qwen 8B/32B with and without reasoning.
+- The naming is inconsistent: the text says "Qwen3.5" but the tables say Qwen3-8b/32b.
+- Temperature 0; open models run on 2x L40S.
+
+**Metrics (Sec 3.2)**
+- Accuracy, Precision, Recall and "Macro-F1", plus ROUGE-1/L in two forms: conditional (only on correctly labelled items) and gated (zero when the label is wrong).
+- Table 2 mixes F1 conventions. Task 2 rows match macro-over-union for DeepSeek and GPT and binary F1 for the Qwen models, and Task 1 shows the same split. This matches the repo's docs/recon/TABLE2_CONSISTENCY.md, and Opitz & Burst (below) is the citation for why the convention must be stated.
+
+**Prompts (App. D)** are three short zero-shot JSON templates.
+- Task 2: "financial disclosure analyst … is_misleading".
+- Task 3 includes the class definitions verbatim. The authors' own error analysis (App. C.3.3) shows the phrase "fictitious sales" in the Revenue Timing definition causes misclassification.
+- Task 3 gold explanations are mostly lists of violated legal provisions, so ROUGE is structurally mismatched with model rationales. The authors concede this.
+
+**Results**
+- Task 1 accuracy is 0.971–1.000 for every model.
+- Task 2 accuracy is 0.041–0.245. On an all-positive set this is just each model's positive-prediction rate.
+- Task 3 best: GPT-5.5 at 0.522 accuracy and 0.484 F1.
+
+**Page budget and structure (17 pages)**
+- **Main content, pp.1–9 (about 8.3 pages):** Abstract and Intro (pp.1–2, contributions on p.2), Sec 2 Benchmark (pp.2–6, including Fig. 1 and Table 1), Sec 3 Evaluation setup (p.7), Sec 4 Results (pp.7–8, Table 2), Sec 5 Conclusion (pp.8–9).
+- **After the conclusion:** Limitations and Ethics (p.9), References (pp.9–10).
+- **Appendix, pp.10–17 (about 7 pages):**
+  - A: Related Work, including the Table 3 comparison matrix. The related work sits only in the appendix; the main text has one paragraph and a pointer.
+  - B: Social Impact.
+  - C: Error analysis, about 5 pages: Fig. 2 Task-3 confusion matrices plus case studies for DeepSeek and GPT-5.5.
+  - D: Prompt templates.
+- Overall: 2 figures and 3 tables, with only one results table in the main text.
+
+## 2. Venue rules (ARR CFP, https://aclrollingreview.org/cfp, opened)
+- **Long papers:** up to 8 pages of content, then unlimited space after the conclusion for the required "Limitations" section and an optional Ethics section, plus unlimited references.
+- **Limitations:** placed before the references and not counted toward the limit. It must not add new results. Papers without it are desk-rejected.
+- **Appendices:** go after the references and do not count. Reviewers are not required to read them. Content needed to judge novelty or correctness must be in the main paper, and moving key material to the appendix to dodge the limit can be desk-rejected.
+- **Checklist:** the Responsible NLP checklist is mandatory.
+- **Camera-ready:** the ACL 2026 SRW and EACL 2026 calls (search results) say accepted papers get one extra page, for 9 in total.
+- **What this means for your plan:** the "8–15 pages before appendix" idea does not fit ACL. The hard cap is 8 content pages at submission. AFB putting related work only in the appendix is a reviewer risk you should not copy.
+
+**How comparable papers allocate pages (from opened pages)**
+| Paper | Venue | Length |
+|---|---|---|
+| FinRule-Bench | arXiv | "8 pages + Ethics + References + Appendix" |
+| Efe et al. 2611.01123 | arXiv | "8 pages, 2 figures, 2 tables" |
+| RFC-Bench | ACL 2026 long | pp.10737–10776, 40 pages in total |
+| FinDVer | EMNLP 2024 | 14 pages in total |
+| DocFinQA | ACL 2024 short | 14 pages in total |
+| Amin & Aßenmacher | FinNLP 2025 | 19 pages, of which 8 main content (body text ends near p.155) and a long appendix of yearly tables |
+| Automating FS Audits | arXiv | 14 pages |
+| NumTrace | arXiv | 22 pages |
+| Calamai et al. survey | arXiv | 42 pages, including 11 of appendix |
+| EvasionBench v2 | arXiv | 10 main sections, but the appendix is only 2 tables (hyperparameters, full results); prompts and guidelines are not given |
+
+**Suggested 8-page split:**
+- Intro: about 1 page.
+- Related work in the main text: 0.6–0.75 page.
+- Measurement audit of AFB: about 1–1.25 pages.
+- Benchmark construction, human verification and κ: about 1.5 pages.
+- Method: about 1–1.25 pages.
+- Main results: about 2 pages.
+- Analysis and ablations: about 0.75 page.
+- Conclusion: about 0.25 page.
+- Appendix: prompts, annotation guideline, IAA detail, full per-model tables and costs, contamination probe, case studies, datasheet.
+
+## 3. Related work, verified (all opened)
+Must-cite levels: **MUST**, **SHOULD**, **OPT** (optional).
+
+### A. LLM and NLP fraud or misstatement detection
+1. **Amin & Aßenmacher, "Do Companies Reveal Their Own Fraud? A Novel Data Set for Fraud Detection Based on 10-K Reports."** FinNLP@EMNLP 2025, pp.148–166. https://aclanthology.org/2025.finnlp-2.10/
+   - What it is: AAER-labelled firm-year MD&A dataset, 94,922 firm-years (68,894 MD&As after filtering), temporal split, test set 2,344 negatives and 64 positives.
+   - Models: TF-IDF/LDA/SBERT/ModernBERT. F1-macro is about 0.49–0.55 and AUC about 0.6. No LLMs.
+   - Note: they claim to be the "first publicly available" 10-K-plus-fraud-label dataset, so do not claim this yourself.
+   - How we differ: passage and mechanism level, control-matched, human κ, LLMs.
+   - **MUST.**
+2. **Sugiura et al., "EDINET-Bench."** ICLR 2026. https://arxiv.org/abs/2506.08762
+   - What it is: Japanese fraud detection with 534 fraud and 555 non-fraud cases.
+   - Labels: Claude 3.7 Sonnet reads the correction reasons in amended reports. Manual check covered only the positives (under 5% unrelated); negatives are random non-flagged firms.
+   - Metrics: ROC-AUC and MCC. Finding: LLMs do only slightly better than logistic regression.
+   - How we differ: SEC/US-GAAP, verified negatives, mechanism and span labels.
+   - **MUST.**
+3. **Bai et al., "AuditAgent: Expert-Guided Multi-Agent Reasoning for Cross-Document Fraudulent Evidence Discovery."** ICAIF 2025. https://arxiv.org/abs/2510.00156
+   - What it is: FinFraud-Real, 1,570 CSRC (China) cases. LLM-extracted fields; three experts double-blind checked 10%. No IAA statistic.
+   - Metric: issue- and evidence-level recall.
+   - How we differ: US/SEC, κ, a non-agentic verifier, controls.
+   - **MUST.**
+4. **Waffo Dzuyo et al., "Benchmarking Generalization in Financial Statement Fraud Detection: robust evaluation and novel tasks."** FinLLM@IJCAI 2026. https://arxiv.org/abs/2607.19259
+   - Data and labels: AAER labels via SEC-API, with Qwen3-32B extraction and human verification. 511 fraud vs 9,648 non-fraud firm-quarters.
+   - Results: random 5-fold CV gives AUC about 0.96, but a company-isolated split drops this to 0.74 (Fino1-8B). Zero-shot LLMs reach AUC about 0.47–0.52. No temporal split.
+   - Use: strong external evidence that split design inflates fraud scores.
+   - **MUST.**
+5. **Liu & Chen, "VERA-8B: Evidence-Grounded Audit Risk Reasoning from SEC Filings."** arXiv, Aug 2026. https://arxiv.org/abs/2608.28402
+   - What it is: Llama-3.1-8B trained with SFT and GRPO, abstention, 1,960 filings split by issuer.
+   - Design: AAERs are used only as an ex-post link. AAER narratives, remediation text and post-enforcement info are excluded; there is a contamination window for controls.
+   - It cites AFB only as related work and reports no AFB numbers.
+   - How we differ: we do a measurement audit plus a human-κ passage and mechanism benchmark, not a trained risk scorer. Their leakage controls are a close precedent for ours.
+   - Note: a search snippet claimed it reports 95% F1 on AFB. The full HTML does not support this; do not repeat it.
+   - **MUST.**
+6. **Efe, Sapra & Ahmed, "Do Earnings Calls Help Predict Financial Restatements? Evaluating Text Beyond Public Firm Information."** arXiv, 31 Oct 2026. https://arxiv.org/abs/2611.01123
+   - What it is: 109 pre-restatement calls vs 218 matched controls.
+   - Findings: text adds no ranking gain over a public-information baseline. The LLM's advantage is undermined because it identifies the exact ticker in 66% of masked transcripts.
+   - This is the closest methodological ally: matched controls, a strong non-LLM baseline and a contamination probe.
+   - **MUST.**
+7. **Zavitsanos et al., "Financial misstatement detection: a realistic evaluation."** ICAIF 2021. https://arxiv.org/abs/2305.17457
+   - Argues that evaluation should focus on the rare class, split by time, and account for detection delay, and shows that evaluation design changes results.
+   - **MUST** (precedent for the critique).
+8. **Bhattacharya & Mićković, "Accounting fraud detection using contextual language learning."** IJAIS 53 (2024), doi:10.1016/j.accinf.2024.100682. https://ideas.repec.org/a/eee/ijoais/v53y2024ics1467089524000150.html
+   - BERT fine-tuned on 10-K MD&A for firm-year fraud.
+   - **SHOULD.**
+9. **Larcker & Zakolyukina, "Detecting Deceptive Discussions in Conference Calls."** Journal of Accounting Research 50(2):495–540, 2012. https://econpapers.repec.org/RePEc:bla:joares:v:50:y:2012:i:2:p:495-540
+   - Restatement-labelled deception in earnings-call Q&A. The classic precedent for using restatements as labels.
+   - **SHOULD.**
+10. **Wang et al., "Automating Financial Statement Audits with LLMs."** arXiv 2506.17282 (2025). https://arxiv.org/abs/2506.17282
+    - Real tables plus synthetic transactions. LLMs find errors but explain them poorly. Cited by AFB.
+    - **OPT/SHOULD.**
+11. **Kadir et al., "AuditCopilot."** arXiv 2512.02726 (2025). https://arxiv.org/abs/2512.02726
+    - Ledger and journal-entry fraud flagging.
+    - **OPT.**
+
+### B. SEC filing, audit and numerical-reasoning benchmarks
+12. **FinDVer (Zhao et al.).** EMNLP 2024, pp.14739–14752. https://aclanthology.org/2024.emnlp-main.818/
+    - 4,000 expert-annotated claim verifications over long hybrid documents; GPT-4o is far below experts.
+    - How we differ: it covers factual entailment only, not misleadingness or fraud mechanism.
+    - **MUST.**
+13. **FinanceBench (Islam et al.).** arXiv 2311.11944 (2023). https://arxiv.org/abs/2311.11944
+    - About 10k open-book QA items over 361 filings.
+    - **SHOULD.**
+14. **DocFinQA (Reddy et al.).** ACL 2024 short, pp.445–458. https://aclanthology.org/2024.acl-short.42/
+    - Full-filing context of about 123k words.
+    - **SHOULD** (relevant to the document-grounded track).
+15. **FinQA (Chen et al.).** EMNLP 2021, pp.3697–3711. https://aclanthology.org/2021.emnlp-main.300/
+    - **SHOULD.**
+16. **TAT-QA (Zhu et al.).** ACL 2021, pp.3277–3287. https://aclanthology.org/2021.acl-long.254/
+    - **SHOULD.**
+17. **FinAuditing (Wang et al.).** SIGIR 2026 Resource Track. https://arxiv.org/abs/2510.08886
+    - XBRL semantic, relational and numeric consistency. Cited by AFB.
+    - **SHOULD.**
+18. **FinRule-Bench (Malarkkan et al.).** arXiv 2603.11339 (2026). https://arxiv.org/abs/2603.11339
+    - Rule verification and diagnosis over real 10-K tables.
+    - **SHOULD.**
+19. **FinMaster (Jiang et al.).** arXiv 2505.13533. https://arxiv.org/abs/2505.13533
+    - **OPT.**
+20. **FilingLoop (Zhang et al.).** arXiv 2610.37905 (Oct 2026). https://arxiv.org/abs/2610.37905
+    - 380 SEC review tasks across 96 companies, framed as omission detection against requirements.
+    - **SHOULD** (the omission framing matches our Task 2 analysis).
+21. **NumTrace (Zhu et al.).** arXiv 2610.34887 (Oct 2026). https://arxiv.org/abs/2610.34887
+    - Scores each number by value, binding and support; "right number, wrong account" causes 67.5–81.8% of failures.
+    - **OPT** (supports provenance and quote-grounding metrics).
+22. **FinRCA-Bench (Ghawate).** arXiv 2608.18534 (2026). https://arxiv.org/abs/2608.18534
+    - Synthetic; shows retrieval determines measured performance and that "a correct label is a weak sign of an auditable diagnosis".
+    - **OPT.**
+23. **FinBen (Xie et al.).** arXiv 2402.12659; AFB cites it as NeurIPS 2024. https://arxiv.org/abs/2402.12659
+    - **OPT.**
+
+### C. Financial misinformation, misleading disclosure, greenwashing, evasion
+24. **RFC-Bench (Jiang, Liu, … Ananiadou).** ACL 2026 long, pp.10737–10776. https://aclanthology.org/2026.acl-long.492/
+    - Same group as AFB. Reference-free vs comparative detection; models are unstable without references.
+    - Directly parallels our argument that passage-only Task 2 is underdetermined.
+    - **MUST.**
+25. **EvasionBench (Ma, Lin, Yang).** arXiv 2601.09142v2 (2026). https://arxiv.org/abs/2601.09142v2
+    - Multi-model consensus labels plus a 1K human gold set. κ = 0.835, but only on a 100-item second-annotator subset.
+    - Use: precedent for the annotation pipeline. Our κ should cover a larger, stratified subset.
+    - **MUST.**
+26. **Fin-Fact (Rangapur et al.).** arXiv 2309.08793; AFB cites it as WWW'25 Companion. https://arxiv.org/abs/2309.08793
+    - **OPT.**
+27. **MFMD-Scen (Liu et al.).** arXiv 2601.05403. https://arxiv.org/abs/2601.05403
+    - **OPT.**
+28. **FinTruthQA (Zhou et al.).** arXiv 2406.12009v5; the search showed an AAAI Summer Symposium 2026 version. https://arxiv.org/abs/2406.12009
+    - Disclosure-quality annotation of 6,000 Chinese investor Q&A items.
+    - **OPT.**
+29. **Stammbach et al., "Environmental Claim Detection."** ACL 2023 short, pp.1051–1066. https://aclanthology.org/2023.acl-short.91/
+    - **OPT.**
+30. **Calamai et al., "Detecting Greenwashing: A NLP Literature Survey."** arXiv 2502.07541. https://arxiv.org/abs/2502.07541
+    - States that no dataset of verified greenwashing exists and recommends regulatory records and decomposed pipelines, which supports enforcement-grounded design.
+    - **SHOULD** (one sentence).
+
+### D. Benchmark measurement and validity
+31. **Bean et al., "Measuring what Matters: Construct Validity in LLM Benchmarks."** NeurIPS 2025 D&B. https://arxiv.org/abs/2511.04703
+    - Review of 445 benchmarks, with eight recommendations and a checklist.
+    - **MUST:** frame the AFB audit as a construct-validity failure.
+32. **Opitz & Burst, "Macro F1 and Macro F1."** arXiv 1911.03347. https://arxiv.org/abs/1911.03347
+    - Two macro-F1 formulas diverge and can reorder classifiers.
+    - **MUST:** cite when exposing AFB's mixed F1 conventions.
+33. **Card et al., "With Little Power Comes Great Responsibility."** EMNLP 2020, pp.9263–9274. https://aclanthology.org/2020.emnlp-main.745/
+    - **MUST:** n=34 and dev50 are underpowered; justifies clustered bootstrap and CIs.
+34. **Gururangan et al., "Annotation Artifacts in NLI Data."** NAACL 2018, pp.107–112. https://aclanthology.org/N18-2017/
+    - **SHOULD.**
+35. **Poliak et al., "Hypothesis Only Baselines in NLI."** *SEM 2018, pp.180–191. https://aclanthology.org/S18-2023/
+    - **SHOULD.**
+36. **Schuster et al., "Towards Debiasing Fact Verification Models."** EMNLP-IJCNLP 2019, pp.3419–3425. https://aclanthology.org/D19-1341/
+    - **SHOULD:** partial-input baselines are the template for our "numbers unchanged" and constant-label shortcuts.
+
+### E. Verifier and neuro-symbolic pipelines
+37. **Logic-LM (Pan et al.).** Findings EMNLP 2023, pp.3806–3824. https://aclanthology.org/2023.findings-emnlp.248/
+    - **MUST** if the method is called neuro-symbolic.
+38. **PAL (Gao et al.).** arXiv 2211.10435; published at ICML 2023 (I did not open the proceedings entry). https://arxiv.org/abs/2211.10435
+    - **SHOULD.**
+39. **Program of Thoughts (Chen et al.).** TMLR 2023. https://arxiv.org/abs/2211.12588
+    - Includes financial QA.
+    - **SHOULD.**
+40. **Chain-of-Verification (Dhuliawala et al.).** Findings ACL 2024, pp.3563–3578. https://aclanthology.org/2024.findings-acl.212/
+    - **MUST:** contrast LLM self-verification with our deterministic checks.
+41. **Huang et al., "LLMs Cannot Self-Correct Reasoning Yet."** ICLR 2024. https://arxiv.org/abs/2310.01798
+    - **MUST:** motivates external, non-LLM verification and the anti-hypothesis-laundering rules.
+42. **FActScore (Min et al.).** EMNLP 2023, pp.12076–12100. https://aclanthology.org/2023.emnlp-main.741/
+    - **SHOULD:** atomic-claim support as a replacement for ROUGE on explanations.
+
+### F. Contamination and look-ahead in finance
+43. **Golchin & Surdeanu, "Time Travel in LLMs."** ICLR 2024 spotlight. https://arxiv.org/abs/2308.08493
+    - **MUST:** guided-completion contamination probe.
+44. **Lopez-Lira, Tang & Zhu, "The Memorization Problem: Can We Trust LLMs' Economic Forecasts?"** arXiv 2504.14765. https://arxiv.org/abs/2504.14765
+    - Masking entities and dates does not stop recall.
+    - **MUST.**
+45. **Gao, Jiang & Yan, "Detecting Lookahead Bias in LLM Forecasts."** arXiv 2512.23847. https://arxiv.org/abs/2512.23847
+    - The Lookahead Propensity entity-date recall test is a ready template for our "identify issuer/AAER from passage" probe plus a pre- vs post-cutoff analysis.
+    - **SHOULD/MUST.**
+
+## 4. Found by search but not opened (do not cite until verified)
+- FraudDebate-Agent (MDPI Mathematics, doi:10.3390/math14152695): 403 error.
+- Kirkos et al. (SSRN 4842962): snippet only.
+- ACM doi:10.1145/3796514 (MD&A change-trajectory fraud detection): 403 error.
+
+I also saw Look-Ahead-Bench (2601.13770), MemGuard-Alpha (2603.26797), OmiGraph (2512.01728), "What's Left Unsaid?" (2601.05563), EmeraldMind (2512.11506) and "Evasive Answers … FOMC" (NeurIPS 2025 workshop) only as snippets.
+
+## 5. Positioning (what survives)
+- **Do not claim:** "first public AAER text dataset" (Amin), "first to use split or leakage controls" (Waffo Dzuyo, VERA-8B), or "first to show memorization inflates finance LLM results" (Lopez-Lira, Gao, Efe).
+- **Defensible claims:**
+  1. A formal measurement audit of AFB. Tasks 1 and 2 are single-class by the authors' own statement; mixed F1 conventions, framed with Opitz & Burst and Bean et al.; ROUGE mismatch with legal-citation gold; Task 2 input underdetermination, which RFC-Bench itself demonstrates.
+  2. The first SEC/US-GAAP passage- and mechanism-level benchmark with control-matched negatives, human labels with reported κ, and temporal and contamination analysis.
+  3. A verifier pipeline that uses deterministic, external checks, positioned against CoVe and Huang et al., with Logic-LM and PAL as lineage. It is evaluated with threshold-free metrics, CIs that account for statistical power (Card et al.), and partial-input shortcut baselines (Gururangan, Poliak, Schuster).
+- **Closest competitors a reviewer will raise:** VERA-8B, Waffo Dzuyo et al., Efe et al., and EDINET-Bench. Each needs one explicit sentence of contrast in the main-text related work.
+KEY:
+ - AuditFraudBench (arXiv:2606.08345v1): 17 pages. About 8.3 pages of main content, then Limitations and Ethics, references, and a 7-page appendix. Related work appears only in Appendix A, error analysis and case studies take about 5 appendix pages, and the prompts are in Appendix D. There is one results table in the main text.
+ - AFB facts verified from the PDF: n = 34 / 294 / 295; the authors state all Task 1 items are attribution errors and all Task 2 items are misleading (p.6); labels come from DeepSeek extraction with manual spot checks and no IAA; Task 2 input is the passage only, filled with placeholders when no restatement exists; Table 2 mixes macro and binary F1 conventions; Task 3 gold explanations are lists of legal citations, so ROUGE is mismatched; the text says Qwen3.5 but the tables say Qwen3.
+ - ARR rules (opened): 8 content pages for long papers, plus a required Limitations section (not counted, missing means desk reject), an optional Ethics section, and unlimited references and appendix. Reviewers need not read the appendix, and key content moved there can be desk-rejected. The '8-15 pages before appendix' plan does not fit ACL.
+ - Must-cite fraud and misstatement papers: Amin & Assenmacher FinNLP 2025; EDINET-Bench ICLR 2026; AuditAgent/FinFraud-Real ICAIF 2025; Waffo Dzuyo et al. FinLLM@IJCAI 2026 (2607.19259; company-isolated split drops AUC from 0.96 to 0.74, zero-shot LLMs about 0.5); VERA-8B (2608.28402; excludes AAER and post-enforcement text, cites AFB only as related work, reports no AFB numbers); Efe et al. 2611.01123 (matched controls, LLM identifies the ticker in 66% of masked transcripts); Zavitsanos et al. ICAIF 2021.
+ - Must-cite measurement and verification papers: Bean et al. NeurIPS 2025 (construct validity); Opitz & Burst (macro-F1 ambiguity, directly relevant to AFB Table 2); Card et al. EMNLP 2020 (statistical power); RFC-Bench ACL 2026 (same group as AFB; reference-free detection is unstable); FinDVer EMNLP 2024; EvasionBench (kappa 0.835 on only a 100-item subset); Logic-LM; Chain-of-Verification; Huang et al. ICLR 2024; Golchin & Surdeanu ICLR 2024; Lopez-Lira et al. memorization; Gao et al. Lookahead Propensity test.
+ - Should-cite: FinanceBench, DocFinQA, FinQA, TAT-QA, FinAuditing (SIGIR 2026), FinRule-Bench, FilingLoop (omission-based disclosure review), Larcker & Zakolyukina JAR 2012, Bhattacharya & Mickovic IJAIS 2024, PAL, Program of Thoughts, FActScore, Gururangan, Poliak, Schuster (partial-input baselines), and Calamai's greenwashing survey.
+ - Not opened, do not cite until verified: FraudDebate-Agent (MDPI), Kirkos et al. (SSRN), ACM 10.1145/3796514, Look-Ahead-Bench, MemGuard-Alpha, OmiGraph, 'What's Left Unsaid?', EmeraldMind, and the FOMC evasion workshop paper.
+ - Do not claim: first public AAER text dataset, first split or leakage control, or first memorization finding. Defensible novelty: (1) a formal measurement audit of AFB; (2) an SEC/US-GAAP passage- and mechanism-level, control-matched, human-kappa benchmark with temporal and contamination analysis; (3) a deterministic external verifier, contrasted with LLM self-verification, evaluated with threshold-free metrics, power-aware CIs and shortcut baselines.
+#################### 2
+## PaperOrchestra: what it is (verified), and how to use it safely for the ACL 2027 / ARR submission
+
+### 1. Does it exist and match the user's description?
+It exists: https://github.com/google-research/paper-orchestra. It is Apache-2.0 licensed, about 6.7k stars, and main HEAD is `d9bae997e793a015ed38bb1605be9eb58c00284f`. The paper is arXiv:2604.05018 ("PaperOrchestra: A Multi-Agent Framework for Automated AI Research Paper Writing", by Song, Song, Pfister and Yoon of Google Cloud AI Research). arXiv v1 is dated 6 Apr 2026 under CC BY 4.0. Google Research lists it for COLM 2026.
+
+Two corrections to the user's description:
+- **It is not "a few weeks old".** The paper came out in April 2026 and the repo in May 2026. The only recent commits are three community fixes merged on 15 Nov 2026.
+- **The upstream code is effectively Gemini-only.** It is not a model-agnostic tool. Details are in section 3.
+
+The README says the authors' benchmark dataset (PaperWritingBench, 200 CVPR/ICLR papers) has not been released. We don't need it.
+
+### 2. Inputs and outputs (read from the source code, not only the README)
+CLI: `python paper_writing_cli.py --raw_materials_dir D --latex_template_dir T --output_dir O [--use_plotting true] [--writer_model_name ..] [--reflection_model_name ..] [--plotting_model_name ..] [--image_model_name ..] [--research_cutoff YYYY-MM] [--idea_filename idea_sparse.md] [--experimental_log_filename experimental_log.md]`
+
+**`raw_materials/` (required unless noted):**
+- `idea_sparse.md` is the CLI default. `idea_dense.md` is chosen with `--idea_filename`. In the paper, sparse means about 590 words with no math, and dense means about 1,060 words with formulations and LaTeX variables.
+- `experimental_log.md` is the single "ground truth" for every number. The prompts repeatedly tell the agents to take numbers only from this file.
+- `figures/` is optional. Without `--use_plotting` you must also write `figures/info.json` yourself, as a list of `{"name": "file.pdf", "caption": "..."}`. Otherwise the figures are silently left out of the PDF and the run still reports success (issues #55 and #23; fix PR #56 is not merged).
+
+**Template directory (required):**
+- `template.tex`: the skeleton with section stubs. The agents fill the empty sections and are told not to touch sections that are already filled.
+- `guidelines.md`: page limits, anonymity and formatting rules, written in prose.
+- The style and `.bst` files.
+- Only `cvpr2025` and `iclr2025` ship. **There is no ACL template**, so we build one.
+
+**Not an input: our bibliography.** The Literature agent writes its own `references.bib` and `citation_map.json` and overwrites the template's bib. Citations are found by Gemini-3-Flash with Google Search grounding (hard-coded to `gemini-3-flash-preview`). They are then checked against Semantic Scholar by fuzzy title match (ratio above 70, with a bonus for a matching year, a retrievable abstract, and a date before the cutoff). At least 90% of the verified pool must be cited in the Introduction and Related Work. The discovery prompt asks for "top-tier conferences or journals, or highly-cited works". That focus on ML venues is likely to under-retrieve accounting, finance and SEC-enforcement literature.
+
+**Pipeline:**
+1. Outline (1 call).
+2. Literature (about 20–30 calls).
+3. Optional plotting via PaperBanana (about 20–30 calls; it runs LLM-generated Python with `exec()` in-process, issue #76).
+4. Section writing (1 call, given the figure images).
+5. Content refinement: up to 3 iterations, each a full LaTeX rewrite. It is scored by an ensemble of 3 simulated AgentReview reviewers plus a vision formatting pass, and a revision is kept only if the reviewer score does not drop.
+
+Compilation runs `pdflatex → bibtex → pdflatex ×2` (30 s timeout per step), so a TeX distribution must be on PATH.
+
+**Outputs:** `outline.json`, `literature_agent_output/{references.bib, citation_map.json, updated_template.tex}`, `latex_writeup/raw_draft_paper.tex`, `content_refinement_workdir/{refined_paper_v*.tex, peer_reviews/*.json}` and `final_paper.pdf`.
+
+### 3. Backends, API keys, cost and time
+- **Gemini is required in practice.** The Outline, Literature, Content Refinement, AgentReview reviewer and Plotting/PaperBanana steps call `call_gemini_*` directly. Only the Section Writing agent goes through the router that accepts OpenAI models (names containing gpt, o1 or o3). Issue #7 confirms this. The maintainer's reply invites a PR.
+- **No OpenRouter, Anthropic or open-weight backend upstream.** PRs #66, #70, #71 and #9 are open and unmerged.
+- **Default models:** `gemini-3.1-pro-preview` for writer, reflection and plotting, and `gemini-3-pro-image-preview` for images.
+- **Free tier fails.** Search grounding has 0 requests/day on the Gemini free tier for Gemini 3 and newer (issue #63). The run then produces an empty reference list, so a paid AI Studio or Vertex key is needed.
+- **Keys:** `GEMINI_API_KEY` or `VERTEX_AI_PROJECT`/`VERTEX_AI_LOCATION`, optionally `OPENAI_API_KEY`, and optionally `SEMANTIC_SCHOLAR_API_KEY`. SMTP keys are only for the demo's email feature.
+- **Credential leak.** `utils/scholar_utils.py` and `autoraters/citation_f1.py` print the full S2 key to stdout at import, and the `.sh` entry point writes stdout to a `.log` file (issue #54, fix not merged). That breaks our AGENTS.md rule 4 ("never print, log... credentials") unless we patch it locally or run without an S2 key.
+- **Cost and time:** Table 7 / Appendix B of the paper report about 60–70 LLM calls and a mean latency of 39.6 min per paper, measured on a 10-paper subset with a single worker. **The paper reports no dollar or token cost.** My own unverified guess is roughly 0.5–1.5M input tokens and 0.1–0.2M output tokens per run, plus per-request grounding fees. Each refinement call resends the full LaTeX, the PDF, the log and the citation map. A dry run with token counting is needed before any spend. Under AGENTS.md rule 4, the user must approve that estimate.
+
+### 4. How the PaperOrchestra paper itself is laid out
+The main body is Introduction, Related Work, Task & Dataset, Method, Experiments (baselines, autoraters, results, human evaluation, ablations), Conclusion, then an unnumbered Ethics Statement. After the References come Appendices A–F:
+- A: Limitations
+- B: Compute cost
+- C: Dataset details
+- D: Experiment details
+- E: Full-paper visual comparisons
+- F: All prompts
+
+I could not verify exact page counts. The arXiv listing gives none, and the PDF exceeded the fetch limit. The structure (prompts in the appendix) is the model the user wants, but **putting Limitations in an appendix is not allowed at ACL** (see section 5).
+
+### 5. ACL 2027 / ARR rules that constrain this plan (checked 2026-11-28)
+- **Deadline is 4 Jan 2027, not 15 Dec.** The ACL 2027 call (via LINGUIST List 37.3233) gives the ARR submission deadline as **4 Jan 2027** AoE, with the conference in Kyoto, 17–22 Aug 2027. The user's 15 Dec date is an internal deadline. Confirm against the official call at 2027.aclweb.org.
+- **Long papers have 8 pages of content** (9 in camera-ready), with unlimited references and appendices. **The user's plan for 8–15 main pages is not possible at ACL.** Only 8 pages count. Appendices come after the references, must be double-column, and "reviewers are not required to consider" them. Over-length papers are desk-rejected.
+- **A "Limitations" section is mandatory.** It goes after the conclusions and before the references, does not count toward the page limit, and must not introduce new results. Without it the paper is desk-rejected.
+- **The official ACL style is required** (acl-org/acl-style-files: `acl.sty`, `acl_natbib.bst`, `\usepackage[review]{acl}`) and may not be modified. Two-way anonymized review applies, and no deanonymized preprint may be posted in the month before submission.
+- **AI writing must be disclosed.** The ARR CFP says generative AI "use for writing or coding, as well as its scope, must be disclosed in the Responsible NLP Checklist". Checklist question E1 reads "If you used any AI assistants, did you include information about your use?", and incorrect checklist answers can lead to desk rejection.
+- **The ACL Publication Ethics Policy §4.2.2** says authors are responsible for all content and AI tools cannot be authors. Content generation is to be disclosed in the Acknowledgements (for example, "Section 3 was written with inputs from…"). Literature search keeps "the usual requirements for citation accuracy". Uses not listed in the policy are treated as inappropriate.
+- **Hallucinated citations are a desk-rejection reason.** The ARR CFP lists "hallucitations". The EACL 2027 / ARR Paper Integrity Policy runs GPTZero over all references, says "Papers with any unverifiable reference may be desk rejected", and can ban authors for two cycles. It is not explicitly stated for ACL 2027, so assume the same.
+- **Checklist items that apply to us:** B2 (licenses of artifacts such as SEC data and models), C1–C3 (parameters/compute, hyperparameters, descriptive statistics across runs), and D1–D5 (the BA annotators: instructions, recruitment and pay, consent, ethics review, demographics).
+
+### 6. Concrete step-by-step plan
+**Step 0: Decide the role.** Use PaperOrchestra as a v0 drafter and a source of candidate citations. It should not produce the submitted manuscript. Run it only after results are frozen; it cannot draft a paper about numbers that don't exist yet. Suggested timing: freeze results by about 1 Dec, run it 1–3 Dec, human rewrite 4–12 Dec, internal freeze 15 Dec, ARR submission 4 Jan.
+
+**Step 1: Install outside the repo.** Put it somewhere like `<local path>`, not inside `auditfraudbench-recon`, because AGENTS.md rule 8 forbids agent frameworks in the repo.
+- Use Python 3.11 in its own venv, `pip install -r requirements.txt`, pinned to SHA `d9bae99`.
+- Install TeX Live or MiKTeX with `pdflatex` and `bibtex` on PATH.
+- Use a paid Gemini key stored in `.env` there, never in our repo.
+
+Local patches:
+- (a) Remove the two S2-key `print`s (issue #54).
+- (b) Write `figures/info.json` by hand, or apply PR #56.
+- (c) Edit `methods/prompts/content_refinement_agent.py`. It currently says "Never explicitly state a limitation", which conflicts with the mandatory Limitations section and with our honesty rules. Replace it with an instruction to keep the Limitations and Ethics sections verbatim.
+- (d) Optionally keep `max_reflections=3` but review the score-chasing worklogs.
+
+**Step 2: Build `templates/acl2027/`.**
+- Write `template.tex` from `acl_latex.tex` with `[review]`. Keep the `%%%%` section-stub convention: Abstract, Introduction, Related Work, Task/Benchmark, Method, Experiments, Analysis, Conclusion.
+- Pre-fill **human-written** `Limitations` and `Ethics Statement` sections. The writer is told not to modify filled sections. After refinement, diff to confirm they survived.
+- Write `guidelines.md` from the ARR CFP: 8 pages, limitations rule, appendices after references in double column, anonymity, no links to Drive or other cloud services.
+- Add `acl.sty`, `acl_natbib.bst` and an empty `references.bib`.
+
+**Step 3: Prepare `raw_materials/` from our repo.**
+- **`idea_dense.md`, about 1,000 words, written by a human.** Draw on `docs/recon/PROTOCOL.md`, `docs/recon/PAPER_ROADMAP.md`, `docs/recon/EXTENSION_DESIGN.md`, `docs/recon/TNS_AUDIT_GRAPH.md`, `docs/recon/DOC_TRACK.md` and `docs/recon/TASK3_CONCEPT_GRAPH.md`. Cover:
+  - the problem and the gap relative to AuditFraudBench (arXiv:2606.08345)
+  - formal definitions of the tasks, including any task changes the professor approved
+  - the method: rules/audit_graph and the doc-grounded track
+  - the claimed contributions
+  
+  Strip names, the repo name, GitHub URLs, local paths and annotator names (e.g. "Irvin", "BA1").
+- **`experimental_log.md`, generated by a deterministic script** from the frozen `docs/recon/reports/results_*/results.json`, never typed by hand. Current candidates are `results_dev50`, `results_tns_dev50`, `results_irvin_t1`, `results_v2_draft`, plus the weekend's final runs. Include:
+  - n per split, per-model × per-condition metrics, CIs and clustered tests
+  - the negative and shortcut findings recorded in memory: gains not significant per example; TNS ties `rules`; Task 1 is roughly equal to the "numbers unchanged" shortcut; the Task 2 win comes from one KHC example
+  - inter-annotator kappa from the returned BA sheets, cost and latency per model, and the dataset statistics from `docs/recon/COLLECTION.md` and `docs/recon/reports/DATASET_READINESS.md`
+  
+  Every line should carry a source pointer, kept in a side file so it doesn't confuse the agents.
+- **`figures/`: our own matplotlib PDFs**, generated from `results.json`, plus a hand-made method diagram. The existing `docs/recon/reports/figures/method_figures.html` would need exporting to PDF. Run **without** `--use_plotting`, to avoid figure hallucination (the paper's own Appendix A admits this risk) and the in-process `exec()`. Add `figures/info.json` with captions.
+- **Related-work bib: our own curated `references.bib`.** No `.bib` or `.tex` exists in the repo today. Treat PaperOrchestra's `citation_map.json` as candidates only. Merge them into our bib after a human has opened and read each one.
+
+**Step 4: Dry run and approval.** Run once on the sparse idea with a cheaper writer model (if available) to measure tokens, then show the user a cost estimate (AGENTS.md rule 4). The full run uses `--writer_model_name gemini-3.1-pro-preview --reflection_model_name gemini-3.1-pro-preview --research_cutoff 2026-12`. Optionally run both sparse and dense ideas and keep the better structure.
+
+**Step 5: Verification gates (mandatory before any human polishing).**
+1. **Numeric audit.** A script extracts every number in the `.tex` and tables and matches each one to `experimental_log.md`. Any mismatch is fixed by hand.
+2. **Citation audit.** Resolve every bib entry by DOI, ACL Anthology or arXiv ID. Check authors, year and venue. A human confirms that each cited claim is actually in the cited paper. Delete anything unverifiable, because hallucitations lead to desk rejection.
+3. **Claim audit against the refinement worklogs.** The refinement loop optimizes a simulated reviewer score, so look for overclaiming such as "significant" or "state-of-the-art" where our clustered tests say otherwise.
+4. **Format audit.** At most 8 content pages, Limitations present before the references, appendix after the references in double column, review mode, unmodified `acl.sty`.
+5. **Anonymity grep.** Check for author, BA and annotator names, "afbrecon", github.com, `C:/Users`, and university or professor names. The anti-leakage prompt is only advisory, and the paper admits LLMs may not obey negative constraints.
+
+**Step 6: Human rewrite to the final version.** Move all prompts (task prompts, judge prompts, PaperOrchestra usage) into the appendix, following the AuditFraudBench and PaperOrchestra pattern. Fill Responsible NLP checklist E1 with a scope statement along the lines of "a first draft was generated with PaperOrchestra (Gemini 3.1 Pro); all text, numbers and citations were verified and revised by the authors". Add the same note to the camera-ready Acknowledgements as ACL policy requires. Answer C1–C3 and D1–D5 for the BA annotation.
+
+### 7. Risks (ranked)
+1. **Hallucinated or misattributed citations.** Semantic Scholar checks that a paper exists, not that it supports the sentence. ARR/EACL may desk-reject or ban for unverifiable references.
+2. **Wrong or inflated results.** The prompts forbid inventing numbers, but the refinement agent rewrites the entire LaTeX up to 3 times while chasing an LLM reviewer score. Our pilot results are fragile (one example drives the T2 win), so overclaiming is likely.
+3. **The upstream prompt suppresses limitations**, which conflicts with ACL's mandatory Limitations section and with our AGENTS.md honesty rules. Patch it.
+4. **Anonymity leaks** from material in the idea doc or log, or the model inventing affiliations.
+5. **Disclosure.** Substantial generated prose must be disclosed (checklist E1 and the Acknowledgements). Incorrect checklist answers can lead to desk rejection.
+6. **Page and format violations.** There is no programmatic page-limit check, only the prompt and a vision formatting review. The user's 8–15 page plan does not fit ACL.
+7. **Ops and security.**
+   - Gemini lock-in, so the cheap open-weight or OpenRouter models the user wants cannot run it without unmerged PRs.
+   - The paid tier is required, and the dollar cost is unreported.
+   - The S2 key is printed to logs.
+   - Plotting `exec()`s LLM code.
+   - Figures can silently disappear on the non-plotting path.
+   - Many community PRs are unmerged, and a maintainer-adjacent commenter calls several of them low-quality "vibe coded" fixes. Pin the commit and apply only minimal patches of our own.
+8. **Domain coverage.** The literature agent's ML-venue bias will miss accounting, audit, fraud and SEC literature, which must be curated by hand.
+9. **Data governance.** Unpublished results and drafts are sent to Google APIs and Search grounding. Use a paid or Vertex project with acceptable data terms, and never send raw credentials or annotator identities.
+
+### Sources
+- Repo: https://github.com/google-research/paper-orchestra. I read the README, `paper_writing_cli.py`, `methods/*`, `utils/*`, `autoraters/agent_review.py`, the templates, and issues #7, #23, #54, #55, #56, #61, #63 and #66–#76. Local copies are in `<local path>`.
+- Paper: [arXiv:2604.05018](https://arxiv.org/abs/2604.05018) and its [HTML version](https://arxiv.org/html/2604.05018v1); [Google Research publication page](https://research.google/pubs/paperorchestra-a-multi-agent-framework-for-automated-ai-research-paper-writing/); [project page](https://yiwen-song.github.io/paper_orchestra).
+- [ACL 2027 CFP via LINGUIST List](https://linguistlist.org/issues/37/3233/)
+- [ARR CFP](https://aclrollingreview.org/cfp)
+- [ARR Responsible NLP checklist](https://aclrollingreview.org/responsibleNLPresearch)
+- [ACL Publication Ethics Policy](https://www.aclweb.org/adminwiki/index.php/ACL_Policy_on_Publication_Ethics)
+- [ACL 2023 AI writing policy](https://2023.aclweb.org/blog/ACL-2023-policy/)
+- [EACL 2027 Paper Integrity Policy](https://2027.eacl.org/calls/paper-integrity-policy/)
+- [Decrypt coverage](https://decrypt.co/363837/googles-paperorchestra-ai-converts-lab-notes-into-publication-ready-research-papers). Its numbers differ from the abstract; trust the paper.
+- acl-org/acl-style-files on GitHub.
+
+Nothing in the repo or in Downloads was modified. I only fetched PaperOrchestra source text into the scratchpad.
+KEY:
+ - PaperOrchestra exists (google-research/paper-orchestra, Apache-2.0, HEAD d9bae99; paper arXiv:2604.05018, April 2026, listed for COLM 2026). It is about 7 months old, not 'a few weeks', and its benchmark dataset has not been released.
+ - Inputs: raw_materials/{idea_sparse.md or idea_dense.md, experimental_log.md, optional figures/ plus a hand-written figures/info.json} and a template directory {template.tex with section stubs, guidelines.md, .sty/.bst}. There is no ACL template, so we build one from acl-org/acl-style-files. It generates and overwrites its own references.bib from Gemini-Flash Google Search results checked against Semantic Scholar.
+ - Effectively Gemini-only: the outline, literature, refinement, reviewer and plotting steps call Gemini directly; only section writing can use OpenAI. No OpenRouter, Claude or open-weight support (PRs unmerged). A paid key is needed because search grounding has 0 requests/day on the free tier (issue #63).
+ - Cost/time from the paper: about 60-70 LLM calls and about 40 minutes per paper. No dollar or token cost is reported, so a dry-run estimate and user approval are needed before spending (AGENTS.md rule 4).
+ - Upstream defects to patch locally: the S2 API key is printed to stdout and logs (issue #54, conflicts with AGENTS.md rule 4); figures silently vanish on the non-plotting path without info.json (issue #55); the plotting step exec()s LLM-generated code; the refinement prompt says 'Never explicitly state a limitation'.
+ - ACL 2027 rules (via LINGUIST List; confirm on the official call page): ARR deadline 4 Jan 2027; long papers are 8 pages of content (9 camera-ready), so the user's 8-15 main pages will not fit; a 'Limitations' section before the references is mandatory or the paper is desk-rejected; official unmodified ACL style; appendices after the references in double column, and reviewers are not required to read them.
+ - AI-writing policy: ARR requires disclosing the scope of AI writing/coding use in Responsible NLP checklist E1; the ACL Ethics Policy §4.2.2 makes authors responsible for all content and asks for disclosure in the Acknowledgements; 'hallucitations' are an ARR desk-rejection reason; EACL 2027/ARR runs GPTZero and may desk-reject or ban for any unverifiable reference.
+ - Recommended use: a pinned clone outside the repo (AGENTS.md rule 8), our own ACL template with pre-filled human Limitations and Ethics sections, a human idea_dense.md, a script-generated experimental_log.md from frozen results.json (including negative findings), our own matplotlib figures (plotting off), and a curated bib. Then run mandatory gates: numeric audit, citation audit, overclaim audit, format audit and anonymity grep, followed by a human rewrite and E1 disclosure.

@@ -1,0 +1,56 @@
+# PROPOSED (NOT EXECUTED; needs explicit approval of the exact plan ID). UNREVIEWED labels => provisional development result only.
+# B'. Template 2 with the completeness question (instruction only, passage only, 1 call).
+[experiment]
+name = "t2_completeness_B_completeness_qwen3-30b"
+dataset_dir = "data/recon/dev50"
+dataset_version = "dev50"
+mode = "development"
+method = "completeness_t2"
+tasks = ["task2"]
+example_ids = [
+  "ex_case_cmp_aaer4340_x_t2_cap_fy2017",
+  "ex_case_cmp_aaer4340_x_t2_ctrl_cap_fy2020",
+  "ex_case_khc_aaer4248_t2",
+  "ex_case_khc_aaer4248_x_t2_ctrl_us_fy2021",
+  "ex_case_khc_aaer4248_x_t2_ebitda_fy2017",
+  "ex_case_mat_aaer4355_t2",
+  "ex_case_rol_aaer4294_t2",
+  "ex_case_rol_aaer4294_x_t2_ctrl_q1_2019",
+  "ex_case_rol_aaer4294_x_t2_q2_2017",
+  "ex_case_sncr_aaer4302_t2",
+  "ex_case_sncr_aaer4302_t2_ctrl",
+  "ex_case_sncr_aaer4302_x_t2_ctrl_rev_fy2021"
+]
+selection_seed = 13
+parse_mode = "strict"
+invalid_policy = "count_as_wrong"
+class_universe = "declared"
+rouge_primary_stemmer = false
+output_dir = "runs"
+
+[model]
+model = "qwen/qwen3-30b-a3b-instruct-2507"
+temperature = 0.0
+max_tokens = 400
+seed = 13
+response_format = "none"
+strict_model_match = true
+accepted_returned_models = ["qwen/qwen3-30b-a3b-instruct-2507"]
+[model.provider]
+only = ["nebius/fp8"]
+allow_fallbacks = false
+require_parameters = true
+data_collection = "deny"
+
+[pricing]
+prompt_per_mtok = 0.1
+completion_per_mtok = 0.3
+source = "openrouter /models/qwen/qwen3-30b-a3b-instruct-2507/endpoints (tag nebius/fp8); re-check at approval time"
+retrieved_at = "2026-11-15"
+
+[limits]
+max_requests = 12
+max_cost_usd = 0.25
+
+[repair]
+enabled = false

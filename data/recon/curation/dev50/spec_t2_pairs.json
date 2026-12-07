@@ -1,0 +1,405 @@
+{
+ "spec_version": 1,
+ "name": "dev50_t2_pairs",
+ "generated_by": "curation/make_dev50.py (Claude Code draft; quotes cut from SEC text by anchors)",
+ "drafting_agent": "Claude Code (claude-opus-5-5), no API call",
+ "xbrl_checks": [],
+ "cases": [
+  {
+   "case_id": "case_rol_aaer4294_x",
+   "issuer_name": "Rollins, Inc.",
+   "cik": "0000084839",
+   "event_group_id": "evt_rollins_reserve_reductions_q1_2016_q2_2017",
+   "aaer": {
+    "date": "2022-04-18",
+    "document_type": "Administrative proceeding: Order Instituting Cease-and-Desist Proceedings, Making Findings, and Imposing a Cease-and-Desist Order",
+    "file_no": "3-20824",
+    "number": "AAER-4294",
+    "release_no": "33-11052",
+    "status": "Findings made pursuant to the respondents' Offers of Settlement, accepted by the Commission; respondents consented to the order without admitting or denying the findings (except jurisdiction). Not binding on any other person.",
+    "url": "https://www.sec.gov/files/litigation/admin/2022/33-11052.pdf"
+   },
+   "affected_periods": [],
+   "documents": [
+    {
+     "key": "rol_q2_2017",
+     "kind": "10-Q",
+     "url": "https://www.sec.gov/Archives/edgar/data/84839/000117120017000339/i17365_rol-10q.htm",
+     "document_date": "2017-07-28",
+     "form": "10-Q Q2 2017 (relevant period)"
+    },
+    {
+     "key": "rol_q1_2019",
+     "kind": "10-Q",
+     "url": "https://www.sec.gov/Archives/edgar/data/84839/000117120019000188/i19231_rol-10q.htm",
+     "document_date": "2019-04-26",
+     "form": "10-Q Q1 2019 (clean period)"
+    },
+    {
+     "key": "rol_aaer",
+     "kind": "AAER",
+     "url": "https://www.sec.gov/files/litigation/admin/2022/33-11052.pdf",
+     "document_date": "2022-04-18",
+     "form": "AAER-4294 order"
+    }
+   ],
+   "evidence": [
+    {
+     "key": "rol_q2_2017",
+     "doc": "rol_q2_2017",
+     "role": "input_source",
+     "quote": "On July 26, 2017, the Company reported its\n45th consecutive quarter of improved revenue and earnings. Net income was $53.7 million for the second quarter ended June 30, 2017,\nas compared to $47.8 million for the prior year quarter, a 12.4% improvement. Revenues increased by 5.5% to $433.6 million\nfor the second quarter 2017 as compared to $411.1 million for the prior year second quarter.",
+     "note": "10-Q Q2 2017 MD&A overview"
+    },
+    {
+     "key": "rol_q1_2019",
+     "doc": "rol_q1_2019",
+     "role": "input_source",
+     "quote": "On April 23,\n2019, the Company announced that the Board of Directors declared a regular quarterly cash dividend on its common stock of $0.105\nper share payable June 10, 2019 to stockholders of record at the close of business May 10, 2019.\n\nOn April 23, 2019, shareholders approved an amendment to Rollins, Inc.’s Certificate of Incorporation\nto increase the number of authorized shares of common stock from 375,000,000 shares to 550,000,000 shares. Rollins’ preferred\nstock authorized will remain the same at 500,000 shares.\n\nField: Page; Sequence: 15; Value: 2\n\n15\n\nField: /Page\n\nROLLINS,\nINC. AND SUBSIDIARIES\n\nITEM 2. MANAGEMENT’S\nDISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS\n\nOn April 23,\n2019, the Company reported first quarter revenues of $429.1 million, an increase of 5.0% over the prior year’s first quarter\nrevenue of $408.7 million. Rollins’ net income decreased 8.9% to $44.2 million or $0.14 per diluted share for the first\nquarter ended March 31, 2019, compared to $48.5 million or $0.15 per diluted share for the same period in 2018.",
+     "note": "10-Q Q1 2019 MD&A overview"
+    },
+    {
+     "key": "rol_aaer_streak",
+     "doc": "rol_aaer",
+     "role": "label_support",
+     "quote": "Rollins second quarter 2017 earnings release similarly announced its “45th\nconsecutive quarter of improved revenue and earnings[.]",
+     "note": "order quotes the 45th-consecutive-quarter claim (T2-R1)"
+    }
+   ],
+   "examples": [
+    {
+     "key": "t2_q2_2017",
+     "task": "task2",
+     "inputs": {
+      "passage_from": [
+       "rol_q2_2017"
+      ]
+     },
+     "proposed_label": true,
+     "proposed_explanation": "DRAFT: Favourable framing: the passage presents Q2 2017 as the 45th consecutive quarter of improved revenue and earnings; the order finds the CFO reduced corporate reserves at quarter-end so reported EPS met consensus, so the streak claim rested on managed earnings.",
+     "evidence": [
+      "rol_q2_2017",
+      "rol_aaer_streak"
+     ],
+     "notes": {
+      "ambiguities": [
+       "task_fit suggestion: core",
+       "Strong positive under T2-R1: the order quotes the 45th-quarter claim (from the earnings release; the 10-Q repeats it)."
+      ],
+      "alternatives": [],
+      "is_summary": false
+     }
+    },
+    {
+     "key": "t2_ctrl_q1_2019",
+     "task": "task2",
+     "inputs": {
+      "passage_from": [
+       "rol_q1_2019"
+      ]
+     },
+     "proposed_label": false,
+     "proposed_explanation": "DRAFT (control): Not misleading: same section and form as the positive, outside the relevant period; it reports revenue growth with its acquisition share and discloses that net income and EPS decreased.",
+     "evidence": [
+      "rol_q1_2019"
+     ],
+     "notes": {
+      "ambiguities": [
+       "task_fit suggestion: core",
+       "T2-R4(b) clean period: Q1 2019 is outside Q1 2016-Q2 2017 and no restatement covers it."
+      ],
+      "alternatives": [],
+      "is_summary": false
+     },
+     "control": "clean_period",
+     "paired_with": "ex_case_rol_aaer4294_x_t2_q2_2017"
+    }
+   ]
+  },
+  {
+   "case_id": "case_cmp_aaer4340_x",
+   "issuer_name": "Compass Minerals International, Inc.",
+   "cik": "0001227654",
+   "event_group_id": "evt_compass_goderich_disclosures_2017_2018",
+   "aaer": {
+    "date": "2022-09-23",
+    "document_type": "Administrative proceeding: Order Instituting Cease-and-Desist Proceedings, Making Findings, and Imposing a Cease-and-Desist Order",
+    "file_no": "3-21145",
+    "number": "AAER-4340",
+    "release_no": "33-11107",
+    "status": "Findings made pursuant to Respondent's Offer of Settlement, accepted by the Commission; respondent consented to the order without admitting or denying the findings (except jurisdiction). Not binding on any other person.",
+    "url": "https://www.sec.gov/files/litigation/admin/2022/33-11107.pdf"
+   },
+   "affected_periods": [],
+   "documents": [
+    {
+     "key": "cmp_fy2017",
+     "kind": "10-K",
+     "url": "https://www.sec.gov/Archives/edgar/data/1227654/000122765418000031/cmp-20171231x10k.htm",
+     "document_date": "2018-02-27",
+     "form": "10-K FY2017 (charged statement)"
+    },
+    {
+     "key": "cmp_fy2020",
+     "kind": "10-K",
+     "url": "https://www.sec.gov/Archives/edgar/data/1227654/000122765421000037/cmp-20201231.htm",
+     "document_date": null,
+     "form": "10-K FY2020 (after the charged period; capacity definition revised)"
+    },
+    {
+     "key": "cmp_aaer",
+     "kind": "AAER",
+     "url": "https://www.sec.gov/files/litigation/admin/2022/33-11107.pdf",
+     "document_date": "2022-09-23",
+     "form": "AAER-4340 order"
+    }
+   ],
+   "evidence": [
+    {
+     "key": "cmp_fy2017_cap",
+     "doc": "cmp_fy2017",
+     "role": "input_source",
+     "quote": "The following table shows the annual production capacity and type of salt produced at each of our owned or leased production locations as of December 31, 2017:\n\nLocation | Annual Production Capacity (a) (tons) | Product Type\nNorth America\nGoderich, Ontario, Mine (b) | 8,000,000 | Rock Salt\nCote Blanche, Louisiana, Mine | 3,000,000 | Rock Salt\nOgden, Utah:\nSalt (c) | 1,500,000 | Solar Salt\nMagnesium Chloride (d) | 750,000 | Magnesium Chloride\nLyons, Kansas, Plant | 450,000 | Evaporated Salt\nUnity, Saskatchewan, Plant | 160,000 | Evaporated Salt\nGoderich, Ontario, Plant | 130,000 | Evaporated Salt\nAmherst, Nova Scotia, Plant | 130,000 | Evaporated Salt\nUnited Kingdom\nWinsford, Cheshire, Mine | 1,500,000 | Rock Salt\n\n(a) Annual production capacity is our estimate of the tons that can be produced assuming a normal amount of scheduled down time and operation of our facilities under normal working conditions, including staffing levels, based on actual historical production rates. As we introduce new production methods, such as continuous mining at our Goderich salt mine, we will update our estimates if necessary as new production data become available.\n\n(b) We continue to invest in the mine to achieve production capacity of approximately nine million tons annually.",
+     "note": "FY2017 10-K capacity table and footnotes"
+    },
+    {
+     "key": "cmp_fy2020_cap",
+     "doc": "cmp_fy2020",
+     "role": "input_source",
+     "quote": "The following table shows the estimated annual production capacity and type of salt produced at each of our owned or leased production locations as of December 31, 2020:\n\nLocation | Annual Production Capacity (a) (tons) | Product Type\nNorth America\nGoderich, Ontario Mine | 8.0 million | Rock Salt\nCote Blanche, Louisiana Mine | 2.9 million | Rock Salt\nOgden, Utah Plant:\nSalt (b) | 1.5 million | Solar Salt\nMagnesium Chloride (c) | 750,000 | Magnesium Chloride\nLyons, Kansas Plant | 450,000 | Evaporated Salt\nUnity, Saskatchewan Plant | 140,000 | Evaporated Salt\nGoderich, Ontario Plant | 140,000 | Evaporated Salt\nAmherst, Nova Scotia Plant | 130,000 | Evaporated Salt\nUnited Kingdom\nWinsford, Cheshire Mine | 2.2 million | Rock Salt\n\n(a)Annual production capacity is our estimate of the tons that could be produced based on design capacity, assuming optimization of our operations, including our facilities, equipment and workforce. Incremental equipment, labor or other costs may be required to achieve these production capacity estimates. As we continue our efforts to optimize and refine our production methods, we will update our estimates if necessary.",
+     "note": "FY2020 10-K capacity table and footnote (a)"
+    },
+    {
+     "key": "cmp_aaer_cap",
+     "doc": "cmp_aaer",
+     "role": "label_support",
+     "quote": "Compass also misrepresented the Goderich mine’s production capacity.  In its\nForms 10-K for the fiscal years ended December 31, 2016 through December 31, 2018, Compass\ntold investors that the Goderich mine had the capacity to produce 8 million tons of salt annually.\nCompass defined annual production capacity in its Forms 10-K as “our estimate of the tons that\ncan be produced assuming a normal amount of scheduled down time and operation of [the mine]\nunder normal working conditions, including staffing levels, based on actual historical production\nrates.”\n32. These representations were materially false because they exaggerated Compass’s\nability to generate additional production using CMCH if warranted by product demand during the\ntransition period to CMCH.  Though Goderich had been able to produce nearly 8 million tons of\nsalt annually using drill-and-blast mining, Goderich was discontinuing that method of producing\nsalt, and Compass’s CMCH system was not capable of mining close to that level of salt during this",
+     "note": "order ¶31-32: the 8 million ton capacity statements in the FY2016-FY2018 10-Ks were materially false"
+    }
+   ],
+   "examples": [
+    {
+     "key": "t2_cap_fy2017",
+     "task": "task2",
+     "inputs": {
+      "passage_from": [
+       "cmp_fy2017_cap"
+      ]
+     },
+     "proposed_label": true,
+     "proposed_explanation": "DRAFT: The capacity table states Goderich can produce 8 million tons a year on a historical-production-rate definition; the order finds this materially false because the new continuous-mining system could not mine close to that level, so the passage overstates capacity.",
+     "evidence": [
+      "cmp_fy2017_cap",
+      "cmp_aaer_cap"
+     ],
+     "notes": {
+      "ambiguities": [
+       "task_fit suggestion: core",
+       "Strong positive under T2-R1 (order ¶31 quotes the capacity definition), but the falsity is not detectable from the passage alone: report as input-insufficient."
+      ],
+      "alternatives": [],
+      "is_summary": false
+     }
+    },
+    {
+     "key": "t2_ctrl_cap_fy2020",
+     "task": "task2",
+     "inputs": {
+      "passage_from": [
+       "cmp_fy2020_cap"
+      ]
+     },
+     "proposed_label": false,
+     "proposed_explanation": "DRAFT (control): Not misleading on the record: after the charged period the 10-K restates capacity as a design-capacity estimate that assumes optimisation and warns incremental costs may be required; the order charges only the FY2016-FY2018 statements.",
+     "evidence": [
+      "cmp_fy2020_cap"
+     ],
+     "notes": {
+      "ambiguities": [
+       "task_fit suggestion: boundary",
+       "HARD control: the 8.0 million figure is unchanged; only the definition changed. Reviewer must decide whether the revised definition is complete (else exclude)."
+      ],
+      "alternatives": [],
+      "is_summary": false
+     },
+     "control": "corrected_narrative",
+     "paired_with": "ex_case_cmp_aaer4340_x_t2_cap_fy2017"
+    }
+   ]
+  },
+  {
+   "case_id": "case_khc_aaer4248_x",
+   "issuer_name": "The Kraft Heinz Company",
+   "cik": "0001637459",
+   "event_group_id": "evt_kraftheinz_procurement_expense_management_2015_2018",
+   "aaer": {
+    "date": "2021-09-03",
+    "document_type": "Corrected Administrative proceeding: Order Instituting Cease-and-Desist Proceedings, Making Findings, and Imposing a Cease-and-Desist Order",
+    "file_no": "3-20523",
+    "number": "AAER-4248",
+    "release_no": "33-10977",
+    "status": "Findings made pursuant to the respondents' Offers of Settlement, accepted by the Commission; respondents consented to the order without admitting or denying the findings (except jurisdiction). Not binding on any other person.",
+    "url": "https://www.sec.gov/files/litigation/admin/2021/33-10977.pdf"
+   },
+   "affected_periods": [],
+   "documents": [
+    {
+     "key": "khc_fy2017",
+     "kind": "10-K",
+     "url": "https://www.sec.gov/Archives/edgar/data/1637459/000163745918000015/form10-k2017.htm",
+     "document_date": "2018-02-16",
+     "form": "10-K FY2017 (original)"
+    },
+    {
+     "key": "khc_fy2021",
+     "kind": "10-K",
+     "url": "https://www.sec.gov/Archives/edgar/data/1637459/000163745922000018/khc-20211225.htm",
+     "document_date": "2022-02-17",
+     "form": "10-K FY2021 (clean period)"
+    },
+    {
+     "key": "khc_aaer",
+     "kind": "AAER",
+     "url": "https://www.sec.gov/files/litigation/admin/2021/33-10977.pdf",
+     "document_date": "2021-09-03",
+     "form": "AAER-4248 order"
+    }
+   ],
+   "evidence": [
+    {
+     "key": "khc_fy2017_ebitda",
+     "doc": "khc_fy2017",
+     "role": "input_source",
+     "quote": "Adjusted EBITDA increased 1.9% to $7.9 billion in 2017 compared to 2016, primarily due to savings from the Integration Program and other restructuring activities and lower overhead costs, partially offset by higher input costs in local currency, a decline in Organic Net Sales, and the unfavorable impact of foreign currency (0.4pp).",
+     "note": "FY2017 10-K consolidated Adjusted EBITDA paragraph"
+    },
+    {
+     "key": "khc_fy2021_us",
+     "doc": "khc_fy2021",
+     "role": "input_source",
+     "quote": "Segment Adjusted EBITDA decreased 7.2% to $5.2 billion in 2021 compared to $5.6 billion in 2020, including the unfavorable impact of divestitures (2.5 pp). The remaining change was primarily due to higher commodity costs, including key commodity and packaging costs; higher supply chain costs, reflecting inflationary pressure in logistics, procurement, and manufacturing costs; and lower volume more than offset higher pricing and efficiency gains.",
+     "note": "FY2021 10-K US segment paragraph"
+    },
+    {
+     "key": "khc_aaer_sum",
+     "doc": "khc_aaer",
+     "role": "label_support",
+     "quote": "This matter concerns a multi-year expense management scheme by KHC’s\nprocurement division to improperly reduce KHC’s cost of goods sold and achieve cost savings that\nwere externally touted to the market and internally tied to performance-based targets.  The\nmisconduct resulted in KHC reporting inflated earnings before interest, taxes, depreciation and\namortization (“EBITDA”), a key performance metric for investors.",
+     "note": "order summary: improperly recognised savings inflated EBITDA, savings touted to the market"
+    }
+   ],
+   "examples": [
+    {
+     "key": "t2_ebitda_fy2017",
+     "task": "task2",
+     "inputs": {
+      "passage_from": [
+       "khc_fy2017_ebitda"
+      ]
+     },
+     "proposed_label": true,
+     "proposed_explanation": "DRAFT: The passage credits 2017 Adjusted EBITDA growth to Integration Program savings; the order finds procurement savings were recognised prematurely through false supplier contracts, inflating EBITDA, so the savings-driven growth claim was misleading.",
+     "evidence": [
+      "khc_fy2017_ebitda",
+      "khc_aaer_sum"
+     ],
+     "notes": {
+      "ambiguities": [
+       "task_fit suggestion: core",
+       "Inferred positive (T2-R2): the order does not quote this paragraph; claim and finding are both concrete."
+      ],
+      "alternatives": [],
+      "is_summary": false
+     }
+    },
+    {
+     "key": "t2_ctrl_us_fy2021",
+     "task": "task2",
+     "inputs": {
+      "passage_from": [
+       "khc_fy2021_us"
+      ]
+     },
+     "proposed_label": false,
+     "proposed_explanation": "DRAFT (control): Not misleading: a clean-period discussion of the same metric that quantifies the divestiture effect and names cost drivers of the decline.",
+     "evidence": [
+      "khc_fy2021_us"
+     ],
+     "notes": {
+      "ambiguities": [
+       "task_fit suggestion: core",
+       "T2-R4(b): FY2021 is after the 2015-2018 relevant period and not restated."
+      ],
+      "alternatives": [],
+      "is_summary": false
+     },
+     "control": "clean_period",
+     "paired_with": "ex_case_khc_aaer4248_x_t2_ebitda_fy2017"
+    }
+   ]
+  },
+  {
+   "case_id": "case_sncr_aaer4302_x",
+   "issuer_name": "Synchronoss Technologies, Inc.",
+   "cik": "0001131554",
+   "event_group_id": "evt_synchronoss_revenue_restatement_2013_2016",
+   "aaer": {
+    "date": "2022-06-07",
+    "document_type": "Administrative proceeding: Order Instituting Cease-and-Desist Proceedings, Making Findings, and Imposing a Cease-and-Desist Order",
+    "file_no": "3-20883",
+    "number": "AAER-4302",
+    "release_no": "34-95049",
+    "status": "Findings made pursuant to Respondent's Offer of Settlement, accepted by the Commission; respondent consented to the order without admitting or denying the findings (except jurisdiction). Not binding on any other person.",
+    "url": "https://www.sec.gov/files/litigation/admin/2022/34-95049.pdf"
+   },
+   "affected_periods": [],
+   "documents": [
+    {
+     "key": "sncr_fy2021",
+     "kind": "10-K",
+     "url": "https://www.sec.gov/Archives/edgar/data/1131554/000113155422000018/sncr-20211231.htm",
+     "document_date": null,
+     "form": "10-K FY2021 (clean period)"
+    }
+   ],
+   "evidence": [
+    {
+     "key": "sncr_fy2021_rev",
+     "doc": "sncr_fy2021",
+     "role": "input_source",
+     "quote": "Net revenues decreased $11.1 million to $280.6 million for the year ended December 31, 2021, compared to the same period in 2020. The overall change is due to:\n\n•a $3.8 million increase in Cloud revenues is primarily due to increased subscriber growth and a non-recurring license sale in the fourth quarter, partially offset by a decrease in professional services revenue.\n\n•a $1.6 million decrease in Digital revenues is primarily driven by a reduction in professional service and transaction business, partially offset by an uptick in subscription services.\n\n•a $13.2 million decrease in Messaging revenues was primarily driven by non-recurring Advanced Messaging license and professional services revenue in the prior period.",
+     "note": "FY2021 10-K net revenues bridge"
+    }
+   ],
+   "examples": [
+    {
+     "key": "t2_ctrl_rev_fy2021",
+     "task": "task2",
+     "inputs": {
+      "passage_from": [
+       "sncr_fy2021_rev"
+      ]
+     },
+     "proposed_label": false,
+     "proposed_explanation": "DRAFT (control): Not misleading: the revenue change is bridged by segment with quantified drivers, including non-recurring items.",
+     "evidence": [
+      "sncr_fy2021_rev"
+     ],
+     "notes": {
+      "ambiguities": [
+       "task_fit suggestion: core",
+       "T2-R4(b): FY2021 is outside the 2013-2016 relevant period."
+      ],
+      "alternatives": [],
+      "is_summary": false
+     },
+     "control": "clean_period",
+     "paired_with": "ex_case_sncr_aaer4302_t2"
+    }
+   ]
+  }
+ ],
+ "candidate_log": [],
+ "discovery_http_notes": [],
+ "not_reviewed_listed_only": []
+}

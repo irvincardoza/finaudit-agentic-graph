@@ -1,0 +1,96 @@
+# CONTROL (protocol item 10): the same council (Opus judge and critic, Haiku section analysts) navigating by
+# KEYWORD SEARCH ONLY: no graph edges in any menu. Same seeds (layer 0), same evidence cap.
+[run]
+mode = "council_keyword"
+dataset_dir = "data/recon/irvin_t2"
+task = "task2"
+example_ids = ["ex_case_irv_t2htz_t2", "ex_case_irv_t2car_t2", "ex_case_irv_t2ups_t2", "ex_case_irv_t2fdx_t2", "ex_case_irv_t2hpq_t2"]
+threshold = 0.8
+max_rounds = 10
+min_rounds = 2
+max_cost_usd = 4.0
+
+[judge]
+model = "anthropic/claude-opus-5.5"
+temperature = 0.0
+omit_temperature = true
+omit_seed = true
+max_tokens = 3000
+seed = 13
+response_format = "none"
+strict_model_match = true
+max_retries = 5
+backoff_base = 4.0
+timeout_s = 600.0
+accepted_returned_models = ["anthropic/claude-opus-5.5-20260921"]
+prompt_per_mtok = 4
+completion_per_mtok = 20
+[judge.provider]
+only = ["anthropic"]
+allow_fallbacks = false
+require_parameters = true
+data_collection = "deny"
+
+[critic]
+model = "anthropic/claude-opus-5.5"
+temperature = 0.0
+omit_temperature = true
+omit_seed = true
+max_tokens = 2500
+seed = 13
+response_format = "none"
+strict_model_match = true
+max_retries = 5
+backoff_base = 4.0
+timeout_s = 600.0
+accepted_returned_models = ["anthropic/claude-opus-5.5-20260921"]
+prompt_per_mtok = 4
+completion_per_mtok = 20
+[critic.provider]
+only = ["anthropic"]
+allow_fallbacks = false
+require_parameters = true
+data_collection = "deny"
+
+[extractor]
+model = "anthropic/claude-haiku-5.5"
+temperature = 0.0
+omit_temperature = true
+omit_seed = true
+max_tokens = 2000
+seed = 13
+response_format = "none"
+strict_model_match = true
+max_retries = 5
+backoff_base = 4.0
+timeout_s = 600.0
+accepted_returned_models = ["anthropic/claude-haiku-5.5-20261007"]
+prompt_per_mtok = 0.1
+completion_per_mtok = 0.5
+[extractor.provider]
+only = ["anthropic"]
+allow_fallbacks = false
+require_parameters = true
+data_collection = "deny"
+
+[analyst]
+model = "anthropic/claude-opus-5.5"
+temperature = 0.0
+omit_temperature = true
+omit_seed = true
+max_tokens = 1500
+seed = 13
+response_format = "none"
+strict_model_match = true
+max_retries = 5
+backoff_base = 4.0
+timeout_s = 600.0
+accepted_returned_models = ["anthropic/claude-opus-5.5-20260921"]
+prompt_per_mtok = 4
+completion_per_mtok = 20
+[analyst.provider]
+only = ["anthropic"]
+allow_fallbacks = false
+require_parameters = true
+data_collection = "deny"
+

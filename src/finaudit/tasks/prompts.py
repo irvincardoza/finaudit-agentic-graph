@@ -138,3 +138,50 @@ def _render(task: str, inputs: dict[str, Any]) -> str:
     if task == "task3":
         return TASK3_TEMPLATE.format(input_text=inputs["misconduct_description"])
     raise ValueError(f"unknown task {task!r}")
+
+
+# ------------------------------------------------------------------------------------------------ passage_guided
+# The "improved prompt" condition of the all223 results (docs/results_all223/). Copied word for word from the afbrecon
+# reconstruction (methods/t12_guided.py, methods/t3_guided.py: t1_guided_v1, t2_guided_v1, t3_guided_v1); the Task 3
+# block was frozen on 2026-11-30 and the Task 1-2 blocks on 2026-12-06, each before its first run. The paper's template is
+# kept word for word and ONE block (a short decision procedure plus the annotation rules the auditor labelled with) is put
+# immediately before its "Task:" line. Nothing from an example is added. Because the blocks state the rules the labels were
+# made under, report `passage_guided` next to `passage` and `passage_rules`, never alone.
+T1_GUIDED_BLOCK = (
+    'How to decide (follow these steps before answering):\n'
+    '1. Identify the performance change the narrative explains (which line item, which periods, how much) and every driver management credits for it.\n'
+    '2. Compare the reported and restated figures. Use only figures with the same line item, period length and unit. For each line tied to a stated driver, note whether the restatement changed it, by how much and in which direction: a positive adjustment increases the item, a negative one reduces it.\n'
+    '3. Decide with these rules:\n'
+    '   - The question is whether the STATED SOURCE of the change is right, not whether the change still exists. A change that survives the restatement can still be wrongly attributed if the restatement shows part of it came from somewhere else.\n'
+    '   - If the stated driver is the true driver and only its amount was misstated, the attribution is correct (attribution_correct = true).\n'
+    '   - If the restatement did not adjust the line management explains, while other lines were adjusted, the explanation still holds (attribution_correct = true).\n'
+    '   - attribution_correct = false if the restated figures show that the change, or a material part of it, came from a source other than the one management stated (for example improper revenue recognition, reserve or estimate changes, acquisitions, one-time items), or that the stated driver itself was inflated.\n'
+    '4. In the explanation, name the line(s) and figures you compared, the direction of each adjustment you cite, and which source actually explains the change.\n'
+)
+T2_GUIDED_BLOCK = (
+    'How to decide (follow these steps before answering):\n'
+    "1. List the passage's main performance claims and the driver it credits for each.\n"
+    '2. For each claim, check: is the driver specific and quantified? Does the passage present one-off, non-recurring or unsustainable items as ongoing performance? Does it emphasise favourable framing (records, streaks, adjusted or non-GAAP measures, results exactly meeting targets, control or compliance assurances) over the underlying results? Does it leave out negatives, offsets or one-off items a reader would need to judge the claim?\n'
+    "3. Decide with this rule: is_misleading = true when the passage's main performance claims rest on drivers that are unquantified, selectively emphasised or framed so that a reader would infer sustainable operating performance the passage does not substantiate, and the balancing context does not offset this. is_misleading = false when the claims are specific and quantified and the passage discloses the negatives, offsets or one-off items needed for a complete picture of what it discusses.\n"
+    '4. In the explanation, name the misleading element (selective emphasis, omitted context, favourable framing or inconsistency) and the claim it affects; or, if not misleading, say why the passage is complete for its claims.\n'
+)
+T3_GUIDED_BLOCK = (
+    'How to decide (follow these steps before answering):\n'
+    '1. List every distinct misconduct finding in the narrative. For each, note what was done, to which account or disclosure, in which period, and any dollar amount or percentage the narrative gives.\n'
+    '2. Pick the DOMINANT finding: the one with the largest stated financial impact on reported results. Only if no impact is stated, pick the first-listed primary finding. Do not simply pick the first finding mentioned when a later one is larger.\n'
+    '3. Classify that dominant finding using the definitions above and these rules for overlapping cases:\n'
+    "   - A falsified operational metric or public statement (users, backlog, capacity, core sales growth) that is not a booked GAAP revenue or expense amount is NARRATIVE_DISTORTION, even if words like 'fictitious sales' appear. Fictitious sales booked as revenue are REVENUE_TIMING.\n"
+    '   - Reserve or accrual changes made to hit consensus EPS or internal targets, or reserves built and released across periods, are EARNINGS_SMOOTHING. An unsupported or miscalculated estimate with no target-driven pattern is ACCOUNTING_ESTIMATE.\n'
+    '   - Postponing a loss or impairment already known to be required, failing to accrue a known liability, capitalizing costs that should be expensed, or booking supplier rebates or cost savings early to lower costs is EXPENSE_DEFERRAL. Biased inputs or assumptions inside an estimate or impairment model are ACCOUNTING_ESTIMATE.\n'
+    "   - Use NARRATIVE_DISTORTION only when no specific booked accounting entry is the dominant mechanism. Misleading statements that merely repeat a misstated entry take that entry's category.\n"
+    '4. In the explanation, state the mechanism (what was done to which account, in which period) and why it beats the closest alternative category. Do not cite statute numbers.\n'
+)
+GUIDED_BLOCKS = {"task1": T1_GUIDED_BLOCK, "task2": T2_GUIDED_BLOCK, "task3": T3_GUIDED_BLOCK}
+
+
+def render_guided(task: str, inputs: dict[str, Any]) -> str:
+    """The paper's prompt with the task's guided block inserted just before "Task:" (`passage_guided`)."""
+    head, sep, tail = _render(task, inputs).partition("Task:\n")
+    if not sep:
+        raise ValueError(f"the {task} template lacks its 'Task:' line")
+    return f"{head}{GUIDED_BLOCKS[task]}\n{sep}{tail}"

@@ -1,0 +1,368 @@
+{
+  "spec": "curation/additions_v1.json",
+  "spec_sha256": "0b5f758bbd86727a536cc695e67470beb5604751c412fe3538e767e9f6ff9f3a",
+  "built_at": "2026-11-15T11:36:57+00:00",
+  "documents": [
+    {
+      "case_id": "case_khc_aaer4248",
+      "source_id": "src_case_khc_aaer4248_aaer",
+      "kind": "AAER",
+      "form": "AAER order (corrected)",
+      "url": "https://www.sec.gov/files/litigation/admin/2021/33-10977.pdf",
+      "accession": null,
+      "document_date": "2021-09-03",
+      "bytes": 239051,
+      "sha256": "6a707435b3af5defab6db83141873339acfe3d1af287fef949ef72b21265df51",
+      "retrieved_at": "2026-11-15T11:33:37+00:00",
+      "http_status": 200,
+      "from_cache": true,
+      "raw_path": "raw/6a/6a707435b3af5defab6db83141873339acfe3d1af287fef949ef72b21265df51",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "ee21c03cfdd34d238912a277b631a596246664f48b4d33d7f4db921abf6583be"
+    },
+    {
+      "case_id": "case_khc_aaer4248",
+      "source_id": "src_case_khc_aaer4248_orig10k",
+      "kind": "10-K",
+      "form": "10-K FY2017 (original)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1637459/000163745918000015/form10-k2017.htm",
+      "accession": "0001637459-18-000015",
+      "document_date": "2018-02-16",
+      "bytes": 4524281,
+      "sha256": "2645b00b5f2c5723a6410c8df5a2575ad245ccaefcef462c206b61ca2ed1fb94",
+      "retrieved_at": "2026-11-15T11:34:16+00:00",
+      "http_status": 200,
+      "from_cache": true,
+      "raw_path": "raw/26/2645b00b5f2c5723a6410c8df5a2575ad245ccaefcef462c206b61ca2ed1fb94",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "76a5316cfa5db2f1b3971a525338eaf6f5e209e1ea5d1b1b84825539a49027b6"
+    },
+    {
+      "case_id": "case_khc_aaer4248",
+      "source_id": "src_case_khc_aaer4248_rest10k",
+      "kind": "10-K",
+      "form": "10-K FY2018 (contains the restatement of FY2015-FY2018 quarters)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1637459/000163745919000049/form10-k2018.htm",
+      "accession": "0001637459-19-000049",
+      "document_date": "2019-06-07",
+      "bytes": 11894093,
+      "sha256": "2639316a15ec1ca846f3b7cd2c02a2cc65ea01e283ccf67996891acd6027f327",
+      "retrieved_at": "2026-11-15T11:34:17+00:00",
+      "http_status": 200,
+      "from_cache": true,
+      "raw_path": "raw/26/2639316a15ec1ca846f3b7cd2c02a2cc65ea01e283ccf67996891acd6027f327",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "1eb6127c7b4de43191084ebea289c0ce37d000f3ac33cbc96aa90fbd0a3a2fa5"
+    },
+    {
+      "case_id": "case_rol_aaer4294",
+      "source_id": "src_case_rol_aaer4294_aaer",
+      "kind": "AAER",
+      "form": "AAER order",
+      "url": "https://www.sec.gov/files/litigation/admin/2022/33-11052.pdf",
+      "accession": null,
+      "document_date": "2022-04-18",
+      "bytes": 289134,
+      "sha256": "c842e3195c41a79f0a926f0dbd2b54a2f32400c61850ce4d097bfc02064cf880",
+      "retrieved_at": "2026-11-15T11:33:39+00:00",
+      "http_status": 200,
+      "from_cache": true,
+      "raw_path": "raw/c8/c842e3195c41a79f0a926f0dbd2b54a2f32400c61850ce4d097bfc02064cf880",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "pypdf afbrecon-extract/2+pypdf6.21.4",
+      "text_sha256": "7d4a6452ed298b1995a023d3982f92c0f9da9700674d63cabbf43d173e4f25b0"
+    },
+    {
+      "case_id": "case_rol_aaer4294",
+      "source_id": "src_case_rol_aaer4294_orig10q",
+      "kind": "10-Q",
+      "form": "10-Q Q1 2016 (original; the order says it contained misstated net income and EPS)",
+      "url": "https://www.sec.gov/Archives/edgar/data/84839/000155278116001596/e00254_rol-10q.htm",
+      "accession": "0001552781-16-001596",
+      "document_date": "2016-04-28",
+      "bytes": 266300,
+      "sha256": "7bb0611ef35f2d7321b8a21cd3b25a990670a25b24846dd03e44aa84d71da5ec",
+      "retrieved_at": "2026-11-15T11:34:25+00:00",
+      "http_status": 200,
+      "from_cache": true,
+      "raw_path": "raw/7b/7bb0611ef35f2d7321b8a21cd3b25a990670a25b24846dd03e44aa84d71da5ec",
+      "extraction_status": "ok",
+      "extraction_flags": [],
+      "parser": "bs4-html.parser afbrecon-extract/2",
+      "text_sha256": "a0982a0d1bd1ac5fb1c12ad6d0d8147bc565b7aecc82ea6a3d95dff7da90cc4c"
+    }
+  ],
+  "quotes": [
+    {
+      "evidence_id": "ev_case_khc_aaer4248_khc_a",
+      "source_id": "src_case_khc_aaer4248_aaer",
+      "role": "input_source",
+      "status": "verified_normalized",
+      "page": 2,
+      "char_start": 1880,
+      "char_end": 2298,
+      "chars": 417
+    },
+    {
+      "evidence_id": "ev_case_khc_aaer4248_khc_b",
+      "source_id": "src_case_khc_aaer4248_aaer",
+      "role": "input_source",
+      "status": "verified_normalized",
+      "page": 2,
+      "char_start": 2697,
+      "char_end": 3373,
+      "chars": 675
+    },
+    {
+      "evidence_id": "ev_case_khc_aaer4248_khc_c",
+      "source_id": "src_case_khc_aaer4248_aaer",
+      "role": "input_source",
+      "status": "verified_normalized",
+      "page": 2,
+      "char_start": 3378,
+      "char_end": 3772,
+      "chars": 394
+    },
+    {
+      "evidence_id": "ev_case_khc_aaer4248_khc_restate",
+      "source_id": "src_case_khc_aaer4248_aaer",
+      "role": "label_support",
+      "status": "verified_normalized",
+      "page": 2,
+      "char_start": 3777,
+      "char_end": 4368,
+      "chars": 590
+    },
+    {
+      "evidence_id": "ev_case_khc_aaer4248_khc_hdr",
+      "source_id": "src_case_khc_aaer4248_aaer",
+      "role": "label_support",
+      "status": "verified_normalized",
+      "page": 1,
+      "char_start": 208,
+      "char_end": 280,
+      "chars": 72
+    },
+    {
+      "evidence_id": "ev_case_khc_aaer4248_khc_settle",
+      "source_id": "src_case_khc_aaer4248_aaer",
+      "role": "label_support",
+      "status": "verified_normalized",
+      "page": 1,
+      "char_start": 1052,
+      "char_end": 1473,
+      "chars": 420
+    },
+    {
+      "evidence_id": "ev_case_khc_aaer4248_khc_cogs_orig",
+      "source_id": "src_case_khc_aaer4248_orig10k",
+      "role": "explanation_support",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 206377,
+      "char_end": 206425,
+      "chars": 48
+    },
+    {
+      "evidence_id": "ev_case_khc_aaer4248_khc_cogs_rest",
+      "source_id": "src_case_khc_aaer4248_rest10k",
+      "role": "explanation_support",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 283448,
+      "char_end": 283527,
+      "chars": 79
+    },
+    {
+      "evidence_id": "ev_case_khc_aaer4248_khc_fn_a",
+      "source_id": "src_case_khc_aaer4248_rest10k",
+      "role": "explanation_support",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 284863,
+      "char_end": 285083,
+      "chars": 220
+    },
+    {
+      "evidence_id": "ev_case_khc_aaer4248_khc_fn_c",
+      "source_id": "src_case_khc_aaer4248_rest10k",
+      "role": "explanation_support",
+      "status": "verified_exact",
+      "page": null,
+      "char_start": 285378,
+      "char_end": 285742,
+      "chars": 364
+    },
+    {
+      "evidence_id": "ev_case_rol_aaer4294_rol_mda",
+      "source_id": "src_case_rol_aaer4294_orig10q",
+      "role": "input_source",
+      "status": "verified_normalized",
+      "page": null,
+      "char_start": 34624,
+      "char_end": 35426,
+      "chars": 802
+    },
+    {
+      "evidence_id": "ev_case_rol_aaer4294_rol_a1",
+      "source_id": "src_case_rol_aaer4294_aaer",
+      "role": "input_source",
+      "status": "verified_normalized",
+      "page": 2,
+      "char_start": 1952,
+      "char_end": 3137,
+      "chars": 1183
+    },
+    {
+      "evidence_id": "ev_case_rol_aaer4294_rol_a2",
+      "source_id": "src_case_rol_aaer4294_aaer",
+      "role": "label_support",
+      "status": "verified_normalized",
+      "page": 2,
+      "char_start": 3142,
+      "char_end": 3465,
+      "chars": 323
+    },
+    {
+      "evidence_id": "ev_case_rol_aaer4294_rol_a7",
+      "source_id": "src_case_rol_aaer4294_aaer",
+      "role": "label_support",
+      "status": "verified_normalized",
+      "page": 3,
+      "char_start": 5880,
+      "char_end": 6108,
+      "chars": 228
+    },
+    {
+      "evidence_id": "ev_case_rol_aaer4294_rol_a18",
+      "source_id": "src_case_rol_aaer4294_aaer",
+      "role": "label_support",
+      "status": "verified_normalized",
+      "page": 5,
+      "char_start": 13529,
+      "char_end": 13942,
+      "chars": 413
+    },
+    {
+      "evidence_id": "ev_case_rol_aaer4294_rol_a16",
+      "source_id": "src_case_rol_aaer4294_aaer",
+      "role": "label_support",
+      "status": "verified_normalized",
+      "page": 5,
+      "char_start": 12499,
+      "char_end": 12611,
+      "chars": 112
+    },
+    {
+      "evidence_id": "ev_case_rol_aaer4294_rol_cookie",
+      "source_id": "src_case_rol_aaer4294_aaer",
+      "role": "label_support",
+      "status": "verified_normalized",
+      "page": 4,
+      "char_start": 10888,
+      "char_end": 11276,
+      "chars": 387
+    },
+    {
+      "evidence_id": "ev_case_rol_aaer4294_rol_hdr",
+      "source_id": "src_case_rol_aaer4294_aaer",
+      "role": "label_support",
+      "status": "verified_normalized",
+      "page": 1,
+      "char_start": 199,
+      "char_end": 276,
+      "chars": 77
+    },
+    {
+      "evidence_id": "ev_case_rol_aaer4294_rol_settle",
+      "source_id": "src_case_rol_aaer4294_aaer",
+      "role": "label_support",
+      "status": "verified_normalized",
+      "page": 1,
+      "char_start": 1097,
+      "char_end": 1518,
+      "chars": 420
+    }
+  ],
+  "examples": [
+    {
+      "example_id": "ex_case_khc_aaer4248_t3",
+      "case_id": "case_khc_aaer4248",
+      "task": "task3",
+      "proposed_label": "EXPENSE_DEFERRAL",
+      "alternatives": [
+        "NARRATIVE_DISTORTION"
+      ],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_rol_aaer4294_t2",
+      "case_id": "case_rol_aaer4294",
+      "task": "task2",
+      "proposed_label": true,
+      "alternatives": [],
+      "is_summary": false
+    },
+    {
+      "example_id": "ex_case_rol_aaer4294_t3",
+      "case_id": "case_rol_aaer4294",
+      "task": "task3",
+      "proposed_label": "EARNINGS_SMOOTHING",
+      "alternatives": [
+        "ACCOUNTING_ESTIMATE"
+      ],
+      "is_summary": false
+    }
+  ],
+  "unsupported": [
+    {
+      "case_id": "case_khc_aaer4248",
+      "task": "task1",
+      "reason": "PENDING, not constructed. The restated FY2017 cost of products sold combines several corrections: supplier rebates (+$94M, the AAER's subject) and a customer-incentive misclassification (-$139M), giving a net -$44M. A clean 'management's explanation vs corrected driver' comparison needs the original MD&A cost explanation (none found in the original 10-K text by keyword search) and a decomposition the collected evidence does not isolate. Comparable original/restated rows are collected as explanation_support evidence for a later decision."
+    },
+    {
+      "case_id": "case_khc_aaer4248",
+      "task": "task2",
+      "reason": "Not constructed: no specific misleading disclosure passage identified in the order or located in the filings in this pass."
+    },
+    {
+      "case_id": "case_rol_aaer4294",
+      "task": "task1",
+      "reason": "Not constructed: the order does not describe a restatement or corrected financial statements, so there is no corrected financial evidence to compare with management's explanation; none was collected."
+    }
+  ],
+  "xbrl_checks": [],
+  "errors": [],
+  "candidate_log": [
+    {
+      "aaer": "AAER-4248",
+      "issuer": "The Kraft Heinz Co.",
+      "decision": "accepted (Task 3 only; Task 1 pending)",
+      "reason": "Clear restatement and mechanism (premature recognition of procurement cost savings); Task 1 comparison is confounded by offsetting restatement items."
+    },
+    {
+      "aaer": "AAER-4294",
+      "issuer": "Rollins, Inc.",
+      "decision": "accepted (Tasks 2 and 3)",
+      "reason": "Cookie-jar reserve mechanism absent from v0; specific 10-Q passage; Task 3 overlaps two categories."
+    }
+  ],
+  "discovery_http_notes": [
+    "Discovery source was the third-party HF file (separate record in curation/candidates); SEC originals were fetched through the shared client: HTTP 200, no retries or denials in this pass."
+  ],
+  "not_reviewed_listed_only": [],
+  "counts": {
+    "cases": 2,
+    "sources": 5,
+    "evidence": 19,
+    "examples": 3
+  },
+  "http_events": []
+}

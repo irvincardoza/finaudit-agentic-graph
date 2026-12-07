@@ -7,7 +7,16 @@ from typing import Any
 
 from .graph.build import _FORBIDDEN, ALLOWED_SUFFIX
 
-DEFAULT_DATASET = Path(__file__).resolve().parents[2] / "data" / "auditor_reviewed_v1"
+DATA_DIR = Path(__file__).resolve().parents[2] / "data"
+DEFAULT_DATASET = DATA_DIR / "auditor_reviewed_v1"
+# Batch 3: 104 cases the auditor sourced and labelled himself; the model-visible inputs were cut from the filings by code
+# and checked word for word against them, but the auditor did not check those cut passages (data/README.md).
+SOURCED_DATASET = DATA_DIR / "auditor_sourced_batch3"
+# --dataset names: the reviewed set alone (default), batch 3 alone, or both (the 223 examples of docs/results_all223/)
+DATASETS = {"reviewed_v1": (DEFAULT_DATASET,), "sourced_batch3": (SOURCED_DATASET,),
+            "all223": (DEFAULT_DATASET, SOURCED_DATASET)}
+# review_status values whose gold_label is a label from the auditor: accepted or corrected in review, or his own sourcing label
+GOLD_STATUSES = ("accepted", "auditor_sourced")
 
 
 def quality_flags(dataset_dir: str | Path = DEFAULT_DATASET) -> dict[str, list[str]]:
@@ -23,11 +32,53 @@ def load_examples(dataset_dir: str | Path = DEFAULT_DATASET, task: str | None = 
     rows = [json.loads(l) for l in open(Path(dataset_dir) / "task_examples.jsonl")]
     rows = [r for r in rows if (task is None or r["task"] == task) and (not ids or r["example_id"] in ids)]
     if reviewed_only:
-        rows = [r for r in rows if r.get("review_status") == "accepted" and r.get("gold_label") is not None]
+        rows = [r for r in rows if r.get("review_status") in GOLD_STATUSES and r.get("gold_label") is not None]
     if skip_flagged:
         bad = quality_flags(dataset_dir)
         rows = [r for r in rows if r["example_id"] not in bad]
     return rows
+
+
+def gold_source(example: dict[str, Any]) -> str:
+    """Where an example's gold label comes from: `auditor_reviewed` (accepted or corrected in review) or `auditor_sourced`
+    (batch 3: the auditor's own label; the passage was cut by code and not checked by him). Reports keep the two apart."""
+    return "auditor_sourced" if example.get("review_status") == "auditor_sourced" else "auditor_reviewed"
+
+
+def load_dataset(name: str = "reviewed_v1", task: str | None = None, ids: list[str] | None = None,
+                 skip_flagged: bool = False, split: str | None = None) -> list[dict[str, Any]]:
+    """Examples with a gold label from one or more dataset folders (DATASETS). Each row gets `_dataset_dir`, the folder
+    it came from, so a graph method finds its filing there. `split` keeps the ids listed under that name in the folders'
+    SPLIT.json (e.g. test_t3, the frozen Task 3 test of docs/results_all223/)."""
+    if name not in DATASETS:
+        raise ValueError(f"unknown dataset {name!r}; choose from {sorted(DATASETS)}")
+    keep = set(ids or [])
+    if split:
+        sp = load_split(name, split)
+        keep = (keep & sp) if keep else sp
+    if (ids or split) and not keep:
+        return []
+    out = []
+    for d in DATASETS[name]:
+        for r in load_examples(d, task, sorted(keep) if (ids or split) else None, skip_flagged=skip_flagged):
+            out.append({**r, "_dataset_dir": str(d)})
+    return out
+
+
+def load_split(name: str, split: str) -> set[str]:
+    """The example ids of one split, from the SPLIT.json of the dataset's folders (only batch 3's folder has one; it also
+    lists the frozen Task 3 test ids of the reviewed set)."""
+    found: set[str] = set()
+    seen = False
+    for d in DATASETS[name] + (SOURCED_DATASET,):
+        p = Path(d) / "SPLIT.json"
+        if p.exists():
+            sp = json.loads(p.read_text())
+            if isinstance(sp.get(split), list):
+                found |= set(sp[split]); seen = True
+    if not seen:
+        raise ValueError(f"no split {split!r} in SPLIT.json")
+    return found
 
 
 def original_source(dataset_dir: str | Path, case_id: str) -> tuple[str, str]:

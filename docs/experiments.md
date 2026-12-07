@@ -1,7 +1,9 @@
 # Experiments: baselines, ablations, repeats and statistics
 
 Everything here is free to plan (`finaudit run ...` without `--live` prints the worst-case cost and a PLAN ID) and
-runs offline in the tests with a scripted model. This repository commits no accuracy numbers.
+runs offline in the tests with a scripted model. The only committed accuracy numbers are in `docs/results_all223/` (made
+with the afbrecon reconstruction, which is in this repository (`finaudit recon`, `docs/recon.md`), using the same
+`passage`, `passage_rules` and `passage_guided` prompts; see its README).
 
 ## Methods (`--method`)
 
@@ -11,11 +13,21 @@ runs offline in the tests with a scripted model. This repository commits no accu
 | `react` | one generic tool-using agent: the same tools, no planner, no critic, no code check on notes | yes |
 | `passage` | the task prompt as AuditFraudBench gives it, one call, no rules | no |
 | `passage_rules` | the same plus the team's decision rules | no |
+| `passage_guided` | the paper prompt plus one block before "Task:": a short decision procedure and the annotation rules the auditor labelled with (the "improved prompt" of `docs/results_all223/`) | no |
 | `whole` | the rules prompt plus the whole original filing (cut at 700,000 characters; the record says if it was cut) | yes |
 | `bm25` | the rules prompt plus the 12 paragraphs / table rows with the best BM25 score for the passage | yes |
 | `dense` | the same, ranked by meaning: cosine similarity of local embeddings (Qwen3-Embedding-0.6B by default) | yes |
 
-Task 3 has no filing, so it only runs `passage` (and `passage_rules`, which adds the Task 3 rules).
+Task 3 has no filing, so it only runs `passage`, `passage_rules` (adds the Task 3 rules) and `passage_guided`.
+
+### Datasets (`--dataset`, `--split`)
+
+`--dataset reviewed_v1` (default) is the auditor-reviewed set. `sourced_batch3` is the 104 cases the auditor sourced and
+labelled himself (`data/auditor_sourced_batch3/`; passages cut by code, not checked by him), and `all223` is both. Every
+record carries `gold_source` (`auditor_reviewed` or `auditor_sourced`) so the two can be reported apart. `--split` keeps
+one list from `data/auditor_sourced_batch3/SPLIT.json`: `test_t3` (the frozen Task 3 test, 67 reviewed items), `dev`,
+`test_t3_b3`, `test_t1_b3`, `test_t2_b3`. Batch 3 ships no filing texts, so graph and retrieval methods skip its
+examples (listed in `skipped.json`).
 
 ### The `dense` baseline
 

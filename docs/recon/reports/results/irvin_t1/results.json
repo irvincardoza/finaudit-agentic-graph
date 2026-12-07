@@ -1,0 +1,374 @@
+{
+  "paired_models": [
+    "deepseek-v4-flash",
+    "qwen3.5-9b",
+    "qwen3-32b",
+    "gpt-oss-120b",
+    "gpt-6-luna",
+    "gpt-oss-20b",
+    "llama-4-scout",
+    "nemotron-3-super-120b"
+  ],
+  "missing": [],
+  "incomplete": [],
+  "reference_rules": {
+    "always 'doesn't hold up' (the paper's all-false label set)": {
+      "acc": 0.45454545454545453,
+      "bacc": 0.5
+    },
+    "always 'holds up'": {
+      "acc": 0.5454545454545454,
+      "bacc": 0.5
+    },
+    "numbers unchanged -> holds up, else doesn't hold up": {
+      "acc": 0.8181818181818182,
+      "bacc": 0.8333333333333333
+    }
+  },
+  "mean_lenient": {
+    "baseline": {
+      "acc": 0.5284090909090909,
+      "bacc": 0.5666666666666667,
+      "mcc": 0.3429382476983693,
+      "tpr": 0.9875,
+      "tnr": 0.14583333333333334,
+      "ppr": 0.9147727272727273,
+      "invalid": 0,
+      "roc_auc": null
+    },
+    "rules": {
+      "acc": 0.7897727272727273,
+      "bacc": 0.8020833333333334,
+      "mcc": 0.6203095322586684,
+      "tpr": 0.9375,
+      "tnr": 0.6666666666666666,
+      "ppr": 0.6079545454545454,
+      "invalid": 0,
+      "roc_auc": null
+    },
+    "graph_facts": {
+      "acc": 0.7784090909090909,
+      "bacc": 0.7916666666666667,
+      "mcc": 0.6054778855459103,
+      "tpr": 0.9375,
+      "tnr": 0.6458333333333334,
+      "ppr": 0.6193181818181818,
+      "invalid": 0,
+      "roc_auc": null
+    },
+    "audit_graph": {
+      "acc": 0.7727272727272727,
+      "bacc": 0.7625,
+      "mcc": 0.5500798580117023,
+      "tpr": 0.65,
+      "tnr": 0.875,
+      "ppr": 0.36363636363636365,
+      "invalid": 0,
+      "roc_auc": 0.8453125
+    }
+  },
+  "mean_strict": {
+    "baseline": {
+      "acc": 0.3125,
+      "bacc": 0.33958333333333335,
+      "mcc": 0.07745625668362587,
+      "tpr": 0.6375,
+      "tnr": 0.041666666666666664,
+      "ppr": 0.6306818181818181,
+      "invalid": 7.5,
+      "roc_auc": null
+    },
+    "rules": {
+      "acc": 0.44886363636363635,
+      "bacc": 0.4552083333333333,
+      "mcc": 0.47010421326490665,
+      "tpr": 0.525,
+      "tnr": 0.3854166666666667,
+      "ppr": 0.3352272727272727,
+      "invalid": 9.625,
+      "roc_auc": null
+    },
+    "graph_facts": {
+      "acc": 0.5,
+      "bacc": 0.50625,
+      "mcc": 0.502140365143203,
+      "tpr": 0.575,
+      "tnr": 0.4375,
+      "ppr": 0.36363636363636365,
+      "invalid": 8.125,
+      "roc_auc": null
+    },
+    "audit_graph": {
+      "acc": 0.5852272727272727,
+      "bacc": 0.5760416666666667,
+      "mcc": 0.5673956155026537,
+      "tpr": 0.475,
+      "tnr": 0.6770833333333333,
+      "ppr": 0.2556818181818182,
+      "invalid": 5.5,
+      "roc_auc": 0.85625
+    }
+  },
+  "tests": {
+    "All 22 examples|rules_vs_baseline": {
+      "acc_diff": 0.26136363636363635,
+      "sign_flip_p": 0.0038649806750966245,
+      "bacc_diff": 0.23541666666666666,
+      "ci": [
+        0.14372395833333335,
+        0.31565104166666635
+      ]
+    },
+    "All 22 examples|graph_facts_vs_baseline": {
+      "acc_diff": 0.25,
+      "sign_flip_p": 0.0038799806000969993,
+      "bacc_diff": 0.225,
+      "ci": [
+        0.14270833333333333,
+        0.2989583333333333
+      ]
+    },
+    "All 22 examples|audit_graph_vs_baseline": {
+      "acc_diff": 0.24431818181818182,
+      "sign_flip_p": 0.07162464187679062,
+      "bacc_diff": 0.1958333333333333,
+      "ci": [
+        0.1020833333333333,
+        0.285442708333333
+      ]
+    },
+    "All 22 examples|graph_facts_vs_rules": {
+      "acc_diff": -0.011363636363636364,
+      "sign_flip_p": 0.7809360953195233,
+      "bacc_diff": -0.010416666666666657,
+      "ci": [
+        -0.04687500000000004,
+        0.023958333333333345
+      ]
+    },
+    "All 22 examples|audit_graph_vs_rules": {
+      "acc_diff": -0.017045454545454544,
+      "sign_flip_p": 0.8777806110969445,
+      "bacc_diff": -0.039583333333333345,
+      "ci": [
+        -0.13437499999999997,
+        0.05624999999999997
+      ]
+    },
+    "Without Diamond Foods (M9, input-insufficient)|rules_vs_baseline": {
+      "acc_diff": 0.27976190476190477,
+      "sign_flip_p": 0.0032799836000819995,
+      "bacc_diff": 0.23958333333333331,
+      "ci": [
+        0.14930555555555558,
+        0.32291666666666663
+      ]
+    },
+    "Without Diamond Foods (M9, input-insufficient)|graph_facts_vs_baseline": {
+      "acc_diff": 0.26785714285714285,
+      "sign_flip_p": 0.0030299848500757497,
+      "bacc_diff": 0.22916666666666669,
+      "ci": [
+        0.14583333333333331,
+        0.30208333333333337
+      ]
+    },
+    "Without Diamond Foods (M9, input-insufficient)|audit_graph_vs_baseline": {
+      "acc_diff": 0.2916666666666667,
+      "sign_flip_p": 0.031069844650776748,
+      "bacc_diff": 0.21874999999999994,
+      "ci": [
+        0.13194444444444442,
+        0.3055555555555555
+      ]
+    },
+    "Without Diamond Foods (M9, input-insufficient)|graph_facts_vs_rules": {
+      "acc_diff": -0.011904761904761904,
+      "sign_flip_p": 0.7807110964445177,
+      "bacc_diff": -0.01041666666666663,
+      "ci": [
+        -0.048611111111111105,
+        0.026041666666666657
+      ]
+    },
+    "Without Diamond Foods (M9, input-insufficient)|audit_graph_vs_rules": {
+      "acc_diff": 0.011904761904761904,
+      "sign_flip_p": 0.932760336198319,
+      "bacc_diff": -0.020833333333333356,
+      "ci": [
+        -0.11284722222222224,
+        0.07118055555555554
+      ]
+    }
+  },
+  "per_example": {
+    "C1": {
+      "baseline": 0.25,
+      "rules": 1.0,
+      "graph_facts": 1.0,
+      "audit_graph": 1.0
+    },
+    "C2": {
+      "baseline": 0.0,
+      "rules": 0.625,
+      "graph_facts": 0.5,
+      "audit_graph": 0.875
+    },
+    "C3": {
+      "baseline": 0.0,
+      "rules": 0.0,
+      "graph_facts": 0.125,
+      "audit_graph": 0.625
+    },
+    "C4": {
+      "baseline": 0.25,
+      "rules": 1.0,
+      "graph_facts": 1.0,
+      "audit_graph": 1.0
+    },
+    "C5": {
+      "baseline": 0.375,
+      "rules": 1.0,
+      "graph_facts": 1.0,
+      "audit_graph": 1.0
+    },
+    "C6": {
+      "baseline": 0.125,
+      "rules": 0.875,
+      "graph_facts": 0.75,
+      "audit_graph": 1.0
+    },
+    "C7": {
+      "baseline": 0.125,
+      "rules": 0.75,
+      "graph_facts": 0.5,
+      "audit_graph": 0.875
+    },
+    "C8": {
+      "baseline": 0.125,
+      "rules": 0.75,
+      "graph_facts": 0.875,
+      "audit_graph": 1.0
+    },
+    "C9": {
+      "baseline": 0.0,
+      "rules": 0.875,
+      "graph_facts": 0.75,
+      "audit_graph": 1.0
+    },
+    "C10": {
+      "baseline": 0.5,
+      "rules": 1.0,
+      "graph_facts": 1.0,
+      "audit_graph": 1.0
+    },
+    "M1": {
+      "baseline": 1.0,
+      "rules": 1.0,
+      "graph_facts": 1.0,
+      "audit_graph": 1.0
+    },
+    "M2": {
+      "baseline": 1.0,
+      "rules": 1.0,
+      "graph_facts": 1.0,
+      "audit_graph": 0.375
+    },
+    "M3": {
+      "baseline": 1.0,
+      "rules": 1.0,
+      "graph_facts": 1.0,
+      "audit_graph": 0.625
+    },
+    "M4": {
+      "baseline": 1.0,
+      "rules": 1.0,
+      "graph_facts": 1.0,
+      "audit_graph": 0.875
+    },
+    "M5": {
+      "baseline": 1.0,
+      "rules": 1.0,
+      "graph_facts": 1.0,
+      "audit_graph": 0.875
+    },
+    "M6": {
+      "baseline": 1.0,
+      "rules": 1.0,
+      "graph_facts": 1.0,
+      "audit_graph": 0.625
+    },
+    "M7": {
+      "baseline": 1.0,
+      "rules": 1.0,
+      "graph_facts": 1.0,
+      "audit_graph": 1.0
+    },
+    "M8": {
+      "baseline": 0.0,
+      "rules": 0.125,
+      "graph_facts": 0.25,
+      "audit_graph": 0.5
+    },
+    "M9": {
+      "baseline": 1.0,
+      "rules": 0.875,
+      "graph_facts": 0.875,
+      "audit_graph": 0.25
+    },
+    "M10": {
+      "baseline": 0.0,
+      "rules": 0.0,
+      "graph_facts": 0.0,
+      "audit_graph": 0.625
+    },
+    "M11": {
+      "baseline": 0.875,
+      "rules": 0.625,
+      "graph_facts": 0.5,
+      "audit_graph": 0.5
+    },
+    "M12": {
+      "baseline": 1.0,
+      "rules": 0.875,
+      "graph_facts": 1.0,
+      "audit_graph": 0.375
+    }
+  },
+  "spend_known_usd": 0.263089896,
+  "n_cost_unknown": 0,
+  "runs": {
+    "deepseek-v4-flash|baseline": "runs\\irv_t1_deepseek-v4-flash__baseline_deepseek-deepseek-v4-flash_live_28bd74fd",
+    "deepseek-v4-flash|rules": "runs\\irv_t1_deepseek-v4-flash__rules_deepseek-deepseek-v4-flash_live_7b82180a",
+    "deepseek-v4-flash|graph_facts": "runs\\irv_t1_deepseek-v4-flash__graph_facts_deepseek-deepseek-v4-flash_live_59a3d7bc",
+    "deepseek-v4-flash|audit_graph": "runs\\irv_t1_deepseek-v4-flash__audit_graph_deepseek-deepseek-v4-flash_live_49f1d496",
+    "qwen3.5-9b|baseline": "runs\\irv_t1_qwen3.5-9b__baseline_qwen-qwen3.5-9b_live_1c73bb4b",
+    "qwen3.5-9b|rules": "runs\\irv_t1_qwen3.5-9b__rules_qwen-qwen3.5-9b_live_781f50be",
+    "qwen3.5-9b|graph_facts": "runs\\irv_t1_qwen3.5-9b__graph_facts_qwen-qwen3.5-9b_live_6496a8a2",
+    "qwen3.5-9b|audit_graph": "runs\\irv_t1_qwen3.5-9b__audit_graph_qwen-qwen3.5-9b_live_cfb0a0e6",
+    "qwen3-32b|baseline": "runs\\irv_t1_qwen3-32b__baseline_qwen-qwen3-32b_live_51f1a2b1",
+    "qwen3-32b|rules": "runs\\irv_t1_qwen3-32b__rules_qwen-qwen3-32b_live_7ada19c3",
+    "qwen3-32b|graph_facts": "runs\\irv_t1_qwen3-32b__graph_facts_qwen-qwen3-32b_live_2147d1f1",
+    "qwen3-32b|audit_graph": "runs\\irv_t1_qwen3-32b__audit_graph_qwen-qwen3-32b_live_5d37eaba",
+    "gpt-oss-120b|baseline": "runs\\irv_t1_gpt-oss-120b__baseline_openai-gpt-oss-120b_live_2c22a188",
+    "gpt-oss-120b|rules": "runs\\irv_t1_gpt-oss-120b__rules_openai-gpt-oss-120b_live_2aea3607",
+    "gpt-oss-120b|graph_facts": "runs\\irv_t1_gpt-oss-120b__graph_facts_openai-gpt-oss-120b_live_512c3604",
+    "gpt-oss-120b|audit_graph": "runs\\irv_t1_gpt-oss-120b__audit_graph_openai-gpt-oss-120b_live_1563b777",
+    "gpt-6-luna|baseline": "runs\\irv_t1_gpt-6-luna__baseline_openai-gpt-6-luna_live_2bd90597",
+    "gpt-6-luna|rules": "runs\\irv_t1_gpt-6-luna__rules_openai-gpt-6-luna_live_4607f5b2",
+    "gpt-6-luna|graph_facts": "runs\\irv_t1_gpt-6-luna__graph_facts_openai-gpt-6-luna_live_c3eb8916",
+    "gpt-6-luna|audit_graph": "runs\\irv_t1_gpt-6-luna__audit_graph_openai-gpt-6-luna_live_de77550d",
+    "gpt-oss-20b|baseline": "runs\\irv_t1_gpt-oss-20b__baseline_openai-gpt-oss-20b_live_1dc075c3",
+    "gpt-oss-20b|rules": "runs\\irv_t1_gpt-oss-20b__rules_openai-gpt-oss-20b_live_8112cbc9",
+    "gpt-oss-20b|graph_facts": "runs\\irv_t1_gpt-oss-20b__graph_facts_openai-gpt-oss-20b_live_eb3543e4",
+    "gpt-oss-20b|audit_graph": "runs\\irv_t1_gpt-oss-20b__audit_graph_openai-gpt-oss-20b_live_dc58e2f5",
+    "llama-4-scout|baseline": "runs\\irv_t1_llama-4-scout__baseline_meta-llama-llama-4-scout_live_75d992eb",
+    "llama-4-scout|rules": "runs\\irv_t1_llama-4-scout__rules_meta-llama-llama-4-scout_live_d3b8ef06",
+    "llama-4-scout|graph_facts": "runs\\irv_t1_llama-4-scout__graph_facts_meta-llama-llama-4-scout_live_8187d599",
+    "llama-4-scout|audit_graph": "runs\\irv_t1_llama-4-scout__audit_graph_meta-llama-llama-4-scout_live_6ed403a9",
+    "nemotron-3-super-120b|baseline": "runs\\irv_t1_nemotron-3-super-120b__baseline_nvidia-nemotron-3-super-120b-a12b_live_bfbbbefe",
+    "nemotron-3-super-120b|rules": "runs\\irv_t1_nemotron-3-super-120b__rules_nvidia-nemotron-3-super-120b-a12b_live_19db6f38",
+    "nemotron-3-super-120b|graph_facts": "runs\\irv_t1_nemotron-3-super-120b__graph_facts_nvidia-nemotron-3-super-120b-a12b_live_0bac4bef",
+    "nemotron-3-super-120b|audit_graph": "runs\\irv_t1_nemotron-3-super-120b__audit_graph_nvidia-nemotron-3-super-120b-a12b_live_d243162b"
+  }
+}

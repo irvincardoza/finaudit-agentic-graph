@@ -29,6 +29,36 @@ questions.
 
 Where a review used `label_override`, the label in `task_examples.jsonl` is already the auditor's final label.
 
+## Batch 3: `auditor_sourced_batch3/` (kept apart)
+
+104 more examples (Task 1: 16, Task 2: 58, Task 3: 30) that the auditor **sourced and labelled himself**: he named the
+SEC enforcement record and the filing passage or restatement table, and wrote the label and a note. The model-visible
+input was then cut from the filing by code (`input_assembly` in `provenance`) and checked word for word against it. The
+auditor did **not** check those cut passages, so these are not reviewed examples and are never pooled silently with
+`auditor_reviewed_v1/`:
+
+- `review_status` is `auditor_sourced` and `gold_label` is his label (`proposed_label` keeps it too; `label_note` says
+  where it came from). `finaudit run --dataset sourced_batch3` or `--dataset all223` loads them, and every record carries
+  `gold_source` (`auditor_reviewed` / `auditor_sourced`).
+- `quality.json`: 11 inputs with an automated flag (a PDF page header inside the passage, `page_residue`; or a passage
+  that stops mid-sentence, `truncated`).
+- `SPLIT.json`: the splits used in `docs/results_all223/`, including `test_t3`, the frozen Task 3 test of 67 items from
+  `auditor_reviewed_v1/`.
+- No filing texts are in this folder (the source ids do not follow the `_orig` / `_rest` naming the graph's leakage
+  guard needs), so `walk`, `react`, `whole`, `bm25` and `dense` skip these examples; only the passage methods run on them.
+  The texts are in `recon/batch_03/text/` and `recon/reviewed_v2/text/`, where AG2 reads them.
+- Built by `scripts/import_afbrecon_batch3.py` from the afbrecon reconstruction; Task 3 has no `ACCOUNTING_ESTIMATE`
+  item and one `REVENUE_TIMING` item here.
+
+## `recon/`: the afbrecon datasets
+
+The datasets, review sheets and curation specs of the afbrecon reconstruction (`docs/recon.md`), in afbrecon's own format
+(`data/recon/README.md` lists every version). The one behind `docs/results_all223/` is `recon/reviewed_v2/`: all 223
+examples (this folder's reviewed set plus batch 3) with their filing texts, `SPLIT.json`, `doc_context.jsonl` and
+`ag2_spine.jsonl` (the AG2 graph input). `recon/review/ba_returns/` holds the auditor's returned sheets, including his
+batch 3 sourcing sheet. Raw SEC downloads are not shipped; `scripts/recon/data/restore_raw_from_sec.py` fetches them and
+checks each SHA-256. Irvin's own Task 1-2 sets are not copied here.
+
 ## Which filing a graph is built from
 
 A graph is built from the **original** filing the input was quoted from, found through the example's `input_source`

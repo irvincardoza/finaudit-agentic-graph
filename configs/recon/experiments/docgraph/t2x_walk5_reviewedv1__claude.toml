@@ -1,0 +1,92 @@
+# Graph-walking agents on reviewer-checked cases from data/recon/reviewed_v1 (reviewer BA-1, from branch
+# manish/integration-2026-11-30). Task 2: 3 misleading, 2 not misleading, all accepted by the reviewer. The filing is the one each input was quoted from; restated filings are refused.
+[run]
+dataset_dir = "data/recon/reviewed_v1"
+task = "task2"
+source = "input_evidence"
+example_ids = ["ex_case_sncr_aaer4302_t2", "ex_case_rol_aaer4294_t2", "ex_case_cmp_aaer4340_x_t2_cap_fy2017", "ex_case_khc_aaer4248_x_t2_ctrl_us_fy2021", "ex_case_sncr_aaer4302_x_t2_ctrl_rev_fy2021"]
+max_cost_usd = 3.0
+
+[planner]
+model = "anthropic/claude-opus-5.5"
+temperature = 0.0
+omit_temperature = true
+omit_seed = true
+max_tokens = 4000
+seed = 13
+response_format = "none"
+strict_model_match = true
+max_retries = 5
+backoff_base = 4.0
+timeout_s = 600.0
+accepted_returned_models = ["anthropic/claude-opus-5.5-20260921"]
+prompt_per_mtok = 4
+completion_per_mtok = 20
+[planner.provider]
+only = ["anthropic"]
+allow_fallbacks = false
+require_parameters = true
+data_collection = "deny"
+
+[explorer]
+model = "anthropic/claude-haiku-5.5"
+temperature = 0.0
+omit_temperature = true
+omit_seed = true
+max_tokens = 2000
+seed = 13
+response_format = "none"
+strict_model_match = true
+max_retries = 5
+backoff_base = 4.0
+timeout_s = 600.0
+accepted_returned_models = ["anthropic/claude-haiku-5.5-20261007"]
+prompt_per_mtok = 0.1
+completion_per_mtok = 0.5
+[explorer.provider]
+only = ["anthropic"]
+allow_fallbacks = false
+require_parameters = true
+data_collection = "deny"
+
+[judge]
+model = "anthropic/claude-opus-5.5"
+temperature = 0.0
+omit_temperature = true
+omit_seed = true
+max_tokens = 4000
+seed = 13
+response_format = "none"
+strict_model_match = true
+max_retries = 5
+backoff_base = 4.0
+timeout_s = 600.0
+accepted_returned_models = ["anthropic/claude-opus-5.5-20260921"]
+prompt_per_mtok = 4
+completion_per_mtok = 20
+[judge.provider]
+only = ["anthropic"]
+allow_fallbacks = false
+require_parameters = true
+data_collection = "deny"
+
+[critic]
+model = "anthropic/claude-haiku-5.5"
+temperature = 0.0
+omit_temperature = true
+omit_seed = true
+max_tokens = 2000
+seed = 13
+response_format = "none"
+strict_model_match = true
+max_retries = 5
+backoff_base = 4.0
+timeout_s = 600.0
+accepted_returned_models = ["anthropic/claude-haiku-5.5-20261007"]
+prompt_per_mtok = 0.1
+completion_per_mtok = 0.5
+[critic.provider]
+only = ["anthropic"]
+allow_fallbacks = false
+require_parameters = true
+data_collection = "deny"

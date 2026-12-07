@@ -100,7 +100,7 @@ with fewer than 3 digits and no decimal point or % sign.
 
 ## Honest status
 
-- Tasks 1–3: the pipeline runs end to end. This repository commits no accuracy numbers; run `finaudit run` to produce them.
+- Tasks 1–3: the pipeline runs end to end. The only committed accuracy numbers are the passage-level results in `docs/results_all223/` (made with the afbrecon reconstruction in `src/finaudit/recon/`, same prompts; see its README and `docs/recon.md`); run `finaudit run` to produce your own.
   In earlier internal runs the graph matched whole-filing accuracy at about 40% of the tokens but did not raise accuracy.
   The remaining Task 1 errors came from ambiguity in the decision rule, and many Task 2 misleading cases hide the facts from the filing.
 - Tasks 4 and 5 are new designs awaiting supervisor and team approval, and the Task 5 gold needs human checking.

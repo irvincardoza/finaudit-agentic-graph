@@ -2,6 +2,7 @@
 
     passage         the task prompt exactly as AuditFraudBench gives it: no filing, no rules
     passage_rules   the same plus the team's decision rules
+    passage_guided  the paper prompt plus one block: a decision procedure and the auditor's annotation rules (all223)
     whole           the rules prompt plus the whole original filing (cut at WHOLE_MAX_CHARS, and said so in the record)
     bm25            the rules prompt plus the BM25-best paragraphs and table rows of the filing for the passage
     dense           the same with the paragraphs and rows closest in meaning to the passage (local embedding model, dense.py)
@@ -18,9 +19,10 @@ from typing import Any
 
 from . import dense as D
 from .graph.build import DocGraph
-from .tasks.prompts import render_prompt
+from .tasks.prompts import render_guided, render_prompt
 
-METHODS = ("walk", "react", "passage", "passage_rules", "whole", "bm25", "dense")
+METHODS = ("walk", "react", "passage", "passage_rules", "passage_guided", "whole", "bm25", "dense")
+PASSAGE_ONLY = ("passage", "passage_rules", "passage_guided")   # one call on the model-visible input; Task 3 runs only these
 NEEDS_FILING = ("walk", "react", "whole", "bm25", "dense")
 WHOLE_MAX_CHARS = 700_000   # about 175k tokens
 BM25_K = 12
@@ -59,6 +61,8 @@ def build_prompt(method: str, task: str, inputs: dict[str, Any], g: DocGraph | N
         return render_prompt(task, inputs), {}
     if method == "passage_rules":
         return render_prompt(task, inputs, rules=True), {}
+    if method == "passage_guided":
+        return render_guided(task, inputs), {}
     base = render_prompt(task, inputs, rules=True)
     head, sep, tail = base.partition("Return your answer as valid JSON")
     if method == "whole":

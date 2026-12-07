@@ -5,11 +5,12 @@ import argparse
 import json
 import sys
 import tomllib
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
 from . import runner
-from .data import DEFAULT_DATASET, graph_source, load_examples
+from .data import DATASETS, DEFAULT_DATASET, graph_source, load_dataset, load_examples
 from .graph.build import DocGraph, build_docgraph
 from .llm import CostCapReached, make_client
 
@@ -47,11 +48,13 @@ def _live_gate(a, plan: str, worst: float, cap: float) -> bool:
 
 # ------------------------------------------------------------------------------------------------ commands
 def cmd_data(a) -> None:
-    from .data import quality_flags
-    bad = quality_flags()
+    from .data import gold_source, quality_flags
+    bad = {k for d in DATASETS[a.dataset] for k in quality_flags(d)}
     for task in ("task1", "task2", "task3"):
-        rows = load_examples(task=task)
-        print(f"{task}: {len(rows)} reviewed examples, {sum(r['example_id'] in bad for r in rows)} with a known input defect (quality.json)")
+        rows = load_dataset(a.dataset, task)
+        src = Counter(gold_source(r) for r in rows)
+        print(f"{task}: {len(rows)} examples ({', '.join(f'{k} {v}' for k, v in sorted(src.items()))}), "
+              f"{sum(r['example_id'] in bad for r in rows)} with a known input defect (quality.json)")
         if task != "task3" or a.all:
             for r in rows:
                 print(f"   {r['example_id']}  gold={r['gold_label']}")
@@ -85,13 +88,13 @@ def cmd_run(a) -> None:
     bad = [x for x in ablate if x not in ABLATIONS]
     if bad or (ablate and method not in ("walk", "react")):
         raise SystemExit(f"--ablate takes {', '.join(ABLATIONS)} and only applies to --method walk or react")
-    if a.task == "task3" and method not in ("passage", "passage_rules"):
-        raise SystemExit("Task 3 has no filing: use --method passage or passage_rules")
-    ex = load_examples(DEFAULT_DATASET, a.task, a.examples or None, skip_flagged=a.skip_flagged)
+    if a.task == "task3" and method not in ("passage", "passage_rules", "passage_guided"):
+        raise SystemExit("Task 3 has no filing: use --method passage, passage_rules or passage_guided")
+    ex = load_dataset(a.dataset, a.task, a.examples or None, skip_flagged=a.skip_flagged, split=a.split)
     ids = [e["example_id"] for e in ex]
     plan = runner.plan_id(cfg, a.task, ids, {"method": method, "ablate": ablate, "runs": a.runs, "seed": a.seed})
     how = "graph-walking agents" if method == "walk" else ("one generic tool-using agent" if method == "react" else f"baseline '{method}', no graph walking")
-    print(f"{a.task}: {len(ex)} reviewed examples, {how}{' with ablation ' + ', '.join(ablate) if ablate else ''}, {a.runs} run(s)")
+    print(f"{a.task}: {len(ex)} examples from {a.dataset}{' split ' + a.split if a.split else ''}, {how}{' with ablation ' + ', '.join(ablate) if ablate else ''}, {a.runs} run(s)")
     if not _live_gate(a, plan, a.runs * runner.worst_case_usd(cfg, a.task, len(ex), method), cfg["run"]["max_cost_usd"]):
         return
     base, spent = Path("runs") / f"{a.task}_{method}{'_' + '+'.join(ablate) if ablate else ''}_{plan}", 0.0
@@ -205,7 +208,19 @@ def cmd_demo(a) -> None:
     print("[4/4] 3D view:", a.out, write_html3d(g, a.out, 1500, {"P390": 0}))
 
 
+def cmd_recon(argv: list[str]) -> int:
+    """`finaudit recon ...` runs the afbrecon toolkit (the `afb` command; docs/recon/README.md). It needs the `recon` extra."""
+    try:
+        from .recon.cli import main as recon_main
+    except ImportError as e:
+        raise SystemExit(f"finaudit recon needs the optional packages: pip install -e \".[recon]\"  ({e})")
+    return recon_main(argv)
+
+
 def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["recon"]:     # passed through untouched, so every `afb` command and flag works as documented
+        return cmd_recon(argv[1:])
     ap = argparse.ArgumentParser(prog="finaudit", description="Agentic document graphs for SEC 10-K auditing.")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
@@ -214,7 +229,9 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--live", action="store_true", help="make paid model calls")
         p.add_argument("--confirm-plan", help="the PLAN ID printed by the free plan")
 
-    p = sub.add_parser("data", help="list the auditor's reviewed examples"); p.add_argument("--all", action="store_true"); p.set_defaults(f=cmd_data)
+    p = sub.add_parser("data", help="list the auditor's reviewed examples"); p.add_argument("--all", action="store_true")
+    p.add_argument("--dataset", choices=sorted(DATASETS), default="reviewed_v1", help="reviewed_v1 (default), sourced_batch3 or all223"); p.set_defaults(f=cmd_data)
+    sub.add_parser("recon", help="the afbrecon toolkit behind docs/results_all223 (same as `afb`; needs the recon extra)")
     p = sub.add_parser("demo", help="no-key demo on one real filing"); p.add_argument("--out", default="graph3d.html"); p.set_defaults(f=cmd_demo)
     p = sub.add_parser("app", help="one-file web app for Tasks 4 and 5 on a filing (open it in a browser)")
     p.add_argument("file"); p.add_argument("--out", default="app.html"); p.add_argument("--title"); p.set_defaults(f=cmd_app)
@@ -224,7 +241,10 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(f=cmd_graph)
     p = sub.add_parser("run", help="Tasks 1-3 on the auditor's reviewed examples"); p.add_argument("task", choices=["task1", "task2", "task3"])
     p.add_argument("--examples", nargs="*"); live(p)
-    p.add_argument("--method", choices=["walk", "react", "passage", "passage_rules", "whole", "bm25", "dense"], default="walk",
+    p.add_argument("--dataset", choices=sorted(DATASETS), default="reviewed_v1",
+                   help="reviewed_v1 (default, the auditor-reviewed set), sourced_batch3 (auditor-sourced batch 3) or all223 (both)")
+    p.add_argument("--split", help="keep one split from SPLIT.json, e.g. test_t3 (the frozen Task 3 test), test_t2_b3")
+    p.add_argument("--method", choices=["walk", "react", "passage", "passage_rules", "passage_guided", "whole", "bm25", "dense"], default="walk",
                    help="walk = graph agents (default); the rest are baselines (see docs/experiments.md)")
     p.add_argument("--ablate", nargs="*", metavar="PART", help="switch off a part of the walk: shuffle_edges no_same_number no_planner no_critic no_codecheck")
     p.add_argument("--runs", type=int, default=1, help="independent repeats; each gets its own cache namespace")
