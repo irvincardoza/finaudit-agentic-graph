@@ -1,0 +1,403 @@
+{
+  "settings": {
+    "invalid_policy": "count_as_wrong",
+    "class_universe": "declared",
+    "rouge_primary_stemmer": false,
+    "rouge_stemmer_settings": [
+      false,
+      true
+    ],
+    "parse_mode": "lenient"
+  },
+  "tasks": {
+    "task1": {
+      "n": 20,
+      "classification": {
+        "n_total": 20,
+        "n_evaluated": 20,
+        "n_invalid": 0,
+        "invalid_rate": 0.0,
+        "invalid_policy": "count_as_wrong",
+        "invalid_excluded": false,
+        "accuracy": 0.85,
+        "per_class": {
+          "true": {
+            "support": 12,
+            "predicted": 13,
+            "tp": 11,
+            "fp": 2,
+            "fn": 1,
+            "precision": 0.8461538461538461,
+            "recall": 0.9166666666666666,
+            "f1": 0.8799999999999999,
+            "precision_defined": true,
+            "recall_defined": true
+          },
+          "false": {
+            "support": 8,
+            "predicted": 7,
+            "tp": 6,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.8571428571428571,
+            "recall": 0.75,
+            "f1": 0.7999999999999999,
+            "precision_defined": true,
+            "recall_defined": true
+          }
+        },
+        "class_universes": {
+          "declared": [
+            "true",
+            "false"
+          ],
+          "gold_present": [
+            "true",
+            "false"
+          ],
+          "gold_or_pred_present": [
+            "true",
+            "false"
+          ]
+        },
+        "macro_f1_by_universe": {
+          "declared": 0.8399999999999999,
+          "gold_present": 0.8399999999999999,
+          "gold_or_pred_present": 0.8399999999999999
+        },
+        "primary_universe": "declared",
+        "macro_f1": 0.8399999999999999,
+        "gold_class_count": 2,
+        "single_class_gold": false,
+        "confusion_matrix": {
+          "true": {
+            "true": 11,
+            "false": 1,
+            "__INVALID__": 0
+          },
+          "false": {
+            "true": 2,
+            "false": 6,
+            "__INVALID__": 0
+          }
+        },
+        "detection": {
+          "balanced_accuracy": 0.8333333333333333,
+          "balanced_accuracy_classes": [
+            "true",
+            "false"
+          ],
+          "mcc": 0.6847367880174606,
+          "mcc_defined": true,
+          "invalid_convention": "invalid outputs are always wrong (a separate predicted column)",
+          "positive_label": "false",
+          "n_pos": 8,
+          "n_neg": 12,
+          "tpr": 0.75,
+          "tnr": 0.9166666666666666,
+          "predicted_positive_rate": 0.35
+        },
+        "binary_diagnostic": {
+          "positive_label": "false",
+          "positive_class_f1": 0.7999999999999999,
+          "note": "binary F1 of the positive class only; differs from macro-F1 whenever the other class has no gold support (macro then includes a 0.0 class)."
+        }
+      },
+      "explanation": {
+        "stemmer_false": {
+          "n_total": 20,
+          "n_scorable": 20,
+          "n_no_gold_explanation": 0,
+          "n_conditional": 17,
+          "library": {
+            "library": "rouge-score",
+            "version": "0.1.2",
+            "tokenizer": "rouge_score default: lowercase, re.sub(r'[^a-z0-9]+',' '), whitespace split",
+            "stemmer": "none",
+            "use_stemmer": false,
+            "averaging": "mean over examples of sentence-level scores",
+            "primary_measure": "fmeasure"
+          },
+          "scores": {
+            "rouge1": {
+              "precision": {
+                "conditional": 0.2997256676918921,
+                "gated": 0.25476681753810826
+              },
+              "recall": {
+                "conditional": 0.43695937027009096,
+                "gated": 0.3714154647295773
+              },
+              "fmeasure": {
+                "conditional": 0.3521789073475392,
+                "gated": 0.2993520712454083
+              }
+            },
+            "rougeL": {
+              "precision": {
+                "conditional": 0.178505369933347,
+                "gated": 0.15172956444334496
+              },
+              "recall": {
+                "conditional": 0.2637390639809858,
+                "gated": 0.22417820438383793
+              },
+              "fmeasure": {
+                "conditional": 0.21092100422588578,
+                "gated": 0.1792828535920029
+              }
+            }
+          }
+        },
+        "stemmer_true": {
+          "n_total": 20,
+          "n_scorable": 20,
+          "n_no_gold_explanation": 0,
+          "n_conditional": 17,
+          "library": {
+            "library": "rouge-score",
+            "version": "0.1.2",
+            "tokenizer": "rouge_score default: lowercase, re.sub(r'[^a-z0-9]+',' '), whitespace split",
+            "stemmer": "nltk PorterStemmer (tokens > 3 chars)",
+            "use_stemmer": true,
+            "averaging": "mean over examples of sentence-level scores",
+            "primary_measure": "fmeasure"
+          },
+          "scores": {
+            "rouge1": {
+              "precision": {
+                "conditional": 0.32292810774223646,
+                "gated": 0.274488891580901
+              },
+              "recall": {
+                "conditional": 0.4710819952052937,
+                "gated": 0.40041969592449966
+              },
+              "fmeasure": {
+                "conditional": 0.3795251038196166,
+                "gated": 0.32259633824667416
+              }
+            },
+            "rougeL": {
+              "precision": {
+                "conditional": 0.18377939373392943,
+                "gated": 0.15621248467384002
+              },
+              "recall": {
+                "conditional": 0.271875756329609,
+                "gated": 0.23109439288016764
+              },
+              "fmeasure": {
+                "conditional": 0.21722761252700729,
+                "gated": 0.1846434706479562
+              }
+            }
+          }
+        }
+      },
+      "rouge_primary_stemmer": false,
+      "invalid_reasons": {},
+      "explanation_faithfulness": {
+        "n_checked": 20,
+        "n_with_amounts": 20,
+        "unsupported_amount_rate": 0.0,
+        "unsupported_period_rate": 0.0,
+        "any_unsupported_rate": 0.0,
+        "definition": "share of valid explanations with >=1 amount or period not present in / derivable from the model input"
+      },
+      "baselines": {
+        "constant_true": {
+          "n_total": 20,
+          "n_evaluated": 20,
+          "n_invalid": 0,
+          "invalid_rate": 0.0,
+          "invalid_policy": "count_as_wrong",
+          "invalid_excluded": false,
+          "accuracy": 0.6,
+          "per_class": {
+            "true": {
+              "support": 12,
+              "predicted": 20,
+              "tp": 12,
+              "fp": 8,
+              "fn": 0,
+              "precision": 0.6,
+              "recall": 1.0,
+              "f1": 0.7499999999999999,
+              "precision_defined": true,
+              "recall_defined": true
+            },
+            "false": {
+              "support": 8,
+              "predicted": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 8,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "precision_defined": false,
+              "recall_defined": true
+            }
+          },
+          "class_universes": {
+            "declared": [
+              "true",
+              "false"
+            ],
+            "gold_present": [
+              "true",
+              "false"
+            ],
+            "gold_or_pred_present": [
+              "true",
+              "false"
+            ]
+          },
+          "macro_f1_by_universe": {
+            "declared": 0.37499999999999994,
+            "gold_present": 0.37499999999999994,
+            "gold_or_pred_present": 0.37499999999999994
+          },
+          "primary_universe": "declared",
+          "macro_f1": 0.37499999999999994,
+          "gold_class_count": 2,
+          "single_class_gold": false,
+          "confusion_matrix": {
+            "true": {
+              "true": 12,
+              "false": 0,
+              "__INVALID__": 0
+            },
+            "false": {
+              "true": 8,
+              "false": 0,
+              "__INVALID__": 0
+            }
+          },
+          "detection": {
+            "balanced_accuracy": 0.5,
+            "balanced_accuracy_classes": [
+              "true",
+              "false"
+            ],
+            "mcc": null,
+            "mcc_defined": false,
+            "invalid_convention": "invalid outputs are always wrong (a separate predicted column)"
+          }
+        },
+        "constant_false": {
+          "n_total": 20,
+          "n_evaluated": 20,
+          "n_invalid": 0,
+          "invalid_rate": 0.0,
+          "invalid_policy": "count_as_wrong",
+          "invalid_excluded": false,
+          "accuracy": 0.4,
+          "per_class": {
+            "true": {
+              "support": 12,
+              "predicted": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 12,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "precision_defined": false,
+              "recall_defined": true
+            },
+            "false": {
+              "support": 8,
+              "predicted": 20,
+              "tp": 8,
+              "fp": 12,
+              "fn": 0,
+              "precision": 0.4,
+              "recall": 1.0,
+              "f1": 0.5714285714285715,
+              "precision_defined": true,
+              "recall_defined": true
+            }
+          },
+          "class_universes": {
+            "declared": [
+              "true",
+              "false"
+            ],
+            "gold_present": [
+              "true",
+              "false"
+            ],
+            "gold_or_pred_present": [
+              "true",
+              "false"
+            ]
+          },
+          "macro_f1_by_universe": {
+            "declared": 0.28571428571428575,
+            "gold_present": 0.28571428571428575,
+            "gold_or_pred_present": 0.28571428571428575
+          },
+          "primary_universe": "declared",
+          "macro_f1": 0.28571428571428575,
+          "gold_class_count": 2,
+          "single_class_gold": false,
+          "confusion_matrix": {
+            "true": {
+              "true": 0,
+              "false": 12,
+              "__INVALID__": 0
+            },
+            "false": {
+              "true": 0,
+              "false": 8,
+              "__INVALID__": 0
+            }
+          },
+          "detection": {
+            "balanced_accuracy": 0.5,
+            "balanced_accuracy_classes": [
+              "true",
+              "false"
+            ],
+            "mcc": null,
+            "mcc_defined": false,
+            "invalid_convention": "invalid outputs are always wrong (a separate predicted column)"
+          }
+        }
+      }
+    }
+  },
+  "usage": {
+    "original_calls": {
+      "n_calls": 20,
+      "n_from_cache": 0,
+      "prompt_tokens": 13147,
+      "completion_tokens": 3291,
+      "cost_usd_known_total": 0.00159129,
+      "n_cost_known": 20,
+      "n_cost_unknown": 0,
+      "mean_latency_s": 2.43175
+    },
+    "repair_calls": {
+      "n_calls": 0,
+      "n_from_cache": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd_known_total": 0,
+      "n_cost_known": 0,
+      "n_cost_unknown": 0,
+      "mean_latency_s": null
+    },
+    "note": "cost_usd_known_total excludes calls with unknown cost; unknown != 0"
+  },
+  "model_mismatch_count": 0,
+  "banner": [
+    "UNREVIEWED DEVELOPMENT RESULTS",
+    "REAL MODEL / UNREVIEWED DEVELOPMENT DATA / PROVISIONAL SCORES"
+  ],
+  "n_planned": 20,
+  "n_completed": 20,
+  "stop_reason": null
+}

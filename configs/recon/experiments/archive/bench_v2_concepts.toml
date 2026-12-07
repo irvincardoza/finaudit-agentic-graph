@@ -1,0 +1,49 @@
+# C4 CONCEPTS (proposed): the paper prompt + a deterministic Task 3 concept-graph hint block (src/finaudit/recon/method/concept_graph.py); tasks 1-2 identical to the baseline. One call per example.
+# Development mode: v2_draft is UNREVIEWED (LLM-proposed labels), so every score is PROVISIONAL until afb review-import.
+# Same file layout as bench_v2_facts.toml / bench_v2_concepts.toml; only [method] differs, so runs are paired by example id.
+#   afb run configs/recon/experiments/archive/bench_v2_concepts.toml --dry-run --allow-unreviewed-dev                 # offline check
+#   afb plan configs/recon/experiments/archive/bench_v2_concepts.toml --allow-unreviewed-dev [--model <id> --live-pricing]
+#   afb run  configs/recon/experiments/archive/bench_v2_concepts.toml --allow-unreviewed-dev --live --confirm-plan <PLAN ID> [--model <id> --live-pricing]
+[experiment]
+name = "bench_v2_concepts"
+dataset_dir = "data/recon/v2_draft"
+dataset_version = "v2_draft"
+mode = "development"
+tasks = ["task3"]
+selection_seed = 13
+parse_mode = "strict"
+invalid_policy = "count_as_wrong"
+class_universe = "declared"
+rouge_primary_stemmer = false
+output_dir = "runs"
+
+[method]
+name = "concepts"
+concept_suggestion = false   # true = also show the graph's category suggestion (ablation)
+
+[model]
+model = "openai/gpt-4.1-mini"   # explicit id (verified in the public catalog 2026-11-15); override with --model for other models
+temperature = 0.0
+max_tokens = 400
+seed = 13
+response_format = "none"
+strict_model_match = true
+accepted_returned_models = ["openai/gpt-4.1-mini-2025-04-14"]
+[model.provider]
+allow_fallbacks = false
+require_parameters = true
+data_collection = "deny"
+
+[pricing]                       # USD per million tokens for openai/gpt-4.1-mini (public listing 2026-11-15); use --live-pricing for other models
+prompt_per_mtok = 0.40
+completion_per_mtok = 1.60
+source = "openrouter /models/openai/gpt-4.1-mini/endpoints (tag openai)"
+model_id = "openai/gpt-4.1-mini"
+retrieved_at = "2026-11-15"
+
+[limits]
+max_requests = 60
+max_cost_usd = 2.0
+
+[repair]
+enabled = false

@@ -1,0 +1,377 @@
+html
+
+Skip to search field
+
+Skip to main content
+
+An official website of the United States government
+
+Here’s how you know
+
+Here’s how you know
+
+Official websites use .gov
+
+A .gov website belongs to an official government organization in the United States.
+
+Secure .gov websites use HTTPS
+
+A lock
+(LockA locked padlock)
+or https:// means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites.
+
+SEC homepage
+
+Menu
+
+Close
+
+Search SEC.gov & EDGAR
+
+Search
+
+Search Filings
+
+Search Filings
+
+Full Text Search
+
+Latest Filings
+
+Mutual Fund Search
+
+Variable Insurance Products Search
+
+SIC Codes
+
+CIK Lookup
+
+Public Dissemination Service (PDS)
+
+Search Assistance
+
+Submit Filings
+
+Submit Filings
+
+EDGAR Filer Management Portal
+
+EDGAR Filing Portal
+
+Online Forms Management Portal
+
+EDGAR Next
+
+Forms Index
+
+Filer Support & Resources
+
+Data & Research
+
+Data & Research
+
+Data Library
+
+Statistics & Data Visualizations
+
+Structured Data
+
+Investment Management Data
+
+Open Data at the SEC
+
+Rules, Enforcement, & Compliance
+
+Rules & Regulations
+
+Rulemaking Activity
+
+Submit Public Comments
+
+Staff Guidance
+
+No-Action, Interpretive, and Exemptive Letters
+
+Self-Regulatory Organization Rulemaking
+
+Public Petitions for Rulemaking
+
+Enforcement & Litigation
+
+Litigation Releases
+
+Administrative Proceedings
+
+Administrative Law Judge Orders and Initial Decisions
+
+Trading Suspensions
+
+Distributions to Harmed Investors
+
+Receiverships
+
+Compliance
+
+Examination Priorities
+
+Risk Alerts
+
+Compliance Outreach Program
+
+Proposed Rules
+
+What's New
+
+Whistleblower Program
+
+Featured Topics
+
+Featured Topics
+
+Crypto Task Force
+
+Cybersecurity
+
+Market Structure Analytics
+
+Saving and Investing for Military Personnel
+
+Saving and Investing for Teachers
+
+SEC-CFTC Harmonization Initiative
+
+Treasury Clearing Implementation
+
+About
+
+About
+
+Mission
+
+Commissioners
+
+Divisions & Offices
+
+Division & Office Directors
+
+Advisory Committees
+
+Budget & Performance
+
+Reports & Publications
+
+Commission Votes
+
+Contact the SEC
+
+Careers
+
+Submit a Tip or Complaint
+
+Newsroom
+
+|
+
+Investors
+
+Small Businesses
+
+Whistleblowers
+
+Newsroom
+
+|
+
+Investors
+
+Small Businesses
+
+Whistleblowers
+
+Search SEC.gov & EDGAR
+
+Search
+
+More in this Section
+
+Enforcement & Litigation
+
+Litigation Releases
+
+Administrative Proceedings
+
+Administrative Law Judge Orders and Initial Decisions
+
+Trading Suspensions
+
+Distributions to Harmed Investors
+
+Receiverships
+
+Electronic Filings in Administrative Proceedings (eFAP)
+
+Rules of Practice
+
+Applications for Reentry
+
+Reports of Investigations
+
+Whistleblower Program
+
+Public Alert: Unregistered Soliciting Entities (PAUSE)
+
+SEC Action Lookup - Individuals (SALI)
+
+Enforcement Data Delivery Standards
+
+Small Businesses
+
+Appellate Briefs
+
+Amicus / Friend of the Court Briefs
+
+Enforcement & Litigation
+
+Litigation Releases
+
+Administrative Proceedings
+
+Administrative Law Judge Orders and Initial Decisions
+
+Trading Suspensions
+
+Distributions to Harmed Investors
+
+Receiverships
+
+Electronic Filings in Administrative Proceedings (eFAP)
+
+Rules of Practice
+
+Applications for Reentry
+
+Reports of Investigations
+
+Whistleblower Program
+
+Public Alert: Unregistered Soliciting Entities (PAUSE)
+
+SEC Action Lookup - Individuals (SALI)
+
+Enforcement Data Delivery Standards
+
+Small Businesses
+
+Appellate Briefs
+
+Amicus / Friend of the Court Briefs
+
+Home
+
+Enforcement and Litigation
+
+Litigation Releases
+
+Volt Information Sciences, Inc. and Debra L. Hobbs and Jack J. Egan, Jr.
+
+Volt Information Sciences, Inc. and Debra L. Hobbs and Jack J. Egan, Jr.
+
+U.S. SECURITIES AND EXCHANGE COMMISSION
+
+Litigation Release No. 22589 / January 11, 2013
+
+Accounting and Auditing Enforcement Release No. 3439 / January 11, 2013
+
+Securities and Exchange Commission v. Volt Information Sciences, Inc. and Debra L. Hobbs, Civil Action No. 13-CV-237 (S.D.N.Y.) and 13-CV-236 (S.D.N.Y.)
+
+Securities and Exchange Commission v. Jack J. Egan, Jr., Civil Action No. 13-CV-236 (S.D.N.Y.) (January 10, 2013)
+
+<h2>headline</h2>
+Text goes here
+
+SEC Charges Volt Information Sciences, Inc. and Two Former Officers with Securities Fraud
+
+The Securities and Exchange Commission yesterday filed civil injunctive complaints in the U.S. District Court for the Southern District of New York in connection with improper accounting at Volt Information Sciences, Inc. ("Volt" or the "Company"), a company located in New York, New York.
+
+In its complaint against Jack J. Egan, Jr. Volt's former Chief Financial Officer, the Commission alleges that Egan participated in a scheme to materially overstate revenue. For Volt's fourth quarter and fiscal year ended October 28, 2007, Egan signed and filed financial statements reporting $7.55 million of revenue that had not been earned and was not recognizable under U.S. Generally Accepted Accounting Principles. The $7.55 million of improper revenue caused Volt's net income for its fourth quarter and fiscal year ended October 28, 2007, to be materially overstated. The complaint further alleges that the scheme relied on fabricated paperwork purporting to be a contract selling software to a customer. Egan knew that any sale of the software was impossible because Volt intended to lease the same software to the same customer the following year. Nevertheless, Egan authorized that the $7.55 million in improper revenue be included in the Company's consolidated income statement for 2007, which were included in Volt's: (1) 2007 Form 10-K filed with the Commission on January 11, 2008, as amended by Form 10-K/A filed with the Commission on February 25, 2008; and (2) earnings release on Form 8-K furnished to the Commission on December 20, 2007. Egan signed the fraudulent 2007 Form 10-K and subsequent SEC filings that included the same overstatement of revenue. In addition, the complaint alleges that Egan mislead Volt's external auditors and he signed one or more certifications required by Section 302 of the Sarbanes Oxley Act that were false and misleading.
+
+The Commission's complaint charges Egan with violations of Section 17(a) of the Securities Act of 1933 ("Securities Act"); Sections 10(b) and 13(b)(5) of the Securities Exchange Act of 1934 ("Exchange Act"); and Exchange Act Rules 10b-5, 13b2-1, 13b2-2, and 13a-14. The complaint further charges Egan with aiding and abetting violations by the Company. The Commission seeks that Egan be permanently enjoined, be ordered to pay a civil money penalty, and be prohibited from acting as an officer or director.
+
+In addition to the complaint against Egan, the Commission filed a settled civil action against Volt and Debra L. Hobbs ("Hobbs"), the former chief financial officer of the Volt subsidiary where the fraud originated. Without admitting or denying the complaint's allegations, Volt agreed to be enjoined from violating Section 17(a) of the Securities Act , and Sections 10(b),13(a), 13(b)(2)(A), and 13(b)(2)(B) of the Exchange Act and Exchange Act Rules 10b-5, 12b-20, 13a-1, and 13a-11. The Company cooperated during the Commission's investigation and has undertaken significant remediation efforts.
+
+Without admitting or denying the complaint's allegations, Hobbs agreed to be enjoined from violating Exchange Act Section 10(b) and Exchange Act Rule 10b-5, and from aiding and abetting violations of Sections 13(a), 13(b)(2)(A), and 13(b)(2)(B), and Exchange Act Rules 12b-20, 13a-1, and 13a-11. The judgment further provides that the Court later will determine issues relating to civil money penalty and other remedies. Hobbs has agreed to cooperate with the SEC in connection with this action.
+
+The Commission's settlements with Volt and Hobbs are subject to the approval of the U.S. District Court for the Southern District of New York.
+
+End text
+Complaint
+
+SEC Complaint - Volt Information Sciences, Inc. and Debra L. Hobbs
+
+SEC Complaint - Jack J. Egan, Jr.
+
+Return to top
+
+SEC homepage
+
+About the SEC
+
+Budget & Performance
+
+Careers
+
+Commission Votes
+
+Contact
+
+Contracts
+
+Transparency
+
+Accessibility & Disability
+
+Super Intelligence
+
+FOIA
+
+Inspector General
+
+No FEAR Act Data
+
+Ombuds
+
+SEC Excess Personal Property Guidance
+
+Websites
+
+Investor.gov
+
+Related Sites
+
+USA.gov
+
+Site Information
+
+Plain Writing
+
+Privacy & Security
+
+Site Map
+
+Stay connected. Sign up for email updates.
+
+Your email address
+
+Sign Up
+
+X
+
+Facebook
+
+Instagram
+
+RSS
+
+YouTube
+
+Email Updates

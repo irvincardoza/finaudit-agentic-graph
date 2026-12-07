@@ -1,0 +1,220 @@
+{
+ "status": "dropped candidates with reason codes (not labels)",
+ "rejects": [
+  {
+   "aaer": "AAER-3462",
+   "respondent": "PACCAR Inc, et al.",
+   "reason": "Segment reporting and cash-flow presentation deficiencies; none of the five categories describes the mechanism."
+  },
+  {
+   "aaer": "AAER-3466",
+   "respondent": "JBI, Inc., John Bordynuik and Ronald Baldwin, Jr.",
+   "reason": "Downloaded source is an SEC web page shell without the release text; unusable input."
+  },
+  {
+   "aaer": "AAER-3504",
+   "respondent": "China Ruitai International Holdings Co., Ltd. Ma, Dian Min Ma, Gang Tian, Jin",
+   "reason": "Order summary not located in the extracted text (respondent section only); needs a person to read the order."
+  },
+  {
+   "aaer": "AAER-3508",
+   "respondent": "JBI, Inc., John Bordynuik and Ronald Baldwin, Jr.",
+   "reason": "Duplicate of the JBI matter (final judgment notice for one defendant)."
+  },
+  {
+   "aaer": "AAER-3540",
+   "respondent": "China MediaExpress Holdings, Inc. and Zheng Cheng",
+   "reason": "Duplicate of the China MediaExpress matter (default judgment notice)."
+  },
+  {
+   "aaer": "AAER-3569",
+   "respondent": "Volt Information Sciences, Inc. and Debra L. Hobbs; Jack J. Egan, Jr.",
+   "reason": "Duplicate of the Volt matter (final judgment notice)."
+  },
+  {
+   "aaer": "AAER-3615",
+   "respondent": "Baker Tilly Hong Kong Limited, et al.",
+   "reason": "Auditor misconduct case (audit firm respondent); no issuer reporting mechanism to classify."
+  },
+  {
+   "aaer": "AAER-3705",
+   "respondent": "Idle Media, Inc., and Marcus Frasier",
+   "reason": "Consolidation and omitted-subsidiary errors; none of the five categories describes the mechanism."
+  },
+  {
+   "aaer": "AAER-3730",
+   "respondent": "New Stream Capital, LLC, et al.",
+   "reason": "Hedge fund adviser case; not an issuer financial-reporting mechanism."
+  },
+  {
+   "aaer": "AAER-3739",
+   "respondent": "SciClone Pharmaceuticals, Inc.",
+   "reason": "FCPA bribery case; not one of the five financial-reporting categories."
+  },
+  {
+   "aaer": "AAER-3756",
+   "respondent": "Magnum Hunter Resources Corporation",
+   "reason": "Internal-control evaluation failures only; no misstatement mechanism to classify."
+  },
+  {
+   "aaer": "AAER-3794",
+   "respondent": "Key Energy Services, Inc.",
+   "reason": "FCPA books-and-records case; not one of the five financial-reporting categories."
+  },
+  {
+   "aaer": "AAER-3822",
+   "respondent": "Powersecure International, Inc.",
+   "reason": "Segment identification and reporting only; none of the five categories describes the mechanism."
+  },
+  {
+   "aaer": "AAER-3899",
+   "respondent": "Paritz & Company, P.A., et al.",
+   "reason": "Auditor misconduct case (audit firm respondent)."
+  },
+  {
+   "aaer": "AAER-3938",
+   "respondent": "Panasonic Corporation",
+   "reason": "FCPA bribery is the first-listed finding; not one of the five financial-reporting categories."
+  },
+  {
+   "aaer": "AAER-3981",
+   "respondent": "Cardiff Lexington Corporation (f/k/a Cardiff International, Inc.)",
+   "reason": "Interim review requirement violation only; no misstatement mechanism."
+  },
+  {
+   "aaer": "AAER-3982",
+   "respondent": "Cool Technologies, Inc.",
+   "reason": "Interim review requirement violation only; no misstatement mechanism."
+  },
+  {
+   "aaer": "AAER-3983",
+   "respondent": "Dasan Zhone Solutions, Inc.",
+   "reason": "Interim review requirement violation only; no misstatement mechanism."
+  },
+  {
+   "aaer": "AAER-3984",
+   "respondent": "First Hartford Corporation",
+   "reason": "Interim review requirement violation only; no misstatement mechanism."
+  },
+  {
+   "aaer": "AAER-3985",
+   "respondent": "Infrax Systems, Inc.",
+   "reason": "Interim review requirement violation only; no misstatement mechanism."
+  },
+  {
+   "aaer": "AAER-3997",
+   "respondent": "The Hain Celestial Group, Inc.",
+   "reason": "No restatement was required; the finding is about controls over sales incentives, not a misstatement."
+  },
+  {
+   "aaer": "AAER-3998",
+   "respondent": "Auscrete Corporation",
+   "reason": "Interim review requirement violation only; no misstatement mechanism."
+  },
+  {
+   "aaer": "AAER-3999",
+   "respondent": "Eastgate Biotech Corporation",
+   "reason": "Interim review requirement violation only; no misstatement mechanism."
+  },
+  {
+   "aaer": "AAER-4000",
+   "respondent": "Frontier Oilfield Services, Inc.",
+   "reason": "Interim review requirement violation only; no misstatement mechanism."
+  },
+  {
+   "aaer": "AAER-4001",
+   "respondent": "Lotus Bio-Technology Development Corporation",
+   "reason": "Interim review requirement violation only; no misstatement mechanism."
+  },
+  {
+   "aaer": "AAER-4016",
+   "respondent": "Lifeway Foods, Inc.",
+   "reason": "Internal-control (ICFR) failures only; no misstatement mechanism described."
+  },
+  {
+   "aaer": "AAER-4018",
+   "respondent": "Digital Turbine, Inc.",
+   "reason": "Internal-control (ICFR) failures only; no misstatement mechanism described."
+  },
+  {
+   "aaer": "AAER-4099",
+   "respondent": "Northwest Biotherapeutics, Inc.",
+   "reason": "Internal-control (ICFR) failures only; no misstatement mechanism described."
+  },
+  {
+   "aaer": "AAER-4171",
+   "respondent": "Aeon Global Health Corp.",
+   "reason": "Internal-control (ICFR) failures only; no misstatement mechanism described."
+  },
+  {
+   "aaer": "AAER-4212",
+   "respondent": "Fortem Resources, Inc.",
+   "reason": "Form 12b-25 late-filing notice violation only; no misstatement mechanism."
+  },
+  {
+   "aaer": "AAER-4213",
+   "respondent": "Trutankless, Inc.",
+   "reason": "Form 12b-25 late-filing notice violation only; no misstatement mechanism."
+  },
+  {
+   "aaer": "AAER-4214",
+   "respondent": "ShiftPixy, Inc.",
+   "reason": "Form 12b-25 late-filing notice violation only; no misstatement mechanism."
+  },
+  {
+   "aaer": "AAER-4215",
+   "respondent": "Asta Funding, Inc.",
+   "reason": "Form 12b-25 late-filing notice violation only; no misstatement mechanism."
+  },
+  {
+   "aaer": "AAER-4216",
+   "respondent": "Igen Networks Corp.",
+   "reason": "Form 12b-25 late-filing notice violation only; no misstatement mechanism."
+  },
+  {
+   "aaer": "AAER-4217",
+   "respondent": "Rokk3r, Inc.",
+   "reason": "Form 12b-25 late-filing notice violation only; no misstatement mechanism."
+  },
+  {
+   "aaer": "AAER-4219",
+   "respondent": "HQDA Elderly Life Network, Inc. (Corrected)",
+   "reason": "Form 12b-25 late-filing notice violation only; no misstatement mechanism."
+  },
+  {
+   "aaer": "AAER-4444",
+   "respondent": "Alpine 4 Holdings, Inc.",
+   "reason": "Form 12b-25 late-filing notice violation only; no misstatement mechanism."
+  },
+  {
+   "aaer": "AAER-4446",
+   "respondent": "Omnia Wellness Inc.",
+   "reason": "Form 12b-25 late-filing notice violation only; no misstatement mechanism."
+  },
+  {
+   "aaer": "AAER-4447",
+   "respondent": "ReShape Lifesciences Inc.",
+   "reason": "Form 12b-25 late-filing notice violation only; no misstatement mechanism."
+  },
+  {
+   "aaer": "AAER-4448",
+   "respondent": "Vivic Corp.",
+   "reason": "Form 12b-25 late-filing notice violation only; no misstatement mechanism."
+  },
+  {
+   "aaer": "AAER-4474",
+   "respondent": "SAExploration Holdings, Inc., et al.",
+   "reason": "Duplicate of the SAExploration matter (final judgment notice)."
+  },
+  {
+   "aaer": "AAER-4493",
+   "respondent": "Evoqua Water Technologies Corp. and Imran Parekh",
+   "reason": "Duplicate of the Evoqua matter (final judgment notice)."
+  },
+  {
+   "aaer": "AAER-4513",
+   "respondent": "SAExploration Holdings, Inc., et al.",
+   "reason": "Downloaded source is an SEC web page shell; duplicate of the SAExploration matter."
+  }
+ ]
+}

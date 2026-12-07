@@ -208,7 +208,19 @@ def cmd_demo(a) -> None:
     print("[4/4] 3D view:", a.out, write_html3d(g, a.out, 1500, {"P390": 0}))
 
 
+def cmd_recon(argv: list[str]) -> int:
+    """`finaudit recon ...` runs the afbrecon toolkit (the `afb` command; docs/recon/README.md). It needs the `recon` extra."""
+    try:
+        from .recon.cli import main as recon_main
+    except ImportError as e:
+        raise SystemExit(f"finaudit recon needs the optional packages: pip install -e \".[recon]\"  ({e})")
+    return recon_main(argv)
+
+
 def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["recon"]:     # passed through untouched, so every `afb` command and flag works as documented
+        return cmd_recon(argv[1:])
     ap = argparse.ArgumentParser(prog="finaudit", description="Agentic document graphs for SEC 10-K auditing.")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
@@ -219,6 +231,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("data", help="list the auditor's reviewed examples"); p.add_argument("--all", action="store_true")
     p.add_argument("--dataset", choices=sorted(DATASETS), default="reviewed_v1", help="reviewed_v1 (default), sourced_batch3 or all223"); p.set_defaults(f=cmd_data)
+    sub.add_parser("recon", help="the afbrecon toolkit behind docs/results_all223 (same as `afb`; needs the recon extra)")
     p = sub.add_parser("demo", help="no-key demo on one real filing"); p.add_argument("--out", default="graph3d.html"); p.set_defaults(f=cmd_demo)
     p = sub.add_parser("app", help="one-file web app for Tasks 4 and 5 on a filing (open it in a browser)")
     p.add_argument("file"); p.add_argument("--out", default="app.html"); p.add_argument("--title"); p.set_defaults(f=cmd_app)

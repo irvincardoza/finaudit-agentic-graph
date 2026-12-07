@@ -1,0 +1,527 @@
+{
+  "banner": "PROVISIONAL: labels are UNREVIEWED unless a run says otherwise; small n; no ranking or significance claim",
+  "task": "task2",
+  "positive_class": "is_misleading=true",
+  "runs": {
+    "D": {
+      "strict": {
+        "pooled": {
+          "n": 12,
+          "n_pos": 7,
+          "n_neg": 5,
+          "n_valid": 12,
+          "always_positive_accuracy": 0.5833333333333334,
+          "always_negative_accuracy": 0.4166666666666667,
+          "accuracy": 0.4166666666666667,
+          "accuracy_wilson95": [
+            0.19325746190524656,
+            0.6804926643446272
+          ],
+          "tpr": 0.0,
+          "tpr_wilson95": [
+            0.0,
+            0.35433884297520657
+          ],
+          "tnr": 1.0,
+          "tnr_wilson95": [
+            0.5655085052479191,
+            1.0
+          ],
+          "balanced_accuracy": 0.5,
+          "balanced_accuracy_boot95": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "roc_auc": 0.5,
+          "n_scored": 12
+        },
+        "strata": {
+          "case_cmp_aaer4340_x": {
+            "n": 2,
+            "n_pos": 1,
+            "n_neg": 1,
+            "n_valid": 2,
+            "always_positive_accuracy": 0.5,
+            "always_negative_accuracy": 0.5,
+            "accuracy": 0.5,
+            "accuracy_wilson95": [
+              0.09452865480086614,
+              0.9054713451991339
+            ],
+            "tpr": 0.0,
+            "tpr_wilson95": [
+              0.0,
+              0.7934567085261071
+            ],
+            "tnr": 1.0,
+            "tnr_wilson95": [
+              0.20654329147389294,
+              1.0
+            ],
+            "balanced_accuracy": 0.5,
+            "balanced_accuracy_boot95": [
+              0.5,
+              0.5
+            ],
+            "mcc": null,
+            "roc_auc": 0.5,
+            "n_scored": 2
+          },
+          "case_khc_aaer4248": {
+            "n": 1,
+            "n_pos": 1,
+            "n_neg": 0,
+            "n_valid": 1,
+            "always_positive_accuracy": 1.0,
+            "always_negative_accuracy": 0.0,
+            "accuracy": 0.0,
+            "accuracy_wilson95": [
+              0.0,
+              0.7934567085261071
+            ],
+            "tpr": 0.0,
+            "tpr_wilson95": [
+              0.0,
+              0.7934567085261071
+            ],
+            "tnr": null,
+            "tnr_wilson95": null,
+            "balanced_accuracy": null,
+            "balanced_accuracy_boot95": null,
+            "mcc": null,
+            "roc_auc": null,
+            "n_scored": 1
+          },
+          "case_khc_aaer4248_x": {
+            "n": 2,
+            "n_pos": 1,
+            "n_neg": 1,
+            "n_valid": 2,
+            "always_positive_accuracy": 0.5,
+            "always_negative_accuracy": 0.5,
+            "accuracy": 0.5,
+            "accuracy_wilson95": [
+              0.09452865480086614,
+              0.9054713451991339
+            ],
+            "tpr": 0.0,
+            "tpr_wilson95": [
+              0.0,
+              0.7934567085261071
+            ],
+            "tnr": 1.0,
+            "tnr_wilson95": [
+              0.20654329147389294,
+              1.0
+            ],
+            "balanced_accuracy": 0.5,
+            "balanced_accuracy_boot95": [
+              0.5,
+              0.5
+            ],
+            "mcc": null,
+            "roc_auc": 0.5,
+            "n_scored": 2
+          },
+          "case_mat_aaer4355": {
+            "n": 1,
+            "n_pos": 1,
+            "n_neg": 0,
+            "n_valid": 1,
+            "always_positive_accuracy": 1.0,
+            "always_negative_accuracy": 0.0,
+            "accuracy": 0.0,
+            "accuracy_wilson95": [
+              0.0,
+              0.7934567085261071
+            ],
+            "tpr": 0.0,
+            "tpr_wilson95": [
+              0.0,
+              0.7934567085261071
+            ],
+            "tnr": null,
+            "tnr_wilson95": null,
+            "balanced_accuracy": null,
+            "balanced_accuracy_boot95": null,
+            "mcc": null,
+            "roc_auc": null,
+            "n_scored": 1
+          },
+          "case_rol_aaer4294": {
+            "n": 1,
+            "n_pos": 1,
+            "n_neg": 0,
+            "n_valid": 1,
+            "always_positive_accuracy": 1.0,
+            "always_negative_accuracy": 0.0,
+            "accuracy": 0.0,
+            "accuracy_wilson95": [
+              0.0,
+              0.7934567085261071
+            ],
+            "tpr": 0.0,
+            "tpr_wilson95": [
+              0.0,
+              0.7934567085261071
+            ],
+            "tnr": null,
+            "tnr_wilson95": null,
+            "balanced_accuracy": null,
+            "balanced_accuracy_boot95": null,
+            "mcc": null,
+            "roc_auc": null,
+            "n_scored": 1
+          },
+          "case_rol_aaer4294_x": {
+            "n": 2,
+            "n_pos": 1,
+            "n_neg": 1,
+            "n_valid": 2,
+            "always_positive_accuracy": 0.5,
+            "always_negative_accuracy": 0.5,
+            "accuracy": 0.5,
+            "accuracy_wilson95": [
+              0.09452865480086614,
+              0.9054713451991339
+            ],
+            "tpr": 0.0,
+            "tpr_wilson95": [
+              0.0,
+              0.7934567085261071
+            ],
+            "tnr": 1.0,
+            "tnr_wilson95": [
+              0.20654329147389294,
+              1.0
+            ],
+            "balanced_accuracy": 0.5,
+            "balanced_accuracy_boot95": [
+              0.5,
+              0.5
+            ],
+            "mcc": null,
+            "roc_auc": 0.5,
+            "n_scored": 2
+          },
+          "case_sncr_aaer4302": {
+            "n": 2,
+            "n_pos": 1,
+            "n_neg": 1,
+            "n_valid": 2,
+            "always_positive_accuracy": 0.5,
+            "always_negative_accuracy": 0.5,
+            "accuracy": 0.5,
+            "accuracy_wilson95": [
+              0.09452865480086614,
+              0.9054713451991339
+            ],
+            "tpr": 0.0,
+            "tpr_wilson95": [
+              0.0,
+              0.7934567085261071
+            ],
+            "tnr": 1.0,
+            "tnr_wilson95": [
+              0.20654329147389294,
+              1.0
+            ],
+            "balanced_accuracy": 0.5,
+            "balanced_accuracy_boot95": [
+              0.5,
+              0.5
+            ],
+            "mcc": null,
+            "roc_auc": 0.5,
+            "n_scored": 2
+          },
+          "case_sncr_aaer4302_x": {
+            "n": 1,
+            "n_pos": 0,
+            "n_neg": 1,
+            "n_valid": 1,
+            "always_positive_accuracy": 0.0,
+            "always_negative_accuracy": 1.0,
+            "accuracy": 1.0,
+            "accuracy_wilson95": [
+              0.20654329147389294,
+              1.0
+            ],
+            "tpr": null,
+            "tpr_wilson95": null,
+            "tnr": 1.0,
+            "tnr_wilson95": [
+              0.20654329147389294,
+              1.0
+            ],
+            "balanced_accuracy": null,
+            "balanced_accuracy_boot95": null,
+            "mcc": null,
+            "roc_auc": null,
+            "n_scored": 1
+          }
+        }
+      },
+      "fence_tolerant": {
+        "pooled": {
+          "n": 12,
+          "n_pos": 7,
+          "n_neg": 5,
+          "n_valid": 12,
+          "always_positive_accuracy": 0.5833333333333334,
+          "always_negative_accuracy": 0.4166666666666667,
+          "accuracy": 0.4166666666666667,
+          "accuracy_wilson95": [
+            0.19325746190524656,
+            0.6804926643446272
+          ],
+          "tpr": 0.0,
+          "tpr_wilson95": [
+            0.0,
+            0.35433884297520657
+          ],
+          "tnr": 1.0,
+          "tnr_wilson95": [
+            0.5655085052479191,
+            1.0
+          ],
+          "balanced_accuracy": 0.5,
+          "balanced_accuracy_boot95": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "roc_auc": 0.5,
+          "n_scored": 12
+        },
+        "strata": {
+          "case_cmp_aaer4340_x": {
+            "n": 2,
+            "n_pos": 1,
+            "n_neg": 1,
+            "n_valid": 2,
+            "always_positive_accuracy": 0.5,
+            "always_negative_accuracy": 0.5,
+            "accuracy": 0.5,
+            "accuracy_wilson95": [
+              0.09452865480086614,
+              0.9054713451991339
+            ],
+            "tpr": 0.0,
+            "tpr_wilson95": [
+              0.0,
+              0.7934567085261071
+            ],
+            "tnr": 1.0,
+            "tnr_wilson95": [
+              0.20654329147389294,
+              1.0
+            ],
+            "balanced_accuracy": 0.5,
+            "balanced_accuracy_boot95": [
+              0.5,
+              0.5
+            ],
+            "mcc": null,
+            "roc_auc": 0.5,
+            "n_scored": 2
+          },
+          "case_khc_aaer4248": {
+            "n": 1,
+            "n_pos": 1,
+            "n_neg": 0,
+            "n_valid": 1,
+            "always_positive_accuracy": 1.0,
+            "always_negative_accuracy": 0.0,
+            "accuracy": 0.0,
+            "accuracy_wilson95": [
+              0.0,
+              0.7934567085261071
+            ],
+            "tpr": 0.0,
+            "tpr_wilson95": [
+              0.0,
+              0.7934567085261071
+            ],
+            "tnr": null,
+            "tnr_wilson95": null,
+            "balanced_accuracy": null,
+            "balanced_accuracy_boot95": null,
+            "mcc": null,
+            "roc_auc": null,
+            "n_scored": 1
+          },
+          "case_khc_aaer4248_x": {
+            "n": 2,
+            "n_pos": 1,
+            "n_neg": 1,
+            "n_valid": 2,
+            "always_positive_accuracy": 0.5,
+            "always_negative_accuracy": 0.5,
+            "accuracy": 0.5,
+            "accuracy_wilson95": [
+              0.09452865480086614,
+              0.9054713451991339
+            ],
+            "tpr": 0.0,
+            "tpr_wilson95": [
+              0.0,
+              0.7934567085261071
+            ],
+            "tnr": 1.0,
+            "tnr_wilson95": [
+              0.20654329147389294,
+              1.0
+            ],
+            "balanced_accuracy": 0.5,
+            "balanced_accuracy_boot95": [
+              0.5,
+              0.5
+            ],
+            "mcc": null,
+            "roc_auc": 0.5,
+            "n_scored": 2
+          },
+          "case_mat_aaer4355": {
+            "n": 1,
+            "n_pos": 1,
+            "n_neg": 0,
+            "n_valid": 1,
+            "always_positive_accuracy": 1.0,
+            "always_negative_accuracy": 0.0,
+            "accuracy": 0.0,
+            "accuracy_wilson95": [
+              0.0,
+              0.7934567085261071
+            ],
+            "tpr": 0.0,
+            "tpr_wilson95": [
+              0.0,
+              0.7934567085261071
+            ],
+            "tnr": null,
+            "tnr_wilson95": null,
+            "balanced_accuracy": null,
+            "balanced_accuracy_boot95": null,
+            "mcc": null,
+            "roc_auc": null,
+            "n_scored": 1
+          },
+          "case_rol_aaer4294": {
+            "n": 1,
+            "n_pos": 1,
+            "n_neg": 0,
+            "n_valid": 1,
+            "always_positive_accuracy": 1.0,
+            "always_negative_accuracy": 0.0,
+            "accuracy": 0.0,
+            "accuracy_wilson95": [
+              0.0,
+              0.7934567085261071
+            ],
+            "tpr": 0.0,
+            "tpr_wilson95": [
+              0.0,
+              0.7934567085261071
+            ],
+            "tnr": null,
+            "tnr_wilson95": null,
+            "balanced_accuracy": null,
+            "balanced_accuracy_boot95": null,
+            "mcc": null,
+            "roc_auc": null,
+            "n_scored": 1
+          },
+          "case_rol_aaer4294_x": {
+            "n": 2,
+            "n_pos": 1,
+            "n_neg": 1,
+            "n_valid": 2,
+            "always_positive_accuracy": 0.5,
+            "always_negative_accuracy": 0.5,
+            "accuracy": 0.5,
+            "accuracy_wilson95": [
+              0.09452865480086614,
+              0.9054713451991339
+            ],
+            "tpr": 0.0,
+            "tpr_wilson95": [
+              0.0,
+              0.7934567085261071
+            ],
+            "tnr": 1.0,
+            "tnr_wilson95": [
+              0.20654329147389294,
+              1.0
+            ],
+            "balanced_accuracy": 0.5,
+            "balanced_accuracy_boot95": [
+              0.5,
+              0.5
+            ],
+            "mcc": null,
+            "roc_auc": 0.5,
+            "n_scored": 2
+          },
+          "case_sncr_aaer4302": {
+            "n": 2,
+            "n_pos": 1,
+            "n_neg": 1,
+            "n_valid": 2,
+            "always_positive_accuracy": 0.5,
+            "always_negative_accuracy": 0.5,
+            "accuracy": 0.5,
+            "accuracy_wilson95": [
+              0.09452865480086614,
+              0.9054713451991339
+            ],
+            "tpr": 0.0,
+            "tpr_wilson95": [
+              0.0,
+              0.7934567085261071
+            ],
+            "tnr": 1.0,
+            "tnr_wilson95": [
+              0.20654329147389294,
+              1.0
+            ],
+            "balanced_accuracy": 0.5,
+            "balanced_accuracy_boot95": [
+              0.5,
+              0.5
+            ],
+            "mcc": null,
+            "roc_auc": 0.5,
+            "n_scored": 2
+          },
+          "case_sncr_aaer4302_x": {
+            "n": 1,
+            "n_pos": 0,
+            "n_neg": 1,
+            "n_valid": 1,
+            "always_positive_accuracy": 0.0,
+            "always_negative_accuracy": 1.0,
+            "accuracy": 1.0,
+            "accuracy_wilson95": [
+              0.20654329147389294,
+              1.0
+            ],
+            "tpr": null,
+            "tpr_wilson95": null,
+            "tnr": 1.0,
+            "tnr_wilson95": [
+              0.20654329147389294,
+              1.0
+            ],
+            "balanced_accuracy": null,
+            "balanced_accuracy_boot95": null,
+            "mcc": null,
+            "roc_auc": null,
+            "n_scored": 1
+          }
+        }
+      }
+    }
+  }
+}

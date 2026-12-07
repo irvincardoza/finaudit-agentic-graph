@@ -1,0 +1,483 @@
+{
+  "settings": {
+    "invalid_policy": "count_as_wrong",
+    "class_universe": "declared",
+    "rouge_primary_stemmer": false,
+    "rouge_stemmer_settings": [
+      false,
+      true
+    ],
+    "parse_mode": "lenient"
+  },
+  "tasks": {
+    "task3": {
+      "n": 129,
+      "classification": {
+        "n_total": 129,
+        "n_evaluated": 129,
+        "n_invalid": 0,
+        "invalid_rate": 0.0,
+        "invalid_policy": "count_as_wrong",
+        "invalid_excluded": false,
+        "accuracy": 0.6976744186046512,
+        "per_class": {
+          "REVENUE_TIMING": {
+            "support": 32,
+            "predicted": 51,
+            "tp": 31,
+            "fp": 20,
+            "fn": 1,
+            "precision": 0.6078431372549019,
+            "recall": 0.96875,
+            "f1": 0.7469879518072288,
+            "precision_defined": true,
+            "recall_defined": true
+          },
+          "ACCOUNTING_ESTIMATE": {
+            "support": 22,
+            "predicted": 21,
+            "tp": 13,
+            "fp": 8,
+            "fn": 9,
+            "precision": 0.6190476190476191,
+            "recall": 0.5909090909090909,
+            "f1": 0.6046511627906977,
+            "precision_defined": true,
+            "recall_defined": true
+          },
+          "EARNINGS_SMOOTHING": {
+            "support": 16,
+            "predicted": 9,
+            "tp": 8,
+            "fp": 1,
+            "fn": 8,
+            "precision": 0.8888888888888888,
+            "recall": 0.5,
+            "f1": 0.64,
+            "precision_defined": true,
+            "recall_defined": true
+          },
+          "EXPENSE_DEFERRAL": {
+            "support": 35,
+            "predicted": 29,
+            "tp": 23,
+            "fp": 6,
+            "fn": 12,
+            "precision": 0.7931034482758621,
+            "recall": 0.6571428571428571,
+            "f1": 0.71875,
+            "precision_defined": true,
+            "recall_defined": true
+          },
+          "NARRATIVE_DISTORTION": {
+            "support": 24,
+            "predicted": 19,
+            "tp": 15,
+            "fp": 4,
+            "fn": 9,
+            "precision": 0.7894736842105263,
+            "recall": 0.625,
+            "f1": 0.6976744186046512,
+            "precision_defined": true,
+            "recall_defined": true
+          }
+        },
+        "class_universes": {
+          "declared": [
+            "REVENUE_TIMING",
+            "ACCOUNTING_ESTIMATE",
+            "EARNINGS_SMOOTHING",
+            "EXPENSE_DEFERRAL",
+            "NARRATIVE_DISTORTION"
+          ],
+          "gold_present": [
+            "REVENUE_TIMING",
+            "ACCOUNTING_ESTIMATE",
+            "EARNINGS_SMOOTHING",
+            "EXPENSE_DEFERRAL",
+            "NARRATIVE_DISTORTION"
+          ],
+          "gold_or_pred_present": [
+            "REVENUE_TIMING",
+            "ACCOUNTING_ESTIMATE",
+            "EARNINGS_SMOOTHING",
+            "EXPENSE_DEFERRAL",
+            "NARRATIVE_DISTORTION"
+          ]
+        },
+        "macro_f1_by_universe": {
+          "declared": 0.6816127066405155,
+          "gold_present": 0.6816127066405155,
+          "gold_or_pred_present": 0.6816127066405155
+        },
+        "primary_universe": "declared",
+        "macro_f1": 0.6816127066405155,
+        "gold_class_count": 5,
+        "single_class_gold": false,
+        "confusion_matrix": {
+          "REVENUE_TIMING": {
+            "REVENUE_TIMING": 31,
+            "ACCOUNTING_ESTIMATE": 0,
+            "EARNINGS_SMOOTHING": 0,
+            "EXPENSE_DEFERRAL": 0,
+            "NARRATIVE_DISTORTION": 1,
+            "__INVALID__": 0
+          },
+          "ACCOUNTING_ESTIMATE": {
+            "REVENUE_TIMING": 4,
+            "ACCOUNTING_ESTIMATE": 13,
+            "EARNINGS_SMOOTHING": 1,
+            "EXPENSE_DEFERRAL": 3,
+            "NARRATIVE_DISTORTION": 1,
+            "__INVALID__": 0
+          },
+          "EARNINGS_SMOOTHING": {
+            "REVENUE_TIMING": 4,
+            "ACCOUNTING_ESTIMATE": 2,
+            "EARNINGS_SMOOTHING": 8,
+            "EXPENSE_DEFERRAL": 1,
+            "NARRATIVE_DISTORTION": 1,
+            "__INVALID__": 0
+          },
+          "EXPENSE_DEFERRAL": {
+            "REVENUE_TIMING": 6,
+            "ACCOUNTING_ESTIMATE": 5,
+            "EARNINGS_SMOOTHING": 0,
+            "EXPENSE_DEFERRAL": 23,
+            "NARRATIVE_DISTORTION": 1,
+            "__INVALID__": 0
+          },
+          "NARRATIVE_DISTORTION": {
+            "REVENUE_TIMING": 6,
+            "ACCOUNTING_ESTIMATE": 1,
+            "EARNINGS_SMOOTHING": 0,
+            "EXPENSE_DEFERRAL": 2,
+            "NARRATIVE_DISTORTION": 15,
+            "__INVALID__": 0
+          }
+        },
+        "detection": {
+          "balanced_accuracy": 0.6683603896103897,
+          "balanced_accuracy_classes": [
+            "REVENUE_TIMING",
+            "ACCOUNTING_ESTIMATE",
+            "EARNINGS_SMOOTHING",
+            "EXPENSE_DEFERRAL",
+            "NARRATIVE_DISTORTION"
+          ],
+          "mcc": 0.6226009309452862,
+          "mcc_defined": true,
+          "invalid_convention": "invalid outputs are always wrong (a separate predicted column)"
+        }
+      },
+      "explanation": {
+        "stemmer_false": {
+          "n_total": 129,
+          "n_scorable": 129,
+          "n_no_gold_explanation": 0,
+          "n_conditional": 90,
+          "library": {
+            "library": "rouge-score",
+            "version": "0.1.2",
+            "tokenizer": "rouge_score default: lowercase, re.sub(r'[^a-z0-9]+',' '), whitespace split",
+            "stemmer": "none",
+            "use_stemmer": false,
+            "averaging": "mean over examples of sentence-level scores",
+            "primary_measure": "fmeasure"
+          },
+          "scores": {
+            "rouge1": {
+              "precision": {
+                "conditional": 0.1368550679703387,
+                "gated": 0.09548027997930607
+              },
+              "recall": {
+                "conditional": 0.5053545313231373,
+                "gated": 0.35257292883009583
+              },
+              "fmeasure": {
+                "conditional": 0.20160337841517112,
+                "gated": 0.14065351982453797
+              }
+            },
+            "rougeL": {
+              "precision": {
+                "conditional": 0.09667714794077759,
+                "gated": 0.06744917298193785
+              },
+              "recall": {
+                "conditional": 0.37761128337208694,
+                "gated": 0.2634497325851769
+              },
+              "fmeasure": {
+                "conditional": 0.14460636259333273,
+                "gated": 0.10088815994883678
+              }
+            }
+          }
+        },
+        "stemmer_true": {
+          "n_total": 129,
+          "n_scorable": 129,
+          "n_no_gold_explanation": 0,
+          "n_conditional": 90,
+          "library": {
+            "library": "rouge-score",
+            "version": "0.1.2",
+            "tokenizer": "rouge_score default: lowercase, re.sub(r'[^a-z0-9]+',' '), whitespace split",
+            "stemmer": "nltk PorterStemmer (tokens > 3 chars)",
+            "use_stemmer": true,
+            "averaging": "mean over examples of sentence-level scores",
+            "primary_measure": "fmeasure"
+          },
+          "scores": {
+            "rouge1": {
+              "precision": {
+                "conditional": 0.1475359821542301,
+                "gated": 0.10293208057271867
+              },
+              "recall": {
+                "conditional": 0.547734907249641,
+                "gated": 0.38214063296486583
+              },
+              "fmeasure": {
+                "conditional": 0.21770948382626656,
+                "gated": 0.15189033755320924
+              }
+            },
+            "rougeL": {
+              "precision": {
+                "conditional": 0.10219359304898011,
+                "gated": 0.07129785561556752
+              },
+              "recall": {
+                "conditional": 0.4018561366917993,
+                "gated": 0.2803647465291623
+              },
+              "fmeasure": {
+                "conditional": 0.15325583094724102,
+                "gated": 0.10692267275388909
+              }
+            }
+          }
+        }
+      },
+      "rouge_primary_stemmer": false,
+      "invalid_reasons": {},
+      "explanation_faithfulness": {
+        "n_checked": 129,
+        "n_with_amounts": 71,
+        "unsupported_amount_rate": 0.0,
+        "unsupported_period_rate": 0.0,
+        "any_unsupported_rate": 0.0,
+        "definition": "share of valid explanations with >=1 amount or period not present in / derivable from the model input"
+      },
+      "graph_diagnostics": {
+        "n_graph_examples": 129,
+        "hierarchy_degenerate_rate": 0.0,
+        "mean_entity_grounding_rate": null,
+        "mean_stated_grounding_rate": null,
+        "mean_citation_precision": null,
+        "laundering_rate_before": null,
+        "laundering_rate_after": null,
+        "revision_trigger_rate": 0.0,
+        "revision_accept_rate": null,
+        "revision_flip_rate": null
+      },
+      "baselines": {
+        "majority_class": {
+          "n_total": 129,
+          "n_evaluated": 129,
+          "n_invalid": 0,
+          "invalid_rate": 0.0,
+          "invalid_policy": "count_as_wrong",
+          "invalid_excluded": false,
+          "accuracy": 0.2713178294573643,
+          "per_class": {
+            "REVENUE_TIMING": {
+              "support": 32,
+              "predicted": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 32,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "precision_defined": false,
+              "recall_defined": true
+            },
+            "ACCOUNTING_ESTIMATE": {
+              "support": 22,
+              "predicted": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 22,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "precision_defined": false,
+              "recall_defined": true
+            },
+            "EARNINGS_SMOOTHING": {
+              "support": 16,
+              "predicted": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 16,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "precision_defined": false,
+              "recall_defined": true
+            },
+            "EXPENSE_DEFERRAL": {
+              "support": 35,
+              "predicted": 129,
+              "tp": 35,
+              "fp": 94,
+              "fn": 0,
+              "precision": 0.2713178294573643,
+              "recall": 1.0,
+              "f1": 0.42682926829268286,
+              "precision_defined": true,
+              "recall_defined": true
+            },
+            "NARRATIVE_DISTORTION": {
+              "support": 24,
+              "predicted": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 24,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "precision_defined": false,
+              "recall_defined": true
+            }
+          },
+          "class_universes": {
+            "declared": [
+              "REVENUE_TIMING",
+              "ACCOUNTING_ESTIMATE",
+              "EARNINGS_SMOOTHING",
+              "EXPENSE_DEFERRAL",
+              "NARRATIVE_DISTORTION"
+            ],
+            "gold_present": [
+              "REVENUE_TIMING",
+              "ACCOUNTING_ESTIMATE",
+              "EARNINGS_SMOOTHING",
+              "EXPENSE_DEFERRAL",
+              "NARRATIVE_DISTORTION"
+            ],
+            "gold_or_pred_present": [
+              "REVENUE_TIMING",
+              "ACCOUNTING_ESTIMATE",
+              "EARNINGS_SMOOTHING",
+              "EXPENSE_DEFERRAL",
+              "NARRATIVE_DISTORTION"
+            ]
+          },
+          "macro_f1_by_universe": {
+            "declared": 0.08536585365853658,
+            "gold_present": 0.08536585365853658,
+            "gold_or_pred_present": 0.08536585365853658
+          },
+          "primary_universe": "declared",
+          "macro_f1": 0.08536585365853658,
+          "gold_class_count": 5,
+          "single_class_gold": false,
+          "confusion_matrix": {
+            "REVENUE_TIMING": {
+              "REVENUE_TIMING": 0,
+              "ACCOUNTING_ESTIMATE": 0,
+              "EARNINGS_SMOOTHING": 0,
+              "EXPENSE_DEFERRAL": 32,
+              "NARRATIVE_DISTORTION": 0,
+              "__INVALID__": 0
+            },
+            "ACCOUNTING_ESTIMATE": {
+              "REVENUE_TIMING": 0,
+              "ACCOUNTING_ESTIMATE": 0,
+              "EARNINGS_SMOOTHING": 0,
+              "EXPENSE_DEFERRAL": 22,
+              "NARRATIVE_DISTORTION": 0,
+              "__INVALID__": 0
+            },
+            "EARNINGS_SMOOTHING": {
+              "REVENUE_TIMING": 0,
+              "ACCOUNTING_ESTIMATE": 0,
+              "EARNINGS_SMOOTHING": 0,
+              "EXPENSE_DEFERRAL": 16,
+              "NARRATIVE_DISTORTION": 0,
+              "__INVALID__": 0
+            },
+            "EXPENSE_DEFERRAL": {
+              "REVENUE_TIMING": 0,
+              "ACCOUNTING_ESTIMATE": 0,
+              "EARNINGS_SMOOTHING": 0,
+              "EXPENSE_DEFERRAL": 35,
+              "NARRATIVE_DISTORTION": 0,
+              "__INVALID__": 0
+            },
+            "NARRATIVE_DISTORTION": {
+              "REVENUE_TIMING": 0,
+              "ACCOUNTING_ESTIMATE": 0,
+              "EARNINGS_SMOOTHING": 0,
+              "EXPENSE_DEFERRAL": 24,
+              "NARRATIVE_DISTORTION": 0,
+              "__INVALID__": 0
+            }
+          },
+          "detection": {
+            "balanced_accuracy": 0.2,
+            "balanced_accuracy_classes": [
+              "REVENUE_TIMING",
+              "ACCOUNTING_ESTIMATE",
+              "EARNINGS_SMOOTHING",
+              "EXPENSE_DEFERRAL",
+              "NARRATIVE_DISTORTION"
+            ],
+            "mcc": null,
+            "mcc_defined": false,
+            "invalid_convention": "invalid outputs are always wrong (a separate predicted column)"
+          },
+          "majority_label": "EXPENSE_DEFERRAL",
+          "oracle_on_eval_set": true
+        }
+      }
+    }
+  },
+  "usage": {
+    "original_calls": {
+      "n_calls": 129,
+      "n_from_cache": 0,
+      "prompt_tokens": 278626,
+      "completion_tokens": 24334,
+      "cost_usd_known_total": 0.0291036,
+      "n_cost_known": 129,
+      "n_cost_unknown": 0,
+      "mean_latency_s": 7.28731007751938
+    },
+    "repair_calls": {
+      "n_calls": 0,
+      "n_from_cache": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd_known_total": 0,
+      "n_cost_known": 0,
+      "n_cost_unknown": 0,
+      "mean_latency_s": null
+    },
+    "note": "cost_usd_known_total excludes calls with unknown cost; unknown != 0"
+  },
+  "model_mismatch_count": 0,
+  "banner": [
+    "UNREVIEWED DEVELOPMENT RESULTS",
+    "REAL MODEL / UNREVIEWED DEVELOPMENT DATA / PROVISIONAL SCORES",
+    "PROPOSED METHOD RUN (ag2_t3_guided): same model-visible inputs as the baseline; compare only on identical examples"
+  ],
+  "n_planned": 129,
+  "n_completed": 129,
+  "stop_reason": null
+}

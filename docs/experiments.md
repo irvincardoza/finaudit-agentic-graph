@@ -2,7 +2,8 @@
 
 Everything here is free to plan (`finaudit run ...` without `--live` prints the worst-case cost and a PLAN ID) and
 runs offline in the tests with a scripted model. The only committed accuracy numbers are in `docs/results_all223/` (made
-with the afbrecon reconstruction using the same `passage`, `passage_rules` and `passage_guided` prompts; see its README).
+with the afbrecon reconstruction, which is in this repository (`finaudit recon`, `docs/recon.md`), using the same
+`passage`, `passage_rules` and `passage_guided` prompts; see its README).
 
 ## Methods (`--method`)
 

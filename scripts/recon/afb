@@ -1,0 +1,4 @@
+#!/bin/sh
+# Fallback launcher that does not depend on the editable-install .pth file (see README troubleshooting).
+cd "$(dirname "$0")/.." || exit 1
+PYTHONPATH=src exec uv run --no-sync python -m afbrecon "$@"

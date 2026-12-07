@@ -1,0 +1,548 @@
+ UNITED STATES OF AMERICA
+ Before the
+ SECURITIES AND EXCHANGE COMMISSION
+
+SECURITIES ACT OF 1933
+Release No. 10860 / September 29, 2020
+
+SECURITIES EXCHANGE ACT OF 1934
+Release No. 90042 / September 29, 2020
+
+ACCOUNTING AND AUDITING ENFORCEMENT
+Release No. 4177 / September 29, 2020
+
+ADMINISTRATIVE PROCEEDING
+File No. 3-20099
+
+In the Matter of
+
+MANITEX
+INTERNATIONAL, INC.,
+
+Respondent.
+
+
+
+
+
+ORDER INSTITUTING CEASE-AND-
+DESIST PROCEEDINGS PURSUANT TO
+SECTION 8A OF THE SECURITIES ACT
+OF 1933 AND SECTION 21C OF THE
+SECURITIES EXCHANGE ACT OF 1934,
+MAKING FINDINGS, AND IMPOSING
+REMEDIAL SANCTIONS AND A CEASE-
+AND-DESIST ORDER
+
+
+I.
+The Securities and Exchange Commission (“Commission” or “SEC”) deems it appropriate
+that cease-and-desist proceedings be, and hereby are, instituted pursuant to Section 8A of the
+Securities Act of 1933 (“Securities Act”) and Section 21C of the Securities Exchange Act of 1934
+(“Exchange Act”) against Manitex International, Inc. (“Manitex” or “Respondent”).
+II.
+In anticipation of the institution of these proceedings, Manitex has submitted an Offer of
+Settlement (the “Offer”) which the Commission has determined to accept.  Solely for the purpose
+of these proceedings and any other proceedings brought by or on behalf of the Commission, or to
+which the Commission is a party, and without admitting or denying the findings herein, except as
+to the Commission’s jurisdiction over it and the subject matter of these proceedings, which are
+admitted, Manitex consents to the entry of this Order Instituting Cease-and-Desist Proceedings,
+Pursuant to Section 8A of the Securities Act of 1933 and Section 21C of the Securities Exchange
+Act of 1934, Making Findings, and Imposing Remedial Sanctions and a Cease-and-Desist Order
+(“Order”), as set forth below. 
+ 2
+III.
+On the basis of this Order and Manitex’s Offer, the Commission finds1 that:
+SUMMARY
+1. This matter involves financial and accounting fraud by senior officers and
+employees at Manitex, a publicly-traded company that manufactures and distributes cranes,
+forklifts and other heavy equipment and machinery.  During downturns in Manitex’s business,
+certain of Manitex’s officers and employees engaged in two distinct, fraudulent schemes involving
+the use of related party entities to engage in fraudulent accounting practices.  The first fraud was
+perpetrated by Andrew Rooke (“Rooke”), Manitex’s former Chief Operating Officer (“COO”), and
+Stephen Harrison (“Harrison”), the former general manager of Manitex’s Crane & Machinery
+subsidiary.  The second fraud, which resulted in a restatement, involved Rooke, Harrison and
+Michael Schneider (“Schneider”), Manitex’s former Controller and Chief Financial Officer
+(“CFO”).  As a result of the two schemes, Manitex issued materially misstated financial statements
+in its public filings for every period from at least the fourth quarter of 2014 through the second
+quarter of 2017.
+2. In the first scheme, Manitex improperly accounted for and misled its outside auditor
+about its contributions of purported inventory from one of its subsidiaries to Lift Ventures, LLC
+(“Lift Ventures”), a joint venture created on December 16, 2014.  Beginning in approximately
+January 2014, Rooke and Harrison created false inventory lists and shipping documents which
+were provided to Manitex’s outside auditor to cover up a $1.39 million inventory shortfall at one of
+Manitex’s subsidiaries.  Subsequently, at Rooke’s direction, Manitex purportedly contributed the
+$1.39 million in nonexistent inventory to Lift Ventures, a joint venture Rooke and Manitex created
+with three foreign partners, and it was recorded on Manitex’s books as a non-marketable equity
+investment.  As a result, Manitex overstated its 2014 operating income by approximately 11% and
+pre-tax income by approximately 15%.  Manitex continued to list its contribution to Lift Ventures
+at or close to its full value in its periodic filings with the Commission until September 2016.
+3. In the second scheme, Manitex improperly recognized revenue on and misled its
+auditor about approximately $12 million in purported “bill and hold” sales of cranes to S.V.W.
+Crane Equipment Company (“SVW”).  In March 2016, Manitex approached SVW to enter into an
+agreement to purchase Manitex cranes and rent them to third parties.  SVW had no operations,
+revenue, or significant assets, and did not have the financial ability to obtain financing or otherwise
+pay for or store the cranes purchased from Manitex.  At Rooke’s direction, Harrison took charge of
+the SVW relationship, secured the financing for SVW’s crane purchases, and, on behalf of
+Manitex, guaranteed the financing for the cranes.  Harrison, in consultation with Rooke, then
+created a purported financing subsidiary for SVW called Rental Consulting Services Company
+(“RCSC”), to conceal the fact that Manitex was making the financing payments.  In order to make
+the payments, Harrison created a series of fraudulent invoices on RCSC letterhead for fictitious
+services that RCSC purportedly provided to Manitex.  Schneider approved the payments although
+
+1 The findings herein are made pursuant to Respondent’s Offer of Settlement and are not binding on any other
+person or entity in this or any other proceeding. 
+ 3
+he knew that the RCSC invoices were not genuine.  Manitex should not have recognized revenue
+on the purported sales.  As a result of the fraud, Manitex overstated its 2016 net revenues by over
+6.9% and its 2016 gross profits by approximately 8.2%.  On April 3, 2018, Manitex issued restated
+financial statements for 2016 and the first two quarters of 2017.2
+4. As a result of the conduct described above, Manitex violated Section 17(a) of the
+Securities Act, Sections 10(b), 13(a), 13(b)(2)(A), and 13(b)(2)(B) of the Exchange Act and Rules
+10b-5, 12b-20, 13a-1, and 13a-13 thereunder.
+RESPONDENT
+5. Manitex International, Inc., is a Michigan corporation headquartered in
+Bridgeview, Illinois, that manufactures and distributes cranes, forklifts and heavy equipment.
+Manitex operates through several subsidiaries both in the United States and Europe, including
+Crane & Machinery which also was headquartered in Bridgeview, Illinois.  Manitex and its
+predecessors have been in business since 1993.  Manitex has a class of securities registered under
+Section 12(b) of the Exchange Act and its shares trade on the NASDAQ as “MNTX.”  During the
+relevant period, Manitex sold securities to the public pursuant to several Form S-3 registration
+statements filed with the Commission.  A broad range of investors purchased Manitex stock in
+these offerings.  During the relevant period, the Form S-3 registration statements incorporated by
+reference the company’s public filings with the Commission.
+OTHER RELEVANT INDIVIDUALS AND ENTITIES
+6. Andrew Rooke, 62 years old, is a resident of Bloomfield Hills, Michigan.  Rooke
+was Manitex’s President and COO from at least May 2008 until December 2016.  As COO, Rooke
+was Manitex’s second-highest ranking officer, and reported directly to the Chief Executive Officer
+(“CEO”).  Rooke’s responsibilities included overseeing and assisting the CFO with financial
+forecasting, investor relations, and forward-looking business transactions.  He also oversaw
+Manitex’s operating segment general managers and reviewed and commented on Manitex’s
+quarterly and annual reports.  Rooke left Manitex for a position at another company in December
+2016.
+7. Stephen Harrison, 72 years old, is a resident of Lemont, Illinois.  From at least
+2008 until approximately 2016, Harrison was the general manager of Manitex’s Crane &
+Machinery subsidiary.  Between 2016 and his termination in January 2018, Harrison served as
+Manitex’s Director of Rental Fleet and Finance.  Harrison reported to Rooke while Rooke was
+COO and then reported to Manitex’s CEO until Harrison’s termination.
+8. Michael Schneider, 56 years old, is a resident of Arlington Heights, Illinois.  From
+at least November 2015 until August 2017, Schneider served as Manitex’s Controller.  From
+August 2017 until his termination in January 2018, Schneider served as Manitex’s CFO.
+Schneider reported to Manitex’s previous CFO until August 2017 and to Manitex’s CEO
+
+2 In addition to the adjustments for the second fraud, Manitex also made other unrelated adjustments to its
+previously issued financial statements. 
+ 4
+thereafter.  Schneider has been a licensed Certified Public Accountant (“CPA”) in the State of
+Illinois since May 1995.
+9. S.V.W. Crane Equipment Company is a Texas corporation established in 1996,
+with its office in Pearland, Texas.  Prior to the start of its relationship with Manitex in 2016, SVW
+had no operations, revenues, or significant assets.
+10. Rental Consulting Services Company is a Texas corporation established in June
+2016, as a subsidiary of SVW.  RCSC was created and controlled by Harrison on Manitex’s behalf.
+FACTS
+11. Manitex manufactures and distributes cranes, forklifts and heavy equipment.
+Historically, many of Manitex’s largest customers purchased its equipment for use in support of
+the oil and gas industry.  As a result, Manitex’s business generally experienced a downturn in
+periods when the price of oil diminished substantially.
+The Lift Ventures Inventory Fraud
+12. In January 2014, during a downturn in Manitex’s business, Manitex’s Load King
+subsidiary in Elk Point, South Dakota reported to Manitex’s headquarters that it had found a
+shortfall of approximately $1.4 million while conducting its year-end 2013 physical inventory
+count.  After learning about the shortfall, Rooke asked Harrison to travel to South Dakota to meet
+with Load King’s general manager and controller to address the inventory shortfall.
+13. ASC 330 (“Inventory”) is the relevant accounting standard for inventory issued by
+the Financial Accounting Standards Board (“FASB”).  ASC 330-10 sets forth guidance concerning
+the subsequent measurement of inventory, including the recording of inventory values at the lower
+of cost or market value.  For entities employing First-In-First-Out inventory measurement, as was
+the case with Manitex, ASC-330-10-35-1B specifically states that when “evidence exists that the
+net realizable value of inventory is lower than its cost, the difference shall be recognized as a loss
+in earnings in the period in which it occurs.”
+14. At Rooke’s instruction, Harrison directed Load King’s general manager and
+controller to override the physical inventory count and add the missing inventory back onto Load
+King’s books and records so that Load King would not have to write off the missing inventory and
+recognize a loss in earnings.  When the general manager asked Rooke for further information,
+Rooke told him to follow Harrison’s instructions.  Harrison provided Load King’s general manager
+and controller with lists purporting to show the missing inventory and told them that the inventory
+was physically located at Manitex’s Crane & Machinery subsidiary in Manitex’s headquarters in
+Illinois.  In reality, however, the inventory did not exist and should have been written off.
+15. At Rooke’s direction, Harrison also provided Crane & Machinery’s controller with
+fictitious journal entries memorializing the inventory transfer and instructed the controller to record
+the transfer in Crane & Machinery’s books and records.  In May 2014, Crane & Machinery’s
+controller transmitted a list of the fake inventory to Manitex’s external auditor as support for the 
+ 5
+inventory transfer.  No one at Manitex informed the external auditor that the inventory list was
+fake and could not be relied upon.
+16. In the fall of 2014, senior officials at Manitex, including Rooke, began discussing
+the creation of a joint venture with a foreign company owned by a Manitex executive.  However,
+they decided not to proceed with the joint venture after Manitex, in consultation with its external
+auditor, determined that the joint venture would need to be consolidated on Manitex’s books and
+records.
+17. Manitex’s CEO then tasked Rooke with forming an independent joint venture with
+the related foreign company and two additional foreign partners that would not need to be
+consolidated.  The purported purpose of the new entity was to utilize inventory that Manitex no
+longer was using in North America to manufacture cranes and forklifts.
+18. Later in 2014, at Rooke’s direction, Harrison created fake shipping documents to
+reflect the transfer of the $1.39 million of nonexistent Load King inventory to the related foreign
+company’s U.S. operation.  Harrison used the names and letterhead of real transportation
+companies that did business with Manitex in creating the shipping documents to make them appear
+to be authentic.  He and Rooke then used different colored pens to sign the documents with fake
+names to make it appear as if the documents had been signed by both the shipping and receiving
+parties.  Rooke told Harrison that the fake shipping documents were needed to provide Manitex’s
+external auditor with audit evidence that the inventory had been transferred.  Harrison also rented
+storage trailers to “store” the nonexistent inventory in case Manitex’s auditor asked where the
+inventory was located.
+19. On December 16, 2014, Manitex formed Lift Ventures with the three foreign
+companies and agreed to contribute inventory and licenses in exchange for a 25% interest in the
+joint venture.  Rooke signed the joint venture agreement on Manitex’s behalf and chose which
+inventory to contribute.
+20. On December 31, 2014, at Rooke’s direction, Manitex contributed to Lift Ventures
+$4.56 million of older inventory from a Canadian subsidiary and the $1.39 million of nonexistent
+Load King inventory purportedly held at Crane & Machinery.  The inventory contributions were
+recorded in Manitex’s books and records as a non-marketable equity investment.
+21. In January 2015, with Rooke’s knowledge, Crane & Machinery’s controller
+provided the fake shipping documents that Rooke and Harrison had created to Manitex’s external
+auditor to substantiate the Load King inventory contributions.  No one at Manitex informed the
+external auditor that the documents were fake or could not be relied upon.
+22. In reality, the $1.39 million Load King inventory contribution did not exist and
+never was transferred to Lift Ventures.
+23. As a result of the fraudulent conduct above, Manitex overstated its 2014 operating
+income by approximately 11% and its pre-tax income by approximately 15%.  These amounts
+were material to Manitex’s financial statements.      
+ 6
+24. Despite his knowledge of the fraud, Rooke signed management representation
+letters to Manitex’s external auditor between 2014 and the third quarter of 2016 denying any
+knowledge of fraud.
+25. Manitex continued to list its equity investment in Lift Ventures at close to its
+original value in its Forms 10-Q and 10-K until the third quarter of 2016 when Manitex determined
+its investment was fully impaired and wrote off its entire remaining investment of approximately
+$5.65 million in Lift Ventures.
+The SVW Revenue Recognition Fraud
+26. After another downturn in the oil and gas services industry in late 2015 impacted
+the demand by many of Manitex’s customers, Manitex began seeking new purchasers for its
+cranes.  Manitex decided to expand its small rental business, and Harrison was charged with
+developing a rental business plan.
+27. In March 2016, Manitex entered into an agreement with SVW, a dormant company
+that never had any operations, revenue, or significant assets, to purchase Manitex cranes and rent
+them to third parties.    As part of the agreement, between April 2016 and January 2017, Manitex
+paid SVW’s owner a monthly fee of $16,000 to find rental customers for Manitex and SVW.
+SVW did not find any rental customers for the cranes.
+28. SVW did not have a storage facility or the ability to take physical delivery of the
+cranes. Manitex kept the cranes at an offsite storage yard it leased in Texas and recorded the sales
+in its books and records as “bill and hold” transactions.
+29. In April 2016, Rooke asked Harrison to take charge of the SVW relationship.
+30. Because SVW did not have the financial ability to obtain financing or otherwise
+pay for the cranes it was purchasing from Manitex, Harrison negotiated with various financing
+companies and prepared financing documents for SVW’s owner to sign.  In consultation with
+Rooke, Harrison also prepared “remarketing agreements” which obligated Manitex to guarantee
+that payments would be made to fulfill SVW’s financing obligations.  Harrison also orally told the
+financing companies that Manitex would buy back any cranes from SVW upon default.
+31. In order to conceal the fact that Manitex was paying for SVW’s financing
+obligations, Harrison proposed the idea of creating a purported financing subsidiary for SVW.
+Rooke sarcastically suggested the possibility of calling the purported subsidiary “Vandalay
+Industries,” the name of a fake company repeatedly referenced in the Seinfeld television show.
+Harrison named the subsidiary RCSC, created RCSC as a corporate entity, and listed SVW’s
+owner as its president.  Harrison also opened a bank account for RCSC and listed himself and
+SVW’s owner as co-signers.  In reality, RCSC was controlled by Harrison and Rooke, and SVW’s
+owner was unaware of the RCSC bank account and had no control over RCSC.
+32. Harrison directed SVW’s owner to send him all of the invoices for the SVW crane
+financing loans.  Then, in order to make the financing payments through Crane & Machinery,
+Harrison created a series of fraudulent invoices on RCSC letterhead primarily for “consulting” and 
+ 7
+other fictitious services that RCSC purportedly provided to Manitex.  In reality, none of the RCSC
+invoices were legitimate and they instead contained fictitious descriptions for amounts necessary to
+fund the monthly payments that SVW was required to make to the financing companies for the
+cranes it purchased from Manitex.
+33. Harrison submitted the fake invoices to Crane & Machinery’s controller for entry
+into Crane & Machinery’s payment system.  Harrison then directed Crane & Machinery’s
+controller to submit the fake invoices to Schneider, as Manitex’s controller, for approval.
+34. Schneider knew that the RCSC invoices were not genuine and, on at least two
+occasions, changed the invoice descriptions to reflect another purpose in order to make them more
+believable.  Schneider also knew that the purpose of the invoices was to make SVW’s financing
+payments for its purported purchases of cranes from Manitex.  Rooke also knew that the invoices
+were fictitious and were designed to conceal Manitex’s payments of SVW’s financing obligations.
+Despite this knowledge, Rooke instructed Schneider to pay the invoices when Harrison brought
+them to Schneider.
+35. Based on the RCSC invoices prepared by Harrison, and upon Schneider’s approval,
+Manitex made payments through Crane & Machinery of approximately $1.3 million to RCSC in
+2016 and approximately $600,000 during 2017 to cover SVW’s financing obligations in
+connection with SVW’s “purchase” of the cranes from Manitex.
+36. Pursuant to its agreement with Manitex, SVW “purchased” 39 cranes from Manitex
+for a combined cost of $15 million throughout 2016, including:  approximately $9.7 million during
+the first quarter of 2016, approximately $2.9 million during the second quarter of 2016,
+approximately $1.7 million during the third quarter of 2016, and approximately $538,000 during
+the fourth quarter of 2016.  SVW later returned 10 of the 39 cranes to Manitex during the third and
+fourth quarters of 2016.  As a result, Manitex recorded revenue of approximately $12 million from
+the remaining 29 cranes purportedly sold to SVW during 2016.
+37. When its business started to improve in late 2016, Manitex began “purchasing”
+the cranes back from SVW and reselling them to third-party customers.
+38. Despite his knowledge discussed above, Rooke signed quarterly management
+representation letters to Manitex’s external auditor denying any knowledge of fraud during the first
+three quarters of 2016 before he left his employment at Manitex.
+39. Despite his knowledge discussed above, Schneider signed management
+representation letters to Manitex’s external auditor denying any knowledge of fraud for year-end
+2016 and the first two quarters of 2017.
+40. Harrison forged the signature of SVW’s owner on at least one of the audit
+confirmations provided to Manitex’s external auditor for the 2016 audit.
+41. In October 2017, Manitex’s auditor began asking questions about the accounting
+for the crane sales to SVW after discovering a lease agreement listing Manitex as the debt-holder 
+ 8
+for certain of the cranes.  In the course of the inquiry, the external auditor also discovered certain of
+the facts discussed above.
+42. Shortly after the external auditor began its inquiry, Manitex engaged an outside law
+firm to conduct an investigation.  Based on the investigation’s findings, Manitex terminated
+Harrison’s and Schneider’s employment.  Rooke was no longer at the company, having previously
+left his employment at Manitex in December 2016.
+43. After consulting with the external auditor, Manitex determined that it should not
+have recognized revenue on the crane sales to SVW.  On November 6, 2017, Manitex announced
+that its quarterly and annual financial statements for 2016 and the first two quarters of 2017 should
+not be relied upon and that a restatement was possible.
+44. On April 3, 2018, Manitex filed an amended Form 10-K for 2016 and amended
+Forms 10-Q for the first two quarters of 2017 restating its financial results.  The restated financial
+statements indicated that, as a result of the SVW transactions, Manitex had overstated its 2016 net
+revenues by approximately $12 million and its 2016 gross profits by approximately $2.45 million,
+representing material overstatements of 6.91% and 8.19%, respectively.  The financial statements
+for the affected periods included the following material misstatements attributable to SVW:
+Impact of SVW Transactions on Net Revenue
+
+Reporting Period 1Q 2016 2Q 2016 3Q 2016 YE 2016 1Q2017 2Q2017
+
+Originally Reported Net
+Revenues
+102,361* 96,277 74,131 288,959 67,852 51,592
+SVW Transactions (9,688) (2,940) (495) (11,961) 836 459
+Other Adjustments** (45,443) (47,592) (34,505) (103,801) (28,569) -
+Net Adjustments (55,131) (50,532) (35,000) (115,762) (27,733) 459
+
+Restated Net Revenues 47,230 45,745 39,131 173,197 40,119 52,051
+
+Impact of SVW
+Transactions as
+Percentage of Restated
+Net Revenues
+-20.5% -6.4% -1.3% -6.9% +2.1% +0.9%
+
+Impact of SVW Transactions on Gross Profit
+
+Reporting Period 1Q 2016 2Q 2016 3Q 2016 YE 2016 1Q2017 2Q2017
+
+Originally Reported Gross
+Profit
+18,445 16,845 11,655 48,584 11,793 9,429
+SVW Transactions (2,048) (334) (353) (2,452) 219 182
+Other Adjustments** (7,652) (8,350) (4,760) (16,195) (4,620) (207) 
+ 9
+Net Adjustments (9,700) (8,684) (5,113) (18,647) (4,401) (25)
+
+Restated Gross Profit 8,745 8,161 6,542 29,937 7,392 9,404
+
+Impact of SVW
+Transactions as
+Percentage of Restated
+Gross Profit
+-23.4% -4.1% -5.4% -8.2% +3.0% +1.9%
+*All Dollar Amounts in Thousands.
+** The other adjustments primarily were associated with retroactive presentation of discontinued operations under ASC
+205-20.
+
+VIOLATIONS
+45. As a result of the conduct described above, Manitex violated Section 17(a) of the
+Securities Act which prohibits fraudulent conduct in connection with the offer or sale of securities,
+and Section 10(b) of the Exchange Act and Rule 10b-5 thereunder, which prohibit fraudulent
+conduct in connection with the purchase or sale of securities.
+46. As a result of the conduct described above, Manitex violated Section 13(a) of the
+Exchange Act and Rules 12b-20, 13a-1, and 13a-13 promulgated thereunder which require issuers
+of securities registered pursuant to Section 12 of the Exchange Act to file periodic and other
+reports with the Commission, including annual, quarterly and current reports, on the appropriate
+forms and within the period specified on the form that must contain any material information
+necessary to make the required statements made in the report not misleading.
+47. As a result of the conduct described above, Manitex violated Section 13(b)(2)(A) of
+the Exchange Act which requires issuers of securities registered pursuant to Section 12 of the
+Exchange Act to make and keep books, records and accounts which, in reasonable detail,
+accurately and fairly reflect their transactions and dispositions of assets.
+48. As a result of the conduct described above, Manitex violated Section 13(b)(2)(B) of
+the Exchange Act which requires issuers of securities registered pursuant to Section 12 of the
+Exchange Act to devise and maintain a system of internal accounting controls sufficient to provide
+reasonable assurances that transactions are recorded as necessary to, among other things, permit
+preparation of financial statements in accordance with Generally Accepted Accounting Principles
+to maintain accountability of assets.
+MANITEX’S REMEDIAL EFFORTS AND COOPERATION
+49. In determining to accept the Offer, the Commission considered remedial acts
+undertaken by Manitex and cooperation afforded the Commission staff.
+50. Manitex shared facts developed in its internal investigation, including providing
+regular updates and analyses and identifying key documents, and also facilitating the
+Commission staff’s interviews with witnesses.   
+ 10
+51. Manitex also has taken certain remedial measures, including dismissing or
+disciplining employees involved in the conduct described above, and hiring a third-party
+consultant to assist Manitex in reviewing and revising its internal controls and procedures.
+Manitex has made other organizational changes, such as hiring a new CFO and corporate
+controller, and reconfiguring its internal audit function.
+UNDERTAKINGS
+52. Manitex undertakes to:
+a. Cooperate fully with the Commission in any and all investigations,
+litigations or other proceedings relating to or arising from the matters
+described in the Order.
+b. Produce, without service of a notice or subpoena, any and all non-privileged
+documents and other information reasonably requested by the Commission’s
+staff, with a custodian declaration as to their authenticity, if requested.
+c. Use its best efforts to cause Manitex’s current and former employees,
+officers, directors and consultants to be interviewed by the Commission’s
+staff at such times and places as the staff reasonably may direct.
+d. Use its best efforts to cause Manitex’s current and former employees,
+officers, directors and consultants to appear and testify truthfully and
+completely without service of a notice or subpoena in such investigations,
+depositions, hearings or trials as may be reasonably requested by the
+Commission’s staff.
+53. Manitex undertakes to:
+a. Continue to review Manitex’s policies, procedures, controls, and training
+relating to financial reporting, and to implement, if and where appropriate,
+additional policies, procedures, controls and training.
+b. At the end of the review, which in no event shall be more than six months
+after the date of this Order, Manitex will submit a report to the Commission
+staff.  The report shall describe the work conducted prior to the date of this
+Order, including any changes to Manitex’s policies, procedures, controls and
+training relating to financial reporting as a result of that review.  The report
+shall also describe the additional review performed and any additional
+changes.
+c. Fully remediate the deficiencies in its internal control over financial
+reporting that constituted material weaknesses identified in Manitex’s
+Form 10-K filed with the Commission on March 10, 2020 by December
+31, 2021, unless an extension has been provided by the Commission’s
+staff pursuant to paragraph 54 below. 
+ 11
+d. In the event that the material weaknesses are not fully remediated by
+December 31, 2021 and no extension has been provided pursuant to
+Paragraph 54, engage an independent consultant (“IC”), not unacceptable
+to the Commission’s staff by March 1, 2022 to conduct a comprehensive
+review of the then outstanding material weaknesses and of Manitex’s
+policies, procedures, controls and training relating to financial reporting,
+and to recommend, if and where appropriate, policies, procedures, controls
+and training designed to provide reasonable assurances that Manitex’s
+internal control over financial reporting is effective.
+e. Cooperate fully with the IC by providing access to its own files, books,
+records, and personnel as reasonably requested for its review.  Manitex’s
+engagement of the IC will require the IC to complete its review and make its
+recommendations, if any, within six months of being retained.  Manitex will
+promptly adopt all recommendations of the IC; provided however, that
+within sixty (60) days after receiving the IC’s recommendations, Manitex
+may, in writing, advise the IC and the Commission (addressed to the
+Assistant Director identified below) of any recommendation that it considers
+to be unnecessary, unduly burdensome, impractical, or costly.  As to any
+such recommendations, Manitex shall within thirty (30) days thereafter
+propose in writing an alternative policy, procedure, or control designed to
+achieve the same objective or purpose.  As to any recommendation on which
+Manitex and the IC do not agree within forty-five (45) days, after attempting
+in good faith to reach an agreement, Manitex will abide by the determination
+of the IC.
+f. Require the IC to enter into an agreement that provides that for the period
+of engagement and for a period of two years from completion of the
+engagement, the IC shall not enter into any employment, consultant,
+attorney-client, auditing or other professional relationship with Manitex,
+or any of its present or former affiliates, directors, officers, employees, or
+agents acting in their capacity.  The agreement will also provide that the
+IC will require that any firm with which he/she is affiliated or of which
+he/she is a member, and any person engaged to assist the IC in
+performance of his/her duties under this Order shall not, without prior
+written consent of the Commission, enter into any employment,
+consultant, attorney-client, auditing or other professional relationship with
+Manitex, or any of its present or former affiliates, directors, officers,
+employees, or agents acting in their capacity as such for the period of the
+engagement and for a period of two years after the engagement.
+g. Require that these undertakings shall be binding upon any acquirer or
+successor in interest to Manitex.
+h. Certify, in writing, compliance with the undertakings set forth above.  The
+certification shall identify the undertaking(s), provide written evidence of 
+ 12
+compliance in the form of a narrative, and be supported by exhibits
+sufficient to demonstrate compliance.  The Commission staff may make
+reasonable requests for further evidence of compliance, and Manitex
+agrees to provide such evidence.  The certification and supporting material
+shall be submitted to Anne C. McKinley, Assistant Director, with a copy
+to the Office of Chief Counsel of the Enforcement Division, no later than
+sixty (60) days from the date of the completion of the undertakings.
+54. For good cause shown, the Commission’s staff may extend any of the procedural
+dates set forth above in Paragraph 53.  In the event Manitex decides to request an extension of
+any such dates, it shall provide the Commission’s staff a written extension request that explains
+the circumstances and rationale for such request.  The written extension request shall be
+submitted to Anne C. McKinley, Assistant Director, no later than thirty (30) days before the
+applicable deadline.
+55. Any reports by the IC will likely include confidential financial, proprietary,
+competitive business or commercial information.  Public disclosure of the reports could
+discourage cooperation, impede pending or potential government investigations or undermine the
+objectives of the reporting requirement.  For these reasons, among others, the reports and the
+contents thereof are intended to remain and shall remain non-public, except (1) pursuant to court
+order, (2) as agreed to by the parties in writing, (3) to the extent that the Commission determines
+in its sole discretion that disclosure would be in furtherance of the Commission’s discharge of its
+duties and responsibilities, or (4) as otherwise required by law.
+56. Any reports submitted by Manitex will likely include confidential financial,
+proprietary, competitive business or commercial information.  Public disclosure of the reports
+could discourage cooperation, impede pending or potential government investigations or
+undermine the objectives of the reporting requirement.  For these reasons, among others, the
+reports and the contents thereof are intended to remain and shall remain non-public, except (1)
+pursuant to court order, (2) as agreed to by the parties in writing, (3) to the extent that the
+Commission determines in its sole discretion that disclosure would be in furtherance of the
+Commission’s discharge of its duties and responsibilities, or (4) as otherwise required by law.
+57. In determining whether to accept the Offer, the Commission has considered these
+undertakings.
+IV.
+In view of the foregoing, the Commission deems it appropriate to impose the sanctions
+agreed to in Respondent’s Offer.
+Accordingly, it is hereby ORDERED that:
+A. Pursuant to Section 8A of the Securities Act and Section 21C of the Exchange Act,
+Respondent cease and desist from committing or causing any violations and any future violations of
+Section 17(a) of the Securities Act, Sections 10(b), 13(a), 13(b)(2)(A), and 13(b)(2)(B) of the
+Exchange Act and Rules 10b-5, 12b-20, 13a-1 and 13a-13 promulgated thereunder. 
+ 13
+B. Respondent shall comply with the undertakings enumerated in paragraphs 53-56
+above.
+C. Respondent shall pay a civil money penalty in the amount of $350,000 to the
+Securities and Exchange Commission for transfer to the general fund of the United States
+Treasury, subject to Exchange Act Section 21F(g)(3).  Payment shall be made in the following
+installments:  the first $87,500 within 90 days of the date of this Order, the second $87,500 within
+180 days of the Order, the third $87,500 within 270 days of the Order and the fourth $87,500
+within 360 days of the Order.  If timely payment is not made, additional interest shall accrue
+pursuant to 31 U.S.C.  §3717.
+Payment must be made in one of the following ways:
+(1) Respondent may transmit payment electronically to the Commission, which
+will provide detailed ACH transfer/Fedwire instructions upon request;
+(2) Respondent may make direct payment from a bank account via Pay.gov
+through the SEC website at http://www.sec.gov/about/offices/ofm.htm; or
+(3) Respondent may pay by certified check, bank cashier’s check, or United
+States postal money order, made payable to the Securities and Exchange
+Commission and hand-delivered or mailed to:
+Enterprise Services Center
+Accounts Receivable Branch
+HQ Bldg., Room 181, AMZ-341
+6500 South MacArthur Boulevard
+Oklahoma City, OK 73169
+Payments by check or money order must be accompanied by a cover letter identifying
+Manitex International, Inc. as a Respondent in these proceedings, and the file number of these
+proceedings; a copy of the cover letter and check or money order must be sent to Anne C.
+McKinley, Assistant Director, Securities and Exchange Commission, Chicago Regional Office,
+175 West Jackson Boulevard, Suite 1450, Chicago, Illinois 60604.
+ D. Amounts ordered to be paid as civil money penalties pursuant to this Order shall be
+treated as penalties paid to the government for all purposes, including all tax purposes.  To
+preserve the deterrent effect of the civil penalty, Respondent agrees that in any Related Investor
+Action, it shall not argue that it is entitled to, nor shall it benefit by, offset or reduction of any
+award of compensatory damages by the amount of any part of Respondent’s payment of a civil
+penalty in this action ("Penalty Offset").  If the court in any Related Investor Action grants such a
+Penalty Offset, Respondent agrees that it shall, within 30 days after entry of a final order granting
+the Penalty Offset, notify the Commission's counsel in this action and pay the amount of the
+Penalty Offset to the Securities and Exchange Commission.  Such a payment shall not be deemed
+an additional civil penalty and shall not be deemed to change the amount of the civil penalty
+imposed in this proceeding.  For purposes of this paragraph, a "Related Investor Action" means a
+private damages action brought against Respondent by or on behalf of one or more investors based 
+ 14
+on substantially the same facts as alleged in the Order instituted by the Commission in this
+proceeding.
+
+
+
+ By the Commission.
+
+
+
+Vanessa A. Countryman
+        Secretary
+ 

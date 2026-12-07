@@ -1,0 +1,60 @@
+{
+  "recorded_at_utc": "2026-11-15T13:37:43+00:00",
+  "user_approval": {
+    "source": "user chat message, this session",
+    "approved": {
+      "A_baseline": "b25f2298fb789e74",
+      "B_structured_facts": "f945c444d9342ca1",
+      "C_format_control": "fff0a9775bea0fc1"
+    },
+    "not_approved": [
+      "D_schema_output",
+      "DeepSeek",
+      "new models",
+      "extra conditions",
+      "representation tuning",
+      "additional collection",
+      "labels (all 15 examples remain unreviewed)",
+      "pushing the repository"
+    ],
+    "scope": "41 new calls (A 11, B 15, C 15) under existing request/token limits, $0.25 per-condition caps, $5 cumulative project budget",
+    "note": "This actual approval is recorded separately from the 'approved_for_this_run' flags in FREEZE_dev_cmp_v3.json, which are not evidence of user approval."
+  },
+  "budget": {
+    "cumulative_project_budget_usd": 5.0,
+    "openrouter_key_usage_usd_at_start": 0.031154427,
+    "openrouter_key_usage_note": "conservative account-usage starting point from the key's own /key endpoint; includes everything charged to this key",
+    "project_recorded_spend_usd_at_start": 0.00367,
+    "project_recorded_note": "sum of reported cost in this project's four-model smoke-test run records; kept separate",
+    "unexplained_difference_usd": null,
+    "difference_note": "deliberately not computed, not attributed to this experiment, not assumed to be an error; no billing reconciliation is claimed",
+    "key_limit_usd": 10,
+    "key_limit_remaining_usd_at_start": 9.968845573
+  },
+  "frozen_plan_ids_at_freeze": {
+    "A_baseline": "b25f2298fb789e74",
+    "B_structured_facts": "f945c444d9342ca1",
+    "C_format_control": "fff0a9775bea0fc1",
+    "D_schema_output": "3576a4037bfcf434"
+  },
+  "after_run": {
+    "recorded_at_utc": "2026-11-15T13:41:25+00:00",
+    "openrouter_key_usage_usd_after": 0.036916027,
+    "key_usage_delta_usd": 0.005762,
+    "project_recorded_new_spend_usd_by_condition": {
+      "A": 0.001095,
+      "B": 0.002917,
+      "C": 0.00175
+    },
+    "project_recorded_new_spend_usd_total": 0.005762,
+    "new_calls": {
+      "A": 11,
+      "B": 15,
+      "C": 15
+    },
+    "cached_reused": {
+      "A": 4
+    },
+    "note": "Both figures are reported separately. No billing reconciliation is claimed; the pre-existing difference between key usage and project records is not attributed to this experiment."
+  }
+}

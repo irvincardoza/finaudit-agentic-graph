@@ -1,0 +1,2 @@
+LIVE SEC ACCESS: declared UA from SEC_USER_AGENT, <=1 req/s, cached.
+Kraft Heinz Co CIK 0001637459: 0 filings

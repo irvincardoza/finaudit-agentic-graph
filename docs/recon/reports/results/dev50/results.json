@@ -1,0 +1,7262 @@
+{
+  "runs": {
+    "gpt-5.5|baseline": {
+      "dir": "runs\\d50_gpt-5.5__baseline_openai-gpt-5.5_live_8ef4e308",
+      "family": "paper",
+      "label": "GPT-5.5 (paper; reasoning; flex tier)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.09365615615615616,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.4166666666666667,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.29411764705882354,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.06633400310376562,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.8285714285714286,
+          "bacc": 0.8285714285714285,
+          "bacc_ci": [
+            0.6895238095238095,
+            0.9349999999999999
+          ],
+          "mcc": 0.7955156744430111,
+          "macro_f1": 0.8236219662690252,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.18500528666189503,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.244505,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.09365615615615616,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.4166666666666667,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.29411764705882354,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.06633400310376562,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.8285714285714286,
+          "bacc": 0.8285714285714285,
+          "bacc_ci": [
+            0.6895238095238095,
+            0.9349999999999999
+          ],
+          "mcc": 0.7955156744430111,
+          "macro_f1": 0.8236219662690252,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.18500528666189503,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "gpt-4.1|baseline": {
+      "dir": "runs\\d50_gpt-4.1__baseline_openai-gpt-4.1_live_f6825746",
+      "family": "paper",
+      "label": "GPT-4.1 (paper)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.10956861427311294,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.4166666666666667,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.29411764705882354,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.06762578058352707,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7142857142857143,
+          "bacc": 0.7142857142857142,
+          "bacc_ci": [
+            0.5698701298701299,
+            0.8414141414141415
+          ],
+          "mcc": 0.6613357776493995,
+          "macro_f1": 0.6989898989898989,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.13040175483352814,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.101382,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.10956861427311294,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.4166666666666667,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.29411764705882354,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.06762578058352707,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7142857142857143,
+          "bacc": 0.7142857142857142,
+          "bacc_ci": [
+            0.5698701298701299,
+            0.8414141414141415
+          ],
+          "mcc": 0.6613357776493995,
+          "macro_f1": 0.6989898989898989,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.13040175483352814,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "gpt-4.1|rules": {
+      "dir": "runs\\d50_gpt-4.1__rules_openai-gpt-4.1_live_6434f41a",
+      "family": "paper",
+      "label": "GPT-4.1 (paper)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.75,
+          "bacc": 0.75,
+          "bacc_ci": [
+            0.5,
+            1.0
+          ],
+          "mcc": 0.5773502691896258,
+          "macro_f1": 0.7333333333333334,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.5,
+          "ppr": 0.75,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.1873807939676203,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5,
+          "bacc": 0.5428571428571429,
+          "bacc_ci": [
+            0.25,
+            0.7857142857142857
+          ],
+          "mcc": 0.09759000729485331,
+          "macro_f1": 0.4857142857142857,
+          "invalid": 0,
+          "tpr": 0.2857142857142857,
+          "tnr": 0.8,
+          "ppr": 0.25,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.07944311279379453,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7428571428571429,
+          "bacc": 0.7428571428571429,
+          "bacc_ci": [
+            0.6,
+            0.8666666666666666
+          ],
+          "mcc": 0.6892024376045112,
+          "macro_f1": 0.7275036075036075,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.12969404098812665,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.12419,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.75,
+          "bacc": 0.75,
+          "bacc_ci": [
+            0.5,
+            1.0
+          ],
+          "mcc": 0.5773502691896258,
+          "macro_f1": 0.7333333333333334,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.5,
+          "ppr": 0.75,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.1873807939676203,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5,
+          "bacc": 0.5428571428571429,
+          "bacc_ci": [
+            0.25,
+            0.7857142857142857
+          ],
+          "mcc": 0.09759000729485331,
+          "macro_f1": 0.4857142857142857,
+          "invalid": 0,
+          "tpr": 0.2857142857142857,
+          "tnr": 0.8,
+          "ppr": 0.25,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.07944311279379453,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7428571428571429,
+          "bacc": 0.7428571428571429,
+          "bacc_ci": [
+            0.6,
+            0.8666666666666666
+          ],
+          "mcc": 0.6892024376045112,
+          "macro_f1": 0.7275036075036075,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.12969404098812665,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "gpt-4.1|procedure": {
+      "dir": "runs\\d50_gpt-4.1__procedure_openai-gpt-4.1_live_4bebb728",
+      "family": "paper",
+      "label": "GPT-4.1 (paper)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.15880313536328006,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5833333333333334,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.3684210526315789,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.09732827147529799,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6857142857142857,
+          "bacc": 0.6857142857142857,
+          "bacc_ci": [
+            0.561038961038961,
+            0.8027777777777778
+          ],
+          "mcc": 0.61665481259351,
+          "macro_f1": 0.6478377504848093,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.1262755917163123,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.299778,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.15880313536328006,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5833333333333334,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.3684210526315789,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.09732827147529799,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6857142857142857,
+          "bacc": 0.6857142857142857,
+          "bacc_ci": [
+            0.561038961038961,
+            0.8027777777777778
+          ],
+          "mcc": 0.61665481259351,
+          "macro_f1": 0.6478377504848093,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.1262755917163123,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "gpt-4.1|procedure_vote5": {
+      "dir": "runs\\d50_gpt-4.1__procedure_vote5_openai-gpt-4.1_live_1e56a79c",
+      "family": "paper",
+      "label": "GPT-4.1 (paper)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.14660441426146012,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5,
+          "bacc": 0.42857142857142855,
+          "bacc_ci": [
+            0.25,
+            0.5
+          ],
+          "mcc": -0.2548235957188128,
+          "macro_f1": 0.33333333333333326,
+          "invalid": 0,
+          "tpr": 0.8571428571428571,
+          "tnr": 0.0,
+          "ppr": 0.9166666666666666,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.08753986637516957,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6857142857142857,
+          "bacc": 0.6857142857142857,
+          "bacc_ci": [
+            0.561038961038961,
+            0.8027777777777778
+          ],
+          "mcc": 0.61665481259351,
+          "macro_f1": 0.6478377504848093,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.12836945682531367,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.765008,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.14660441426146012,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5,
+          "bacc": 0.42857142857142855,
+          "bacc_ci": [
+            0.25,
+            0.5
+          ],
+          "mcc": -0.2548235957188128,
+          "macro_f1": 0.33333333333333326,
+          "invalid": 0,
+          "tpr": 0.8571428571428571,
+          "tnr": 0.0,
+          "ppr": 0.9166666666666666,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.08753986637516957,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6857142857142857,
+          "bacc": 0.6857142857142857,
+          "bacc_ci": [
+            0.561038961038961,
+            0.8027777777777778
+          ],
+          "mcc": 0.61665481259351,
+          "macro_f1": 0.6478377504848093,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.12836945682531367,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "gpt-4.1|concepts": {
+      "dir": "runs\\d50_gpt-4.1__concepts_openai-gpt-4.1_live_fde767b9",
+      "family": "paper",
+      "label": "GPT-4.1 (paper)",
+      "complete": 35,
+      "planned": 35,
+      "stop": null,
+      "tasks": {
+        "task3": {
+          "n": 35,
+          "acc": 0.7714285714285715,
+          "bacc": 0.7714285714285715,
+          "bacc_ci": [
+            0.6333333333333333,
+            0.9
+          ],
+          "mcc": 0.7277781371744775,
+          "macro_f1": 0.7567676767676768,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.14523987684720635,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.09047,
+      "n_cost_unknown": 0,
+      "n_rows": 35,
+      "lenient": {
+        "task3": {
+          "n": 35,
+          "acc": 0.7714285714285715,
+          "bacc": 0.7714285714285715,
+          "bacc_ci": [
+            0.6333333333333333,
+            0.9
+          ],
+          "mcc": 0.7277781371744775,
+          "macro_f1": 0.7567676767676768,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.14523987684720635,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "deepseek-v4-pro|baseline": {
+      "dir": "runs\\d50_deepseek-v4-pro__baseline_deepseek-deepseek-v4-pro_live_3f63a803",
+      "family": "paper",
+      "label": "DeepSeek-V4-Pro (paper; reasoning)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.12256169212690951,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.4166666666666667,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.29411764705882354,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.16666666666666666,
+          "rougeL_gated": 0.0743002836087477,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.8,
+          "bacc": 0.8,
+          "bacc_ci": [
+            0.67,
+            0.9155555555555555
+          ],
+          "mcc": 0.7625531730785414,
+          "macro_f1": 0.7866666666666667,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.1681458000253019,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.2188416,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.12256169212690951,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.4166666666666667,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.29411764705882354,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.16666666666666666,
+          "rougeL_gated": 0.0743002836087477,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.8,
+          "bacc": 0.8,
+          "bacc_ci": [
+            0.67,
+            0.9155555555555555
+          ],
+          "mcc": 0.7625531730785414,
+          "macro_f1": 0.7866666666666667,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.1681458000253019,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "deepseek-v4-pro|rules": {
+      "dir": "runs\\d50_deepseek-v4-pro__rules_deepseek-deepseek-v4-pro_live_b3449810",
+      "family": "paper",
+      "label": "DeepSeek-V4-Pro (paper; reasoning)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.75,
+          "bacc": 0.75,
+          "bacc_ci": [
+            0.5,
+            1.0
+          ],
+          "mcc": 0.6708203932499369,
+          "macro_f1": 0.8333333333333333,
+          "invalid": 1,
+          "tpr": 1.0,
+          "tnr": 0.5,
+          "ppr": 0.5,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.18204310315674724,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5,
+          "bacc": 0.5428571428571429,
+          "bacc_ci": [
+            0.25,
+            0.7857142857142857
+          ],
+          "mcc": 0.20402356668666197,
+          "macro_f1": 0.5079365079365079,
+          "invalid": 1,
+          "tpr": 0.2857142857142857,
+          "tnr": 0.8,
+          "ppr": 0.16666666666666666,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.09001941811951719,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6571428571428571,
+          "bacc": 0.6571428571428571,
+          "bacc_ci": [
+            0.4866666666666667,
+            0.8083333333333333
+          ],
+          "mcc": 0.6062956650014928,
+          "macro_f1": 0.7129370629370629,
+          "invalid": 6,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.13183104180099733,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.33195904,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.75,
+          "bacc": 0.75,
+          "bacc_ci": [
+            0.5,
+            1.0
+          ],
+          "mcc": 0.6708203932499369,
+          "macro_f1": 0.8333333333333333,
+          "invalid": 1,
+          "tpr": 1.0,
+          "tnr": 0.5,
+          "ppr": 0.5,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.18204310315674724,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5833333333333334,
+          "bacc": 0.6428571428571428,
+          "bacc_ci": [
+            0.5,
+            0.8333333333333333
+          ],
+          "mcc": 0.37796447300922725,
+          "macro_f1": 0.5555555555555556,
+          "invalid": 0,
+          "tpr": 0.2857142857142857,
+          "tnr": 1.0,
+          "ppr": 0.16666666666666666,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.10774991457341791,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6571428571428571,
+          "bacc": 0.6571428571428571,
+          "bacc_ci": [
+            0.4866666666666667,
+            0.8083333333333333
+          ],
+          "mcc": 0.6062956650014928,
+          "macro_f1": 0.7129370629370629,
+          "invalid": 6,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.13183104180099733,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "deepseek-v4-pro|procedure": {
+      "dir": "runs\\d50_deepseek-v4-pro__procedure_deepseek-deepseek-v4-pro_live_999d4e3a",
+      "family": "paper",
+      "label": "DeepSeek-V4-Pro (paper; reasoning)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": 0.5,
+          "macro_f1": 0.5,
+          "invalid": 2,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11209636941609502,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.6666666666666666,
+          "bacc": 0.6285714285714286,
+          "bacc_ci": [
+            0.37142857142857144,
+            0.9166666666666667
+          ],
+          "mcc": 0.35714285714285715,
+          "macro_f1": 0.6499999999999999,
+          "invalid": 1,
+          "tpr": 0.8571428571428571,
+          "tnr": 0.4,
+          "ppr": 0.6666666666666666,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.12519810727238254,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6857142857142857,
+          "bacc": 0.6857142857142857,
+          "bacc_ci": [
+            0.5207142857142857,
+            0.8238888888888889
+          ],
+          "mcc": 0.6210131806314003,
+          "macro_f1": 0.7123809523809523,
+          "invalid": 3,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.14324784441763527,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.91037056,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": 0.5,
+          "macro_f1": 0.5,
+          "invalid": 2,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11209636941609502,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.6666666666666666,
+          "bacc": 0.6285714285714286,
+          "bacc_ci": [
+            0.37142857142857144,
+            0.9166666666666667
+          ],
+          "mcc": 0.35714285714285715,
+          "macro_f1": 0.6499999999999999,
+          "invalid": 1,
+          "tpr": 0.8571428571428571,
+          "tnr": 0.4,
+          "ppr": 0.6666666666666666,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.12519810727238254,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6857142857142857,
+          "bacc": 0.6857142857142857,
+          "bacc_ci": [
+            0.5207142857142857,
+            0.8238888888888889
+          ],
+          "mcc": 0.6210131806314003,
+          "macro_f1": 0.7123809523809523,
+          "invalid": 3,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.14324784441763527,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "deepseek-v4-pro|concepts": {
+      "dir": "runs\\d50_deepseek-v4-pro__concepts_deepseek-deepseek-v4-pro_live_25f30672",
+      "family": "paper",
+      "label": "DeepSeek-V4-Pro (paper; reasoning)",
+      "complete": 35,
+      "planned": 35,
+      "stop": null,
+      "tasks": {
+        "task3": {
+          "n": 35,
+          "acc": 0.7428571428571429,
+          "bacc": 0.7428571428571428,
+          "bacc_ci": [
+            0.58,
+            0.8800000000000001
+          ],
+          "mcc": 0.6986398282103253,
+          "macro_f1": 0.7834032634032633,
+          "invalid": 4,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.1562366596082537,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.22997888,
+      "n_cost_unknown": 0,
+      "n_rows": 35,
+      "lenient": {
+        "task3": {
+          "n": 35,
+          "acc": 0.7428571428571429,
+          "bacc": 0.7428571428571428,
+          "bacc_ci": [
+            0.58,
+            0.8800000000000001
+          ],
+          "mcc": 0.6986398282103253,
+          "macro_f1": 0.7834032634032633,
+          "invalid": 4,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.1562366596082537,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "deepseek-v4-flash|baseline": {
+      "dir": "runs\\d50_deepseek-v4-flash__baseline_deepseek-deepseek-v4-flash_live_7e1151e6",
+      "family": "paper",
+      "label": "DeepSeek-V4-flash (paper)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.0,
+          "bacc": 0.0,
+          "bacc_ci": [
+            0.0,
+            0.0
+          ],
+          "mcc": -0.5,
+          "macro_f1": 0.0,
+          "invalid": 2,
+          "tpr": 0.0,
+          "tnr": 0.0,
+          "ppr": 0.5,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.0,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.4166666666666667,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.29411764705882354,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.08333333333333333,
+          "rougeL_gated": 0.06618815826056774,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7428571428571429,
+          "bacc": 0.7428571428571429,
+          "bacc_ci": [
+            0.6042857142857143,
+            0.8714285714285713
+          ],
+          "mcc": 0.6920997608741669,
+          "macro_f1": 0.7267460317460317,
+          "invalid": 1,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.14977554894981052,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.00375039,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11528361344537816,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.4166666666666667,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.29411764705882354,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.08333333333333333,
+          "rougeL_gated": 0.06618815826056774,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7714285714285715,
+          "bacc": 0.7714285714285715,
+          "bacc_ci": [
+            0.629004329004329,
+            0.9
+          ],
+          "mcc": 0.7224407713151682,
+          "macro_f1": 0.7578571428571428,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.15722896509887885,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "deepseek-v4-flash|rules": {
+      "dir": "runs\\d50_deepseek-v4-flash__rules_deepseek-deepseek-v4-flash_live_a67b03a9",
+      "family": "paper",
+      "label": "DeepSeek-V4-flash (paper)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.0,
+          "bacc": 0.0,
+          "bacc_ci": [
+            0.0,
+            0.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.0,
+          "invalid": 4,
+          "tpr": 0.0,
+          "tnr": 0.0,
+          "ppr": 0.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": null,
+          "rougeL_gated": 0.0,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.4166666666666667,
+          "bacc": 0.4714285714285714,
+          "bacc_ci": [
+            0.2,
+            0.6818181818181819
+          ],
+          "mcc": 0.1255529641148689,
+          "macro_f1": 0.4107142857142857,
+          "invalid": 2,
+          "tpr": 0.14285714285714285,
+          "tnr": 0.8,
+          "ppr": 0.08333333333333333,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.0781665180306265,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7428571428571429,
+          "bacc": 0.7428571428571429,
+          "bacc_ci": [
+            0.5821428571428571,
+            0.8866666666666667
+          ],
+          "mcc": 0.6863187327494098,
+          "macro_f1": 0.7420024420024419,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.133681716412389,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.003680712,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 1.0,
+          "bacc": 1.0,
+          "bacc_ci": [
+            1.0,
+            1.0
+          ],
+          "mcc": 1.0,
+          "macro_f1": 1.0,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 1.0,
+          "ppr": 0.5,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": null,
+          "rougeL_gated": 0.2629657858049958,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5,
+          "bacc": 0.5714285714285714,
+          "bacc_ci": [
+            0.5,
+            0.7142857142857143
+          ],
+          "mcc": 0.2548235957188128,
+          "macro_f1": 0.4375,
+          "invalid": 0,
+          "tpr": 0.14285714285714285,
+          "tnr": 1.0,
+          "ppr": 0.08333333333333333,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.09241153227564075,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7428571428571429,
+          "bacc": 0.7428571428571429,
+          "bacc_ci": [
+            0.5821428571428571,
+            0.8866666666666667
+          ],
+          "mcc": 0.6863187327494098,
+          "macro_f1": 0.7420024420024419,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.133681716412389,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "deepseek-v4-flash|procedure": {
+      "dir": "runs\\d50_deepseek-v4-flash__procedure_deepseek-deepseek-v4-flash_live_1319357d",
+      "family": "paper",
+      "label": "DeepSeek-V4-flash (paper)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.25,
+          "bacc": 0.25,
+          "bacc_ci": [
+            0.0,
+            0.5
+          ],
+          "mcc": 0.0,
+          "macro_f1": 0.25,
+          "invalid": 2,
+          "tpr": 0.0,
+          "tnr": 0.5,
+          "ppr": 0.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.06086956521739131,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.08333333333333333,
+          "bacc": 0.07142857142857142,
+          "bacc_ci": [
+            0.0,
+            0.21428571428571427
+          ],
+          "mcc": 0.1274117978594064,
+          "macro_f1": 0.125,
+          "invalid": 11,
+          "tpr": 0.14285714285714285,
+          "tnr": 0.0,
+          "ppr": 0.08333333333333333,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.017006802721088437,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.5428571428571428,
+          "bacc": 0.5428571428571429,
+          "bacc_ci": [
+            0.36928571428571433,
+            0.7212698412698413
+          ],
+          "mcc": 0.48693078935871165,
+          "macro_f1": 0.6186147186147186,
+          "invalid": 9,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.10074545523670157,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.0105435,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": 0.0,
+          "macro_f1": 0.5,
+          "invalid": 0,
+          "tpr": 0.5,
+          "tnr": 0.5,
+          "ppr": 0.5,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.1584305408271474,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5,
+          "bacc": 0.4571428571428572,
+          "bacc_ci": [
+            0.21428571428571427,
+            0.7142857142857143
+          ],
+          "mcc": -0.09759000729485331,
+          "macro_f1": 0.43750000000000006,
+          "invalid": 0,
+          "tpr": 0.7142857142857143,
+          "tnr": 0.2,
+          "ppr": 0.75,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.08385067138313891,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6857142857142857,
+          "bacc": 0.6857142857142857,
+          "bacc_ci": [
+            0.5333333333333333,
+            0.8358974358974359
+          ],
+          "mcc": 0.6102644348250774,
+          "macro_f1": 0.6720695970695971,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11706769861830615,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "deepseek-v4-flash|procedure_vote5": {
+      "dir": "runs\\d50_deepseek-v4-flash__procedure_vote5_deepseek-deepseek-v4-flash_live_93a4cfa0",
+      "family": "paper",
+      "label": "DeepSeek-V4-flash (paper)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": 0.0,
+          "macro_f1": 0.5,
+          "invalid": 0,
+          "tpr": 0.5,
+          "tnr": 0.5,
+          "ppr": 0.5,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.13280053280053278,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.3333333333333333,
+          "bacc": 0.2857142857142857,
+          "bacc_ci": [
+            0.08333333333333333,
+            0.5
+          ],
+          "mcc": -0.08119979429411502,
+          "macro_f1": 0.2857142857142857,
+          "invalid": 4,
+          "tpr": 0.5714285714285714,
+          "tnr": 0.0,
+          "ppr": 0.5833333333333334,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.125,
+          "rougeL_gated": 0.06008139636909754,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7142857142857143,
+          "bacc": 0.7142857142857142,
+          "bacc_ci": [
+            0.5633333333333332,
+            0.8553030303030302
+          ],
+          "mcc": 0.6531561093841245,
+          "macro_f1": 0.7276989676989676,
+          "invalid": 2,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11750342559599883,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.019694934,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": 0.0,
+          "macro_f1": 0.5,
+          "invalid": 0,
+          "tpr": 0.5,
+          "tnr": 0.5,
+          "ppr": 0.5,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.13280053280053278,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5833333333333334,
+          "bacc": 0.5285714285714286,
+          "bacc_ci": [
+            0.3125,
+            0.75
+          ],
+          "mcc": 0.07559289460184544,
+          "macro_f1": 0.4957983193277311,
+          "invalid": 0,
+          "tpr": 0.8571428571428571,
+          "tnr": 0.2,
+          "ppr": 0.8333333333333334,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.125,
+          "rougeL_gated": 0.09597251099960243,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7714285714285715,
+          "bacc": 0.7714285714285715,
+          "bacc_ci": [
+            0.6242424242424243,
+            0.9077777777777778
+          ],
+          "mcc": 0.717958158617738,
+          "macro_f1": 0.766941391941392,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.12788664945352807,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "deepseek-v4-flash|concepts": {
+      "dir": "runs\\d50_deepseek-v4-flash__concepts_deepseek-deepseek-v4-flash_live_8c3bc6cc",
+      "family": "paper",
+      "label": "DeepSeek-V4-flash (paper)",
+      "complete": 35,
+      "planned": 35,
+      "stop": null,
+      "tasks": {
+        "task3": {
+          "n": 35,
+          "acc": 0.8285714285714286,
+          "bacc": 0.8285714285714285,
+          "bacc_ci": [
+            0.7,
+            0.9400000000000001
+          ],
+          "mcc": 0.7951465679458908,
+          "macro_f1": 0.8462604062604063,
+          "invalid": 2,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.15852909828572118,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.002506536,
+      "n_cost_unknown": 0,
+      "n_rows": 35,
+      "lenient": {
+        "task3": {
+          "n": 35,
+          "acc": 0.8285714285714286,
+          "bacc": 0.8285714285714285,
+          "bacc_ci": [
+            0.7,
+            0.9400000000000001
+          ],
+          "mcc": 0.791387386719812,
+          "macro_f1": 0.8214069264069265,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.15852909828572118,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "qwen3-32b|baseline": {
+      "dir": "runs\\d50_qwen3-32b__baseline_qwen-qwen3-32b_live_65ed8706",
+      "family": "paper",
+      "label": "Qwen3-32b (paper)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.0,
+          "bacc": 0.0,
+          "bacc_ci": [
+            0.0,
+            0.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.0,
+          "invalid": 4,
+          "tpr": 0.0,
+          "tnr": 0.0,
+          "ppr": 0.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": null,
+          "rougeL_gated": 0.0,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.0,
+          "bacc": 0.0,
+          "bacc_ci": [
+            0.0,
+            0.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.0,
+          "invalid": 12,
+          "tpr": 0.0,
+          "tnr": 0.0,
+          "ppr": 0.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": null,
+          "rougeL_gated": 0.0,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.0,
+          "bacc": 0.0,
+          "bacc_ci": [
+            0.0,
+            0.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.0,
+          "invalid": 35,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": null,
+          "rougeL_gated": 0.0,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.0040584,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": null,
+          "rougeL_gated": 0.08924108157236992,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.4166666666666667,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.29411764705882354,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": null,
+          "rougeL_gated": 0.06041610717339591,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6285714285714286,
+          "bacc": 0.6285714285714286,
+          "bacc_ci": [
+            0.5033333333333333,
+            0.7515151515151515
+          ],
+          "mcc": 0.5571628698829085,
+          "macro_f1": 0.5807017543859649,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": null,
+          "rougeL_gated": 0.12291889330052287,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "qwen3-32b|rules": {
+      "dir": "runs\\d50_qwen3-32b__rules_qwen-qwen3-32b_live_1f99025d",
+      "family": "paper",
+      "label": "Qwen3-32b (paper)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.0,
+          "bacc": 0.0,
+          "bacc_ci": [
+            0.0,
+            0.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.0,
+          "invalid": 4,
+          "tpr": 0.0,
+          "tnr": 0.0,
+          "ppr": 0.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": null,
+          "rougeL_gated": 0.0,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.0,
+          "bacc": 0.0,
+          "bacc_ci": [
+            0.0,
+            0.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.0,
+          "invalid": 12,
+          "tpr": 0.0,
+          "tnr": 0.0,
+          "ppr": 0.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": null,
+          "rougeL_gated": 0.0,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.0,
+          "bacc": 0.0,
+          "bacc_ci": [
+            0.0,
+            0.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.0,
+          "invalid": 35,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": null,
+          "rougeL_gated": 0.0,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.00498812,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": 0.0,
+          "macro_f1": 0.5,
+          "invalid": 0,
+          "tpr": 0.5,
+          "tnr": 0.5,
+          "ppr": 0.5,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": null,
+          "rougeL_gated": 0.1155388471177945,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.4166666666666667,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.29411764705882354,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": null,
+          "rougeL_gated": 0.06822044016117339,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6571428571428571,
+          "bacc": 0.6571428571428571,
+          "bacc_ci": [
+            0.5,
+            0.7945454545454546
+          ],
+          "mcc": 0.5834599659915782,
+          "macro_f1": 0.6395362532204637,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": null,
+          "rougeL_gated": 0.1213637049500258,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "qwen3-32b|procedure": {
+      "dir": "runs\\d50_qwen3-32b__procedure_qwen-qwen3-32b_live_8dff0d53",
+      "family": "paper",
+      "label": "Qwen3-32b (paper)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": 0.4472135954999579,
+          "macro_f1": 0.6666666666666666,
+          "invalid": 2,
+          "tpr": 0.5,
+          "tnr": 0.5,
+          "ppr": 0.25,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.09081632653061225,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.25,
+          "bacc": 0.21428571428571427,
+          "bacc_ci": [
+            0.05,
+            0.4
+          ],
+          "mcc": 0.11952286093343936,
+          "macro_f1": 0.2727272727272727,
+          "invalid": 8,
+          "tpr": 0.42857142857142855,
+          "tnr": 0.0,
+          "ppr": 0.3333333333333333,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.050787104586646016,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.0,
+          "bacc": 0.0,
+          "bacc_ci": [
+            0.0,
+            0.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.0,
+          "invalid": 35,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": null,
+          "rougeL_gated": 0.0,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.01198448,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.75,
+          "bacc": 0.75,
+          "bacc_ci": [
+            0.5,
+            1.0
+          ],
+          "mcc": 0.5773502691896258,
+          "macro_f1": 0.7333333333333334,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.5,
+          "ppr": 0.75,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.16561947613691147,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.6666666666666666,
+          "bacc": 0.6,
+          "bacc_ci": [
+            0.5,
+            0.8
+          ],
+          "mcc": 0.3567530340063379,
+          "macro_f1": 0.5555555555555556,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.2,
+          "ppr": 0.9166666666666666,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.12300856707145831,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6857142857142857,
+          "bacc": 0.6857142857142857,
+          "bacc_ci": [
+            0.5555555555555556,
+            0.8
+          ],
+          "mcc": 0.6199262138660518,
+          "macro_f1": 0.6446631473102061,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": null,
+          "rougeL_gated": 0.1185787991066843,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "qwen3-32b|procedure_vote5": {
+      "dir": "runs\\d50_qwen3-32b__procedure_vote5_qwen-qwen3-32b_live_63114576",
+      "family": "paper",
+      "label": "Qwen3-32b (paper)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.75,
+          "bacc": 0.75,
+          "bacc_ci": [
+            0.5,
+            1.0
+          ],
+          "mcc": 0.5773502691896258,
+          "macro_f1": 0.7333333333333334,
+          "invalid": 0,
+          "tpr": 0.5,
+          "tnr": 1.0,
+          "ppr": 0.25,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.1966970998925886,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5833333333333334,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": 0.17837651700316895,
+          "macro_f1": 0.3888888888888889,
+          "invalid": 1,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 0.9166666666666666,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.09090909090909091,
+          "rougeL_gated": 0.09703950737295285,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.4857142857142857,
+          "bacc": 0.48571428571428565,
+          "bacc_ci": [
+            0.3375180375180375,
+            0.6355555555555555
+          ],
+          "mcc": 0.4197189150030482,
+          "macro_f1": 0.533030303030303,
+          "invalid": 9,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.09152204892943884,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.03604536,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.75,
+          "bacc": 0.75,
+          "bacc_ci": [
+            0.5,
+            1.0
+          ],
+          "mcc": 0.5773502691896258,
+          "macro_f1": 0.7333333333333334,
+          "invalid": 0,
+          "tpr": 0.5,
+          "tnr": 1.0,
+          "ppr": 0.25,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.1966970998925886,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5833333333333334,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.3684210526315789,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.09090909090909091,
+          "rougeL_gated": 0.09703950737295285,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6571428571428571,
+          "bacc": 0.6571428571428571,
+          "bacc_ci": [
+            0.5178571428571429,
+            0.7933333333333333
+          ],
+          "mcc": 0.5816067269023053,
+          "macro_f1": 0.6347058823529411,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11451267111998627,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "qwen3-32b|concepts": {
+      "dir": "runs\\d50_qwen3-32b__concepts_qwen-qwen3-32b_live_69f53bcd",
+      "family": "paper",
+      "label": "Qwen3-32b (paper)",
+      "complete": 35,
+      "planned": 35,
+      "stop": null,
+      "tasks": {
+        "task3": {
+          "n": 35,
+          "acc": 0.0,
+          "bacc": 0.0,
+          "bacc_ci": [
+            0.0,
+            0.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.0,
+          "invalid": 35,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": null,
+          "rougeL_gated": 0.0,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.00356988,
+      "n_cost_unknown": 0,
+      "n_rows": 35,
+      "lenient": {
+        "task3": {
+          "n": 35,
+          "acc": 0.6571428571428571,
+          "bacc": 0.6571428571428571,
+          "bacc_ci": [
+            0.49214285714285716,
+            0.8006593406593406
+          ],
+          "mcc": 0.5785568541403717,
+          "macro_f1": 0.6436007130124777,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": null,
+          "rougeL_gated": 0.12491938130371723,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "qwen3-32b-r|baseline": {
+      "dir": "runs\\d50_qwen3-32b-r__baseline_qwen-qwen3-32b_live_5ecbc775",
+      "family": "paper",
+      "label": "Qwen3-32b-R (paper)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.5,
+          "rougeL_gated": 0.11495010637979083,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.4166666666666667,
+          "bacc": 0.4714285714285714,
+          "bacc_ci": [
+            0.21428571428571427,
+            0.6875
+          ],
+          "mcc": -0.07559289460184544,
+          "macro_f1": 0.37777777777777777,
+          "invalid": 0,
+          "tpr": 0.14285714285714285,
+          "tnr": 0.8,
+          "ppr": 0.16666666666666666,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.16666666666666666,
+          "rougeL_gated": 0.06409344566012175,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.5428571428571428,
+          "bacc": 0.5428571428571429,
+          "bacc_ci": [
+            0.4131313131313131,
+            0.6933333333333334
+          ],
+          "mcc": 0.47007744398905205,
+          "macro_f1": 0.5366161616161615,
+          "invalid": 5,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.0882604524392453,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.0106788,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.5,
+          "rougeL_gated": 0.11495010637979083,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.4166666666666667,
+          "bacc": 0.4714285714285714,
+          "bacc_ci": [
+            0.21428571428571427,
+            0.6875
+          ],
+          "mcc": -0.07559289460184544,
+          "macro_f1": 0.37777777777777777,
+          "invalid": 0,
+          "tpr": 0.14285714285714285,
+          "tnr": 0.8,
+          "ppr": 0.16666666666666666,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.16666666666666666,
+          "rougeL_gated": 0.06409344566012175,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6285714285714286,
+          "bacc": 0.6285714285714286,
+          "bacc_ci": [
+            0.4833333333333333,
+            0.7778571428571428
+          ],
+          "mcc": 0.5571628698829085,
+          "macro_f1": 0.6029239766081871,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.10837034831552624,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "qwen3-32b-r|rules": {
+      "dir": "runs\\d50_qwen3-32b-r__rules_qwen-qwen3-32b_live_dce5e77c",
+      "family": "paper",
+      "label": "Qwen3-32b-R (paper)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.15433673469387754,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5833333333333334,
+          "bacc": 0.6142857142857143,
+          "bacc_ci": [
+            0.3333333333333333,
+            0.875
+          ],
+          "mcc": 0.23904572186687872,
+          "macro_f1": 0.5804195804195804,
+          "invalid": 0,
+          "tpr": 0.42857142857142855,
+          "tnr": 0.8,
+          "ppr": 0.3333333333333333,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.10295390849336981,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7428571428571429,
+          "bacc": 0.7428571428571429,
+          "bacc_ci": [
+            0.5857142857142856,
+            0.8833333333333334
+          ],
+          "mcc": 0.6942682249684461,
+          "macro_f1": 0.7521303258145362,
+          "invalid": 1,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.12093095491534786,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.01283184,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.15433673469387754,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5833333333333334,
+          "bacc": 0.6142857142857143,
+          "bacc_ci": [
+            0.3333333333333333,
+            0.875
+          ],
+          "mcc": 0.23904572186687872,
+          "macro_f1": 0.5804195804195804,
+          "invalid": 0,
+          "tpr": 0.42857142857142855,
+          "tnr": 0.8,
+          "ppr": 0.3333333333333333,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.10295390849336981,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7714285714285715,
+          "bacc": 0.7714285714285715,
+          "bacc_ci": [
+            0.6323809523809524,
+            0.9028571428571428
+          ],
+          "mcc": 0.7270084086278816,
+          "macro_f1": 0.7700790437632542,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.12371841136134086,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "qwen3-32b-r|procedure": {
+      "dir": "runs\\d50_qwen3-32b-r__procedure_qwen-qwen3-32b_live_0400dcb2",
+      "family": "paper",
+      "label": "Qwen3-32b-R (paper)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.25,
+          "bacc": 0.25,
+          "bacc_ci": [
+            0.0,
+            0.5
+          ],
+          "mcc": -0.5773502691896258,
+          "macro_f1": 0.2,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 0.5,
+          "ppr": 0.25,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.05392156862745098,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5833333333333334,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.3684210526315789,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.16666666666666666,
+          "rougeL_gated": 0.09172842396945424,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6,
+          "bacc": 0.6,
+          "bacc_ci": [
+            0.4621212121212121,
+            0.7425396825396826
+          ],
+          "mcc": 0.5207011687263345,
+          "macro_f1": 0.5780451574569222,
+          "invalid": 2,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.09441445755440157,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.02920168,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.25,
+          "bacc": 0.25,
+          "bacc_ci": [
+            0.0,
+            0.5
+          ],
+          "mcc": -0.5773502691896258,
+          "macro_f1": 0.2,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 0.5,
+          "ppr": 0.25,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.05392156862745098,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5833333333333334,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.3684210526315789,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.16666666666666666,
+          "rougeL_gated": 0.09172842396945424,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6285714285714286,
+          "bacc": 0.6285714285714286,
+          "bacc_ci": [
+            0.4866666666666667,
+            0.7647619047619048
+          ],
+          "mcc": 0.5517092684404684,
+          "macro_f1": 0.5858882947118241,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.10146913127574197,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "qwen3-32b-r|procedure_vote5": {
+      "dir": "runs\\d50_qwen3-32b-r__procedure_vote5_qwen-qwen3-32b_live_3e91ae86",
+      "family": "paper",
+      "label": "Qwen3-32b-R (paper)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.25,
+          "bacc": 0.25,
+          "bacc_ci": [
+            0.0,
+            0.5
+          ],
+          "mcc": -0.5773502691896258,
+          "macro_f1": 0.2,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 0.5,
+          "ppr": 0.25,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.04504504504504505,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5833333333333334,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.3684210526315789,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.16666666666666666,
+          "rougeL_gated": 0.09311688434870803,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7142857142857143,
+          "bacc": 0.7142857142857142,
+          "bacc_ci": [
+            0.5666666666666667,
+            0.861111111111111
+          ],
+          "mcc": 0.6454972243679028,
+          "macro_f1": 0.7071794871794872,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11623751464936244,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.07959528,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.25,
+          "bacc": 0.25,
+          "bacc_ci": [
+            0.0,
+            0.5
+          ],
+          "mcc": -0.5773502691896258,
+          "macro_f1": 0.2,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 0.5,
+          "ppr": 0.25,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.04504504504504505,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5833333333333334,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.3684210526315789,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.16666666666666666,
+          "rougeL_gated": 0.09311688434870803,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7142857142857143,
+          "bacc": 0.7142857142857142,
+          "bacc_ci": [
+            0.5666666666666667,
+            0.861111111111111
+          ],
+          "mcc": 0.6454972243679028,
+          "macro_f1": 0.7071794871794872,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11623751464936244,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "qwen3-32b-r|concepts": {
+      "dir": "runs\\d50_qwen3-32b-r__concepts_qwen-qwen3-32b_live_09a87798",
+      "family": "paper",
+      "label": "Qwen3-32b-R (paper)",
+      "complete": 35,
+      "planned": 35,
+      "stop": null,
+      "tasks": {
+        "task3": {
+          "n": 35,
+          "acc": 0.6,
+          "bacc": 0.6,
+          "bacc_ci": [
+            0.45357142857142857,
+            0.7414285714285714
+          ],
+          "mcc": 0.5456482005494809,
+          "macro_f1": 0.6267320261437909,
+          "invalid": 6,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.10606035046984895,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.00747476,
+      "n_cost_unknown": 0,
+      "n_rows": 35,
+      "lenient": {
+        "task3": {
+          "n": 35,
+          "acc": 0.6857142857142857,
+          "bacc": 0.6857142857142857,
+          "bacc_ci": [
+            0.5496753246753248,
+            0.8092857142857144
+          ],
+          "mcc": 0.6279950073508881,
+          "macro_f1": 0.6620491651451403,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.12379290102431731,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "qwen3.5-9b|baseline": {
+      "dir": "runs\\d50_qwen3.5-9b__baseline_qwen-qwen3.5-9b_live_f1e1e46b",
+      "family": "paper",
+      "label": "SUBSTITUTE for Qwen3-8b (paper)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.1095740008783487,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.4166666666666667,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.29411764705882354,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.07243559411559294,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6571428571428571,
+          "bacc": 0.6571428571428571,
+          "bacc_ci": [
+            0.5142857142857142,
+            0.8121212121212121
+          ],
+          "mcc": 0.5816067269023053,
+          "macro_f1": 0.6405011655011654,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11843123368272686,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.00411355,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.1095740008783487,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.4166666666666667,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.29411764705882354,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.07243559411559294,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6571428571428571,
+          "bacc": 0.6571428571428571,
+          "bacc_ci": [
+            0.5142857142857142,
+            0.8121212121212121
+          ],
+          "mcc": 0.5816067269023053,
+          "macro_f1": 0.6405011655011654,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11843123368272686,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "qwen3.5-9b|rules": {
+      "dir": "runs\\d50_qwen3.5-9b__rules_qwen-qwen3.5-9b_live_27c8fa8d",
+      "family": "paper",
+      "label": "SUBSTITUTE for Qwen3-8b (paper)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.10733603786342123,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5,
+          "bacc": 0.5714285714285714,
+          "bacc_ci": [
+            0.5,
+            0.7142857142857143
+          ],
+          "mcc": 0.2548235957188128,
+          "macro_f1": 0.4375,
+          "invalid": 0,
+          "tpr": 0.14285714285714285,
+          "tnr": 1.0,
+          "ppr": 0.08333333333333333,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.08555089206961607,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6857142857142857,
+          "bacc": 0.6857142857142857,
+          "bacc_ci": [
+            0.517987012987013,
+            0.8367965367965369
+          ],
+          "mcc": 0.614716657524145,
+          "macro_f1": 0.6807142857142857,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.1091731266998977,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.00521325,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.10733603786342123,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5,
+          "bacc": 0.5714285714285714,
+          "bacc_ci": [
+            0.5,
+            0.7142857142857143
+          ],
+          "mcc": 0.2548235957188128,
+          "macro_f1": 0.4375,
+          "invalid": 0,
+          "tpr": 0.14285714285714285,
+          "tnr": 1.0,
+          "ppr": 0.08333333333333333,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.08555089206961607,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6857142857142857,
+          "bacc": 0.6857142857142857,
+          "bacc_ci": [
+            0.517987012987013,
+            0.8367965367965369
+          ],
+          "mcc": 0.614716657524145,
+          "macro_f1": 0.6807142857142857,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.1091731266998977,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "qwen3.5-9b|procedure": {
+      "dir": "runs\\d50_qwen3.5-9b__procedure_qwen-qwen3.5-9b_live_6615783a",
+      "family": "paper",
+      "label": "SUBSTITUTE for Qwen3-8b (paper)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.75,
+          "bacc": 0.75,
+          "bacc_ci": [
+            0.5,
+            1.0
+          ],
+          "mcc": 0.5773502691896258,
+          "macro_f1": 0.7333333333333334,
+          "invalid": 0,
+          "tpr": 0.5,
+          "tnr": 1.0,
+          "ppr": 0.25,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.18616219436386242,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5833333333333334,
+          "bacc": 0.5285714285714286,
+          "bacc_ci": [
+            0.3125,
+            0.75
+          ],
+          "mcc": 0.07559289460184544,
+          "macro_f1": 0.4957983193277311,
+          "invalid": 0,
+          "tpr": 0.8571428571428571,
+          "tnr": 0.2,
+          "ppr": 0.8333333333333334,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11301304327406221,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6857142857142857,
+          "bacc": 0.6857142857142857,
+          "bacc_ci": [
+            0.5238095238095238,
+            0.8333333333333334
+          ],
+          "mcc": 0.6134346610139774,
+          "macro_f1": 0.6827611604082192,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11409751767261009,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.01202875,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.75,
+          "bacc": 0.75,
+          "bacc_ci": [
+            0.5,
+            1.0
+          ],
+          "mcc": 0.5773502691896258,
+          "macro_f1": 0.7333333333333334,
+          "invalid": 0,
+          "tpr": 0.5,
+          "tnr": 1.0,
+          "ppr": 0.25,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.18616219436386242,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5833333333333334,
+          "bacc": 0.5285714285714286,
+          "bacc_ci": [
+            0.3125,
+            0.75
+          ],
+          "mcc": 0.07559289460184544,
+          "macro_f1": 0.4957983193277311,
+          "invalid": 0,
+          "tpr": 0.8571428571428571,
+          "tnr": 0.2,
+          "ppr": 0.8333333333333334,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11301304327406221,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6857142857142857,
+          "bacc": 0.6857142857142857,
+          "bacc_ci": [
+            0.5238095238095238,
+            0.8333333333333334
+          ],
+          "mcc": 0.6134346610139774,
+          "macro_f1": 0.6827611604082192,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11409751767261009,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "qwen3.5-9b|procedure_vote5": {
+      "dir": "runs\\d50_qwen3.5-9b__procedure_vote5_qwen-qwen3.5-9b_live_464a2a99",
+      "family": "paper",
+      "label": "SUBSTITUTE for Qwen3-8b (paper)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.75,
+          "bacc": 0.75,
+          "bacc_ci": [
+            0.5,
+            1.0
+          ],
+          "mcc": 0.5773502691896258,
+          "macro_f1": 0.7333333333333334,
+          "invalid": 0,
+          "tpr": 0.5,
+          "tnr": 1.0,
+          "ppr": 0.25,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.1891184086629002,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5,
+          "bacc": 0.4571428571428572,
+          "bacc_ci": [
+            0.21428571428571427,
+            0.7142857142857143
+          ],
+          "mcc": -0.09759000729485331,
+          "macro_f1": 0.43750000000000006,
+          "invalid": 0,
+          "tpr": 0.7142857142857143,
+          "tnr": 0.2,
+          "ppr": 0.75,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.08586978990984177,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7428571428571429,
+          "bacc": 0.7428571428571428,
+          "bacc_ci": [
+            0.6172222222222222,
+            0.8444444444444444
+          ],
+          "mcc": 0.6950806032165479,
+          "macro_f1": 0.6950000000000001,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11006495752995281,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.038800799999999996,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.75,
+          "bacc": 0.75,
+          "bacc_ci": [
+            0.5,
+            1.0
+          ],
+          "mcc": 0.5773502691896258,
+          "macro_f1": 0.7333333333333334,
+          "invalid": 0,
+          "tpr": 0.5,
+          "tnr": 1.0,
+          "ppr": 0.25,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.1891184086629002,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5,
+          "bacc": 0.4571428571428572,
+          "bacc_ci": [
+            0.21428571428571427,
+            0.7142857142857143
+          ],
+          "mcc": -0.09759000729485331,
+          "macro_f1": 0.43750000000000006,
+          "invalid": 0,
+          "tpr": 0.7142857142857143,
+          "tnr": 0.2,
+          "ppr": 0.75,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.08586978990984177,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7428571428571429,
+          "bacc": 0.7428571428571428,
+          "bacc_ci": [
+            0.6172222222222222,
+            0.8444444444444444
+          ],
+          "mcc": 0.6950806032165479,
+          "macro_f1": 0.6950000000000001,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11006495752995281,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "qwen3.5-9b|concepts": {
+      "dir": "runs\\d50_qwen3.5-9b__concepts_qwen-qwen3.5-9b_live_79f63011",
+      "family": "paper",
+      "label": "SUBSTITUTE for Qwen3-8b (paper)",
+      "complete": 35,
+      "planned": 35,
+      "stop": null,
+      "tasks": {
+        "task3": {
+          "n": 35,
+          "acc": 0.6571428571428571,
+          "bacc": 0.6571428571428571,
+          "bacc_ci": [
+            0.47777777777777775,
+            0.8150000000000001
+          ],
+          "mcc": 0.5743665268941904,
+          "macro_f1": 0.6556959706959706,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11382562917691921,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.00394155,
+      "n_cost_unknown": 0,
+      "n_rows": 35,
+      "lenient": {
+        "task3": {
+          "n": 35,
+          "acc": 0.6571428571428571,
+          "bacc": 0.6571428571428571,
+          "bacc_ci": [
+            0.47777777777777775,
+            0.8150000000000001
+          ],
+          "mcc": 0.5743665268941904,
+          "macro_f1": 0.6556959706959706,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11382562917691921,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "qwen3.5-9b-r|baseline": {
+      "dir": "runs\\d50_qwen3.5-9b-r__baseline_qwen-qwen3.5-9b_live_c639b860",
+      "family": "paper",
+      "label": "SUBSTITUTE for Qwen3-8b-R (paper)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.25,
+          "bacc": 0.25,
+          "bacc_ci": [
+            0.0,
+            0.5
+          ],
+          "mcc": 0.0,
+          "macro_f1": 0.25,
+          "invalid": 2,
+          "tpr": 0.5,
+          "tnr": 0.0,
+          "ppr": 0.5,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.038860103626943004,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.4166666666666667,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.29411764705882354,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.08333333333333333,
+          "rougeL_gated": 0.07315484411353637,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6285714285714286,
+          "bacc": 0.6285714285714286,
+          "bacc_ci": [
+            0.47055555555555556,
+            0.776984126984127
+          ],
+          "mcc": 0.5874864088309807,
+          "macro_f1": 0.6902164502164502,
+          "invalid": 8,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11566121364224896,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.03038455,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.25,
+          "bacc": 0.25,
+          "bacc_ci": [
+            0.0,
+            0.5
+          ],
+          "mcc": 0.0,
+          "macro_f1": 0.25,
+          "invalid": 2,
+          "tpr": 0.5,
+          "tnr": 0.0,
+          "ppr": 0.5,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.038860103626943004,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.4166666666666667,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.29411764705882354,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.08333333333333333,
+          "rougeL_gated": 0.07315484411353637,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6285714285714286,
+          "bacc": 0.6285714285714286,
+          "bacc_ci": [
+            0.47055555555555556,
+            0.776984126984127
+          ],
+          "mcc": 0.5874864088309807,
+          "macro_f1": 0.6902164502164502,
+          "invalid": 8,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11566121364224896,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "qwen3.5-9b-r|rules": {
+      "dir": "runs\\d50_qwen3.5-9b-r__rules_qwen-qwen3.5-9b_live_2b74d613",
+      "family": "paper",
+      "label": "SUBSTITUTE for Qwen3-8b-R (paper)",
+      "complete": 15,
+      "planned": 51,
+      "stop": "3 consecutive examples with API failures; last: gave_up:http_429 (re-run to retry)",
+      "tasks": {
+        "task2": {
+          "n": 2,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 1,
+          "n_neg": 1,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.0975609756097561,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task3": {
+          "n": 13,
+          "acc": 0.46153846153846156,
+          "bacc": 0.5333333333333333,
+          "bacc_ci": [
+            0.22916666666666666,
+            0.7875
+          ],
+          "mcc": 0.42858354315112573,
+          "macro_f1": 0.54,
+          "invalid": 4,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.05838179729750402,
+          "baselines": {
+            "majority_class": 0.23076923076923078
+          }
+        }
+      },
+      "cost_known": 0.0098396,
+      "n_cost_unknown": 0,
+      "n_rows": 15,
+      "lenient": {
+        "task2": {
+          "n": 2,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 1,
+          "n_neg": 1,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.0975609756097561,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task3": {
+          "n": 13,
+          "acc": 0.46153846153846156,
+          "bacc": 0.5333333333333333,
+          "bacc_ci": [
+            0.22916666666666666,
+            0.7875
+          ],
+          "mcc": 0.42858354315112573,
+          "macro_f1": 0.54,
+          "invalid": 4,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.05838179729750402,
+          "baselines": {
+            "majority_class": 0.23076923076923078
+          }
+        }
+      }
+    },
+    "qwen3.5-9b-r|procedure": {
+      "missing": true
+    },
+    "qwen3.5-9b-r|procedure_vote5": {
+      "dir": "runs\\d50_qwen3.5-9b-r__procedure_vote5_qwen-qwen3.5-9b_live_e0a1de9e",
+      "family": "paper",
+      "label": "SUBSTITUTE for Qwen3-8b-R (paper)",
+      "complete": 4,
+      "planned": 51,
+      "stop": "3 consecutive examples with API failures; last: gave_up:http_429 (re-run to retry)",
+      "tasks": {
+        "task3": {
+          "n": 4,
+          "acc": 0.75,
+          "bacc": 0.8333333333333334,
+          "bacc_ci": [
+            0.25,
+            1.0
+          ],
+          "mcc": 0.7302967433402214,
+          "macro_f1": 0.5333333333333333,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.08603603603603603,
+          "baselines": {
+            "majority_class": 0.5
+          }
+        }
+      },
+      "cost_known": 0.01800905,
+      "n_cost_unknown": 0,
+      "n_rows": 4,
+      "lenient": {
+        "task3": {
+          "n": 4,
+          "acc": 0.75,
+          "bacc": 0.8333333333333334,
+          "bacc_ci": [
+            0.25,
+            1.0
+          ],
+          "mcc": 0.7302967433402214,
+          "macro_f1": 0.5333333333333333,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.08603603603603603,
+          "baselines": {
+            "majority_class": 0.5
+          }
+        }
+      }
+    },
+    "qwen3.5-9b-r|concepts": {
+      "dir": "runs\\d50_qwen3.5-9b-r__concepts_qwen-qwen3.5-9b_live_4f68babc",
+      "family": "paper",
+      "label": "SUBSTITUTE for Qwen3-8b-R (paper)",
+      "complete": 35,
+      "planned": 35,
+      "stop": null,
+      "tasks": {
+        "task3": {
+          "n": 35,
+          "acc": 0.6,
+          "bacc": 0.6,
+          "bacc_ci": [
+            0.43809523809523804,
+            0.7547619047619047
+          ],
+          "mcc": 0.5498960682571679,
+          "macro_f1": 0.6683516483516483,
+          "invalid": 8,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.10739005023570852,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.02443175,
+      "n_cost_unknown": 0,
+      "n_rows": 35,
+      "lenient": {
+        "task3": {
+          "n": 35,
+          "acc": 0.6,
+          "bacc": 0.6,
+          "bacc_ci": [
+            0.43809523809523804,
+            0.7547619047619047
+          ],
+          "mcc": 0.5498960682571679,
+          "macro_f1": 0.6683516483516483,
+          "invalid": 8,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.10739005023570852,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "gpt-6.2-sol|baseline": {
+      "dir": "runs\\d50_gpt-6.2-sol__baseline_openai-gpt-6.2-sol_live_980b47d9",
+      "family": "extra",
+      "label": "GPT-6.2 Sol (extra frontier; reasoning)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.09534313725490196,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5,
+          "bacc": 0.5714285714285714,
+          "bacc_ci": [
+            0.5,
+            0.75
+          ],
+          "mcc": 0.2548235957188128,
+          "macro_f1": 0.4375,
+          "invalid": 0,
+          "tpr": 0.14285714285714285,
+          "tnr": 1.0,
+          "ppr": 0.08333333333333333,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.25,
+          "rougeL_gated": 0.08259057476154753,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.8285714285714286,
+          "bacc": 0.8285714285714285,
+          "bacc_ci": [
+            0.6928571428571428,
+            0.9466666666666667
+          ],
+          "mcc": 0.7873227096815688,
+          "macro_f1": 0.8257875457875457,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.19848649830764056,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.108694,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.09534313725490196,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5,
+          "bacc": 0.5714285714285714,
+          "bacc_ci": [
+            0.5,
+            0.75
+          ],
+          "mcc": 0.2548235957188128,
+          "macro_f1": 0.4375,
+          "invalid": 0,
+          "tpr": 0.14285714285714285,
+          "tnr": 1.0,
+          "ppr": 0.08333333333333333,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.25,
+          "rougeL_gated": 0.08259057476154753,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.8285714285714286,
+          "bacc": 0.8285714285714285,
+          "bacc_ci": [
+            0.6928571428571428,
+            0.9466666666666667
+          ],
+          "mcc": 0.7873227096815688,
+          "macro_f1": 0.8257875457875457,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.19848649830764056,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "gpt-6.2-sol|rules": {
+      "dir": "runs\\d50_gpt-6.2-sol__rules_openai-gpt-6.2-sol_live_8bbafe8e",
+      "family": "extra",
+      "label": "GPT-6.2 Sol (extra frontier; reasoning)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.75,
+          "bacc": 0.75,
+          "bacc_ci": [
+            0.5,
+            1.0
+          ],
+          "mcc": 0.5773502691896258,
+          "macro_f1": 0.7333333333333334,
+          "invalid": 0,
+          "tpr": 0.5,
+          "tnr": 1.0,
+          "ppr": 0.25,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.17210392219533355,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5833333333333334,
+          "bacc": 0.6428571428571428,
+          "bacc_ci": [
+            0.5,
+            0.8333333333333333
+          ],
+          "mcc": 0.37796447300922725,
+          "macro_f1": 0.5555555555555556,
+          "invalid": 0,
+          "tpr": 0.2857142857142857,
+          "tnr": 1.0,
+          "ppr": 0.16666666666666666,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.08333333333333333,
+          "rougeL_gated": 0.10977397311935029,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.8,
+          "bacc": 0.8,
+          "bacc_ci": [
+            0.6528571428571428,
+            0.9325396825396826
+          ],
+          "mcc": 0.751535313786952,
+          "macro_f1": 0.7991208791208791,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.1648450083485193,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.1370705,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.75,
+          "bacc": 0.75,
+          "bacc_ci": [
+            0.5,
+            1.0
+          ],
+          "mcc": 0.5773502691896258,
+          "macro_f1": 0.7333333333333334,
+          "invalid": 0,
+          "tpr": 0.5,
+          "tnr": 1.0,
+          "ppr": 0.25,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.17210392219533355,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5833333333333334,
+          "bacc": 0.6428571428571428,
+          "bacc_ci": [
+            0.5,
+            0.8333333333333333
+          ],
+          "mcc": 0.37796447300922725,
+          "macro_f1": 0.5555555555555556,
+          "invalid": 0,
+          "tpr": 0.2857142857142857,
+          "tnr": 1.0,
+          "ppr": 0.16666666666666666,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.08333333333333333,
+          "rougeL_gated": 0.10977397311935029,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.8,
+          "bacc": 0.8,
+          "bacc_ci": [
+            0.6528571428571428,
+            0.9325396825396826
+          ],
+          "mcc": 0.751535313786952,
+          "macro_f1": 0.7991208791208791,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.1648450083485193,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "gpt-6.2-sol|procedure": {
+      "dir": "runs\\d50_gpt-6.2-sol__procedure_openai-gpt-6.2-sol_live_075e5dfc",
+      "family": "extra",
+      "label": "GPT-6.2 Sol (extra frontier; reasoning)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.13591862682771774,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.6666666666666666,
+          "bacc": 0.6571428571428571,
+          "bacc_ci": [
+            0.3333333333333333,
+            0.9166666666666667
+          ],
+          "mcc": 0.3142857142857143,
+          "macro_f1": 0.6571428571428571,
+          "invalid": 0,
+          "tpr": 0.7142857142857143,
+          "tnr": 0.6,
+          "ppr": 0.5833333333333334,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11939066066557798,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7142857142857143,
+          "bacc": 0.7142857142857142,
+          "bacc_ci": [
+            0.5580952380952381,
+            0.86
+          ],
+          "mcc": 0.6441731261031017,
+          "macro_f1": 0.7109157509157509,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.13926899392518893,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.4133865,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.13591862682771774,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.6666666666666666,
+          "bacc": 0.6571428571428571,
+          "bacc_ci": [
+            0.3333333333333333,
+            0.9166666666666667
+          ],
+          "mcc": 0.3142857142857143,
+          "macro_f1": 0.6571428571428571,
+          "invalid": 0,
+          "tpr": 0.7142857142857143,
+          "tnr": 0.6,
+          "ppr": 0.5833333333333334,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11939066066557798,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7142857142857143,
+          "bacc": 0.7142857142857142,
+          "bacc_ci": [
+            0.5580952380952381,
+            0.86
+          ],
+          "mcc": 0.6441731261031017,
+          "macro_f1": 0.7109157509157509,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.13926899392518893,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "gpt-6.2-sol|concepts": {
+      "dir": "runs\\d50_gpt-6.2-sol__concepts_openai-gpt-6.2-sol_live_2a7303fb",
+      "family": "extra",
+      "label": "GPT-6.2 Sol (extra frontier; reasoning)",
+      "complete": 35,
+      "planned": 35,
+      "stop": null,
+      "tasks": {
+        "task3": {
+          "n": 35,
+          "acc": 0.8,
+          "bacc": 0.8,
+          "bacc_ci": [
+            0.6583333333333333,
+            0.9246753246753248
+          ],
+          "mcc": 0.7530800950958867,
+          "macro_f1": 0.7938461538461538,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.17540734057921434,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.0958715,
+      "n_cost_unknown": 0,
+      "n_rows": 35,
+      "lenient": {
+        "task3": {
+          "n": 35,
+          "acc": 0.8,
+          "bacc": 0.8,
+          "bacc_ci": [
+            0.6583333333333333,
+            0.9246753246753248
+          ],
+          "mcc": 0.7530800950958867,
+          "macro_f1": 0.7938461538461538,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.17540734057921434,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "gpt-oss-120b|baseline": {
+      "dir": "runs\\d50_gpt-oss-120b__baseline_openai-gpt-oss-120b_live_b9a02ad4",
+      "family": "extra",
+      "label": "gpt-oss-120b (extra; open weights; reasoning)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.09410860655737704,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.4166666666666667,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.29411764705882354,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.08285593830840149,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7142857142857143,
+          "bacc": 0.7142857142857142,
+          "bacc_ci": [
+            0.5761904761904761,
+            0.8476190476190476
+          ],
+          "mcc": 0.6613357776493995,
+          "macro_f1": 0.6943164730006834,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.13085982372698843,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.005435,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.09410860655737704,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.4166666666666667,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.29411764705882354,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.08285593830840149,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7142857142857143,
+          "bacc": 0.7142857142857142,
+          "bacc_ci": [
+            0.5761904761904761,
+            0.8476190476190476
+          ],
+          "mcc": 0.6613357776493995,
+          "macro_f1": 0.6943164730006834,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.13085982372698843,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "gpt-oss-120b|rules": {
+      "dir": "runs\\d50_gpt-oss-120b__rules_openai-gpt-oss-120b_live_1b1c5e47",
+      "family": "extra",
+      "label": "gpt-oss-120b (extra; open weights; reasoning)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 1.0,
+          "bacc": 1.0,
+          "bacc_ci": [
+            1.0,
+            1.0
+          ],
+          "mcc": 1.0,
+          "macro_f1": 1.0,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 1.0,
+          "ppr": 0.5,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.22593792580673663,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.6666666666666666,
+          "bacc": 0.7142857142857143,
+          "bacc_ci": [
+            0.5,
+            0.9166666666666667
+          ],
+          "mcc": 0.4879500364742666,
+          "macro_f1": 0.6571428571428571,
+          "invalid": 0,
+          "tpr": 0.42857142857142855,
+          "tnr": 1.0,
+          "ppr": 0.25,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.08333333333333333,
+          "rougeL_gated": 0.14392562758885327,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7428571428571429,
+          "bacc": 0.7428571428571429,
+          "bacc_ci": [
+            0.5866666666666667,
+            0.875
+          ],
+          "mcc": 0.6928587096149992,
+          "macro_f1": 0.7369721506563611,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.1322949076673514,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.00676635,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 1.0,
+          "bacc": 1.0,
+          "bacc_ci": [
+            1.0,
+            1.0
+          ],
+          "mcc": 1.0,
+          "macro_f1": 1.0,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 1.0,
+          "ppr": 0.5,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.22593792580673663,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.6666666666666666,
+          "bacc": 0.7142857142857143,
+          "bacc_ci": [
+            0.5,
+            0.9166666666666667
+          ],
+          "mcc": 0.4879500364742666,
+          "macro_f1": 0.6571428571428571,
+          "invalid": 0,
+          "tpr": 0.42857142857142855,
+          "tnr": 1.0,
+          "ppr": 0.25,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.08333333333333333,
+          "rougeL_gated": 0.14392562758885327,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7428571428571429,
+          "bacc": 0.7428571428571429,
+          "bacc_ci": [
+            0.5866666666666667,
+            0.875
+          ],
+          "mcc": 0.6928587096149992,
+          "macro_f1": 0.7369721506563611,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.1322949076673514,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "gpt-oss-120b|procedure": {
+      "dir": "runs\\d50_gpt-oss-120b__procedure_openai-gpt-oss-120b_live_bc2ee59b",
+      "family": "extra",
+      "label": "gpt-oss-120b (extra; open weights; reasoning)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.25,
+          "bacc": 0.25,
+          "bacc_ci": [
+            0.0,
+            0.5
+          ],
+          "mcc": -0.5773502691896258,
+          "macro_f1": 0.2,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 0.5,
+          "ppr": 0.25,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.06372549019607843,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5833333333333334,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.3684210526315789,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.10841795141309545,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7142857142857143,
+          "bacc": 0.7142857142857142,
+          "bacc_ci": [
+            0.5599999999999999,
+            0.8458974358974359
+          ],
+          "mcc": 0.6577935144802719,
+          "macro_f1": 0.7042914979757084,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.12978619640123717,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.01992765,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.25,
+          "bacc": 0.25,
+          "bacc_ci": [
+            0.0,
+            0.5
+          ],
+          "mcc": -0.5773502691896258,
+          "macro_f1": 0.2,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 0.5,
+          "ppr": 0.25,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.06372549019607843,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5833333333333334,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.3684210526315789,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.10841795141309545,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7142857142857143,
+          "bacc": 0.7142857142857142,
+          "bacc_ci": [
+            0.5599999999999999,
+            0.8458974358974359
+          ],
+          "mcc": 0.6577935144802719,
+          "macro_f1": 0.7042914979757084,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.12978619640123717,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "gpt-oss-120b|procedure_vote5": {
+      "dir": "runs\\d50_gpt-oss-120b__procedure_vote5_openai-gpt-oss-120b_live_df94539c",
+      "family": "extra",
+      "label": "gpt-oss-120b (extra; open weights; reasoning)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.25,
+          "bacc": 0.25,
+          "bacc_ci": [
+            0.0,
+            0.5
+          ],
+          "mcc": -0.5773502691896258,
+          "macro_f1": 0.2,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 0.5,
+          "ppr": 0.25,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.0449438202247191,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5,
+          "bacc": 0.42857142857142855,
+          "bacc_ci": [
+            0.25,
+            0.5
+          ],
+          "mcc": -0.2548235957188128,
+          "macro_f1": 0.33333333333333326,
+          "invalid": 0,
+          "tpr": 0.8571428571428571,
+          "tnr": 0.0,
+          "ppr": 0.9166666666666666,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.08760596876195433,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6285714285714286,
+          "bacc": 0.6285714285714286,
+          "bacc_ci": [
+            0.4404761904761905,
+            0.79
+          ],
+          "mcc": 0.5384686189633036,
+          "macro_f1": 0.6331318681318681,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11685232973908573,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.051233350000000004,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.25,
+          "bacc": 0.25,
+          "bacc_ci": [
+            0.0,
+            0.5
+          ],
+          "mcc": -0.5773502691896258,
+          "macro_f1": 0.2,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 0.5,
+          "ppr": 0.25,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.0449438202247191,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5,
+          "bacc": 0.42857142857142855,
+          "bacc_ci": [
+            0.25,
+            0.5
+          ],
+          "mcc": -0.2548235957188128,
+          "macro_f1": 0.33333333333333326,
+          "invalid": 0,
+          "tpr": 0.8571428571428571,
+          "tnr": 0.0,
+          "ppr": 0.9166666666666666,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.08760596876195433,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6285714285714286,
+          "bacc": 0.6285714285714286,
+          "bacc_ci": [
+            0.4404761904761905,
+            0.79
+          ],
+          "mcc": 0.5384686189633036,
+          "macro_f1": 0.6331318681318681,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11685232973908573,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "gpt-oss-120b|concepts": {
+      "dir": "runs\\d50_gpt-oss-120b__concepts_openai-gpt-oss-120b_live_e46f1e5e",
+      "family": "extra",
+      "label": "gpt-oss-120b (extra; open weights; reasoning)",
+      "complete": 35,
+      "planned": 35,
+      "stop": null,
+      "tasks": {
+        "task3": {
+          "n": 35,
+          "acc": 0.6285714285714286,
+          "bacc": 0.6285714285714286,
+          "bacc_ci": [
+            0.4813492063492063,
+            0.7861111111111111
+          ],
+          "mcc": 0.5487478446446431,
+          "macro_f1": 0.6064593301435407,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11724486443852454,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.0041829,
+      "n_cost_unknown": 0,
+      "n_rows": 35,
+      "lenient": {
+        "task3": {
+          "n": 35,
+          "acc": 0.6285714285714286,
+          "bacc": 0.6285714285714286,
+          "bacc_ci": [
+            0.4813492063492063,
+            0.7861111111111111
+          ],
+          "mcc": 0.5487478446446431,
+          "macro_f1": 0.6064593301435407,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11724486443852454,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "gpt-6-luna|baseline": {
+      "dir": "runs\\d50_gpt-6-luna__baseline_openai-gpt-6-luna_live_93ad045a",
+      "family": "extra",
+      "label": "GPT-6 Luna (extra; cheap; reasoning)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.09674922600619194,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.4166666666666667,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.29411764705882354,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.08333333333333333,
+          "rougeL_gated": 0.06742390341063641,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7714285714285715,
+          "bacc": 0.7714285714285715,
+          "bacc_ci": [
+            0.6323809523809524,
+            0.8969696969696969
+          ],
+          "mcc": 0.7254762501100117,
+          "macro_f1": 0.7627450980392156,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.1900845087004354,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.0071542,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.09674922600619194,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.4166666666666667,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.29411764705882354,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.08333333333333333,
+          "rougeL_gated": 0.06742390341063641,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7714285714285715,
+          "bacc": 0.7714285714285715,
+          "bacc_ci": [
+            0.6323809523809524,
+            0.8969696969696969
+          ],
+          "mcc": 0.7254762501100117,
+          "macro_f1": 0.7627450980392156,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.1900845087004354,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "gpt-6-luna|rules": {
+      "dir": "runs\\d50_gpt-6-luna__rules_openai-gpt-6-luna_live_accf3022",
+      "family": "extra",
+      "label": "GPT-6 Luna (extra; cheap; reasoning)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.75,
+          "bacc": 0.75,
+          "bacc_ci": [
+            0.5,
+            1.0
+          ],
+          "mcc": 0.5773502691896258,
+          "macro_f1": 0.7333333333333334,
+          "invalid": 0,
+          "tpr": 0.5,
+          "tnr": 1.0,
+          "ppr": 0.25,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.15110584496235951,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.6666666666666666,
+          "bacc": 0.7142857142857143,
+          "bacc_ci": [
+            0.5,
+            0.9166666666666667
+          ],
+          "mcc": 0.4879500364742666,
+          "macro_f1": 0.6571428571428571,
+          "invalid": 0,
+          "tpr": 0.42857142857142855,
+          "tnr": 1.0,
+          "ppr": 0.25,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.13036564177603846,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7428571428571429,
+          "bacc": 0.7428571428571429,
+          "bacc_ci": [
+            0.5933333333333334,
+            0.8690909090909091
+          ],
+          "mcc": 0.6841795522748669,
+          "macro_f1": 0.7390648567119155,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.15928068608912216,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.010213525,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.75,
+          "bacc": 0.75,
+          "bacc_ci": [
+            0.5,
+            1.0
+          ],
+          "mcc": 0.5773502691896258,
+          "macro_f1": 0.7333333333333334,
+          "invalid": 0,
+          "tpr": 0.5,
+          "tnr": 1.0,
+          "ppr": 0.25,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.15110584496235951,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.6666666666666666,
+          "bacc": 0.7142857142857143,
+          "bacc_ci": [
+            0.5,
+            0.9166666666666667
+          ],
+          "mcc": 0.4879500364742666,
+          "macro_f1": 0.6571428571428571,
+          "invalid": 0,
+          "tpr": 0.42857142857142855,
+          "tnr": 1.0,
+          "ppr": 0.25,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.13036564177603846,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7428571428571429,
+          "bacc": 0.7428571428571429,
+          "bacc_ci": [
+            0.5933333333333334,
+            0.8690909090909091
+          ],
+          "mcc": 0.6841795522748669,
+          "macro_f1": 0.7390648567119155,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.15928068608912216,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "gpt-6-luna|procedure": {
+      "dir": "runs\\d50_gpt-6-luna__procedure_openai-gpt-6-luna_live_8cf2cb54",
+      "family": "extra",
+      "label": "GPT-6 Luna (extra; cheap; reasoning)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.12259244209670865,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.75,
+          "bacc": 0.7285714285714285,
+          "bacc_ci": [
+            0.4375,
+            1.0
+          ],
+          "mcc": 0.47809144373375745,
+          "macro_f1": 0.7333333333333332,
+          "invalid": 0,
+          "tpr": 0.8571428571428571,
+          "tnr": 0.6,
+          "ppr": 0.6666666666666666,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.15049083672544303,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6285714285714286,
+          "bacc": 0.6285714285714286,
+          "bacc_ci": [
+            0.4590909090909091,
+            0.77
+          ],
+          "mcc": 0.5368109384192514,
+          "macro_f1": 0.6249084249084249,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11859052401937963,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.03429425,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.12259244209670865,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.75,
+          "bacc": 0.7285714285714285,
+          "bacc_ci": [
+            0.4375,
+            1.0
+          ],
+          "mcc": 0.47809144373375745,
+          "macro_f1": 0.7333333333333332,
+          "invalid": 0,
+          "tpr": 0.8571428571428571,
+          "tnr": 0.6,
+          "ppr": 0.6666666666666666,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.15049083672544303,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6285714285714286,
+          "bacc": 0.6285714285714286,
+          "bacc_ci": [
+            0.4590909090909091,
+            0.77
+          ],
+          "mcc": 0.5368109384192514,
+          "macro_f1": 0.6249084249084249,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11859052401937963,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "gpt-6-luna|procedure_vote5": {
+      "dir": "runs\\d50_gpt-6-luna__procedure_vote5_openai-gpt-6-luna_live_1ad9f138",
+      "family": "extra",
+      "label": "GPT-6 Luna (extra; cheap; reasoning)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.75,
+          "bacc": 0.75,
+          "bacc_ci": [
+            0.5,
+            1.0
+          ],
+          "mcc": 0.5773502691896258,
+          "macro_f1": 0.7333333333333334,
+          "invalid": 0,
+          "tpr": 0.5,
+          "tnr": 1.0,
+          "ppr": 0.25,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.2047166576966024,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5833333333333334,
+          "bacc": 0.5571428571428572,
+          "bacc_ci": [
+            0.27142857142857146,
+            0.8333333333333334
+          ],
+          "mcc": 0.11952286093343936,
+          "macro_f1": 0.5555555555555556,
+          "invalid": 0,
+          "tpr": 0.7142857142857143,
+          "tnr": 0.4,
+          "ppr": 0.6666666666666666,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11763691440687989,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6571428571428571,
+          "bacc": 0.6571428571428571,
+          "bacc_ci": [
+            0.48698412698412696,
+            0.8041558441558442
+          ],
+          "mcc": 0.5743665268941904,
+          "macro_f1": 0.6537362637362637,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.13278158308415355,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.06123857,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.75,
+          "bacc": 0.75,
+          "bacc_ci": [
+            0.5,
+            1.0
+          ],
+          "mcc": 0.5773502691896258,
+          "macro_f1": 0.7333333333333334,
+          "invalid": 0,
+          "tpr": 0.5,
+          "tnr": 1.0,
+          "ppr": 0.25,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.2047166576966024,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5833333333333334,
+          "bacc": 0.5571428571428572,
+          "bacc_ci": [
+            0.27142857142857146,
+            0.8333333333333334
+          ],
+          "mcc": 0.11952286093343936,
+          "macro_f1": 0.5555555555555556,
+          "invalid": 0,
+          "tpr": 0.7142857142857143,
+          "tnr": 0.4,
+          "ppr": 0.6666666666666666,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11763691440687989,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.6571428571428571,
+          "bacc": 0.6571428571428571,
+          "bacc_ci": [
+            0.48698412698412696,
+            0.8041558441558442
+          ],
+          "mcc": 0.5743665268941904,
+          "macro_f1": 0.6537362637362637,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.13278158308415355,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "gpt-6-luna|concepts": {
+      "dir": "runs\\d50_gpt-6-luna__concepts_openai-gpt-6-luna_live_df11c47f",
+      "family": "extra",
+      "label": "GPT-6 Luna (extra; cheap; reasoning)",
+      "complete": 35,
+      "planned": 35,
+      "stop": null,
+      "tasks": {
+        "task3": {
+          "n": 35,
+          "acc": 0.8,
+          "bacc": 0.8,
+          "bacc_ci": [
+            0.667012987012987,
+            0.9166666666666666
+          ],
+          "mcc": 0.7601514248353715,
+          "macro_f1": 0.7934937611408199,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.18439209680733,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.005652575,
+      "n_cost_unknown": 0,
+      "n_rows": 35,
+      "lenient": {
+        "task3": {
+          "n": 35,
+          "acc": 0.8,
+          "bacc": 0.8,
+          "bacc_ci": [
+            0.667012987012987,
+            0.9166666666666666
+          ],
+          "mcc": 0.7601514248353715,
+          "macro_f1": 0.7934937611408199,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.18439209680733,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "claude-haiku-5.5|baseline": {
+      "dir": "runs\\d50_claude-haiku-5.5__baseline_anthropic-claude-haiku-5.5_live_3d9e13b9",
+      "family": "extra",
+      "label": "Claude Haiku 5.5 (extra; self-preference caveat)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.25,
+          "bacc": 0.25,
+          "bacc_ci": [
+            0.0,
+            0.5
+          ],
+          "mcc": 0.0,
+          "macro_f1": 0.25,
+          "invalid": 2,
+          "tpr": 0.5,
+          "tnr": 0.0,
+          "ppr": 0.5,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.5,
+          "rougeL_gated": 0.048223350253807105,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.08333333333333333,
+          "bacc": 0.1,
+          "bacc_ci": [
+            0.0,
+            0.3
+          ],
+          "mcc": 0.03779644730092272,
+          "macro_f1": 0.14285714285714288,
+          "invalid": 10,
+          "tpr": 0.0,
+          "tnr": 0.2,
+          "ppr": 0.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 1.0,
+          "rougeL_gated": 0.00904392764857881,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.34285714285714286,
+          "bacc": 0.34285714285714286,
+          "bacc_ci": [
+            0.19064935064935065,
+            0.4878787878787879
+          ],
+          "mcc": 0.3977911793260004,
+          "macro_f1": 0.47444444444444445,
+          "invalid": 22,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.04931026540400678,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.0198354,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.5,
+          "rougeL_gated": 0.0962233502538071,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.4166666666666667,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.29411764705882354,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 1.0,
+          "rougeL_gated": 0.0520380375464535,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.8,
+          "bacc": 0.8,
+          "bacc_ci": [
+            0.6444444444444445,
+            0.9333333333333333
+          ],
+          "mcc": 0.753856066548625,
+          "macro_f1": 0.7983699633699634,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11647320798799726,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "claude-haiku-5.5|rules": {
+      "dir": "runs\\d50_claude-haiku-5.5__rules_anthropic-claude-haiku-5.5_live_94fc8f70",
+      "family": "extra",
+      "label": "Claude Haiku 5.5 (extra; self-preference caveat)",
+      "complete": 51,
+      "planned": 51,
+      "stop": null,
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.75,
+          "bacc": 0.75,
+          "bacc_ci": [
+            0.5,
+            1.0
+          ],
+          "mcc": 0.6708203932499369,
+          "macro_f1": 0.8333333333333333,
+          "invalid": 1,
+          "tpr": 1.0,
+          "tnr": 0.5,
+          "ppr": 0.5,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.3333333333333333,
+          "rougeL_gated": 0.1344130638360575,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.25,
+          "bacc": 0.27142857142857146,
+          "bacc_ci": [
+            0.0,
+            0.55
+          ],
+          "mcc": 0.12179969144117252,
+          "macro_f1": 0.3472222222222222,
+          "invalid": 7,
+          "tpr": 0.14285714285714285,
+          "tnr": 0.4,
+          "ppr": 0.08333333333333333,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.2,
+          "rougeL_gated": 0.024745000806321565,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.17142857142857143,
+          "bacc": 0.17142857142857143,
+          "bacc_ci": [
+            0.05357142857142857,
+            0.3075396825396825
+          ],
+          "mcc": 0.27824333745610097,
+          "macro_f1": 0.27,
+          "invalid": 29,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.025518474816865172,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.0245937,
+      "n_cost_unknown": 0,
+      "n_rows": 51,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.75,
+          "bacc": 0.75,
+          "bacc_ci": [
+            0.5,
+            1.0
+          ],
+          "mcc": 0.5773502691896258,
+          "macro_f1": 0.7333333333333334,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.5,
+          "ppr": 0.75,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.3333333333333333,
+          "rougeL_gated": 0.1344130638360575,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5,
+          "bacc": 0.5714285714285714,
+          "bacc_ci": [
+            0.5,
+            0.7142857142857143
+          ],
+          "mcc": 0.2548235957188128,
+          "macro_f1": 0.4375,
+          "invalid": 0,
+          "tpr": 0.14285714285714285,
+          "tnr": 1.0,
+          "ppr": 0.08333333333333333,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.2,
+          "rougeL_gated": 0.06683681863016581,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.8285714285714286,
+          "bacc": 0.8285714285714285,
+          "bacc_ci": [
+            0.6857142857142857,
+            0.9466666666666667
+          ],
+          "mcc": 0.7888426505157585,
+          "macro_f1": 0.8394139194139194,
+          "invalid": 1,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.11125369013810162,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    },
+    "claude-haiku-5.5|procedure": {
+      "dir": "runs\\d50_claude-haiku-5.5__procedure_anthropic-claude-haiku-5.5_live_443fa762",
+      "family": "extra",
+      "label": "Claude Haiku 5.5 (extra; self-preference caveat)",
+      "complete": 46,
+      "planned": 51,
+      "stop": "cumulative reported cost $0.0559 >= max_cost_usd",
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 1.0,
+          "bacc": 1.0,
+          "bacc_ci": [
+            1.0,
+            1.0
+          ],
+          "mcc": 1.0,
+          "macro_f1": 1.0,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 1.0,
+          "ppr": 0.5,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.3076484558882918,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.3333333333333333,
+          "bacc": 0.37142857142857144,
+          "bacc_ci": [
+            0.09090909090909091,
+            0.6285714285714286
+          ],
+          "mcc": 0.21118547093938184,
+          "macro_f1": 0.425,
+          "invalid": 6,
+          "tpr": 0.14285714285714285,
+          "tnr": 0.6,
+          "ppr": 0.08333333333333333,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.03248287819391263,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 30,
+          "acc": 0.2,
+          "bacc": 0.22857142857142856,
+          "bacc_ci": [
+            0.07333333333333333,
+            0.39285714285714285
+          ],
+          "mcc": 0.20583947418346035,
+          "macro_f1": 0.31936507936507935,
+          "invalid": 20,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.02335188404397444,
+          "baselines": {
+            "majority_class": 0.23333333333333334
+          }
+        }
+      },
+      "cost_known": 0.0559146,
+      "n_cost_unknown": 0,
+      "n_rows": 46,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 1.0,
+          "bacc": 1.0,
+          "bacc_ci": [
+            1.0,
+            1.0
+          ],
+          "mcc": 1.0,
+          "macro_f1": 1.0,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 1.0,
+          "ppr": 0.5,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.3076484558882918,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5,
+          "bacc": 0.5714285714285714,
+          "bacc_ci": [
+            0.5,
+            0.75
+          ],
+          "mcc": 0.2548235957188128,
+          "macro_f1": 0.4375,
+          "invalid": 0,
+          "tpr": 0.14285714285714285,
+          "tnr": 1.0,
+          "ppr": 0.08333333333333333,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.06169358361468291,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 30,
+          "acc": 0.7333333333333333,
+          "bacc": 0.7571428571428571,
+          "bacc_ci": [
+            0.6033333333333333,
+            0.901010101010101
+          ],
+          "mcc": 0.6717825858891643,
+          "macro_f1": 0.7565656565656566,
+          "invalid": 1,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.09820513404840808,
+          "baselines": {
+            "majority_class": 0.23333333333333334
+          }
+        }
+      }
+    },
+    "claude-haiku-5.5|procedure_vote5": {
+      "dir": "runs\\d50_claude-haiku-5.5__procedure_vote5_anthropic-claude-haiku-5.5_live_97051278",
+      "family": "extra",
+      "label": "Claude Haiku 5.5 (extra; self-preference caveat)",
+      "complete": 48,
+      "planned": 51,
+      "stop": "cumulative reported cost $0.1602 >= max_cost_usd",
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.75,
+          "bacc": 0.75,
+          "bacc_ci": [
+            0.5,
+            1.0
+          ],
+          "mcc": 0.5773502691896258,
+          "macro_f1": 0.7333333333333334,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.5,
+          "ppr": 0.75,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.21948217414055926,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.16666666666666666,
+          "bacc": 0.17142857142857143,
+          "bacc_ci": [
+            0.0,
+            0.4375
+          ],
+          "mcc": 0.10985884360051029,
+          "macro_f1": 0.2678571428571429,
+          "invalid": 9,
+          "tpr": 0.14285714285714285,
+          "tnr": 0.2,
+          "ppr": 0.08333333333333333,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.019020783595210335,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 32,
+          "acc": 0.3125,
+          "bacc": 0.35238095238095235,
+          "bacc_ci": [
+            0.23333333333333334,
+            0.48888888888888893
+          ],
+          "mcc": 0.38203115343882915,
+          "macro_f1": 0.4333333333333333,
+          "invalid": 21,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.04507627827452071,
+          "baselines": {
+            "majority_class": 0.21875
+          }
+        }
+      },
+      "cost_known": 0.1602093,
+      "n_cost_unknown": 0,
+      "n_rows": 48,
+      "lenient": {
+        "task1": {
+          "n": 4,
+          "acc": 0.75,
+          "bacc": 0.75,
+          "bacc_ci": [
+            0.5,
+            1.0
+          ],
+          "mcc": 0.5773502691896258,
+          "macro_f1": 0.7333333333333334,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.5,
+          "ppr": 0.75,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.21948217414055926,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5833333333333334,
+          "bacc": 0.6428571428571428,
+          "bacc_ci": [
+            0.5,
+            0.8333333333333333
+          ],
+          "mcc": 0.37796447300922725,
+          "macro_f1": 0.5555555555555556,
+          "invalid": 0,
+          "tpr": 0.2857142857142857,
+          "tnr": 1.0,
+          "ppr": 0.16666666666666666,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.07131861201120619,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 32,
+          "acc": 0.75,
+          "bacc": 0.7666666666666666,
+          "bacc_ci": [
+            0.6138888888888889,
+            0.9
+          ],
+          "mcc": 0.6895710712268664,
+          "macro_f1": 0.7561038961038961,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.09838858575676723,
+          "baselines": {
+            "majority_class": 0.21875
+          }
+        }
+      }
+    },
+    "claude-haiku-5.5|concepts": {
+      "dir": "runs\\d50_claude-haiku-5.5__concepts_anthropic-claude-haiku-5.5_live_89b093a8",
+      "family": "extra",
+      "label": "Claude Haiku 5.5 (extra; self-preference caveat)",
+      "complete": 35,
+      "planned": 35,
+      "stop": null,
+      "tasks": {
+        "task3": {
+          "n": 35,
+          "acc": 0.11428571428571428,
+          "bacc": 0.11428571428571428,
+          "bacc_ci": [
+            0.02222222222222222,
+            0.23666666666666666
+          ],
+          "mcc": 0.2227384185558818,
+          "macro_f1": 0.18888888888888888,
+          "invalid": 31,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.0175263831379978,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.0154737,
+      "n_cost_unknown": 0,
+      "n_rows": 35,
+      "lenient": {
+        "task3": {
+          "n": 35,
+          "acc": 0.8,
+          "bacc": 0.8,
+          "bacc_ci": [
+            0.6444444444444445,
+            0.9333333333333333
+          ],
+          "mcc": 0.753856066548625,
+          "macro_f1": 0.7983699633699634,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": 0.0,
+          "rougeL_gated": 0.10527674611934733,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      }
+    }
+  },
+  "pooled": {
+    "rules|task1": {
+      "b": 4,
+      "c": 12,
+      "n": 40,
+      "models": 10,
+      "p": 0.076812744140625
+    },
+    "rules|task2": {
+      "b": 6,
+      "c": 20,
+      "n": 122,
+      "models": 11,
+      "p": 0.009355306625366211
+    },
+    "rules|task3": {
+      "b": 38,
+      "c": 34,
+      "n": 363,
+      "models": 11,
+      "p": 0.723948145746914
+    },
+    "procedure|task1": {
+      "b": 13,
+      "c": 18,
+      "n": 40,
+      "models": 10,
+      "p": 0.47312965989112854
+    },
+    "procedure|task2": {
+      "b": 30,
+      "c": 49,
+      "n": 120,
+      "models": 10,
+      "p": 0.042165443994951105
+    },
+    "procedure|task3": {
+      "b": 59,
+      "c": 38,
+      "n": 345,
+      "models": 10,
+      "p": 0.04172932120128598
+    },
+    "procedure_vote5|task1": {
+      "b": 8,
+      "c": 15,
+      "n": 32,
+      "models": 8,
+      "p": 0.21003961563110352
+    },
+    "procedure_vote5|task2": {
+      "b": 27,
+      "c": 41,
+      "n": 96,
+      "models": 8,
+      "p": 0.11425430684992328
+    },
+    "procedure_vote5|task3": {
+      "b": 39,
+      "c": 56,
+      "n": 281,
+      "models": 9,
+      "p": 0.10017333048675542
+    },
+    "concepts|task3": {
+      "b": 33,
+      "c": 26,
+      "n": 385,
+      "models": 11,
+      "p": 0.4349928051221534
+    }
+  },
+  "panels": {
+    "cheap_panel|baseline": {
+      "members": [
+        "claude-haiku-5.5",
+        "deepseek-v4-flash",
+        "gpt-6-luna",
+        "gpt-oss-120b",
+        "qwen3-32b"
+      ],
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 0.0,
+          "ppr": 1.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": null,
+          "rougeL_gated": 0.09410860655737704,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.4166666666666667,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.5,
+            0.5
+          ],
+          "mcc": null,
+          "macro_f1": 0.29411764705882354,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": null,
+          "rougeL_gated": 0.06618815826056774,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7428571428571429,
+          "bacc": 0.7428571428571428,
+          "bacc_ci": [
+            0.595,
+            0.875
+          ],
+          "mcc": 0.6920997608741669,
+          "macro_f1": 0.7380392156862745,
+          "invalid": 1,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": null,
+          "rougeL_gated": 0.15049721534311872,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.04023339,
+      "n_cost_unknown": 0,
+      "n_rows": 51
+    },
+    "cheap_panel|rules": {
+      "members": [
+        "claude-haiku-5.5",
+        "deepseek-v4-flash",
+        "gpt-6-luna",
+        "gpt-oss-120b",
+        "qwen3-32b"
+      ],
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 1.0,
+          "bacc": 1.0,
+          "bacc_ci": [
+            1.0,
+            1.0
+          ],
+          "mcc": 1.0,
+          "macro_f1": 1.0,
+          "invalid": 0,
+          "tpr": 1.0,
+          "tnr": 1.0,
+          "ppr": 0.5,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": null,
+          "rougeL_gated": 0.22593792580673663,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.6666666666666666,
+          "bacc": 0.7142857142857143,
+          "bacc_ci": [
+            0.5,
+            0.9166666666666667
+          ],
+          "mcc": 0.4879500364742666,
+          "macro_f1": 0.6571428571428571,
+          "invalid": 0,
+          "tpr": 0.42857142857142855,
+          "tnr": 1.0,
+          "ppr": 0.25,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": null,
+          "rougeL_gated": 0.13523090619052885,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 35,
+          "acc": 0.7428571428571429,
+          "bacc": 0.7428571428571429,
+          "bacc_ci": [
+            0.584126984126984,
+            0.8800000000000001
+          ],
+          "mcc": 0.6870362642916914,
+          "macro_f1": 0.7412698412698413,
+          "invalid": 0,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": null,
+          "rougeL_gated": 0.13621761846125655,
+          "baselines": {
+            "majority_class": 0.2
+          }
+        }
+      },
+      "cost_known": 0.050242407,
+      "n_cost_unknown": 0,
+      "n_rows": 51
+    },
+    "cheap_panel|procedure": {
+      "members": [
+        "claude-haiku-5.5",
+        "deepseek-v4-flash",
+        "gpt-6-luna",
+        "gpt-oss-120b",
+        "qwen3-32b"
+      ],
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.5,
+          "bacc": 0.5,
+          "bacc_ci": [
+            0.0,
+            1.0
+          ],
+          "mcc": null,
+          "macro_f1": 0.3333333333333333,
+          "invalid": 0,
+          "tpr": 0.0,
+          "tnr": 1.0,
+          "ppr": 0.0,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": null,
+          "rougeL_gated": 0.12459505541346974,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.5833333333333334,
+          "bacc": 0.5285714285714286,
+          "bacc_ci": [
+            0.3125,
+            0.75
+          ],
+          "mcc": 0.32857142857142857,
+          "macro_f1": 0.5666666666666667,
+          "invalid": 3,
+          "tpr": 0.8571428571428571,
+          "tnr": 0.2,
+          "ppr": 0.6666666666666666,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": null,
+          "rougeL_gated": 0.12329151949137368,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 30,
+          "acc": 0.6333333333333333,
+          "bacc": 0.6666666666666666,
+          "bacc_ci": [
+            0.495,
+            0.8253968253968254
+          ],
+          "mcc": 0.554546591200598,
+          "macro_f1": 0.6651948051948052,
+          "invalid": 2,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": null,
+          "rougeL_gated": 0.11668780674585746,
+          "baselines": {
+            "majority_class": 0.23333333333333334
+          }
+        }
+      },
+      "cost_known": 0.125625904,
+      "n_cost_unknown": 0,
+      "n_rows": 46
+    },
+    "cheap_panel|procedure_vote5": {
+      "members": [
+        "claude-haiku-5.5",
+        "deepseek-v4-flash",
+        "gpt-6-luna",
+        "gpt-oss-120b",
+        "qwen3-32b"
+      ],
+      "tasks": {
+        "task1": {
+          "n": 4,
+          "acc": 0.75,
+          "bacc": 0.75,
+          "bacc_ci": [
+            0.5,
+            1.0
+          ],
+          "mcc": 0.5773502691896258,
+          "macro_f1": 0.7333333333333334,
+          "invalid": 0,
+          "tpr": 0.5,
+          "tnr": 1.0,
+          "ppr": 0.25,
+          "n_pos": 2,
+          "n_neg": 2,
+          "unsupported": null,
+          "rougeL_gated": 0.22490579595842752,
+          "baselines": {
+            "constant_true": 0.5,
+            "constant_false": 0.5
+          }
+        },
+        "task2": {
+          "n": 12,
+          "acc": 0.4166666666666667,
+          "bacc": 0.35714285714285715,
+          "bacc_ci": [
+            0.16666666666666666,
+            0.5
+          ],
+          "mcc": -0.37796447300922725,
+          "macro_f1": 0.2941176470588235,
+          "invalid": 0,
+          "tpr": 0.7142857142857143,
+          "tnr": 0.0,
+          "ppr": 0.8333333333333334,
+          "n_pos": 7,
+          "n_neg": 5,
+          "unsupported": null,
+          "rougeL_gated": 0.07071969424143797,
+          "baselines": {
+            "constant_true": 0.5833333333333334,
+            "constant_false": 0.4166666666666667
+          }
+        },
+        "task3": {
+          "n": 32,
+          "acc": 0.625,
+          "bacc": 0.6476190476190476,
+          "bacc_ci": [
+            0.4805555555555555,
+            0.7977272727272727
+          ],
+          "mcc": 0.5431545194822726,
+          "macro_f1": 0.6495238095238095,
+          "invalid": 2,
+          "tpr": null,
+          "tnr": null,
+          "ppr": null,
+          "n_pos": null,
+          "n_neg": null,
+          "unsupported": null,
+          "rougeL_gated": 0.1054241802465383,
+          "baselines": {
+            "majority_class": 0.21875
+          }
+        }
+      },
+      "cost_known": 0.318810969,
+      "n_cost_unknown": 0,
+      "n_rows": 48
+    }
+  }
+}

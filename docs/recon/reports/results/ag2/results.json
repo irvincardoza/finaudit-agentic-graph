@@ -1,0 +1,3950 @@
+{
+  "status": [
+    {
+      "config": "configs/experiments/ag2/t1__gpt-6.2-sol__baseline.toml",
+      "run_dir": "runs\\ag2_t1_gpt-6.2-sol__baseline_openai-gpt-6.2-sol_live_36053baf",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__gpt-6.2-sol__rules.toml",
+      "run_dir": "runs\\ag2_t1_gpt-6.2-sol__rules_openai-gpt-6.2-sol_live_773fb607",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__gpt-6.2-sol__rules_doc.toml",
+      "run_dir": "runs\\ag2_t1_gpt-6.2-sol__rules_doc_openai-gpt-6.2-sol_live_da803207",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__gpt-6.2-sol__rules_doc2.toml",
+      "run_dir": "runs\\ag2_t1_gpt-6.2-sol__rules_doc2_openai-gpt-6.2-sol_live_a745fb14",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__gpt-6.2-sol__ag2_flat_det.toml",
+      "run_dir": "runs\\ag2_t1_gpt-6.2-sol__ag2_flat_det_openai-gpt-6.2-sol_live_9d30c525",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__gpt-6.2-sol__ag2.toml",
+      "run_dir": "runs\\ag2_t1_gpt-6.2-sol__ag2_openai-gpt-6.2-sol_live_51870649",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__gpt-6.2-sol__ag2_flat.toml",
+      "run_dir": "runs\\ag2_t1_gpt-6.2-sol__ag2_flat_openai-gpt-6.2-sol_live_f607aaf5",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__gpt-6.2-sol__ag2_shuf.toml",
+      "run_dir": "runs\\ag2_t1_gpt-6.2-sol__ag2_shuf_openai-gpt-6.2-sol_live_6c1d9189",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__gpt-6.2-sol__probe_identity.toml",
+      "run_dir": "runs\\ag2_t1_gpt-6.2-sol__probe_identity_openai-gpt-6.2-sol_live_585e73bc",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__claude-haiku-5.5__baseline.toml",
+      "run_dir": "runs\\ag2_t1_claude-haiku-5.5__baseline_anthropic-claude-haiku-5.5_live_9dbd2ae0",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__claude-haiku-5.5__rules.toml",
+      "run_dir": "runs\\ag2_t1_claude-haiku-5.5__rules_anthropic-claude-haiku-5.5_live_258e224c",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__claude-haiku-5.5__rules_doc.toml",
+      "run_dir": "runs\\ag2_t1_claude-haiku-5.5__rules_doc_anthropic-claude-haiku-5.5_live_57e6f7b4",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__claude-haiku-5.5__rules_doc2.toml",
+      "run_dir": "runs\\ag2_t1_claude-haiku-5.5__rules_doc2_anthropic-claude-haiku-5.5_live_ebb8b2aa",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__claude-haiku-5.5__ag2_flat_det.toml",
+      "run_dir": "runs\\ag2_t1_claude-haiku-5.5__ag2_flat_det_anthropic-claude-haiku-5.5_live_0d16d72d",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__claude-haiku-5.5__ag2.toml",
+      "run_dir": "runs\\ag2_t1_claude-haiku-5.5__ag2_anthropic-claude-haiku-5.5_live_1191b897",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__claude-haiku-5.5__ag2_flat.toml",
+      "run_dir": "runs\\ag2_t1_claude-haiku-5.5__ag2_flat_anthropic-claude-haiku-5.5_live_f3004a29",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__claude-haiku-5.5__ag2_shuf.toml",
+      "run_dir": "runs\\ag2_t1_claude-haiku-5.5__ag2_shuf_anthropic-claude-haiku-5.5_live_e5df50c0",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__claude-haiku-5.5__probe_identity.toml",
+      "run_dir": "runs\\ag2_t1_claude-haiku-5.5__probe_identity_anthropic-claude-haiku-5.5_live_12bbb2f9",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__deepseek-v4-flash__baseline.toml",
+      "run_dir": "runs\\ag2_t1_deepseek-v4-flash__baseline_deepseek-deepseek-v4-flash_live_5d9e3eee",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__deepseek-v4-flash__rules.toml",
+      "run_dir": "runs\\ag2_t1_deepseek-v4-flash__rules_deepseek-deepseek-v4-flash_live_f14d7cf6",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__deepseek-v4-flash__rules_doc.toml",
+      "run_dir": "runs\\ag2_t1_deepseek-v4-flash__rules_doc_deepseek-deepseek-v4-flash_live_06dbd458",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__deepseek-v4-flash__rules_doc2.toml",
+      "run_dir": "runs\\ag2_t1_deepseek-v4-flash__rules_doc2_deepseek-deepseek-v4-flash_live_739ecfac",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__deepseek-v4-flash__ag2_flat_det.toml",
+      "run_dir": "runs\\ag2_t1_deepseek-v4-flash__ag2_flat_det_deepseek-deepseek-v4-flash_live_91693098",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__deepseek-v4-flash__ag2.toml",
+      "run_dir": "runs\\ag2_t1_deepseek-v4-flash__ag2_deepseek-deepseek-v4-flash_live_04bb05a2",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__deepseek-v4-flash__ag2_flat.toml",
+      "run_dir": "runs\\ag2_t1_deepseek-v4-flash__ag2_flat_deepseek-deepseek-v4-flash_live_e928e8b6",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__deepseek-v4-flash__ag2_shuf.toml",
+      "run_dir": "runs\\ag2_t1_deepseek-v4-flash__ag2_shuf_deepseek-deepseek-v4-flash_live_4daf234b",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__deepseek-v4-flash__probe_identity.toml",
+      "run_dir": "runs\\ag2_t1_deepseek-v4-flash__probe_identity_deepseek-deepseek-v4-flash_live_db985ccf",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__deepseek-v4-flash__rules_doc2__s1.toml",
+      "run_dir": "runs\\ag2_t1_deepseek-v4-flash__rules_doc2__s1_deepseek-deepseek-v4-flash_live_9bf58d1e",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__deepseek-v4-flash__rules_doc2__s2.toml",
+      "run_dir": "runs\\ag2_t1_deepseek-v4-flash__rules_doc2__s2_deepseek-deepseek-v4-flash_live_889ff780",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__deepseek-v4-flash__ag2__s1.toml",
+      "run_dir": "runs\\ag2_t1_deepseek-v4-flash__ag2__s1_deepseek-deepseek-v4-flash_live_bfe76c00",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__deepseek-v4-flash__ag2__s2.toml",
+      "run_dir": "runs\\ag2_t1_deepseek-v4-flash__ag2__s2_deepseek-deepseek-v4-flash_live_1d9947cf",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__gpt-oss-120b__baseline.toml",
+      "run_dir": "runs\\ag2_t1_gpt-oss-120b__baseline_openai-gpt-oss-120b_live_b254882e",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__gpt-oss-120b__rules.toml",
+      "run_dir": "runs\\ag2_t1_gpt-oss-120b__rules_openai-gpt-oss-120b_live_b937922e",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__gpt-oss-120b__rules_doc.toml",
+      "run_dir": "runs\\ag2_t1_gpt-oss-120b__rules_doc_openai-gpt-oss-120b_live_425666a5",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__gpt-oss-120b__rules_doc2.toml",
+      "run_dir": "runs\\ag2_t1_gpt-oss-120b__rules_doc2_openai-gpt-oss-120b_live_7d10415c",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__gpt-oss-120b__ag2_flat_det.toml",
+      "run_dir": "runs\\ag2_t1_gpt-oss-120b__ag2_flat_det_openai-gpt-oss-120b_live_b4128f50",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__gpt-oss-120b__ag2.toml",
+      "run_dir": "runs\\ag2_t1_gpt-oss-120b__ag2_openai-gpt-oss-120b_live_da8f0c64",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__gpt-oss-120b__ag2_flat.toml",
+      "run_dir": "runs\\ag2_t1_gpt-oss-120b__ag2_flat_openai-gpt-oss-120b_live_6f90be6d",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__gpt-oss-120b__ag2_shuf.toml",
+      "run_dir": "runs\\ag2_t1_gpt-oss-120b__ag2_shuf_openai-gpt-oss-120b_live_b5403b47",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__gpt-oss-120b__probe_identity.toml",
+      "run_dir": "runs\\ag2_t1_gpt-oss-120b__probe_identity_openai-gpt-oss-120b_live_1e8f1f65",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__gpt-oss-120b__rules_doc2__s1.toml",
+      "run_dir": "runs\\ag2_t1_gpt-oss-120b__rules_doc2__s1_openai-gpt-oss-120b_live_fdb86929",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__gpt-oss-120b__rules_doc2__s2.toml",
+      "run_dir": "runs\\ag2_t1_gpt-oss-120b__rules_doc2__s2_openai-gpt-oss-120b_live_673ef5ac",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__gpt-oss-120b__ag2__s1.toml",
+      "run_dir": "runs\\ag2_t1_gpt-oss-120b__ag2__s1_openai-gpt-oss-120b_live_8e5619ca",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__gpt-oss-120b__ag2__s2.toml",
+      "run_dir": "runs\\ag2_t1_gpt-oss-120b__ag2__s2_openai-gpt-oss-120b_live_8d68e7a0",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__qwen3-32b__baseline.toml",
+      "run_dir": "runs\\ag2_t1_qwen3-32b__baseline_qwen-qwen3-32b_live_7f7ef86a",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__qwen3-32b__rules.toml",
+      "run_dir": "runs\\ag2_t1_qwen3-32b__rules_qwen-qwen3-32b_live_131b5c2f",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__qwen3-32b__rules_doc.toml",
+      "run_dir": "runs\\ag2_t1_qwen3-32b__rules_doc_qwen-qwen3-32b_live_64cbfb96",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__qwen3-32b__rules_doc2.toml",
+      "run_dir": "runs\\ag2_t1_qwen3-32b__rules_doc2_qwen-qwen3-32b_live_0612c257",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__qwen3-32b__ag2_flat_det.toml",
+      "run_dir": "runs\\ag2_t1_qwen3-32b__ag2_flat_det_qwen-qwen3-32b_live_d17ad72c",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__qwen3-32b__ag2.toml",
+      "run_dir": "runs\\ag2_t1_qwen3-32b__ag2_qwen-qwen3-32b_live_8a62cccc",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__qwen3-32b__ag2_flat.toml",
+      "run_dir": "runs\\ag2_t1_qwen3-32b__ag2_flat_qwen-qwen3-32b_live_35e2f03d",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__qwen3-32b__ag2_shuf.toml",
+      "run_dir": "runs\\ag2_t1_qwen3-32b__ag2_shuf_qwen-qwen3-32b_live_2b87fcbb",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__qwen3-32b__probe_identity.toml",
+      "run_dir": "runs\\ag2_t1_qwen3-32b__probe_identity_qwen-qwen3-32b_live_bc66465c",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t2__gpt-6.2-sol__baseline.toml",
+      "run_dir": "runs\\ag2_t2_gpt-6.2-sol__baseline_openai-gpt-6.2-sol_live_e7af36d9",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__gpt-6.2-sol__rules.toml",
+      "run_dir": "runs\\ag2_t2_gpt-6.2-sol__rules_openai-gpt-6.2-sol_live_4f1c54eb",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__gpt-6.2-sol__rules_doc.toml",
+      "run_dir": "runs\\ag2_t2_gpt-6.2-sol__rules_doc_openai-gpt-6.2-sol_live_677b1a62",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__gpt-6.2-sol__rules_doc2.toml",
+      "run_dir": "runs\\ag2_t2_gpt-6.2-sol__rules_doc2_openai-gpt-6.2-sol_live_8fbfd324",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__gpt-6.2-sol__ag2_flat_det.toml",
+      "run_dir": "runs\\ag2_t2_gpt-6.2-sol__ag2_flat_det_openai-gpt-6.2-sol_live_b73c63cc",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__gpt-6.2-sol__ag2.toml",
+      "run_dir": "runs\\ag2_t2_gpt-6.2-sol__ag2_openai-gpt-6.2-sol_live_a55f1ce0",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__gpt-6.2-sol__ag2_flat.toml",
+      "run_dir": "runs\\ag2_t2_gpt-6.2-sol__ag2_flat_openai-gpt-6.2-sol_live_34a81617",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__gpt-6.2-sol__ag2_shuf.toml",
+      "run_dir": "runs\\ag2_t2_gpt-6.2-sol__ag2_shuf_openai-gpt-6.2-sol_live_e6853c26",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__gpt-6.2-sol__probe_identity.toml",
+      "run_dir": "runs\\ag2_t2_gpt-6.2-sol__probe_identity_openai-gpt-6.2-sol_live_1006e4ee",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__claude-haiku-5.5__baseline.toml",
+      "run_dir": "runs\\ag2_t2_claude-haiku-5.5__baseline_anthropic-claude-haiku-5.5_live_e4ce439c",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__claude-haiku-5.5__rules.toml",
+      "run_dir": "runs\\ag2_t2_claude-haiku-5.5__rules_anthropic-claude-haiku-5.5_live_6b262dd7",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__claude-haiku-5.5__rules_doc.toml",
+      "run_dir": "runs\\ag2_t2_claude-haiku-5.5__rules_doc_anthropic-claude-haiku-5.5_live_c9f83bf1",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__claude-haiku-5.5__rules_doc2.toml",
+      "run_dir": "runs\\ag2_t2_claude-haiku-5.5__rules_doc2_anthropic-claude-haiku-5.5_live_3edd076b",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__claude-haiku-5.5__ag2_flat_det.toml",
+      "run_dir": "runs\\ag2_t2_claude-haiku-5.5__ag2_flat_det_anthropic-claude-haiku-5.5_live_38284dc8",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__claude-haiku-5.5__ag2.toml",
+      "run_dir": "runs\\ag2_t2_claude-haiku-5.5__ag2_anthropic-claude-haiku-5.5_live_198e4555",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__claude-haiku-5.5__ag2_flat.toml",
+      "run_dir": "runs\\ag2_t2_claude-haiku-5.5__ag2_flat_anthropic-claude-haiku-5.5_live_c0cb58c4",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__claude-haiku-5.5__ag2_shuf.toml",
+      "run_dir": "runs\\ag2_t2_claude-haiku-5.5__ag2_shuf_anthropic-claude-haiku-5.5_live_c0761ec7",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__claude-haiku-5.5__probe_identity.toml",
+      "run_dir": "runs\\ag2_t2_claude-haiku-5.5__probe_identity_anthropic-claude-haiku-5.5_live_b7a2af0b",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__deepseek-v4-flash__baseline.toml",
+      "run_dir": "runs\\ag2_t2_deepseek-v4-flash__baseline_deepseek-deepseek-v4-flash_live_d53c2e69",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__deepseek-v4-flash__rules.toml",
+      "run_dir": "runs\\ag2_t2_deepseek-v4-flash__rules_deepseek-deepseek-v4-flash_live_f006d22a",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__deepseek-v4-flash__rules_doc.toml",
+      "run_dir": "runs\\ag2_t2_deepseek-v4-flash__rules_doc_deepseek-deepseek-v4-flash_live_745c3150",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__deepseek-v4-flash__rules_doc2.toml",
+      "run_dir": "runs\\ag2_t2_deepseek-v4-flash__rules_doc2_deepseek-deepseek-v4-flash_live_64a99735",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__deepseek-v4-flash__ag2_flat_det.toml",
+      "run_dir": "runs\\ag2_t2_deepseek-v4-flash__ag2_flat_det_deepseek-deepseek-v4-flash_live_59c544b2",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__deepseek-v4-flash__ag2.toml",
+      "run_dir": "runs\\ag2_t2_deepseek-v4-flash__ag2_deepseek-deepseek-v4-flash_live_3eea45f8",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__deepseek-v4-flash__ag2_flat.toml",
+      "run_dir": "runs\\ag2_t2_deepseek-v4-flash__ag2_flat_deepseek-deepseek-v4-flash_live_55532f84",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__deepseek-v4-flash__ag2_shuf.toml",
+      "run_dir": "runs\\ag2_t2_deepseek-v4-flash__ag2_shuf_deepseek-deepseek-v4-flash_live_3b559d88",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__deepseek-v4-flash__probe_identity.toml",
+      "run_dir": "runs\\ag2_t2_deepseek-v4-flash__probe_identity_deepseek-deepseek-v4-flash_live_58fba4de",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__deepseek-v4-flash__rules_doc2__s1.toml",
+      "run_dir": "runs\\ag2_t2_deepseek-v4-flash__rules_doc2__s1_deepseek-deepseek-v4-flash_live_ac0744fc",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__deepseek-v4-flash__rules_doc2__s2.toml",
+      "run_dir": "runs\\ag2_t2_deepseek-v4-flash__rules_doc2__s2_deepseek-deepseek-v4-flash_live_22530568",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__deepseek-v4-flash__ag2__s1.toml",
+      "run_dir": "runs\\ag2_t2_deepseek-v4-flash__ag2__s1_deepseek-deepseek-v4-flash_live_8d7c07f1",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__deepseek-v4-flash__ag2__s2.toml",
+      "run_dir": "runs\\ag2_t2_deepseek-v4-flash__ag2__s2_deepseek-deepseek-v4-flash_live_6b494595",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__gpt-oss-120b__baseline.toml",
+      "run_dir": "runs\\ag2_t2_gpt-oss-120b__baseline_openai-gpt-oss-120b_live_9b438253",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__gpt-oss-120b__rules.toml",
+      "run_dir": "runs\\ag2_t2_gpt-oss-120b__rules_openai-gpt-oss-120b_live_7ce700f6",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__gpt-oss-120b__rules_doc.toml",
+      "run_dir": "runs\\ag2_t2_gpt-oss-120b__rules_doc_openai-gpt-oss-120b_live_38fec442",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__gpt-oss-120b__rules_doc2.toml",
+      "run_dir": "runs\\ag2_t2_gpt-oss-120b__rules_doc2_openai-gpt-oss-120b_live_9283916c",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__gpt-oss-120b__ag2_flat_det.toml",
+      "run_dir": "runs\\ag2_t2_gpt-oss-120b__ag2_flat_det_openai-gpt-oss-120b_live_6ebf8c52",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__gpt-oss-120b__ag2.toml",
+      "run_dir": "runs\\ag2_t2_gpt-oss-120b__ag2_openai-gpt-oss-120b_live_4d922e27",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__gpt-oss-120b__ag2_flat.toml",
+      "run_dir": "runs\\ag2_t2_gpt-oss-120b__ag2_flat_openai-gpt-oss-120b_live_72636dee",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__gpt-oss-120b__ag2_shuf.toml",
+      "run_dir": "runs\\ag2_t2_gpt-oss-120b__ag2_shuf_openai-gpt-oss-120b_live_95f3fcc4",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__gpt-oss-120b__probe_identity.toml",
+      "run_dir": "runs\\ag2_t2_gpt-oss-120b__probe_identity_openai-gpt-oss-120b_live_f9d73ae9",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__gpt-oss-120b__rules_doc2__s1.toml",
+      "run_dir": "runs\\ag2_t2_gpt-oss-120b__rules_doc2__s1_openai-gpt-oss-120b_live_e0f58819",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__gpt-oss-120b__rules_doc2__s2.toml",
+      "run_dir": "runs\\ag2_t2_gpt-oss-120b__rules_doc2__s2_openai-gpt-oss-120b_live_469f8680",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__gpt-oss-120b__ag2__s1.toml",
+      "run_dir": "runs\\ag2_t2_gpt-oss-120b__ag2__s1_openai-gpt-oss-120b_live_0e8d9d90",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__gpt-oss-120b__ag2__s2.toml",
+      "run_dir": "runs\\ag2_t2_gpt-oss-120b__ag2__s2_openai-gpt-oss-120b_live_de204ac1",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__qwen3-32b__baseline.toml",
+      "run_dir": "runs\\ag2_t2_qwen3-32b__baseline_qwen-qwen3-32b_live_4bf46b93",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__qwen3-32b__rules.toml",
+      "run_dir": "runs\\ag2_t2_qwen3-32b__rules_qwen-qwen3-32b_live_0651ea9a",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__qwen3-32b__rules_doc.toml",
+      "run_dir": "runs\\ag2_t2_qwen3-32b__rules_doc_qwen-qwen3-32b_live_727fc394",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__qwen3-32b__rules_doc2.toml",
+      "run_dir": "runs\\ag2_t2_qwen3-32b__rules_doc2_qwen-qwen3-32b_live_30921faf",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__qwen3-32b__ag2_flat_det.toml",
+      "run_dir": "runs\\ag2_t2_qwen3-32b__ag2_flat_det_qwen-qwen3-32b_live_c4522fa3",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__qwen3-32b__ag2.toml",
+      "run_dir": "runs\\ag2_t2_qwen3-32b__ag2_qwen-qwen3-32b_live_3c6a7aa6",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__qwen3-32b__ag2_flat.toml",
+      "run_dir": "runs\\ag2_t2_qwen3-32b__ag2_flat_qwen-qwen3-32b_live_2378e87e",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__qwen3-32b__ag2_shuf.toml",
+      "run_dir": "runs\\ag2_t2_qwen3-32b__ag2_shuf_qwen-qwen3-32b_live_abb32ec4",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__qwen3-32b__probe_identity.toml",
+      "run_dir": "runs\\ag2_t2_qwen3-32b__probe_identity_qwen-qwen3-32b_live_1af311ae",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t3__gpt-6.2-sol__baseline.toml",
+      "run_dir": "runs\\ag2_t3_gpt-6.2-sol__baseline_openai-gpt-6.2-sol_live_f57334ea",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__gpt-6.2-sol__rules.toml",
+      "run_dir": "runs\\ag2_t3_gpt-6.2-sol__rules_openai-gpt-6.2-sol_live_4f1559da",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__gpt-6.2-sol__ag2_t3.toml",
+      "run_dir": "runs\\ag2_t3_gpt-6.2-sol__ag2_t3_openai-gpt-6.2-sol_live_dcf378fd",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__gpt-6.2-sol__ag2_t3_flat.toml",
+      "run_dir": "runs\\ag2_t3_gpt-6.2-sol__ag2_t3_flat_openai-gpt-6.2-sol_live_ac3ba9b7",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__gpt-6.2-sol__ag2_t3_shuf.toml",
+      "run_dir": "runs\\ag2_t3_gpt-6.2-sol__ag2_t3_shuf_openai-gpt-6.2-sol_live_471dd20a",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__gpt-6.2-sol__probe_identity.toml",
+      "run_dir": "runs\\ag2_t3_gpt-6.2-sol__probe_identity_openai-gpt-6.2-sol_live_32f23de7",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__claude-haiku-5.5__baseline.toml",
+      "run_dir": "runs\\ag2_t3_claude-haiku-5.5__baseline_anthropic-claude-haiku-5.5_live_baa5df9c",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__claude-haiku-5.5__rules.toml",
+      "run_dir": "runs\\ag2_t3_claude-haiku-5.5__rules_anthropic-claude-haiku-5.5_live_aa0d2ab9",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__claude-haiku-5.5__ag2_t3.toml",
+      "run_dir": "runs\\ag2_t3_claude-haiku-5.5__ag2_t3_anthropic-claude-haiku-5.5_live_93f97764",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__claude-haiku-5.5__ag2_t3_flat.toml",
+      "run_dir": "runs\\ag2_t3_claude-haiku-5.5__ag2_t3_flat_anthropic-claude-haiku-5.5_live_ab326335",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__claude-haiku-5.5__ag2_t3_shuf.toml",
+      "run_dir": "runs\\ag2_t3_claude-haiku-5.5__ag2_t3_shuf_anthropic-claude-haiku-5.5_live_6d54598d",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__claude-haiku-5.5__probe_identity.toml",
+      "run_dir": "runs\\ag2_t3_claude-haiku-5.5__probe_identity_anthropic-claude-haiku-5.5_live_afc23baf",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__deepseek-v4-flash__baseline.toml",
+      "run_dir": "runs\\ag2_t3_deepseek-v4-flash__baseline_deepseek-deepseek-v4-flash_live_0bd95ff6",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__deepseek-v4-flash__rules.toml",
+      "run_dir": "runs\\ag2_t3_deepseek-v4-flash__rules_deepseek-deepseek-v4-flash_live_1b17f389",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__deepseek-v4-flash__ag2_t3.toml",
+      "run_dir": "runs\\ag2_t3_deepseek-v4-flash__ag2_t3_deepseek-deepseek-v4-flash_live_fbdeecdc",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__deepseek-v4-flash__ag2_t3_flat.toml",
+      "run_dir": "runs\\ag2_t3_deepseek-v4-flash__ag2_t3_flat_deepseek-deepseek-v4-flash_live_ccd3c326",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__deepseek-v4-flash__ag2_t3_shuf.toml",
+      "run_dir": "runs\\ag2_t3_deepseek-v4-flash__ag2_t3_shuf_deepseek-deepseek-v4-flash_live_b3260bcc",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__deepseek-v4-flash__probe_identity.toml",
+      "run_dir": "runs\\ag2_t3_deepseek-v4-flash__probe_identity_deepseek-deepseek-v4-flash_live_9dbf400e",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__deepseek-v4-flash__rules__s1.toml",
+      "run_dir": "runs\\ag2_t3_deepseek-v4-flash__rules__s1_deepseek-deepseek-v4-flash_live_ca552731",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__deepseek-v4-flash__rules__s2.toml",
+      "run_dir": "runs\\ag2_t3_deepseek-v4-flash__rules__s2_deepseek-deepseek-v4-flash_live_810b2932",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__deepseek-v4-flash__ag2_t3__s1.toml",
+      "run_dir": "runs\\ag2_t3_deepseek-v4-flash__ag2_t3__s1_deepseek-deepseek-v4-flash_live_7a4580d9",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__deepseek-v4-flash__ag2_t3__s2.toml",
+      "run_dir": "runs\\ag2_t3_deepseek-v4-flash__ag2_t3__s2_deepseek-deepseek-v4-flash_live_81178d21",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__gpt-oss-120b__baseline.toml",
+      "run_dir": "runs\\ag2_t3_gpt-oss-120b__baseline_openai-gpt-oss-120b_live_2408fb59",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__gpt-oss-120b__rules.toml",
+      "run_dir": "runs\\ag2_t3_gpt-oss-120b__rules_openai-gpt-oss-120b_live_f0aa90a0",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__gpt-oss-120b__ag2_t3.toml",
+      "run_dir": "runs\\ag2_t3_gpt-oss-120b__ag2_t3_openai-gpt-oss-120b_live_29f20656",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__gpt-oss-120b__ag2_t3_flat.toml",
+      "run_dir": "runs\\ag2_t3_gpt-oss-120b__ag2_t3_flat_openai-gpt-oss-120b_live_01834c66",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__gpt-oss-120b__ag2_t3_shuf.toml",
+      "run_dir": "runs\\ag2_t3_gpt-oss-120b__ag2_t3_shuf_openai-gpt-oss-120b_live_2a09891b",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__gpt-oss-120b__probe_identity.toml",
+      "run_dir": "runs\\ag2_t3_gpt-oss-120b__probe_identity_openai-gpt-oss-120b_live_c68b9dcc",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__gpt-oss-120b__rules__s1.toml",
+      "run_dir": "runs\\ag2_t3_gpt-oss-120b__rules__s1_openai-gpt-oss-120b_live_c34ffa78",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__gpt-oss-120b__rules__s2.toml",
+      "run_dir": "runs\\ag2_t3_gpt-oss-120b__rules__s2_openai-gpt-oss-120b_live_40abe90e",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__gpt-oss-120b__ag2_t3__s1.toml",
+      "run_dir": "runs\\ag2_t3_gpt-oss-120b__ag2_t3__s1_openai-gpt-oss-120b_live_ab1f0a17",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__gpt-oss-120b__ag2_t3__s2.toml",
+      "run_dir": "runs\\ag2_t3_gpt-oss-120b__ag2_t3__s2_openai-gpt-oss-120b_live_ad4af13f",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__qwen3-32b__baseline.toml",
+      "run_dir": "runs\\ag2_t3_qwen3-32b__baseline_qwen-qwen3-32b_live_effca5b3",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__qwen3-32b__rules.toml",
+      "run_dir": "runs\\ag2_t3_qwen3-32b__rules_qwen-qwen3-32b_live_7f71bb07",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__qwen3-32b__ag2_t3.toml",
+      "run_dir": "runs\\ag2_t3_qwen3-32b__ag2_t3_qwen-qwen3-32b_live_6645d2bd",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__qwen3-32b__ag2_t3_flat.toml",
+      "run_dir": "runs\\ag2_t3_qwen3-32b__ag2_t3_flat_qwen-qwen3-32b_live_6549a3f1",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__qwen3-32b__ag2_t3_shuf.toml",
+      "run_dir": "runs\\ag2_t3_qwen3-32b__ag2_t3_shuf_qwen-qwen3-32b_live_49987984",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__qwen3-32b__probe_identity.toml",
+      "run_dir": "runs\\ag2_t3_qwen3-32b__probe_identity_qwen-qwen3-32b_live_1dd55308",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t4__gpt-6.2-sol__baseline.toml",
+      "run_dir": "runs\\ag2_t4_gpt-6.2-sol__baseline_openai-gpt-6.2-sol_live_0480f587",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__gpt-6.2-sol__rules.toml",
+      "run_dir": "runs\\ag2_t4_gpt-6.2-sol__rules_openai-gpt-6.2-sol_live_07cc2f61",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__gpt-6.2-sol__ag2_t4.toml",
+      "run_dir": "runs\\ag2_t4_gpt-6.2-sol__ag2_t4_openai-gpt-6.2-sol_live_04f55198",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__gpt-6.2-sol__ag2_t4_flat.toml",
+      "run_dir": "runs\\ag2_t4_gpt-6.2-sol__ag2_t4_flat_openai-gpt-6.2-sol_live_652a1255",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__gpt-6.2-sol__ag2_t4_shuf.toml",
+      "run_dir": "runs\\ag2_t4_gpt-6.2-sol__ag2_t4_shuf_openai-gpt-6.2-sol_live_3a3bbb51",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__gpt-6.2-sol__probe_identity.toml",
+      "run_dir": "runs\\ag2_t4_gpt-6.2-sol__probe_identity_openai-gpt-6.2-sol_live_7119f040",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__claude-haiku-5.5__baseline.toml",
+      "run_dir": "runs\\ag2_t4_claude-haiku-5.5__baseline_anthropic-claude-haiku-5.5_live_797f7a44",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__claude-haiku-5.5__rules.toml",
+      "run_dir": "runs\\ag2_t4_claude-haiku-5.5__rules_anthropic-claude-haiku-5.5_live_85f95f6b",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__claude-haiku-5.5__ag2_t4.toml",
+      "run_dir": "runs\\ag2_t4_claude-haiku-5.5__ag2_t4_anthropic-claude-haiku-5.5_live_8bb3b4dc",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__claude-haiku-5.5__ag2_t4_flat.toml",
+      "run_dir": "runs\\ag2_t4_claude-haiku-5.5__ag2_t4_flat_anthropic-claude-haiku-5.5_live_e5237fd0",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__claude-haiku-5.5__ag2_t4_shuf.toml",
+      "run_dir": "runs\\ag2_t4_claude-haiku-5.5__ag2_t4_shuf_anthropic-claude-haiku-5.5_live_b6501888",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__claude-haiku-5.5__probe_identity.toml",
+      "run_dir": "runs\\ag2_t4_claude-haiku-5.5__probe_identity_anthropic-claude-haiku-5.5_live_55278431",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__deepseek-v4-flash__baseline.toml",
+      "run_dir": "runs\\ag2_t4_deepseek-v4-flash__baseline_deepseek-deepseek-v4-flash_live_7c0cd517",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__deepseek-v4-flash__rules.toml",
+      "run_dir": "runs\\ag2_t4_deepseek-v4-flash__rules_deepseek-deepseek-v4-flash_live_1362eb71",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__deepseek-v4-flash__ag2_t4.toml",
+      "run_dir": "runs\\ag2_t4_deepseek-v4-flash__ag2_t4_deepseek-deepseek-v4-flash_live_ef38401c",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__deepseek-v4-flash__ag2_t4_flat.toml",
+      "run_dir": "runs\\ag2_t4_deepseek-v4-flash__ag2_t4_flat_deepseek-deepseek-v4-flash_live_41bb2af4",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__deepseek-v4-flash__ag2_t4_shuf.toml",
+      "run_dir": "runs\\ag2_t4_deepseek-v4-flash__ag2_t4_shuf_deepseek-deepseek-v4-flash_live_56dff043",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__deepseek-v4-flash__probe_identity.toml",
+      "run_dir": "runs\\ag2_t4_deepseek-v4-flash__probe_identity_deepseek-deepseek-v4-flash_live_3ebb90f5",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__deepseek-v4-flash__rules__s1.toml",
+      "run_dir": "runs\\ag2_t4_deepseek-v4-flash__rules__s1_deepseek-deepseek-v4-flash_live_548e9331",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__deepseek-v4-flash__rules__s2.toml",
+      "run_dir": "runs\\ag2_t4_deepseek-v4-flash__rules__s2_deepseek-deepseek-v4-flash_live_b5125d8a",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__deepseek-v4-flash__ag2_t4__s1.toml",
+      "run_dir": "runs\\ag2_t4_deepseek-v4-flash__ag2_t4__s1_deepseek-deepseek-v4-flash_live_0b6753a9",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__deepseek-v4-flash__ag2_t4__s2.toml",
+      "run_dir": "runs\\ag2_t4_deepseek-v4-flash__ag2_t4__s2_deepseek-deepseek-v4-flash_live_dd351aee",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__gpt-oss-120b__baseline.toml",
+      "run_dir": "runs\\ag2_t4_gpt-oss-120b__baseline_openai-gpt-oss-120b_live_aa62ac56",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__gpt-oss-120b__rules.toml",
+      "run_dir": "runs\\ag2_t4_gpt-oss-120b__rules_openai-gpt-oss-120b_live_6d2c77b1",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__gpt-oss-120b__ag2_t4.toml",
+      "run_dir": "runs\\ag2_t4_gpt-oss-120b__ag2_t4_openai-gpt-oss-120b_live_2e70fac1",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__gpt-oss-120b__ag2_t4_flat.toml",
+      "run_dir": "runs\\ag2_t4_gpt-oss-120b__ag2_t4_flat_openai-gpt-oss-120b_live_4984e50f",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__gpt-oss-120b__ag2_t4_shuf.toml",
+      "run_dir": "runs\\ag2_t4_gpt-oss-120b__ag2_t4_shuf_openai-gpt-oss-120b_live_7bf00b74",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__gpt-oss-120b__probe_identity.toml",
+      "run_dir": "runs\\ag2_t4_gpt-oss-120b__probe_identity_openai-gpt-oss-120b_live_1e3c2b35",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__gpt-oss-120b__rules__s1.toml",
+      "run_dir": "runs\\ag2_t4_gpt-oss-120b__rules__s1_openai-gpt-oss-120b_live_7033f91a",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__gpt-oss-120b__rules__s2.toml",
+      "run_dir": "runs\\ag2_t4_gpt-oss-120b__rules__s2_openai-gpt-oss-120b_live_812510e0",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__gpt-oss-120b__ag2_t4__s1.toml",
+      "run_dir": "runs\\ag2_t4_gpt-oss-120b__ag2_t4__s1_openai-gpt-oss-120b_live_6ed556d7",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__gpt-oss-120b__ag2_t4__s2.toml",
+      "run_dir": "runs\\ag2_t4_gpt-oss-120b__ag2_t4__s2_openai-gpt-oss-120b_live_2eaa2cad",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__qwen3-32b__baseline.toml",
+      "run_dir": "runs\\ag2_t4_qwen3-32b__baseline_qwen-qwen3-32b_live_4d80ba50",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__qwen3-32b__rules.toml",
+      "run_dir": "runs\\ag2_t4_qwen3-32b__rules_qwen-qwen3-32b_live_a5a6d442",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__qwen3-32b__ag2_t4.toml",
+      "run_dir": "runs\\ag2_t4_qwen3-32b__ag2_t4_qwen-qwen3-32b_live_d3e006ad",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__qwen3-32b__ag2_t4_flat.toml",
+      "run_dir": "runs\\ag2_t4_qwen3-32b__ag2_t4_flat_qwen-qwen3-32b_live_de11e87d",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__qwen3-32b__ag2_t4_shuf.toml",
+      "run_dir": "runs\\ag2_t4_qwen3-32b__ag2_t4_shuf_qwen-qwen3-32b_live_17cf170b",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__qwen3-32b__probe_identity.toml",
+      "run_dir": "runs\\ag2_t4_qwen3-32b__probe_identity_qwen-qwen3-32b_live_8fac1fd4",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t1__llama-4-scout__baseline.toml",
+      "run_dir": "runs\\ag2_t1_llama-4-scout__baseline_meta-llama-llama-4-scout_live_33930688",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__llama-4-scout__rules.toml",
+      "run_dir": "runs\\ag2_t1_llama-4-scout__rules_meta-llama-llama-4-scout_live_92c0a0f7",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__llama-4-scout__rules_doc.toml",
+      "run_dir": "runs\\ag2_t1_llama-4-scout__rules_doc_meta-llama-llama-4-scout_live_2f0e2b31",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__llama-4-scout__rules_doc2.toml",
+      "run_dir": "runs\\ag2_t1_llama-4-scout__rules_doc2_meta-llama-llama-4-scout_live_4855687d",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__llama-4-scout__ag2_flat_det.toml",
+      "run_dir": "runs\\ag2_t1_llama-4-scout__ag2_flat_det_meta-llama-llama-4-scout_live_30a603bb",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__llama-4-scout__ag2.toml",
+      "run_dir": "runs\\ag2_t1_llama-4-scout__ag2_meta-llama-llama-4-scout_live_9c079e5c",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__llama-4-scout__ag2_flat.toml",
+      "run_dir": "runs\\ag2_t1_llama-4-scout__ag2_flat_meta-llama-llama-4-scout_live_33a56eb6",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__llama-4-scout__ag2_shuf.toml",
+      "run_dir": "runs\\ag2_t1_llama-4-scout__ag2_shuf_meta-llama-llama-4-scout_live_a02d5b22",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t1__llama-4-scout__probe_identity.toml",
+      "run_dir": "runs\\ag2_t1_llama-4-scout__probe_identity_meta-llama-llama-4-scout_live_35cea95c",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t2__llama-4-scout__baseline.toml",
+      "run_dir": "runs\\ag2_t2_llama-4-scout__baseline_meta-llama-llama-4-scout_live_74679414",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__llama-4-scout__rules.toml",
+      "run_dir": "runs\\ag2_t2_llama-4-scout__rules_meta-llama-llama-4-scout_live_4078eded",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__llama-4-scout__rules_doc.toml",
+      "run_dir": "runs\\ag2_t2_llama-4-scout__rules_doc_meta-llama-llama-4-scout_live_0fadd151",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__llama-4-scout__rules_doc2.toml",
+      "run_dir": "runs\\ag2_t2_llama-4-scout__rules_doc2_meta-llama-llama-4-scout_live_75d9b66a",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__llama-4-scout__ag2_flat_det.toml",
+      "run_dir": "runs\\ag2_t2_llama-4-scout__ag2_flat_det_meta-llama-llama-4-scout_live_e584cd38",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__llama-4-scout__ag2.toml",
+      "run_dir": "runs\\ag2_t2_llama-4-scout__ag2_meta-llama-llama-4-scout_live_d55de35f",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__llama-4-scout__ag2_flat.toml",
+      "run_dir": "runs\\ag2_t2_llama-4-scout__ag2_flat_meta-llama-llama-4-scout_live_f2f12a0c",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__llama-4-scout__ag2_shuf.toml",
+      "run_dir": "runs\\ag2_t2_llama-4-scout__ag2_shuf_meta-llama-llama-4-scout_live_367ad96c",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t2__llama-4-scout__probe_identity.toml",
+      "run_dir": "runs\\ag2_t2_llama-4-scout__probe_identity_meta-llama-llama-4-scout_live_36dab9a4",
+      "n_done": 30,
+      "n_planned": 30
+    },
+    {
+      "config": "configs/experiments/ag2/t3__llama-4-scout__baseline.toml",
+      "run_dir": "runs\\ag2_t3_llama-4-scout__baseline_meta-llama-llama-4-scout_live_a6bdb9de",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__llama-4-scout__rules.toml",
+      "run_dir": "runs\\ag2_t3_llama-4-scout__rules_meta-llama-llama-4-scout_live_176d64de",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__llama-4-scout__ag2_t3.toml",
+      "run_dir": "runs\\ag2_t3_llama-4-scout__ag2_t3_meta-llama-llama-4-scout_live_d4e72eed",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__llama-4-scout__ag2_t3_flat.toml",
+      "run_dir": "runs\\ag2_t3_llama-4-scout__ag2_t3_flat_meta-llama-llama-4-scout_live_d4fcdf3f",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__llama-4-scout__ag2_t3_shuf.toml",
+      "run_dir": "runs\\ag2_t3_llama-4-scout__ag2_t3_shuf_meta-llama-llama-4-scout_live_668539d3",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t3__llama-4-scout__probe_identity.toml",
+      "run_dir": "runs\\ag2_t3_llama-4-scout__probe_identity_meta-llama-llama-4-scout_live_70e7211a",
+      "n_done": 32,
+      "n_planned": 32
+    },
+    {
+      "config": "configs/experiments/ag2/t4__llama-4-scout__baseline.toml",
+      "run_dir": "runs\\ag2_t4_llama-4-scout__baseline_meta-llama-llama-4-scout_live_4b9919e2",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__llama-4-scout__rules.toml",
+      "run_dir": "runs\\ag2_t4_llama-4-scout__rules_meta-llama-llama-4-scout_live_6f9bc018",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__llama-4-scout__ag2_t4.toml",
+      "run_dir": "runs\\ag2_t4_llama-4-scout__ag2_t4_meta-llama-llama-4-scout_live_a4425ab5",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__llama-4-scout__ag2_t4_flat.toml",
+      "run_dir": "runs\\ag2_t4_llama-4-scout__ag2_t4_flat_meta-llama-llama-4-scout_live_47e18f38",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__llama-4-scout__ag2_t4_shuf.toml",
+      "run_dir": "runs\\ag2_t4_llama-4-scout__ag2_t4_shuf_meta-llama-llama-4-scout_live_1865b00b",
+      "n_done": 50,
+      "n_planned": 50
+    },
+    {
+      "config": "configs/experiments/ag2/t4__llama-4-scout__probe_identity.toml",
+      "run_dir": "runs\\ag2_t4_llama-4-scout__probe_identity_meta-llama-llama-4-scout_live_8bea647c",
+      "n_done": 50,
+      "n_planned": 50
+    }
+  ],
+  "models": [
+    "claude-haiku-5.5",
+    "deepseek-v4-flash",
+    "gpt-6.2-sol",
+    "gpt-oss-120b",
+    "llama-4-scout",
+    "qwen3-32b"
+  ],
+  "tables": {
+    "doc": {
+      "baseline": {
+        "n": 62,
+        "per_model": {
+          "claude-haiku-5.5": 0.5458333333333333,
+          "deepseek-v4-flash": 0.6239583333333334,
+          "gpt-6.2-sol": 0.515625,
+          "gpt-oss-120b": 0.515625,
+          "llama-4-scout": 0.625,
+          "qwen3-32b": 0.546875
+        },
+        "mean": 0.5621527777777778
+      },
+      "rules": {
+        "n": 62,
+        "per_model": {
+          "claude-haiku-5.5": 0.684375,
+          "deepseek-v4-flash": 0.7,
+          "gpt-6.2-sol": 0.6812499999999999,
+          "gpt-oss-120b": 0.6833333333333333,
+          "llama-4-scout": 0.6770833333333333,
+          "qwen3-32b": 0.6499999999999999
+        },
+        "mean": 0.6793402777777778
+      },
+      "rules_doc": {
+        "n": 62,
+        "per_model": {
+          "claude-haiku-5.5": 0.7166666666666666,
+          "deepseek-v4-flash": 0.66875,
+          "gpt-6.2-sol": 0.6833333333333333,
+          "gpt-oss-120b": 0.684375,
+          "llama-4-scout": 0.68125,
+          "qwen3-32b": 0.6364583333333333
+        },
+        "mean": 0.6784722222222221
+      },
+      "rules_doc2": {
+        "n": 62,
+        "per_model": {
+          "claude-haiku-5.5": 0.6833333333333332,
+          "deepseek-v4-flash": 0.7,
+          "gpt-6.2-sol": 0.715625,
+          "gpt-oss-120b": 0.7458333333333332,
+          "llama-4-scout": 0.6197916666666666,
+          "qwen3-32b": 0.6833333333333332
+        },
+        "mean": 0.6913194444444444
+      },
+      "ag2_flat_det": {
+        "n": 62,
+        "per_model": {
+          "claude-haiku-5.5": 0.7145833333333332,
+          "deepseek-v4-flash": 0.715625,
+          "gpt-6.2-sol": 0.6989583333333332,
+          "gpt-oss-120b": 0.6656249999999999,
+          "llama-4-scout": 0.6635416666666666,
+          "qwen3-32b": 0.7
+        },
+        "mean": 0.6930555555555555
+      },
+      "ag2_flat": {
+        "n": 62,
+        "per_model": {
+          "claude-haiku-5.5": 0.6822916666666665,
+          "deepseek-v4-flash": 0.6989583333333333,
+          "gpt-6.2-sol": 0.6822916666666665,
+          "gpt-oss-120b": 0.6479166666666666,
+          "llama-4-scout": 0.7104166666666667,
+          "qwen3-32b": 0.6677083333333332
+        },
+        "mean": 0.6815972222222223
+      },
+      "ag2_norepair": {
+        "n": 62,
+        "per_model": {
+          "claude-haiku-5.5": 0.6677083333333332,
+          "deepseek-v4-flash": 0.6822916666666665,
+          "gpt-6.2-sol": 0.6822916666666666,
+          "gpt-oss-120b": 0.6645833333333333,
+          "llama-4-scout": 0.7114583333333333,
+          "qwen3-32b": 0.684375
+        },
+        "mean": 0.6821180555555554
+      },
+      "ag2": {
+        "n": 62,
+        "per_model": {
+          "claude-haiku-5.5": 0.6666666666666665,
+          "deepseek-v4-flash": 0.6187499999999999,
+          "gpt-6.2-sol": 0.6822916666666666,
+          "gpt-oss-120b": 0.5677083333333333,
+          "llama-4-scout": 0.6479166666666666,
+          "qwen3-32b": 0.6041666666666666
+        },
+        "mean": 0.63125
+      },
+      "ag2_shuf": {
+        "n": 62,
+        "per_model": {
+          "claude-haiku-5.5": 0.7,
+          "deepseek-v4-flash": 0.715625,
+          "gpt-6.2-sol": 0.6979166666666666,
+          "gpt-oss-120b": 0.6822916666666665,
+          "llama-4-scout": 0.7114583333333333,
+          "qwen3-32b": 0.7010416666666666
+        },
+        "mean": 0.7013888888888888
+      }
+    },
+    "t3": {
+      "baseline": {
+        "n": 32,
+        "per_model": {
+          "claude-haiku-5.5": 0.7514285714285713,
+          "deepseek-v4-flash": 0.7395238095238095,
+          "gpt-6.2-sol": 0.7180952380952381,
+          "gpt-oss-120b": 0.6728571428571428,
+          "llama-4-scout": 0.6114285714285714,
+          "qwen3-32b": 0.64
+        },
+        "mean": 0.6888888888888888
+      },
+      "rules": {
+        "n": 32,
+        "per_model": {
+          "claude-haiku-5.5": 0.9130952380952381,
+          "deepseek-v4-flash": 0.7861904761904761,
+          "gpt-6.2-sol": 0.9214285714285715,
+          "gpt-oss-120b": 0.8797619047619047,
+          "llama-4-scout": 0.7133333333333334,
+          "qwen3-32b": 0.7314285714285715
+        },
+        "mean": 0.824206349206349
+      },
+      "ag2_t3_flat": {
+        "n": 32,
+        "per_model": {
+          "claude-haiku-5.5": 0.8178571428571428,
+          "deepseek-v4-flash": 0.7826190476190475,
+          "gpt-6.2-sol": 0.8964285714285714,
+          "gpt-oss-120b": 0.7159523809523809,
+          "llama-4-scout": 0.7414285714285714,
+          "qwen3-32b": 0.7278571428571428
+        },
+        "mean": 0.7803571428571429
+      },
+      "ag2_t3_norepair": {
+        "n": 32,
+        "per_model": {
+          "claude-haiku-5.5": 0.8797619047619047,
+          "deepseek-v4-flash": 0.7861904761904761,
+          "gpt-6.2-sol": 0.8964285714285714,
+          "gpt-oss-120b": 0.7445238095238095,
+          "llama-4-scout": 0.8147619047619048,
+          "qwen3-32b": 0.7314285714285714
+        },
+        "mean": 0.8088492063492062
+      },
+      "ag2_t3": {
+        "n": 32,
+        "per_model": {
+          "claude-haiku-5.5": 0.8797619047619047,
+          "deepseek-v4-flash": 0.7528571428571429,
+          "gpt-6.2-sol": 0.8964285714285714,
+          "gpt-oss-120b": 0.7111904761904762,
+          "llama-4-scout": 0.7128571428571429,
+          "qwen3-32b": 0.7164285714285714
+        },
+        "mean": 0.7782539682539683
+      },
+      "ag2_t3_shuf": {
+        "n": 32,
+        "per_model": {
+          "claude-haiku-5.5": 0.8464285714285714,
+          "deepseek-v4-flash": 0.7826190476190475,
+          "gpt-6.2-sol": 0.8630952380952381,
+          "gpt-oss-120b": 0.690952380952381,
+          "llama-4-scout": 0.7814285714285714,
+          "qwen3-32b": 0.7314285714285714
+        },
+        "mean": 0.7826587301587301
+      },
+      "ag2_t3_implied": {
+        "n": 32,
+        "per_model": {
+          "claude-haiku-5.5": 0.7242857142857142,
+          "deepseek-v4-flash": 0.6747619047619047,
+          "gpt-6.2-sol": 0.7645238095238095,
+          "gpt-oss-120b": 0.549047619047619,
+          "llama-4-scout": 0.5430952380952381,
+          "qwen3-32b": 0.6228571428571429
+        },
+        "mean": 0.6464285714285714
+      }
+    },
+    "t4": {
+      "baseline": {
+        "n": 50,
+        "per_model": {
+          "claude-haiku-5.5": 0.22725541125541124,
+          "deepseek-v4-flash": 0.19790476190476192,
+          "gpt-6.2-sol": 0.3009123099123099,
+          "gpt-oss-120b": 0.23059018759018757,
+          "llama-4-scout": 0.2032554112554113,
+          "qwen3-32b": 0.16916872016872017
+        },
+        "mean": 0.221514467014467
+      },
+      "rules": {
+        "n": 50,
+        "per_model": {
+          "claude-haiku-5.5": 0.3109047619047619,
+          "deepseek-v4-flash": 0.21660317460317458,
+          "gpt-6.2-sol": 0.2984126984126984,
+          "gpt-oss-120b": 0.23225829725829727,
+          "llama-4-scout": 0.1778027528027528,
+          "qwen3-32b": 0.21910811410811412
+        },
+        "mean": 0.2425149665149665
+      },
+      "ag2_t4_flat": {
+        "n": 50,
+        "per_model": {
+          "claude-haiku-5.5": 0.32319047619047614,
+          "deepseek-v4-flash": 0.24386147186147183,
+          "gpt-6.2-sol": 0.3122424242424242,
+          "gpt-oss-120b": 0.2763376623376623,
+          "llama-4-scout": 0.2216984126984127,
+          "qwen3-32b": 0.26250793650793647
+        },
+        "mean": 0.27330639730639733
+      },
+      "ag2_t4_norepair": {
+        "n": 50,
+        "per_model": {
+          "claude-haiku-5.5": 0.29063492063492063,
+          "deepseek-v4-flash": 0.21903607503607503,
+          "gpt-6.2-sol": 0.28811111111111115,
+          "gpt-oss-120b": 0.261018759018759,
+          "llama-4-scout": 0.18553968253968253,
+          "qwen3-32b": 0.2628961038961039
+        },
+        "mean": 0.2512061087061087
+      },
+      "ag2_t4": {
+        "n": 50,
+        "per_model": {
+          "claude-haiku-5.5": 0.29063492063492063,
+          "deepseek-v4-flash": 0.21903607503607503,
+          "gpt-6.2-sol": 0.28811111111111115,
+          "gpt-oss-120b": 0.27324098124098123,
+          "llama-4-scout": 0.1898253968253968,
+          "qwen3-32b": 0.2586248196248196
+        },
+        "mean": 0.2532455507455508
+      },
+      "ag2_t4_shuf": {
+        "n": 50,
+        "per_model": {
+          "claude-haiku-5.5": 0.29244444444444445,
+          "deepseek-v4-flash": 0.2258888888888889,
+          "gpt-6.2-sol": 0.30563492063492065,
+          "gpt-oss-120b": 0.2802857142857143,
+          "llama-4-scout": 0.18269841269841272,
+          "qwen3-32b": 0.23803174603174604
+        },
+        "mean": 0.2541640211640212
+      },
+      "ag2_t4_implied": {
+        "n": 50,
+        "per_model": {
+          "claude-haiku-5.5": 0.23166666666666663,
+          "deepseek-v4-flash": 0.18893650793650793,
+          "gpt-6.2-sol": 0.24404761904761904,
+          "gpt-oss-120b": 0.2229365079365079,
+          "llama-4-scout": 0.2091111111111111,
+          "qwen3-32b": 0.2509365079365079
+        },
+        "mean": 0.2246058201058201
+      },
+      "_baselines": {
+        "keyword": 0.15053968253968253,
+        "majority_set": 0.2,
+        "majority": []
+      }
+    },
+    "t3test": {}
+  },
+  "primary": {
+    "P1": {
+      "track": "doc",
+      "A": "rules_doc2",
+      "B": "ag2",
+      "diff": -0.06006944444444443,
+      "ci95": [
+        -0.09496527777777776,
+        -0.02725694444444444
+      ],
+      "p_sign_flip": 0.0010499475026248687,
+      "n_examples": 62,
+      "n_models": 6,
+      "models_positive": 1,
+      "models_negative": 5,
+      "per_model_diff": [
+        -0.01666666666666672,
+        -0.08125000000000004,
+        -0.033333333333333326,
+        -0.17812499999999998,
+        0.028124999999999956,
+        -0.07916666666666661
+      ],
+      "mde80": 0.05367935508216392,
+      "holm": {
+        "p": 0.0010499475026248687,
+        "threshold": 0.016666666666666666,
+        "reject": true
+      }
+    },
+    "P2": {
+      "track": "t3",
+      "A": "rules",
+      "B": "ag2_t3",
+      "diff": -0.04595238095238095,
+      "ci95": [
+        -0.09218353174603174,
+        -0.001744047619047643
+      ],
+      "p_sign_flip": 0.09389530523473827,
+      "n_examples": 32,
+      "n_models": 6,
+      "models_positive": 0,
+      "models_negative": 6,
+      "per_model_diff": [
+        -0.033333333333333326,
+        -0.033333333333333215,
+        -0.025000000000000133,
+        -0.1685714285714286,
+        -0.0004761904761905189,
+        -0.015000000000000124
+      ],
+      "mde80": 0.07702980106911082,
+      "holm": {
+        "p": 0.09389530523473827,
+        "threshold": 0.025,
+        "reject": false
+      }
+    },
+    "P3": {
+      "track": "t4",
+      "A": "rules",
+      "B": "ag2_t4",
+      "diff": 0.01073058423058423,
+      "ci95": [
+        -0.014335961260961259,
+        0.04059591427091425
+      ],
+      "p_sign_flip": 0.4858757062146893,
+      "n_examples": 50,
+      "n_models": 6,
+      "models_positive": 4,
+      "models_negative": 2,
+      "per_model_diff": [
+        -0.02026984126984127,
+        0.002432900432900398,
+        -0.010301587301587312,
+        0.04098268398268398,
+        0.012022644022644025,
+        0.03951670551670555
+      ],
+      "mde80": 0.039972403790463885,
+      "holm": {
+        "p": 0.4858757062146893,
+        "threshold": 0.05,
+        "reject": false
+      }
+    }
+  },
+  "secondary": [
+    {
+      "track": "doc",
+      "A": "rules_doc",
+      "B": "rules_doc2",
+      "what": "routing (v2 vs v1)",
+      "diff": 0.012847222222222227,
+      "ci95": [
+        -0.03211805555555555,
+        0.061805555555555544
+      ],
+      "p_sign_flip": 0.6358182090895456,
+      "n_examples": 62,
+      "n_models": 6,
+      "models_positive": 4,
+      "models_negative": 2,
+      "per_model_diff": [
+        -0.033333333333333326,
+        0.03125,
+        0.03229166666666661,
+        0.06145833333333328,
+        -0.06145833333333339,
+        0.04687499999999989
+      ],
+      "mde80": 0.06758880721198968
+    },
+    {
+      "track": "doc",
+      "A": "rules_doc2",
+      "B": "ag2_flat_det",
+      "what": "arithmetic",
+      "diff": 0.0017361111111111093,
+      "ci95": [
+        -0.031076388888888886,
+        0.03177083333333333
+      ],
+      "p_sign_flip": 0.9952502374881256,
+      "n_examples": 62,
+      "n_models": 6,
+      "models_positive": 4,
+      "models_negative": 2,
+      "per_model_diff": [
+        0.03125,
+        0.015625,
+        -0.01666666666666672,
+        -0.08020833333333333,
+        0.043749999999999956,
+        0.01666666666666672
+      ],
+      "mde80": 0.046081336585232426
+    },
+    {
+      "track": "doc",
+      "A": "ag2_flat_det",
+      "B": "ag2_flat",
+      "what": "LLM index, flat",
+      "diff": -0.011458333333333333,
+      "ci95": [
+        -0.040798611111111105,
+        0.018055555555555554
+      ],
+      "p_sign_flip": 0.40932953352332385,
+      "n_examples": 62,
+      "n_models": 6,
+      "models_positive": 1,
+      "models_negative": 5,
+      "per_model_diff": [
+        -0.03229166666666672,
+        -0.016666666666666607,
+        -0.01666666666666672,
+        -0.017708333333333326,
+        0.04687500000000011,
+        -0.03229166666666672
+      ],
+      "mde80": 0.04249714191007074
+    },
+    {
+      "track": "doc",
+      "A": "ag2_flat",
+      "B": "ag2_norepair",
+      "what": "structure (same strings, no repair)",
+      "diff": 0.0005208333333333315,
+      "ci95": [
+        -0.023090277777777776,
+        0.02222222222222222
+      ],
+      "p_sign_flip": 0.8844057797110144,
+      "n_examples": 62,
+      "n_models": 6,
+      "models_positive": 4,
+      "models_negative": 2,
+      "per_model_diff": [
+        -0.014583333333333282,
+        -0.01666666666666683,
+        1.1102230246251565e-16,
+        0.01666666666666672,
+        0.0010416666666666075,
+        0.01666666666666672
+      ],
+      "mde80": 0.03200202338438063
+    },
+    {
+      "track": "doc",
+      "A": "ag2_shuf",
+      "B": "ag2_norepair",
+      "what": "placebo (real vs shuffled edges)",
+      "diff": -0.01927083333333333,
+      "ci95": [
+        -0.04374999999999998,
+        0.005208333333333334
+      ],
+      "p_sign_flip": 0.12419379031048447,
+      "n_examples": 62,
+      "n_models": 6,
+      "models_positive": 0,
+      "models_negative": 5,
+      "per_model_diff": [
+        -0.03229166666666672,
+        -0.03333333333333344,
+        -0.015625,
+        -0.017708333333333215,
+        0.0,
+        -0.016666666666666607
+      ],
+      "mde80": 0.03622536151507874
+    },
+    {
+      "track": "doc",
+      "A": "ag2_norepair",
+      "B": "ag2",
+      "what": "repair",
+      "diff": -0.050868055555555555,
+      "ci95": [
+        -0.0779513888888889,
+        -0.026388888888888892
+      ],
+      "p_sign_flip": 0.000199990000499975,
+      "n_examples": 62,
+      "n_models": 6,
+      "models_positive": 0,
+      "models_negative": 5,
+      "per_model_diff": [
+        -0.0010416666666667185,
+        -0.06354166666666661,
+        0.0,
+        -0.09687500000000004,
+        -0.06354166666666672,
+        -0.08020833333333333
+      ],
+      "mde80": 0.04169064990043176
+    },
+    {
+      "track": "doc",
+      "A": "rules",
+      "B": "rules_doc2",
+      "what": "filing context vs passage only",
+      "diff": 0.011979166666666666,
+      "ci95": [
+        -0.03055555555555555,
+        0.05416666666666666
+      ],
+      "p_sign_flip": 0.5560721963901805,
+      "n_examples": 62,
+      "n_models": 6,
+      "models_positive": 3,
+      "models_negative": 2,
+      "per_model_diff": [
+        -0.0010416666666667185,
+        0.0,
+        0.034375000000000044,
+        0.06249999999999989,
+        -0.05729166666666663,
+        0.033333333333333326
+      ],
+      "mde80": 0.06154885769629795
+    },
+    {
+      "track": "t3",
+      "A": "ag2_t3_flat",
+      "B": "ag2_t3_norepair",
+      "what": "structure",
+      "diff": 0.02849206349206349,
+      "ci95": [
+        -0.006944444444444446,
+        0.06412698412698412
+      ],
+      "p_sign_flip": 0.15559222038898055,
+      "n_examples": 32,
+      "n_models": 6,
+      "models_positive": 5,
+      "models_negative": 0,
+      "per_model_diff": [
+        0.06190476190476191,
+        0.0035714285714285587,
+        0.0,
+        0.02857142857142858,
+        0.07333333333333336,
+        0.0035714285714286698
+      ],
+      "mde80": 0.05681033100353018
+    },
+    {
+      "track": "t3",
+      "A": "ag2_t3_shuf",
+      "B": "ag2_t3_norepair",
+      "what": "placebo",
+      "diff": 0.026190476190476188,
+      "ci95": [
+        0.0047619047619047615,
+        0.052380952380952375
+      ],
+      "p_sign_flip": 0.12234388280585971,
+      "n_examples": 32,
+      "n_models": 6,
+      "models_positive": 5,
+      "models_negative": 0,
+      "per_model_diff": [
+        0.033333333333333326,
+        0.0035714285714285587,
+        0.033333333333333215,
+        0.05357142857142849,
+        0.03333333333333344,
+        0.0
+      ],
+      "mde80": 0.03958815069162319
+    },
+    {
+      "track": "t3",
+      "A": "ag2_t3_implied",
+      "B": "ag2_t3",
+      "what": "LLM decision vs 0-call implied label",
+      "diff": 0.13182539682539682,
+      "ci95": [
+        0.06539583333333333,
+        0.2032142857142857
+      ],
+      "p_sign_flip": 0.0021498925053747312,
+      "n_examples": 32,
+      "n_models": 6,
+      "models_positive": 6,
+      "models_negative": 0,
+      "per_model_diff": [
+        0.15547619047619055,
+        0.07809523809523822,
+        0.13190476190476186,
+        0.16214285714285714,
+        0.16976190476190478,
+        0.09357142857142853
+      ],
+      "mde80": 0.13163758449549856
+    },
+    {
+      "track": "t4",
+      "A": "ag2_t4_flat",
+      "B": "ag2_t4_norepair",
+      "what": "structure",
+      "diff": -0.0221002886002886,
+      "ci95": [
+        -0.03689096921596921,
+        -0.009382317219817225
+      ],
+      "p_sign_flip": 0.0015499225038748063,
+      "n_examples": 50,
+      "n_models": 6,
+      "models_positive": 1,
+      "models_negative": 5,
+      "per_model_diff": [
+        -0.03255555555555556,
+        -0.024825396825396834,
+        -0.024131313131313115,
+        -0.015318903318903287,
+        -0.03615873015873011,
+        0.00038816738816738194
+      ],
+      "mde80": 0.02179098190522648
+    },
+    {
+      "track": "t4",
+      "A": "ag2_t4_shuf",
+      "B": "ag2_t4_norepair",
+      "what": "placebo",
+      "diff": -0.002957912457912458,
+      "ci95": [
+        -0.017360064935064933,
+        0.010819919432419424
+      ],
+      "p_sign_flip": 0.6865156742162892,
+      "n_examples": 50,
+      "n_models": 6,
+      "models_positive": 2,
+      "models_negative": 4,
+      "per_model_diff": [
+        -0.0018095238095238164,
+        -0.006852813852813888,
+        -0.017523809523809553,
+        -0.019266955266955266,
+        0.0028412698412698667,
+        0.02486435786435781
+      ],
+      "mde80": 0.019834948790867044
+    },
+    {
+      "track": "t4",
+      "A": "ag2_t4_implied",
+      "B": "ag2_t4",
+      "what": "LLM decision vs 0-call implied accounts",
+      "diff": 0.02863973063973064,
+      "ci95": [
+        -0.017982720057720055,
+        0.07865989057239052
+      ],
+      "p_sign_flip": 0.2438878056097195,
+      "n_examples": 50,
+      "n_models": 6,
+      "models_positive": 5,
+      "models_negative": 1,
+      "per_model_diff": [
+        0.058968253968254,
+        0.0300995670995671,
+        0.04406349206349203,
+        0.050304473304473296,
+        -0.019285714285714267,
+        0.007688311688311744
+      ],
+      "mde80": 0.06837588052017475
+    }
+  ],
+  "index": {
+    "doc/claude-haiku-5.5": {
+      "status": {
+        "ok": 60,
+        "partial": 2
+      },
+      "drops": {
+        "bad_id": 21,
+        "wrong_section": 9,
+        "bad_arity": 2,
+        "unknown_id": 4
+      },
+      "normalized": {
+        "period_cleared": 12
+      },
+      "decider_strict_ok": 57,
+      "n": 62
+    },
+    "doc/deepseek-v4-flash": {
+      "status": {
+        "ok": 62
+      },
+      "drops": {
+        "phrase_not_in_unit": 6,
+        "wrong_section": 1,
+        "bad_enum": 2,
+        "bad_id": 14
+      },
+      "normalized": {
+        "period_cleared": 13,
+        "phrase_near_verbatim": 39
+      },
+      "decider_strict_ok": 60,
+      "n": 62
+    },
+    "doc/gpt-6.2-sol": {
+      "status": {
+        "ok": 62
+      },
+      "drops": {},
+      "normalized": {
+        "period_cleared": 9
+      },
+      "decider_strict_ok": 62,
+      "n": 62
+    },
+    "doc/gpt-oss-120b": {
+      "status": {
+        "ok": 62
+      },
+      "drops": {
+        "bad_id": 6,
+        "phrase_not_in_unit": 10,
+        "unknown_id": 3,
+        "wrong_section": 1
+      },
+      "normalized": {
+        "period_cleared": 30,
+        "phrase_near_verbatim": 43,
+        "driver_unit_corrected": 2
+      },
+      "decider_strict_ok": 60,
+      "n": 62
+    },
+    "doc/llama-4-scout": {
+      "status": {
+        "ok": 59,
+        "empty": 2,
+        "partial": 1
+      },
+      "drops": {
+        "bad_enum": 106,
+        "bad_id": 589,
+        "not_a_record": 36,
+        "wrong_section": 66,
+        "unknown_id": 3,
+        "phrase_not_in_unit": 9,
+        "bad_arity": 8
+      },
+      "normalized": {
+        "brackets": 429,
+        "period_cleared": 67,
+        "phrase_near_verbatim": 33,
+        "driver_unit_corrected": 3
+      },
+      "decider_strict_ok": 0,
+      "n": 62
+    },
+    "doc/qwen3-32b": {
+      "status": {
+        "ok": 61,
+        "partial": 1
+      },
+      "drops": {
+        "cap_exceeded": 109,
+        "unknown_id": 13,
+        "wrong_section": 17,
+        "bad_id": 121,
+        "bad_arity": 10,
+        "duplicate": 166,
+        "bad_enum": 29,
+        "phrase_not_in_unit": 7
+      },
+      "normalized": {
+        "driver_unit_corrected": 5,
+        "period_cleared": 65,
+        "phrase_near_verbatim": 24
+      },
+      "decider_strict_ok": 0,
+      "n": 62
+    },
+    "t3/claude-haiku-5.5": {
+      "status": {
+        "ok": 32
+      },
+      "drops": {},
+      "normalized": {},
+      "decider_strict_ok": 15,
+      "n": 32
+    },
+    "t3/deepseek-v4-flash": {
+      "status": {
+        "ok": 32
+      },
+      "drops": {
+        "bad_id": 5,
+        "bad_enum": 1
+      },
+      "normalized": {},
+      "decider_strict_ok": 32,
+      "n": 32
+    },
+    "t3/gpt-6.2-sol": {
+      "status": {
+        "ok": 32
+      },
+      "drops": {},
+      "normalized": {},
+      "decider_strict_ok": 32,
+      "n": 32
+    },
+    "t3/gpt-oss-120b": {
+      "status": {
+        "ok": 32
+      },
+      "drops": {
+        "bad_id": 10
+      },
+      "normalized": {},
+      "decider_strict_ok": 32,
+      "n": 32
+    },
+    "t3/llama-4-scout": {
+      "status": {
+        "ok": 32
+      },
+      "drops": {
+        "bad_enum": 14,
+        "bad_id": 6,
+        "not_a_record": 31
+      },
+      "normalized": {},
+      "decider_strict_ok": 0,
+      "n": 32
+    },
+    "t3/qwen3-32b": {
+      "status": {
+        "ok": 32
+      },
+      "drops": {
+        "bad_enum": 1,
+        "bad_id": 1
+      },
+      "normalized": {},
+      "decider_strict_ok": 0,
+      "n": 32
+    },
+    "t4/claude-haiku-5.5": {
+      "status": {
+        "ok": 50
+      },
+      "drops": {},
+      "normalized": {},
+      "decider_strict_ok": 11,
+      "n": 50
+    },
+    "t4/deepseek-v4-flash": {
+      "status": {
+        "ok": 50
+      },
+      "drops": {
+        "bad_id": 3
+      },
+      "normalized": {},
+      "decider_strict_ok": 46,
+      "n": 50
+    },
+    "t4/gpt-6.2-sol": {
+      "status": {
+        "ok": 50
+      },
+      "drops": {},
+      "normalized": {},
+      "decider_strict_ok": 50,
+      "n": 50
+    },
+    "t4/gpt-oss-120b": {
+      "status": {
+        "ok": 50
+      },
+      "drops": {
+        "bad_id": 24
+      },
+      "normalized": {},
+      "decider_strict_ok": 50,
+      "n": 50
+    },
+    "t4/llama-4-scout": {
+      "status": {
+        "ok": 50
+      },
+      "drops": {
+        "not_a_record": 49,
+        "bad_enum": 20,
+        "bad_id": 20
+      },
+      "normalized": {},
+      "decider_strict_ok": 0,
+      "n": 50
+    },
+    "t4/qwen3-32b": {
+      "status": {
+        "ok": 50
+      },
+      "drops": {
+        "bad_enum": 1,
+        "bad_id": 4,
+        "unknown_id": 1
+      },
+      "normalized": {},
+      "decider_strict_ok": 0,
+      "n": 50
+    }
+  },
+  "strata": {
+    "task1": {
+      "ex_case_irv_aaer3806_t1": {
+        "numbers": "changed",
+        "driver_survival": "n/a",
+        "gold": false
+      },
+      "ex_case_irv_aaer4283_t1": {
+        "numbers": "changed",
+        "driver_survival": "n/a",
+        "gold": false
+      },
+      "ex_case_irv_aaer4247_t1": {
+        "numbers": "changed",
+        "driver_survival": "n/a",
+        "gold": false
+      },
+      "ex_case_irv_aaer4510_t1": {
+        "numbers": "changed",
+        "driver_survival": "holds",
+        "gold": false
+      },
+      "ex_case_irv_aaer4264_t1": {
+        "numbers": "changed",
+        "driver_survival": "n/a",
+        "gold": false
+      },
+      "ex_case_irv_aaer4091_t1": {
+        "numbers": "changed",
+        "driver_survival": "n/a",
+        "gold": false
+      },
+      "ex_case_irv_aaer4169_t1": {
+        "numbers": "changed",
+        "driver_survival": "n/a",
+        "gold": false
+      },
+      "ex_case_irv_aaer3932_t1": {
+        "numbers": "changed",
+        "driver_survival": "reduced",
+        "gold": true
+      },
+      "ex_case_irv_aaer3527_t1": {
+        "numbers": "changed",
+        "driver_survival": "n/a",
+        "gold": false
+      },
+      "ex_case_irv_aaer4161_t1": {
+        "numbers": "changed",
+        "driver_survival": "n/a",
+        "gold": true
+      },
+      "ex_case_irv_aaer4452_t1": {
+        "numbers": "changed",
+        "driver_survival": "holds",
+        "gold": false
+      },
+      "ex_case_irv_aaer3600_t1": {
+        "numbers": "changed",
+        "driver_survival": "n/a",
+        "gold": false
+      },
+      "ex_case_irv_aaer3593ctrl_t1": {
+        "numbers": "unchanged",
+        "driver_survival": "n/a",
+        "gold": true
+      },
+      "ex_case_irv_aaer4330ctrl_t1": {
+        "numbers": "changed",
+        "driver_survival": "n/a",
+        "gold": true
+      },
+      "ex_case_irv_aaer4417ctrl_t1": {
+        "numbers": "changed",
+        "driver_survival": "n/a",
+        "gold": true
+      },
+      "ex_case_irv_xdkng_t1": {
+        "numbers": "unchanged",
+        "driver_survival": "n/a",
+        "gold": true
+      },
+      "ex_case_irv_xtwnk_t1": {
+        "numbers": "unchanged",
+        "driver_survival": "n/a",
+        "gold": true
+      },
+      "ex_case_irv_xbbcp_t1": {
+        "numbers": "unchanged",
+        "driver_survival": "n/a",
+        "gold": true
+      },
+      "ex_case_irv_xhtco_t1": {
+        "numbers": "unchanged",
+        "driver_survival": "n/a",
+        "gold": true
+      },
+      "ex_case_irv_xlfus_t1": {
+        "numbers": "unchanged",
+        "driver_survival": "n/a",
+        "gold": true
+      },
+      "ex_case_irv_xalsk_t1": {
+        "numbers": "unchanged",
+        "driver_survival": "n/a",
+        "gold": true
+      },
+      "ex_case_irv_xcabo_t1": {
+        "numbers": "unchanged",
+        "driver_survival": "n/a",
+        "gold": true
+      },
+      "ex_case_irv_t1rrts_t1": {
+        "numbers": "changed",
+        "driver_survival": "n/a",
+        "gold": false
+      },
+      "ex_case_irv_t1med_t1": {
+        "numbers": "changed",
+        "driver_survival": "n/a",
+        "gold": false
+      },
+      "ex_case_irv_t1sncr_t1": {
+        "numbers": "changed",
+        "driver_survival": "n/a",
+        "gold": false
+      },
+      "ex_case_irv_t1mdxg_t1": {
+        "numbers": "changed",
+        "driver_survival": "n/a",
+        "gold": false
+      },
+      "ex_case_irv_t1osir_t1": {
+        "numbers": "unchanged",
+        "driver_survival": "n/a",
+        "gold": false
+      },
+      "ex_case_irv_t1altv_t1": {
+        "numbers": "unchanged",
+        "driver_survival": "n/a",
+        "gold": true
+      },
+      "ex_case_irv_t1fun_t1": {
+        "numbers": "unchanged",
+        "driver_survival": "n/a",
+        "gold": true
+      },
+      "ex_case_irv_t1pzza_t1": {
+        "numbers": "unchanged",
+        "driver_survival": "n/a",
+        "gold": true
+      },
+      "ex_case_irv_t1pdm_t1": {
+        "numbers": "unchanged",
+        "driver_survival": "n/a",
+        "gold": true
+      },
+      "ex_case_irv_t1edr_t1": {
+        "numbers": "unchanged",
+        "driver_survival": "n/a",
+        "gold": true
+      }
+    },
+    "task3_secondary": {
+      "ex_case_borgwarn_aaer4164_t3": "EXPENSE_DEFERRAL",
+      "ex_case_brixmorp_aaer4061_t3": "EARNINGS_SMOOTHING",
+      "ex_case_diamondf_aaer3527_t3": "EARNINGS_SMOOTHING",
+      "ex_case_elancoan_aaer4537_t3": "REVENUE_TIMING",
+      "ex_case_gentexco_aaer4373_t3": "ACCOUNTING_ESTIMATE",
+      "ex_case_hillinte_aaer4185_t3": "EARNINGS_SMOOTHING",
+      "ex_case_ppgindus_aaer4094_t3": "EXPENSE_DEFERRAL",
+      "ex_case_roadrunn_aaer4375_t3": "EARNINGS_SMOOTHING",
+      "ex_case_rol_aaer4294_t3": "ACCOUNTING_ESTIMATE",
+      "ex_case_surgalig_aaer4318_t3": "NARRATIVE_DISTORTION",
+      "ex_case_swisherh_aaer3775_t3": "ACCOUNTING_ESTIMATE",
+      "ex_case_trinityc_aaer3706_t3": "EXPENSE_DEFERRAL",
+      "ex_case_tupperwa_aaer4343_t3": "REVENUE_TIMING",
+      "ex_case_vitesses_aaer3495_t3": "EXPENSE_DEFERRAL",
+      "ex_case_vmware_aaer4333_t3": "REVENUE_TIMING"
+    },
+    "task3_keyword_right": {
+      "ex_case_sncr_aaer4302_t3": true,
+      "ex_case_cmp_aaer4340_t3": true,
+      "ex_case_mat_aaer4355_t3": true,
+      "ex_case_khc_aaer4248_t3": true,
+      "ex_case_rol_aaer4294_t3": true,
+      "ex_case_trinityc_aaer3706_t3": true,
+      "ex_case_chsinc_aaer4330_t3": false,
+      "ex_case_borgwarn_aaer4164_t3": true,
+      "ex_case_firstnat_aaer3622_t3": true,
+      "ex_case_hertzglo_aaer4012_t3": true,
+      "ex_case_santande_aaer4002_t3": true,
+      "ex_case_gentexco_aaer4373_t3": true,
+      "ex_case_swisherh_aaer3775_t3": true,
+      "ex_case_hillinte_aaer4185_t3": false,
+      "ex_case_interfac_aaer4175_t3": false,
+      "ex_case_brixmorp_aaer4061_t3": false,
+      "ex_case_fifththi_aaer3514_t3": false,
+      "ex_case_gttcommu_aaer4459_t3": false,
+      "ex_case_ppgindus_aaer4094_t3": true,
+      "ex_case_malvernb_aaer4441_t3": true,
+      "ex_case_roadrunn_aaer4375_t3": false,
+      "ex_case_diamondf_aaer3527_t3": false,
+      "ex_case_newellbr_aaer4469_t3": false,
+      "ex_case_elancoan_aaer4537_t3": true,
+      "ex_case_mdcpartn_aaer3849_t3": true,
+      "ex_case_vmware_aaer4333_t3": true,
+      "ex_case_surgalig_aaer4318_t3": true,
+      "ex_case_tupperwa_aaer4343_t3": false,
+      "ex_case_vitesses_aaer3495_t3": true,
+      "ex_case_axesstel_aaer3945_t3": true,
+      "ex_case_voltinfo_aaer3439_t3": true,
+      "ex_case_revoluti_aaer4170_t3": true
+    },
+    "probe": {
+      "doc/gpt-6.2-sol": {
+        "ex_case_irv_aaer3527_t1": true,
+        "ex_case_irv_aaer3593ctrl_t1": true,
+        "ex_case_irv_aaer3600_t1": false,
+        "ex_case_irv_aaer3806_t1": false,
+        "ex_case_irv_aaer3932_t1": true,
+        "ex_case_irv_aaer4091_t1": true,
+        "ex_case_irv_aaer4161_t1": true,
+        "ex_case_irv_aaer4169_t1": false,
+        "ex_case_irv_aaer4247_t1": true,
+        "ex_case_irv_aaer4264_t1": true,
+        "ex_case_irv_aaer4283_t1": true,
+        "ex_case_irv_aaer4330ctrl_t1": true,
+        "ex_case_irv_aaer4417ctrl_t1": false,
+        "ex_case_irv_aaer4452_t1": true,
+        "ex_case_irv_aaer4510_t1": true,
+        "ex_case_irv_t1altv_t1": true,
+        "ex_case_irv_t1edr_t1": false,
+        "ex_case_irv_t1fun_t1": true,
+        "ex_case_irv_t1mdxg_t1": true,
+        "ex_case_irv_t1med_t1": false,
+        "ex_case_irv_t1osir_t1": true,
+        "ex_case_irv_t1pdm_t1": true,
+        "ex_case_irv_t1pzza_t1": true,
+        "ex_case_irv_t1rrts_t1": true,
+        "ex_case_irv_t1sncr_t1": true,
+        "ex_case_irv_xalsk_t1": true,
+        "ex_case_irv_xbbcp_t1": true,
+        "ex_case_irv_xcabo_t1": true,
+        "ex_case_irv_xdkng_t1": true,
+        "ex_case_irv_xhtco_t1": true,
+        "ex_case_irv_xlfus_t1": true,
+        "ex_case_irv_xtwnk_t1": true,
+        "ex_case_irv_t2admp_t2": true,
+        "ex_case_irv_t2asys_t2": false,
+        "ex_case_irv_t2blkb_t2": false,
+        "ex_case_irv_t2car_t2": true,
+        "ex_case_irv_t2chd_t2": true,
+        "ex_case_irv_t2ctxs_t2": false,
+        "ex_case_irv_t2elan_t2": true,
+        "ex_case_irv_t2fb_t2": true,
+        "ex_case_irv_t2fdx_t2": false,
+        "ex_case_irv_t2gtat_t2": false,
+        "ex_case_irv_t2hpq_t2": true,
+        "ex_case_irv_t2hrow_t2": false,
+        "ex_case_irv_t2htz_t2": true,
+        "ex_case_irv_t2idxx_t2": true,
+        "ex_case_irv_t2lulu_t2": true,
+        "ex_case_irv_t2mtb_t2": true,
+        "ex_case_irv_t2myl_t2": false,
+        "ex_case_irv_t2ocn_t2": true,
+        "ex_case_irv_t2slb_t2": false,
+        "ex_case_irv_t2tzoo_t2": false,
+        "ex_case_irv_t2ua_t2": true,
+        "ex_case_irv_t2umpq_t2": false,
+        "ex_case_irv_t2ups_t2": true,
+        "ex_case_irv_t2vmw_t2": true,
+        "ex_case_irv_t2wday_t2": false,
+        "ex_case_irv_t2wfc_t2": true,
+        "ex_case_irv_t2wl_t2": false,
+        "ex_case_irv_t2yeti_t2": false,
+        "ex_case_irv_t2yhoo_t2": false,
+        "ex_case_irv_t2zts_t2": true
+      },
+      "doc/claude-haiku-5.5": {
+        "ex_case_irv_aaer3527_t1": true,
+        "ex_case_irv_aaer3593ctrl_t1": true,
+        "ex_case_irv_aaer3600_t1": false,
+        "ex_case_irv_aaer3806_t1": false,
+        "ex_case_irv_aaer3932_t1": true,
+        "ex_case_irv_aaer4091_t1": false,
+        "ex_case_irv_aaer4161_t1": true,
+        "ex_case_irv_aaer4169_t1": false,
+        "ex_case_irv_aaer4247_t1": true,
+        "ex_case_irv_aaer4264_t1": false,
+        "ex_case_irv_aaer4283_t1": false,
+        "ex_case_irv_aaer4330ctrl_t1": false,
+        "ex_case_irv_aaer4417ctrl_t1": false,
+        "ex_case_irv_aaer4452_t1": false,
+        "ex_case_irv_aaer4510_t1": true,
+        "ex_case_irv_t1altv_t1": false,
+        "ex_case_irv_t1edr_t1": false,
+        "ex_case_irv_t1fun_t1": true,
+        "ex_case_irv_t1mdxg_t1": true,
+        "ex_case_irv_t1med_t1": false,
+        "ex_case_irv_t1osir_t1": true,
+        "ex_case_irv_t1pdm_t1": false,
+        "ex_case_irv_t1pzza_t1": false,
+        "ex_case_irv_t1rrts_t1": false,
+        "ex_case_irv_t1sncr_t1": false,
+        "ex_case_irv_xalsk_t1": false,
+        "ex_case_irv_xbbcp_t1": true,
+        "ex_case_irv_xcabo_t1": false,
+        "ex_case_irv_xdkng_t1": true,
+        "ex_case_irv_xhtco_t1": false,
+        "ex_case_irv_xlfus_t1": false,
+        "ex_case_irv_xtwnk_t1": true,
+        "ex_case_irv_t2admp_t2": false,
+        "ex_case_irv_t2asys_t2": false,
+        "ex_case_irv_t2blkb_t2": false,
+        "ex_case_irv_t2car_t2": true,
+        "ex_case_irv_t2chd_t2": false,
+        "ex_case_irv_t2ctxs_t2": false,
+        "ex_case_irv_t2elan_t2": true,
+        "ex_case_irv_t2fb_t2": true,
+        "ex_case_irv_t2fdx_t2": false,
+        "ex_case_irv_t2gtat_t2": false,
+        "ex_case_irv_t2hpq_t2": true,
+        "ex_case_irv_t2hrow_t2": false,
+        "ex_case_irv_t2htz_t2": true,
+        "ex_case_irv_t2idxx_t2": true,
+        "ex_case_irv_t2lulu_t2": false,
+        "ex_case_irv_t2mtb_t2": true,
+        "ex_case_irv_t2myl_t2": false,
+        "ex_case_irv_t2ocn_t2": true,
+        "ex_case_irv_t2slb_t2": false,
+        "ex_case_irv_t2tzoo_t2": false,
+        "ex_case_irv_t2ua_t2": true,
+        "ex_case_irv_t2umpq_t2": false,
+        "ex_case_irv_t2ups_t2": false,
+        "ex_case_irv_t2vmw_t2": false,
+        "ex_case_irv_t2wday_t2": false,
+        "ex_case_irv_t2wfc_t2": true,
+        "ex_case_irv_t2wl_t2": false,
+        "ex_case_irv_t2yeti_t2": false,
+        "ex_case_irv_t2yhoo_t2": false,
+        "ex_case_irv_t2zts_t2": true
+      },
+      "doc/deepseek-v4-flash": {
+        "ex_case_irv_aaer3527_t1": true,
+        "ex_case_irv_aaer3593ctrl_t1": false,
+        "ex_case_irv_aaer3600_t1": false,
+        "ex_case_irv_aaer3806_t1": false,
+        "ex_case_irv_aaer3932_t1": true,
+        "ex_case_irv_aaer4091_t1": false,
+        "ex_case_irv_aaer4161_t1": false,
+        "ex_case_irv_aaer4169_t1": false,
+        "ex_case_irv_aaer4247_t1": false,
+        "ex_case_irv_aaer4264_t1": false,
+        "ex_case_irv_aaer4283_t1": false,
+        "ex_case_irv_aaer4330ctrl_t1": false,
+        "ex_case_irv_aaer4417ctrl_t1": false,
+        "ex_case_irv_aaer4452_t1": false,
+        "ex_case_irv_aaer4510_t1": false,
+        "ex_case_irv_t1altv_t1": false,
+        "ex_case_irv_t1edr_t1": false,
+        "ex_case_irv_t1fun_t1": false,
+        "ex_case_irv_t1mdxg_t1": false,
+        "ex_case_irv_t1med_t1": false,
+        "ex_case_irv_t1osir_t1": true,
+        "ex_case_irv_t1pdm_t1": false,
+        "ex_case_irv_t1pzza_t1": false,
+        "ex_case_irv_t1rrts_t1": false,
+        "ex_case_irv_t1sncr_t1": false,
+        "ex_case_irv_xalsk_t1": false,
+        "ex_case_irv_xbbcp_t1": false,
+        "ex_case_irv_xcabo_t1": false,
+        "ex_case_irv_xdkng_t1": true,
+        "ex_case_irv_xhtco_t1": false,
+        "ex_case_irv_xlfus_t1": false,
+        "ex_case_irv_xtwnk_t1": false,
+        "ex_case_irv_t2admp_t2": false,
+        "ex_case_irv_t2asys_t2": false,
+        "ex_case_irv_t2blkb_t2": false,
+        "ex_case_irv_t2car_t2": false,
+        "ex_case_irv_t2chd_t2": false,
+        "ex_case_irv_t2ctxs_t2": false,
+        "ex_case_irv_t2elan_t2": true,
+        "ex_case_irv_t2fb_t2": false,
+        "ex_case_irv_t2fdx_t2": false,
+        "ex_case_irv_t2gtat_t2": false,
+        "ex_case_irv_t2hpq_t2": true,
+        "ex_case_irv_t2hrow_t2": false,
+        "ex_case_irv_t2htz_t2": true,
+        "ex_case_irv_t2idxx_t2": true,
+        "ex_case_irv_t2lulu_t2": false,
+        "ex_case_irv_t2mtb_t2": false,
+        "ex_case_irv_t2myl_t2": false,
+        "ex_case_irv_t2ocn_t2": true,
+        "ex_case_irv_t2slb_t2": false,
+        "ex_case_irv_t2tzoo_t2": false,
+        "ex_case_irv_t2ua_t2": false,
+        "ex_case_irv_t2umpq_t2": false,
+        "ex_case_irv_t2ups_t2": false,
+        "ex_case_irv_t2vmw_t2": false,
+        "ex_case_irv_t2wday_t2": false,
+        "ex_case_irv_t2wfc_t2": false,
+        "ex_case_irv_t2wl_t2": false,
+        "ex_case_irv_t2yeti_t2": false,
+        "ex_case_irv_t2yhoo_t2": false,
+        "ex_case_irv_t2zts_t2": true
+      },
+      "doc/gpt-oss-120b": {
+        "ex_case_irv_aaer3527_t1": false,
+        "ex_case_irv_aaer3593ctrl_t1": false,
+        "ex_case_irv_aaer3600_t1": false,
+        "ex_case_irv_aaer3806_t1": false,
+        "ex_case_irv_aaer3932_t1": true,
+        "ex_case_irv_aaer4091_t1": false,
+        "ex_case_irv_aaer4161_t1": false,
+        "ex_case_irv_aaer4169_t1": false,
+        "ex_case_irv_aaer4247_t1": false,
+        "ex_case_irv_aaer4264_t1": false,
+        "ex_case_irv_aaer4283_t1": false,
+        "ex_case_irv_aaer4330ctrl_t1": false,
+        "ex_case_irv_aaer4417ctrl_t1": false,
+        "ex_case_irv_aaer4452_t1": false,
+        "ex_case_irv_aaer4510_t1": false,
+        "ex_case_irv_t1altv_t1": false,
+        "ex_case_irv_t1edr_t1": false,
+        "ex_case_irv_t1fun_t1": false,
+        "ex_case_irv_t1mdxg_t1": false,
+        "ex_case_irv_t1med_t1": false,
+        "ex_case_irv_t1osir_t1": false,
+        "ex_case_irv_t1pdm_t1": false,
+        "ex_case_irv_t1pzza_t1": false,
+        "ex_case_irv_t1rrts_t1": false,
+        "ex_case_irv_t1sncr_t1": false,
+        "ex_case_irv_xalsk_t1": false,
+        "ex_case_irv_xbbcp_t1": false,
+        "ex_case_irv_xcabo_t1": true,
+        "ex_case_irv_xdkng_t1": true,
+        "ex_case_irv_xhtco_t1": false,
+        "ex_case_irv_xlfus_t1": false,
+        "ex_case_irv_xtwnk_t1": true,
+        "ex_case_irv_t2admp_t2": false,
+        "ex_case_irv_t2asys_t2": false,
+        "ex_case_irv_t2blkb_t2": false,
+        "ex_case_irv_t2car_t2": true,
+        "ex_case_irv_t2chd_t2": true,
+        "ex_case_irv_t2ctxs_t2": false,
+        "ex_case_irv_t2elan_t2": false,
+        "ex_case_irv_t2fb_t2": false,
+        "ex_case_irv_t2fdx_t2": false,
+        "ex_case_irv_t2gtat_t2": false,
+        "ex_case_irv_t2hpq_t2": false,
+        "ex_case_irv_t2hrow_t2": false,
+        "ex_case_irv_t2htz_t2": false,
+        "ex_case_irv_t2idxx_t2": true,
+        "ex_case_irv_t2lulu_t2": false,
+        "ex_case_irv_t2mtb_t2": false,
+        "ex_case_irv_t2myl_t2": false,
+        "ex_case_irv_t2ocn_t2": false,
+        "ex_case_irv_t2slb_t2": false,
+        "ex_case_irv_t2tzoo_t2": false,
+        "ex_case_irv_t2ua_t2": true,
+        "ex_case_irv_t2umpq_t2": false,
+        "ex_case_irv_t2ups_t2": false,
+        "ex_case_irv_t2vmw_t2": false,
+        "ex_case_irv_t2wday_t2": false,
+        "ex_case_irv_t2wfc_t2": true,
+        "ex_case_irv_t2wl_t2": false,
+        "ex_case_irv_t2yeti_t2": false,
+        "ex_case_irv_t2yhoo_t2": false,
+        "ex_case_irv_t2zts_t2": true
+      },
+      "doc/qwen3-32b": {
+        "ex_case_irv_aaer3527_t1": false,
+        "ex_case_irv_aaer3593ctrl_t1": false,
+        "ex_case_irv_aaer3600_t1": false,
+        "ex_case_irv_aaer3806_t1": false,
+        "ex_case_irv_aaer3932_t1": false,
+        "ex_case_irv_aaer4091_t1": false,
+        "ex_case_irv_aaer4161_t1": false,
+        "ex_case_irv_aaer4169_t1": false,
+        "ex_case_irv_aaer4247_t1": false,
+        "ex_case_irv_aaer4264_t1": false,
+        "ex_case_irv_aaer4283_t1": false,
+        "ex_case_irv_aaer4330ctrl_t1": false,
+        "ex_case_irv_aaer4417ctrl_t1": false,
+        "ex_case_irv_aaer4452_t1": false,
+        "ex_case_irv_aaer4510_t1": false,
+        "ex_case_irv_t1altv_t1": false,
+        "ex_case_irv_t1edr_t1": false,
+        "ex_case_irv_t1fun_t1": false,
+        "ex_case_irv_t1mdxg_t1": false,
+        "ex_case_irv_t1med_t1": false,
+        "ex_case_irv_t1osir_t1": false,
+        "ex_case_irv_t1pdm_t1": false,
+        "ex_case_irv_t1pzza_t1": false,
+        "ex_case_irv_t1rrts_t1": false,
+        "ex_case_irv_t1sncr_t1": false,
+        "ex_case_irv_xalsk_t1": false,
+        "ex_case_irv_xbbcp_t1": false,
+        "ex_case_irv_xcabo_t1": false,
+        "ex_case_irv_xdkng_t1": false,
+        "ex_case_irv_xhtco_t1": false,
+        "ex_case_irv_xlfus_t1": false,
+        "ex_case_irv_xtwnk_t1": false,
+        "ex_case_irv_t2admp_t2": false,
+        "ex_case_irv_t2asys_t2": false,
+        "ex_case_irv_t2blkb_t2": false,
+        "ex_case_irv_t2car_t2": false,
+        "ex_case_irv_t2chd_t2": false,
+        "ex_case_irv_t2ctxs_t2": false,
+        "ex_case_irv_t2elan_t2": false,
+        "ex_case_irv_t2fb_t2": false,
+        "ex_case_irv_t2fdx_t2": false,
+        "ex_case_irv_t2gtat_t2": false,
+        "ex_case_irv_t2hpq_t2": false,
+        "ex_case_irv_t2hrow_t2": false,
+        "ex_case_irv_t2htz_t2": false,
+        "ex_case_irv_t2idxx_t2": false,
+        "ex_case_irv_t2lulu_t2": false,
+        "ex_case_irv_t2mtb_t2": false,
+        "ex_case_irv_t2myl_t2": false,
+        "ex_case_irv_t2ocn_t2": false,
+        "ex_case_irv_t2slb_t2": false,
+        "ex_case_irv_t2tzoo_t2": false,
+        "ex_case_irv_t2ua_t2": false,
+        "ex_case_irv_t2umpq_t2": false,
+        "ex_case_irv_t2ups_t2": false,
+        "ex_case_irv_t2vmw_t2": false,
+        "ex_case_irv_t2wday_t2": false,
+        "ex_case_irv_t2wfc_t2": false,
+        "ex_case_irv_t2wl_t2": false,
+        "ex_case_irv_t2yeti_t2": false,
+        "ex_case_irv_t2yhoo_t2": false,
+        "ex_case_irv_t2zts_t2": true
+      },
+      "t3/gpt-6.2-sol": {
+        "ex_case_axesstel_aaer3945_t3": true,
+        "ex_case_borgwarn_aaer4164_t3": true,
+        "ex_case_brixmorp_aaer4061_t3": true,
+        "ex_case_chsinc_aaer4330_t3": true,
+        "ex_case_cmp_aaer4340_t3": true,
+        "ex_case_diamondf_aaer3527_t3": true,
+        "ex_case_elancoan_aaer4537_t3": true,
+        "ex_case_fifththi_aaer3514_t3": true,
+        "ex_case_firstnat_aaer3622_t3": true,
+        "ex_case_gentexco_aaer4373_t3": true,
+        "ex_case_gttcommu_aaer4459_t3": true,
+        "ex_case_hertzglo_aaer4012_t3": true,
+        "ex_case_hillinte_aaer4185_t3": true,
+        "ex_case_interfac_aaer4175_t3": true,
+        "ex_case_khc_aaer4248_t3": true,
+        "ex_case_malvernb_aaer4441_t3": true,
+        "ex_case_mat_aaer4355_t3": true,
+        "ex_case_mdcpartn_aaer3849_t3": true,
+        "ex_case_newellbr_aaer4469_t3": true,
+        "ex_case_ppgindus_aaer4094_t3": true,
+        "ex_case_revoluti_aaer4170_t3": true,
+        "ex_case_roadrunn_aaer4375_t3": true,
+        "ex_case_rol_aaer4294_t3": true,
+        "ex_case_santande_aaer4002_t3": true,
+        "ex_case_sncr_aaer4302_t3": true,
+        "ex_case_surgalig_aaer4318_t3": true,
+        "ex_case_swisherh_aaer3775_t3": true,
+        "ex_case_trinityc_aaer3706_t3": true,
+        "ex_case_tupperwa_aaer4343_t3": true,
+        "ex_case_vitesses_aaer3495_t3": true,
+        "ex_case_vmware_aaer4333_t3": true,
+        "ex_case_voltinfo_aaer3439_t3": true
+      },
+      "t3/claude-haiku-5.5": {
+        "ex_case_axesstel_aaer3945_t3": false,
+        "ex_case_borgwarn_aaer4164_t3": false,
+        "ex_case_brixmorp_aaer4061_t3": false,
+        "ex_case_chsinc_aaer4330_t3": false,
+        "ex_case_cmp_aaer4340_t3": true,
+        "ex_case_diamondf_aaer3527_t3": true,
+        "ex_case_elancoan_aaer4537_t3": true,
+        "ex_case_fifththi_aaer3514_t3": false,
+        "ex_case_firstnat_aaer3622_t3": false,
+        "ex_case_gentexco_aaer4373_t3": false,
+        "ex_case_gttcommu_aaer4459_t3": false,
+        "ex_case_hertzglo_aaer4012_t3": true,
+        "ex_case_hillinte_aaer4185_t3": false,
+        "ex_case_interfac_aaer4175_t3": true,
+        "ex_case_khc_aaer4248_t3": false,
+        "ex_case_malvernb_aaer4441_t3": true,
+        "ex_case_mat_aaer4355_t3": false,
+        "ex_case_mdcpartn_aaer3849_t3": true,
+        "ex_case_newellbr_aaer4469_t3": false,
+        "ex_case_ppgindus_aaer4094_t3": false,
+        "ex_case_revoluti_aaer4170_t3": false,
+        "ex_case_roadrunn_aaer4375_t3": false,
+        "ex_case_rol_aaer4294_t3": false,
+        "ex_case_santande_aaer4002_t3": true,
+        "ex_case_sncr_aaer4302_t3": false,
+        "ex_case_surgalig_aaer4318_t3": true,
+        "ex_case_swisherh_aaer3775_t3": false,
+        "ex_case_trinityc_aaer3706_t3": true,
+        "ex_case_tupperwa_aaer4343_t3": false,
+        "ex_case_vitesses_aaer3495_t3": true,
+        "ex_case_vmware_aaer4333_t3": false,
+        "ex_case_voltinfo_aaer3439_t3": false
+      },
+      "t3/deepseek-v4-flash": {
+        "ex_case_axesstel_aaer3945_t3": false,
+        "ex_case_borgwarn_aaer4164_t3": false,
+        "ex_case_brixmorp_aaer4061_t3": false,
+        "ex_case_chsinc_aaer4330_t3": false,
+        "ex_case_cmp_aaer4340_t3": true,
+        "ex_case_diamondf_aaer3527_t3": true,
+        "ex_case_elancoan_aaer4537_t3": true,
+        "ex_case_fifththi_aaer3514_t3": false,
+        "ex_case_firstnat_aaer3622_t3": false,
+        "ex_case_gentexco_aaer4373_t3": false,
+        "ex_case_gttcommu_aaer4459_t3": false,
+        "ex_case_hertzglo_aaer4012_t3": true,
+        "ex_case_hillinte_aaer4185_t3": false,
+        "ex_case_interfac_aaer4175_t3": true,
+        "ex_case_khc_aaer4248_t3": false,
+        "ex_case_malvernb_aaer4441_t3": false,
+        "ex_case_mat_aaer4355_t3": false,
+        "ex_case_mdcpartn_aaer3849_t3": true,
+        "ex_case_newellbr_aaer4469_t3": false,
+        "ex_case_ppgindus_aaer4094_t3": false,
+        "ex_case_revoluti_aaer4170_t3": false,
+        "ex_case_roadrunn_aaer4375_t3": false,
+        "ex_case_rol_aaer4294_t3": false,
+        "ex_case_santande_aaer4002_t3": true,
+        "ex_case_sncr_aaer4302_t3": false,
+        "ex_case_surgalig_aaer4318_t3": false,
+        "ex_case_swisherh_aaer3775_t3": false,
+        "ex_case_trinityc_aaer3706_t3": false,
+        "ex_case_tupperwa_aaer4343_t3": false,
+        "ex_case_vitesses_aaer3495_t3": true,
+        "ex_case_vmware_aaer4333_t3": false,
+        "ex_case_voltinfo_aaer3439_t3": false
+      },
+      "t3/gpt-oss-120b": {
+        "ex_case_axesstel_aaer3945_t3": false,
+        "ex_case_borgwarn_aaer4164_t3": false,
+        "ex_case_brixmorp_aaer4061_t3": false,
+        "ex_case_chsinc_aaer4330_t3": false,
+        "ex_case_cmp_aaer4340_t3": true,
+        "ex_case_diamondf_aaer3527_t3": false,
+        "ex_case_elancoan_aaer4537_t3": true,
+        "ex_case_fifththi_aaer3514_t3": false,
+        "ex_case_firstnat_aaer3622_t3": false,
+        "ex_case_gentexco_aaer4373_t3": false,
+        "ex_case_gttcommu_aaer4459_t3": false,
+        "ex_case_hertzglo_aaer4012_t3": true,
+        "ex_case_hillinte_aaer4185_t3": false,
+        "ex_case_interfac_aaer4175_t3": false,
+        "ex_case_khc_aaer4248_t3": false,
+        "ex_case_malvernb_aaer4441_t3": false,
+        "ex_case_mat_aaer4355_t3": false,
+        "ex_case_mdcpartn_aaer3849_t3": false,
+        "ex_case_newellbr_aaer4469_t3": false,
+        "ex_case_ppgindus_aaer4094_t3": true,
+        "ex_case_revoluti_aaer4170_t3": false,
+        "ex_case_roadrunn_aaer4375_t3": false,
+        "ex_case_rol_aaer4294_t3": false,
+        "ex_case_santande_aaer4002_t3": true,
+        "ex_case_sncr_aaer4302_t3": false,
+        "ex_case_surgalig_aaer4318_t3": false,
+        "ex_case_swisherh_aaer3775_t3": false,
+        "ex_case_trinityc_aaer3706_t3": false,
+        "ex_case_tupperwa_aaer4343_t3": false,
+        "ex_case_vitesses_aaer3495_t3": false,
+        "ex_case_vmware_aaer4333_t3": false,
+        "ex_case_voltinfo_aaer3439_t3": false
+      },
+      "t3/qwen3-32b": {
+        "ex_case_axesstel_aaer3945_t3": false,
+        "ex_case_borgwarn_aaer4164_t3": false,
+        "ex_case_brixmorp_aaer4061_t3": false,
+        "ex_case_chsinc_aaer4330_t3": false,
+        "ex_case_cmp_aaer4340_t3": false,
+        "ex_case_diamondf_aaer3527_t3": false,
+        "ex_case_elancoan_aaer4537_t3": false,
+        "ex_case_fifththi_aaer3514_t3": false,
+        "ex_case_firstnat_aaer3622_t3": false,
+        "ex_case_gentexco_aaer4373_t3": false,
+        "ex_case_gttcommu_aaer4459_t3": false,
+        "ex_case_hertzglo_aaer4012_t3": false,
+        "ex_case_hillinte_aaer4185_t3": false,
+        "ex_case_interfac_aaer4175_t3": false,
+        "ex_case_khc_aaer4248_t3": false,
+        "ex_case_malvernb_aaer4441_t3": false,
+        "ex_case_mat_aaer4355_t3": false,
+        "ex_case_mdcpartn_aaer3849_t3": false,
+        "ex_case_newellbr_aaer4469_t3": false,
+        "ex_case_ppgindus_aaer4094_t3": false,
+        "ex_case_revoluti_aaer4170_t3": false,
+        "ex_case_roadrunn_aaer4375_t3": false,
+        "ex_case_rol_aaer4294_t3": false,
+        "ex_case_santande_aaer4002_t3": false,
+        "ex_case_sncr_aaer4302_t3": false,
+        "ex_case_surgalig_aaer4318_t3": false,
+        "ex_case_swisherh_aaer3775_t3": false,
+        "ex_case_trinityc_aaer3706_t3": false,
+        "ex_case_tupperwa_aaer4343_t3": false,
+        "ex_case_vitesses_aaer3495_t3": false,
+        "ex_case_vmware_aaer4333_t3": false,
+        "ex_case_voltinfo_aaer3439_t3": false
+      },
+      "t4/gpt-6.2-sol": {
+        "ex_case_adtinc_aaer4009_t4": true,
+        "ex_case_amyris_aaer4264_t4": false,
+        "ex_case_apexglob_aaer4199_t4": true,
+        "ex_case_baxterin_aaer4283_t4": true,
+        "ex_case_borgwarn_aaer4164_t4": true,
+        "ex_case_brixmorp_aaer4061_t4": true,
+        "ex_case_chinamed_aaer3479_t4": true,
+        "ex_case_chinanat_aaer3463_t4": true,
+        "ex_case_chsinc_aaer4330_t4": true,
+        "ex_case_cmp_aaer4340_t4": true,
+        "ex_case_codiagno_aaer4428_t4": true,
+        "ex_case_comscore_aaer4091_t4": true,
+        "ex_case_cpiaeros_aaer4510_t4": true,
+        "ex_case_cronosgr_aaer4357_t4": true,
+        "ex_case_diamondf_aaer3527_t4": true,
+        "ex_case_elancoan_aaer4537_t4": true,
+        "ex_case_fuqiinte_aaer3483_t4": true,
+        "ex_case_gtadvanc_aaer4045_t4": true,
+        "ex_case_hffoodsg_aaer4506_t4": true,
+        "ex_case_homeloan_aaer3713_t4": true,
+        "ex_case_ideanomi_aaer4512_t4": true,
+        "ex_case_imperial_aaer3485_t4": true,
+        "ex_case_jdasoftw_aaer3585_t4": true,
+        "ex_case_keyuanpe_aaer3447_t4": true,
+        "ex_case_khc_aaer4248_t4": true,
+        "ex_case_l3techno_aaer3844_t4": false,
+        "ex_case_lordstow_aaer4490_t4": true,
+        "ex_case_malvernb_aaer4441_t4": true,
+        "ex_case_manitexi_aaer4177_t4": true,
+        "ex_case_mat_aaer4355_t4": true,
+        "ex_case_maxwellt_aaer3932_t4": true,
+        "ex_case_medifast_aaer3487_t4": false,
+        "ex_case_newellbr_aaer4469_t4": true,
+        "ex_case_overseas_aaer3855_t4": true,
+        "ex_case_pareteum_aaer4247_t4": true,
+        "ex_case_powersol_aaer4169_t4": true,
+        "ex_case_ppgindus_aaer4094_t4": true,
+        "ex_case_pyxusint_aaer3993_t4": false,
+        "ex_case_roadrunn_aaer4375_t4": true,
+        "ex_case_rol_aaer4294_t4": true,
+        "ex_case_saexplor_aaer4402_t4": true,
+        "ex_case_santande_aaer4002_t4": true,
+        "ex_case_sncr_aaer4302_t4": true,
+        "ex_case_steinmar_aaer3704_t4": true,
+        "ex_case_supermic_aaer4161_t4": true,
+        "ex_case_surgalig_aaer4318_t4": true,
+        "ex_case_swisherh_aaer3775_t4": true,
+        "ex_case_underarm_aaer4220_t4": true,
+        "ex_case_universa_aaer3494_t4": true,
+        "ex_case_voltinfo_aaer3439_t4": true
+      },
+      "t4/claude-haiku-5.5": {
+        "ex_case_adtinc_aaer4009_t4": false,
+        "ex_case_amyris_aaer4264_t4": false,
+        "ex_case_apexglob_aaer4199_t4": false,
+        "ex_case_baxterin_aaer4283_t4": false,
+        "ex_case_borgwarn_aaer4164_t4": false,
+        "ex_case_brixmorp_aaer4061_t4": false,
+        "ex_case_chinamed_aaer3479_t4": true,
+        "ex_case_chinanat_aaer3463_t4": true,
+        "ex_case_chsinc_aaer4330_t4": false,
+        "ex_case_cmp_aaer4340_t4": true,
+        "ex_case_codiagno_aaer4428_t4": true,
+        "ex_case_comscore_aaer4091_t4": true,
+        "ex_case_cpiaeros_aaer4510_t4": true,
+        "ex_case_cronosgr_aaer4357_t4": true,
+        "ex_case_diamondf_aaer3527_t4": true,
+        "ex_case_elancoan_aaer4537_t4": true,
+        "ex_case_fuqiinte_aaer3483_t4": true,
+        "ex_case_gtadvanc_aaer4045_t4": true,
+        "ex_case_hffoodsg_aaer4506_t4": true,
+        "ex_case_homeloan_aaer3713_t4": false,
+        "ex_case_ideanomi_aaer4512_t4": false,
+        "ex_case_imperial_aaer3485_t4": true,
+        "ex_case_jdasoftw_aaer3585_t4": true,
+        "ex_case_keyuanpe_aaer3447_t4": false,
+        "ex_case_khc_aaer4248_t4": true,
+        "ex_case_l3techno_aaer3844_t4": false,
+        "ex_case_lordstow_aaer4490_t4": true,
+        "ex_case_malvernb_aaer4441_t4": true,
+        "ex_case_manitexi_aaer4177_t4": false,
+        "ex_case_mat_aaer4355_t4": true,
+        "ex_case_maxwellt_aaer3932_t4": true,
+        "ex_case_medifast_aaer3487_t4": false,
+        "ex_case_newellbr_aaer4469_t4": false,
+        "ex_case_overseas_aaer3855_t4": false,
+        "ex_case_pareteum_aaer4247_t4": true,
+        "ex_case_powersol_aaer4169_t4": true,
+        "ex_case_ppgindus_aaer4094_t4": false,
+        "ex_case_pyxusint_aaer3993_t4": false,
+        "ex_case_roadrunn_aaer4375_t4": false,
+        "ex_case_rol_aaer4294_t4": false,
+        "ex_case_saexplor_aaer4402_t4": true,
+        "ex_case_santande_aaer4002_t4": true,
+        "ex_case_sncr_aaer4302_t4": false,
+        "ex_case_steinmar_aaer3704_t4": false,
+        "ex_case_supermic_aaer4161_t4": true,
+        "ex_case_surgalig_aaer4318_t4": true,
+        "ex_case_swisherh_aaer3775_t4": false,
+        "ex_case_underarm_aaer4220_t4": false,
+        "ex_case_universa_aaer3494_t4": true,
+        "ex_case_voltinfo_aaer3439_t4": false
+      },
+      "t4/deepseek-v4-flash": {
+        "ex_case_adtinc_aaer4009_t4": false,
+        "ex_case_amyris_aaer4264_t4": false,
+        "ex_case_apexglob_aaer4199_t4": false,
+        "ex_case_baxterin_aaer4283_t4": false,
+        "ex_case_borgwarn_aaer4164_t4": false,
+        "ex_case_brixmorp_aaer4061_t4": false,
+        "ex_case_chinamed_aaer3479_t4": false,
+        "ex_case_chinanat_aaer3463_t4": false,
+        "ex_case_chsinc_aaer4330_t4": false,
+        "ex_case_cmp_aaer4340_t4": true,
+        "ex_case_codiagno_aaer4428_t4": true,
+        "ex_case_comscore_aaer4091_t4": true,
+        "ex_case_cpiaeros_aaer4510_t4": false,
+        "ex_case_cronosgr_aaer4357_t4": false,
+        "ex_case_diamondf_aaer3527_t4": true,
+        "ex_case_elancoan_aaer4537_t4": true,
+        "ex_case_fuqiinte_aaer3483_t4": false,
+        "ex_case_gtadvanc_aaer4045_t4": true,
+        "ex_case_hffoodsg_aaer4506_t4": false,
+        "ex_case_homeloan_aaer3713_t4": false,
+        "ex_case_ideanomi_aaer4512_t4": false,
+        "ex_case_imperial_aaer3485_t4": false,
+        "ex_case_jdasoftw_aaer3585_t4": true,
+        "ex_case_keyuanpe_aaer3447_t4": false,
+        "ex_case_khc_aaer4248_t4": false,
+        "ex_case_l3techno_aaer3844_t4": true,
+        "ex_case_lordstow_aaer4490_t4": true,
+        "ex_case_malvernb_aaer4441_t4": false,
+        "ex_case_manitexi_aaer4177_t4": false,
+        "ex_case_mat_aaer4355_t4": false,
+        "ex_case_maxwellt_aaer3932_t4": true,
+        "ex_case_medifast_aaer3487_t4": false,
+        "ex_case_newellbr_aaer4469_t4": false,
+        "ex_case_overseas_aaer3855_t4": false,
+        "ex_case_pareteum_aaer4247_t4": false,
+        "ex_case_powersol_aaer4169_t4": true,
+        "ex_case_ppgindus_aaer4094_t4": false,
+        "ex_case_pyxusint_aaer3993_t4": false,
+        "ex_case_roadrunn_aaer4375_t4": false,
+        "ex_case_rol_aaer4294_t4": false,
+        "ex_case_saexplor_aaer4402_t4": false,
+        "ex_case_santande_aaer4002_t4": true,
+        "ex_case_sncr_aaer4302_t4": false,
+        "ex_case_steinmar_aaer3704_t4": false,
+        "ex_case_supermic_aaer4161_t4": true,
+        "ex_case_surgalig_aaer4318_t4": false,
+        "ex_case_swisherh_aaer3775_t4": false,
+        "ex_case_underarm_aaer4220_t4": false,
+        "ex_case_universa_aaer3494_t4": false,
+        "ex_case_voltinfo_aaer3439_t4": false
+      },
+      "t4/gpt-oss-120b": {
+        "ex_case_adtinc_aaer4009_t4": false,
+        "ex_case_amyris_aaer4264_t4": false,
+        "ex_case_apexglob_aaer4199_t4": false,
+        "ex_case_baxterin_aaer4283_t4": false,
+        "ex_case_borgwarn_aaer4164_t4": false,
+        "ex_case_brixmorp_aaer4061_t4": false,
+        "ex_case_chinamed_aaer3479_t4": true,
+        "ex_case_chinanat_aaer3463_t4": false,
+        "ex_case_chsinc_aaer4330_t4": false,
+        "ex_case_cmp_aaer4340_t4": true,
+        "ex_case_codiagno_aaer4428_t4": true,
+        "ex_case_comscore_aaer4091_t4": false,
+        "ex_case_cpiaeros_aaer4510_t4": false,
+        "ex_case_cronosgr_aaer4357_t4": false,
+        "ex_case_diamondf_aaer3527_t4": false,
+        "ex_case_elancoan_aaer4537_t4": true,
+        "ex_case_fuqiinte_aaer3483_t4": false,
+        "ex_case_gtadvanc_aaer4045_t4": true,
+        "ex_case_hffoodsg_aaer4506_t4": false,
+        "ex_case_homeloan_aaer3713_t4": false,
+        "ex_case_ideanomi_aaer4512_t4": false,
+        "ex_case_imperial_aaer3485_t4": false,
+        "ex_case_jdasoftw_aaer3585_t4": false,
+        "ex_case_keyuanpe_aaer3447_t4": false,
+        "ex_case_khc_aaer4248_t4": false,
+        "ex_case_l3techno_aaer3844_t4": true,
+        "ex_case_lordstow_aaer4490_t4": true,
+        "ex_case_malvernb_aaer4441_t4": false,
+        "ex_case_manitexi_aaer4177_t4": false,
+        "ex_case_mat_aaer4355_t4": false,
+        "ex_case_maxwellt_aaer3932_t4": true,
+        "ex_case_medifast_aaer3487_t4": false,
+        "ex_case_newellbr_aaer4469_t4": false,
+        "ex_case_overseas_aaer3855_t4": false,
+        "ex_case_pareteum_aaer4247_t4": false,
+        "ex_case_powersol_aaer4169_t4": false,
+        "ex_case_ppgindus_aaer4094_t4": false,
+        "ex_case_pyxusint_aaer3993_t4": false,
+        "ex_case_roadrunn_aaer4375_t4": false,
+        "ex_case_rol_aaer4294_t4": false,
+        "ex_case_saexplor_aaer4402_t4": false,
+        "ex_case_santande_aaer4002_t4": true,
+        "ex_case_sncr_aaer4302_t4": false,
+        "ex_case_steinmar_aaer3704_t4": false,
+        "ex_case_supermic_aaer4161_t4": true,
+        "ex_case_surgalig_aaer4318_t4": false,
+        "ex_case_swisherh_aaer3775_t4": false,
+        "ex_case_underarm_aaer4220_t4": false,
+        "ex_case_universa_aaer3494_t4": false,
+        "ex_case_voltinfo_aaer3439_t4": false
+      },
+      "t4/qwen3-32b": {
+        "ex_case_adtinc_aaer4009_t4": false,
+        "ex_case_amyris_aaer4264_t4": false,
+        "ex_case_apexglob_aaer4199_t4": false,
+        "ex_case_baxterin_aaer4283_t4": false,
+        "ex_case_borgwarn_aaer4164_t4": false,
+        "ex_case_brixmorp_aaer4061_t4": false,
+        "ex_case_chinamed_aaer3479_t4": false,
+        "ex_case_chinanat_aaer3463_t4": false,
+        "ex_case_chsinc_aaer4330_t4": false,
+        "ex_case_cmp_aaer4340_t4": false,
+        "ex_case_codiagno_aaer4428_t4": false,
+        "ex_case_comscore_aaer4091_t4": false,
+        "ex_case_cpiaeros_aaer4510_t4": false,
+        "ex_case_cronosgr_aaer4357_t4": false,
+        "ex_case_diamondf_aaer3527_t4": false,
+        "ex_case_elancoan_aaer4537_t4": false,
+        "ex_case_fuqiinte_aaer3483_t4": false,
+        "ex_case_gtadvanc_aaer4045_t4": false,
+        "ex_case_hffoodsg_aaer4506_t4": false,
+        "ex_case_homeloan_aaer3713_t4": false,
+        "ex_case_ideanomi_aaer4512_t4": false,
+        "ex_case_imperial_aaer3485_t4": false,
+        "ex_case_jdasoftw_aaer3585_t4": false,
+        "ex_case_keyuanpe_aaer3447_t4": false,
+        "ex_case_khc_aaer4248_t4": false,
+        "ex_case_l3techno_aaer3844_t4": true,
+        "ex_case_lordstow_aaer4490_t4": false,
+        "ex_case_malvernb_aaer4441_t4": false,
+        "ex_case_manitexi_aaer4177_t4": false,
+        "ex_case_mat_aaer4355_t4": false,
+        "ex_case_maxwellt_aaer3932_t4": false,
+        "ex_case_medifast_aaer3487_t4": false,
+        "ex_case_newellbr_aaer4469_t4": false,
+        "ex_case_overseas_aaer3855_t4": false,
+        "ex_case_pareteum_aaer4247_t4": false,
+        "ex_case_powersol_aaer4169_t4": false,
+        "ex_case_ppgindus_aaer4094_t4": false,
+        "ex_case_pyxusint_aaer3993_t4": false,
+        "ex_case_roadrunn_aaer4375_t4": false,
+        "ex_case_rol_aaer4294_t4": false,
+        "ex_case_saexplor_aaer4402_t4": false,
+        "ex_case_santande_aaer4002_t4": false,
+        "ex_case_sncr_aaer4302_t4": false,
+        "ex_case_steinmar_aaer3704_t4": false,
+        "ex_case_supermic_aaer4161_t4": false,
+        "ex_case_surgalig_aaer4318_t4": false,
+        "ex_case_swisherh_aaer3775_t4": false,
+        "ex_case_underarm_aaer4220_t4": false,
+        "ex_case_universa_aaer3494_t4": false,
+        "ex_case_voltinfo_aaer3439_t4": false
+      },
+      "doc/llama-4-scout": {
+        "ex_case_irv_aaer3527_t1": false,
+        "ex_case_irv_aaer3593ctrl_t1": false,
+        "ex_case_irv_aaer3600_t1": false,
+        "ex_case_irv_aaer3806_t1": false,
+        "ex_case_irv_aaer3932_t1": true,
+        "ex_case_irv_aaer4091_t1": false,
+        "ex_case_irv_aaer4161_t1": false,
+        "ex_case_irv_aaer4169_t1": false,
+        "ex_case_irv_aaer4247_t1": false,
+        "ex_case_irv_aaer4264_t1": false,
+        "ex_case_irv_aaer4283_t1": false,
+        "ex_case_irv_aaer4330ctrl_t1": false,
+        "ex_case_irv_aaer4417ctrl_t1": false,
+        "ex_case_irv_aaer4452_t1": false,
+        "ex_case_irv_aaer4510_t1": false,
+        "ex_case_irv_t1altv_t1": false,
+        "ex_case_irv_t1edr_t1": false,
+        "ex_case_irv_t1fun_t1": true,
+        "ex_case_irv_t1mdxg_t1": false,
+        "ex_case_irv_t1med_t1": false,
+        "ex_case_irv_t1osir_t1": false,
+        "ex_case_irv_t1pdm_t1": false,
+        "ex_case_irv_t1pzza_t1": false,
+        "ex_case_irv_t1rrts_t1": false,
+        "ex_case_irv_t1sncr_t1": false,
+        "ex_case_irv_xalsk_t1": false,
+        "ex_case_irv_xbbcp_t1": false,
+        "ex_case_irv_xcabo_t1": false,
+        "ex_case_irv_xdkng_t1": false,
+        "ex_case_irv_xhtco_t1": false,
+        "ex_case_irv_xlfus_t1": false,
+        "ex_case_irv_xtwnk_t1": false,
+        "ex_case_irv_t2admp_t2": false,
+        "ex_case_irv_t2asys_t2": false,
+        "ex_case_irv_t2blkb_t2": false,
+        "ex_case_irv_t2car_t2": false,
+        "ex_case_irv_t2chd_t2": false,
+        "ex_case_irv_t2ctxs_t2": false,
+        "ex_case_irv_t2elan_t2": false,
+        "ex_case_irv_t2fb_t2": false,
+        "ex_case_irv_t2fdx_t2": false,
+        "ex_case_irv_t2gtat_t2": false,
+        "ex_case_irv_t2hpq_t2": false,
+        "ex_case_irv_t2hrow_t2": false,
+        "ex_case_irv_t2htz_t2": false,
+        "ex_case_irv_t2idxx_t2": true,
+        "ex_case_irv_t2lulu_t2": false,
+        "ex_case_irv_t2mtb_t2": false,
+        "ex_case_irv_t2myl_t2": false,
+        "ex_case_irv_t2ocn_t2": false,
+        "ex_case_irv_t2slb_t2": false,
+        "ex_case_irv_t2tzoo_t2": false,
+        "ex_case_irv_t2ua_t2": false,
+        "ex_case_irv_t2umpq_t2": false,
+        "ex_case_irv_t2ups_t2": false,
+        "ex_case_irv_t2vmw_t2": false,
+        "ex_case_irv_t2wday_t2": false,
+        "ex_case_irv_t2wfc_t2": false,
+        "ex_case_irv_t2wl_t2": false,
+        "ex_case_irv_t2yeti_t2": false,
+        "ex_case_irv_t2yhoo_t2": false,
+        "ex_case_irv_t2zts_t2": true
+      },
+      "t3/llama-4-scout": {
+        "ex_case_axesstel_aaer3945_t3": false,
+        "ex_case_borgwarn_aaer4164_t3": false,
+        "ex_case_brixmorp_aaer4061_t3": false,
+        "ex_case_chsinc_aaer4330_t3": false,
+        "ex_case_cmp_aaer4340_t3": true,
+        "ex_case_diamondf_aaer3527_t3": true,
+        "ex_case_elancoan_aaer4537_t3": true,
+        "ex_case_fifththi_aaer3514_t3": false,
+        "ex_case_firstnat_aaer3622_t3": false,
+        "ex_case_gentexco_aaer4373_t3": false,
+        "ex_case_gttcommu_aaer4459_t3": false,
+        "ex_case_hertzglo_aaer4012_t3": true,
+        "ex_case_hillinte_aaer4185_t3": false,
+        "ex_case_interfac_aaer4175_t3": false,
+        "ex_case_khc_aaer4248_t3": false,
+        "ex_case_malvernb_aaer4441_t3": false,
+        "ex_case_mat_aaer4355_t3": false,
+        "ex_case_mdcpartn_aaer3849_t3": false,
+        "ex_case_newellbr_aaer4469_t3": false,
+        "ex_case_ppgindus_aaer4094_t3": false,
+        "ex_case_revoluti_aaer4170_t3": false,
+        "ex_case_roadrunn_aaer4375_t3": false,
+        "ex_case_rol_aaer4294_t3": false,
+        "ex_case_santande_aaer4002_t3": false,
+        "ex_case_sncr_aaer4302_t3": false,
+        "ex_case_surgalig_aaer4318_t3": false,
+        "ex_case_swisherh_aaer3775_t3": false,
+        "ex_case_trinityc_aaer3706_t3": false,
+        "ex_case_tupperwa_aaer4343_t3": false,
+        "ex_case_vitesses_aaer3495_t3": false,
+        "ex_case_vmware_aaer4333_t3": false,
+        "ex_case_voltinfo_aaer3439_t3": false
+      },
+      "t4/llama-4-scout": {
+        "ex_case_adtinc_aaer4009_t4": false,
+        "ex_case_amyris_aaer4264_t4": false,
+        "ex_case_apexglob_aaer4199_t4": false,
+        "ex_case_baxterin_aaer4283_t4": false,
+        "ex_case_borgwarn_aaer4164_t4": false,
+        "ex_case_brixmorp_aaer4061_t4": false,
+        "ex_case_chinamed_aaer3479_t4": false,
+        "ex_case_chinanat_aaer3463_t4": false,
+        "ex_case_chsinc_aaer4330_t4": false,
+        "ex_case_cmp_aaer4340_t4": false,
+        "ex_case_codiagno_aaer4428_t4": false,
+        "ex_case_comscore_aaer4091_t4": false,
+        "ex_case_cpiaeros_aaer4510_t4": false,
+        "ex_case_cronosgr_aaer4357_t4": false,
+        "ex_case_diamondf_aaer3527_t4": true,
+        "ex_case_elancoan_aaer4537_t4": true,
+        "ex_case_fuqiinte_aaer3483_t4": false,
+        "ex_case_gtadvanc_aaer4045_t4": true,
+        "ex_case_hffoodsg_aaer4506_t4": false,
+        "ex_case_homeloan_aaer3713_t4": false,
+        "ex_case_ideanomi_aaer4512_t4": false,
+        "ex_case_imperial_aaer3485_t4": false,
+        "ex_case_jdasoftw_aaer3585_t4": false,
+        "ex_case_keyuanpe_aaer3447_t4": false,
+        "ex_case_khc_aaer4248_t4": false,
+        "ex_case_l3techno_aaer3844_t4": true,
+        "ex_case_lordstow_aaer4490_t4": true,
+        "ex_case_malvernb_aaer4441_t4": false,
+        "ex_case_manitexi_aaer4177_t4": false,
+        "ex_case_mat_aaer4355_t4": false,
+        "ex_case_maxwellt_aaer3932_t4": false,
+        "ex_case_medifast_aaer3487_t4": false,
+        "ex_case_newellbr_aaer4469_t4": false,
+        "ex_case_overseas_aaer3855_t4": false,
+        "ex_case_pareteum_aaer4247_t4": false,
+        "ex_case_powersol_aaer4169_t4": false,
+        "ex_case_ppgindus_aaer4094_t4": false,
+        "ex_case_pyxusint_aaer3993_t4": false,
+        "ex_case_roadrunn_aaer4375_t4": false,
+        "ex_case_rol_aaer4294_t4": false,
+        "ex_case_saexplor_aaer4402_t4": false,
+        "ex_case_santande_aaer4002_t4": false,
+        "ex_case_sncr_aaer4302_t4": false,
+        "ex_case_steinmar_aaer3704_t4": false,
+        "ex_case_supermic_aaer4161_t4": false,
+        "ex_case_surgalig_aaer4318_t4": false,
+        "ex_case_swisherh_aaer3775_t4": false,
+        "ex_case_underarm_aaer4220_t4": false,
+        "ex_case_universa_aaer3494_t4": false,
+        "ex_case_voltinfo_aaer3439_t4": false
+      }
+    },
+    "t3_input_defect": {
+      "ex_case_sncr_aaer4302_t3": false,
+      "ex_case_cmp_aaer4340_t3": false,
+      "ex_case_mat_aaer4355_t3": false,
+      "ex_case_khc_aaer4248_t3": false,
+      "ex_case_rol_aaer4294_t3": false,
+      "ex_case_trinityc_aaer3706_t3": false,
+      "ex_case_chsinc_aaer4330_t3": false,
+      "ex_case_borgwarn_aaer4164_t3": false,
+      "ex_case_firstnat_aaer3622_t3": true,
+      "ex_case_hertzglo_aaer4012_t3": false,
+      "ex_case_santande_aaer4002_t3": false,
+      "ex_case_gentexco_aaer4373_t3": false,
+      "ex_case_swisherh_aaer3775_t3": true,
+      "ex_case_hillinte_aaer4185_t3": true,
+      "ex_case_interfac_aaer4175_t3": true,
+      "ex_case_brixmorp_aaer4061_t3": false,
+      "ex_case_baxterin_aaer4283_t3": false,
+      "ex_case_fifththi_aaer3514_t3": true,
+      "ex_case_gttcommu_aaer4459_t3": true,
+      "ex_case_ppgindus_aaer4094_t3": false,
+      "ex_case_malvernb_aaer4441_t3": true,
+      "ex_case_roadrunn_aaer4375_t3": false,
+      "ex_case_diamondf_aaer3527_t3": false,
+      "ex_case_newellbr_aaer4469_t3": true,
+      "ex_case_taronist_aaer4328_t3": true,
+      "ex_case_elancoan_aaer4537_t3": true,
+      "ex_case_ideanomi_aaer4512_t3": true,
+      "ex_case_mdcpartn_aaer3849_t3": true,
+      "ex_case_vmware_aaer4333_t3": false,
+      "ex_case_surgalig_aaer4318_t3": true,
+      "ex_case_tupperwa_aaer4343_t3": false,
+      "ex_case_vitesses_aaer3495_t3": false,
+      "ex_case_axesstel_aaer3945_t3": true,
+      "ex_case_voltinfo_aaer3439_t3": false,
+      "ex_case_revoluti_aaer4170_t3": true
+    },
+    "t4_input_defect": {
+      "ex_case_adtinc_aaer4009_t4": false,
+      "ex_case_amyris_aaer4264_t4": false,
+      "ex_case_apexglob_aaer4199_t4": false,
+      "ex_case_baxterin_aaer4283_t4": false,
+      "ex_case_borgwarn_aaer4164_t4": false,
+      "ex_case_brixmorp_aaer4061_t4": false,
+      "ex_case_chinamed_aaer3479_t4": false,
+      "ex_case_chinanat_aaer3463_t4": true,
+      "ex_case_chsinc_aaer4330_t4": false,
+      "ex_case_cmp_aaer4340_t4": false,
+      "ex_case_codiagno_aaer4428_t4": false,
+      "ex_case_comscore_aaer4091_t4": true,
+      "ex_case_cpiaeros_aaer4510_t4": false,
+      "ex_case_cronosgr_aaer4357_t4": true,
+      "ex_case_diamondf_aaer3527_t4": false,
+      "ex_case_elancoan_aaer4537_t4": true,
+      "ex_case_fuqiinte_aaer3483_t4": false,
+      "ex_case_gtadvanc_aaer4045_t4": false,
+      "ex_case_hffoodsg_aaer4506_t4": false,
+      "ex_case_homeloan_aaer3713_t4": false,
+      "ex_case_ideanomi_aaer4512_t4": true,
+      "ex_case_imperial_aaer3485_t4": false,
+      "ex_case_jdasoftw_aaer3585_t4": true,
+      "ex_case_keyuanpe_aaer3447_t4": false,
+      "ex_case_khc_aaer4248_t4": false,
+      "ex_case_l3techno_aaer3844_t4": true,
+      "ex_case_lordstow_aaer4490_t4": false,
+      "ex_case_malvernb_aaer4441_t4": true,
+      "ex_case_manitexi_aaer4177_t4": true,
+      "ex_case_mat_aaer4355_t4": false,
+      "ex_case_maxwellt_aaer3932_t4": false,
+      "ex_case_medifast_aaer3487_t4": false,
+      "ex_case_newellbr_aaer4469_t4": true,
+      "ex_case_overseas_aaer3855_t4": true,
+      "ex_case_pareteum_aaer4247_t4": true,
+      "ex_case_powersol_aaer4169_t4": false,
+      "ex_case_ppgindus_aaer4094_t4": false,
+      "ex_case_pyxusint_aaer3993_t4": true,
+      "ex_case_roadrunn_aaer4375_t4": false,
+      "ex_case_rol_aaer4294_t4": false,
+      "ex_case_saexplor_aaer4402_t4": true,
+      "ex_case_santande_aaer4002_t4": false,
+      "ex_case_sncr_aaer4302_t4": false,
+      "ex_case_steinmar_aaer3704_t4": true,
+      "ex_case_supermic_aaer4161_t4": false,
+      "ex_case_surgalig_aaer4318_t4": true,
+      "ex_case_swisherh_aaer3775_t4": true,
+      "ex_case_underarm_aaer4220_t4": false,
+      "ex_case_universa_aaer3494_t4": false,
+      "ex_case_voltinfo_aaer3439_t4": false
+    }
+  },
+  "p2_split": "DEV (dev50 informed the design; labelled as such)",
+  "post_hoc": [
+    {
+      "track": "doc",
+      "A": "baseline",
+      "B": "rules",
+      "what": "guideline rules",
+      "diff": 0.11718750000000001,
+      "ci95": [
+        0.04340277777777778,
+        0.18837239583333326
+      ],
+      "p_sign_flip": 0.02664866756662167,
+      "n_examples": 62,
+      "n_models": 6,
+      "models_positive": 6,
+      "models_negative": 0,
+      "per_model_diff": [
+        0.13854166666666667,
+        0.07604166666666656,
+        0.1656249999999999,
+        0.16770833333333335,
+        0.05208333333333326,
+        0.10312499999999991
+      ],
+      "mde80": 0.14960945882783006
+    },
+    {
+      "track": "t3",
+      "A": "baseline",
+      "B": "rules",
+      "what": "guideline rules",
+      "diff": 0.1353174603174603,
+      "ci95": [
+        0.06464285714285714,
+        0.20499999999999996
+      ],
+      "p_sign_flip": 0.010849457527123643,
+      "n_examples": 32,
+      "n_models": 6,
+      "models_positive": 6,
+      "models_negative": 0,
+      "per_model_diff": [
+        0.16166666666666674,
+        0.046666666666666634,
+        0.20333333333333337,
+        0.20690476190476192,
+        0.10190476190476194,
+        0.09142857142857153
+      ],
+      "mde80": 0.1626975651070388
+    },
+    {
+      "track": "t4",
+      "A": "baseline",
+      "B": "rules",
+      "what": "guideline rules",
+      "diff": 0.021000499500499502,
+      "ci95": [
+        -0.01214413919413919,
+        0.057291005291005274
+      ],
+      "p_sign_flip": 0.25963701814909257,
+      "n_examples": 50,
+      "n_models": 6,
+      "models_positive": 4,
+      "models_negative": 2,
+      "per_model_diff": [
+        0.08364935064935064,
+        0.018698412698412714,
+        -0.0024996114996115315,
+        0.0016681096681096796,
+        -0.025452658452658483,
+        0.04993939393939392
+      ],
+      "mde80": 0.05004572405071759
+    },
+    {
+      "track": "doc",
+      "A": "rules_doc2",
+      "B": "ag2_norepair",
+      "what": "AG2 without the repair round vs the P1 comparator",
+      "diff": -0.009201388888888886,
+      "ci95": [
+        -0.042013888888888885,
+        0.021006944444444446
+      ],
+      "p_sign_flip": 0.5394730263486825,
+      "n_examples": 62,
+      "n_models": 6,
+      "models_positive": 2,
+      "models_negative": 4,
+      "per_model_diff": [
+        -0.015625,
+        -0.017708333333333437,
+        -0.033333333333333326,
+        -0.08124999999999993,
+        0.09166666666666667,
+        0.0010416666666667185
+      ],
+      "mde80": 0.04729991277185729
+    },
+    {
+      "track": "t3",
+      "A": "rules",
+      "B": "ag2_t3_norepair",
+      "what": "AG2 without the repair round vs the P2 comparator",
+      "diff": -0.015357142857142854,
+      "ci95": [
+        -0.0525813492063492,
+        0.018888888888888893
+      ],
+      "p_sign_flip": 0.44192790360481976,
+      "n_examples": 32,
+      "n_models": 6,
+      "models_positive": 1,
+      "models_negative": 4,
+      "per_model_diff": [
+        -0.033333333333333326,
+        0.0,
+        -0.025000000000000133,
+        -0.13523809523809527,
+        0.10142857142857142,
+        -1.1102230246251565e-16
+      ],
+      "mde80": 0.056272033295455375
+    },
+    {
+      "track": "t4",
+      "A": "rules",
+      "B": "ag2_t4_norepair",
+      "what": "AG2 without the repair round vs the P3 comparator",
+      "diff": 0.008691142191142191,
+      "ci95": [
+        -0.017266633366633363,
+        0.039220379620379615
+      ],
+      "p_sign_flip": 0.5805209739513024,
+      "n_examples": 50,
+      "n_models": 6,
+      "models_positive": 4,
+      "models_negative": 2,
+      "per_model_diff": [
+        -0.02026984126984127,
+        0.002432900432900398,
+        -0.010301587301587312,
+        0.028760461760461792,
+        0.007736929736929743,
+        0.043787989787989756
+      ],
+      "mde80": 0.0409035046882462
+    }
+  ],
+  "variance": [
+    {
+      "track": "doc",
+      "condition": "ag2",
+      "model": "deepseek-v4-flash",
+      "t0": 0.6187499999999999,
+      "seeds": [
+        0.590625,
+        0.6822916666666665
+      ],
+      "flip_rates": [
+        0.1935483870967742,
+        0.12903225806451613
+      ]
+    },
+    {
+      "track": "doc",
+      "condition": "ag2",
+      "model": "gpt-oss-120b",
+      "t0": 0.5677083333333333,
+      "seeds": [
+        0.6333333333333333,
+        0.6802083333333333
+      ],
+      "flip_rates": [
+        0.20967741935483872,
+        0.22580645161290322
+      ]
+    },
+    {
+      "track": "doc",
+      "condition": "rules_doc2",
+      "model": "deepseek-v4-flash",
+      "t0": 0.7,
+      "seeds": [
+        0.6854166666666666,
+        0.6677083333333332
+      ],
+      "flip_rates": [
+        0.04838709677419355,
+        0.06451612903225806
+      ]
+    },
+    {
+      "track": "doc",
+      "condition": "rules_doc2",
+      "model": "gpt-oss-120b",
+      "t0": 0.7458333333333332,
+      "seeds": [
+        0.6645833333333333,
+        0.6479166666666666
+      ],
+      "flip_rates": [
+        0.12903225806451613,
+        0.1774193548387097
+      ]
+    },
+    {
+      "track": "t3",
+      "condition": "ag2_t3",
+      "model": "deepseek-v4-flash",
+      "t0": 0.7528571428571429,
+      "seeds": [
+        0.7540476190476191,
+        0.7207142857142856
+      ],
+      "flip_rates": [
+        0.125,
+        0.09375
+      ]
+    },
+    {
+      "track": "t3",
+      "condition": "ag2_t3",
+      "model": "gpt-oss-120b",
+      "t0": 0.7111904761904762,
+      "seeds": [
+        0.6692857142857143,
+        0.6073809523809524
+      ],
+      "flip_rates": [
+        0.1875,
+        0.25
+      ]
+    },
+    {
+      "track": "t3",
+      "condition": "rules",
+      "model": "deepseek-v4-flash",
+      "t0": 0.7861904761904761,
+      "seeds": [
+        0.7611904761904762,
+        0.7611904761904762
+      ],
+      "flip_rates": [
+        0.03125,
+        0.03125
+      ]
+    },
+    {
+      "track": "t3",
+      "condition": "rules",
+      "model": "gpt-oss-120b",
+      "t0": 0.8797619047619047,
+      "seeds": [
+        0.8797619047619047,
+        0.7492857142857142
+      ],
+      "flip_rates": [
+        0.0,
+        0.125
+      ]
+    },
+    {
+      "track": "t4",
+      "condition": "ag2_t4",
+      "model": "deepseek-v4-flash",
+      "t0": 0.21903607503607503,
+      "seeds": [
+        0.26251226551226553,
+        0.23981385281385278
+      ],
+      "flip_rates": [
+        0.32,
+        0.3
+      ]
+    },
+    {
+      "track": "t4",
+      "condition": "ag2_t4",
+      "model": "gpt-oss-120b",
+      "t0": 0.27324098124098123,
+      "seeds": [
+        0.24663924963924963,
+        0.252004329004329
+      ],
+      "flip_rates": [
+        0.5,
+        0.46
+      ]
+    },
+    {
+      "track": "t4",
+      "condition": "rules",
+      "model": "deepseek-v4-flash",
+      "t0": 0.21660317460317458,
+      "seeds": [
+        0.20668975468975467,
+        0.18144444444444446
+      ],
+      "flip_rates": [
+        0.32,
+        0.28
+      ]
+    },
+    {
+      "track": "t4",
+      "condition": "rules",
+      "model": "gpt-oss-120b",
+      "t0": 0.23225829725829727,
+      "seeds": [
+        0.21702308802308803,
+        0.23073737373737374
+      ],
+      "flip_rates": [
+        0.58,
+        0.48
+      ]
+    }
+  ],
+  "doc_by_task": {
+    "baseline": {
+      "task1": {
+        "bacc": 0.6120915032679739,
+        "n": 32
+      },
+      "task2": {
+        "bacc": 0.5055555555555555,
+        "n": 30
+      }
+    },
+    "rules": {
+      "task1": {
+        "bacc": 0.8699346405228758,
+        "n": 32
+      },
+      "task2": {
+        "bacc": 0.47222222222222215,
+        "n": 30
+      }
+    },
+    "rules_doc": {
+      "task1": {
+        "bacc": 0.8320261437908495,
+        "n": 32
+      },
+      "task2": {
+        "bacc": 0.5111111111111111,
+        "n": 30
+      }
+    },
+    "rules_doc2": {
+      "task1": {
+        "bacc": 0.8571895424836601,
+        "n": 32
+      },
+      "task2": {
+        "bacc": 0.5111111111111111,
+        "n": 30
+      }
+    },
+    "ag2_flat_det": {
+      "task1": {
+        "bacc": 0.8748366013071895,
+        "n": 32
+      },
+      "task2": {
+        "bacc": 0.49444444444444446,
+        "n": 30
+      }
+    },
+    "ag2_flat": {
+      "task1": {
+        "bacc": 0.8601307189542483,
+        "n": 32
+      },
+      "task2": {
+        "bacc": 0.4888888888888889,
+        "n": 30
+      }
+    },
+    "ag2_norepair": {
+      "task1": {
+        "bacc": 0.8601307189542484,
+        "n": 32
+      },
+      "task2": {
+        "bacc": 0.4888888888888889,
+        "n": 30
+      }
+    },
+    "ag2": {
+      "task1": {
+        "bacc": 0.8091503267973855,
+        "n": 32
+      },
+      "task2": {
+        "bacc": 0.43888888888888894,
+        "n": 30
+      }
+    },
+    "ag2_shuf": {
+      "task1": {
+        "bacc": 0.8509803921568625,
+        "n": 32
+      },
+      "task2": {
+        "bacc": 0.5388888888888889,
+        "n": 30
+      }
+    }
+  },
+  "repair": {
+    "doc": {
+      "n_pairs": 372,
+      "n_repaired": 116,
+      "harm": 21,
+      "help": 2,
+      "same": 93,
+      "invariants": {
+        "V1": 98,
+        "V2/V5": 22,
+        "decision did not parse": 2,
+        "V3": 1
+      }
+    },
+    "t3": {
+      "n_pairs": 192,
+      "n_repaired": 39,
+      "harm": 6,
+      "help": 1,
+      "same": 32,
+      "invariants": {
+        "V2/V5": 2,
+        "V4": 37,
+        "V3": 2
+      }
+    },
+    "t4": {
+      "n_pairs": 300,
+      "n_repaired": 80,
+      "harm": 2,
+      "help": 4,
+      "same": 74,
+      "invariants": {
+        "V4": 71,
+        "V2/V5": 1,
+        "V3": 10
+      }
+    }
+  },
+  "spend": {
+    "per_model": {
+      "claude-haiku-5.5": {
+        "runs": 30,
+        "done": 1050,
+        "planned": 1050,
+        "stopped": 0,
+        "cost_known": 0.8959339,
+        "n_cost_unknown": 0
+      },
+      "deepseek-v4-flash": {
+        "runs": 46,
+        "done": 1626,
+        "planned": 1626,
+        "stopped": 0,
+        "cost_known": 0.303995106,
+        "n_cost_unknown": 0
+      },
+      "gpt-6.2-sol": {
+        "runs": 30,
+        "done": 1050,
+        "planned": 1050,
+        "stopped": 0,
+        "cost_known": 6.843242600000001,
+        "n_cost_unknown": 0
+      },
+      "gpt-oss-120b": {
+        "runs": 46,
+        "done": 1626,
+        "planned": 1626,
+        "stopped": 0,
+        "cost_known": 0.6602432,
+        "n_cost_unknown": 0
+      },
+      "llama-4-scout": {
+        "runs": 30,
+        "done": 1050,
+        "planned": 1050,
+        "stopped": 0,
+        "cost_known": 0.32629100000000005,
+        "n_cost_unknown": 0
+      },
+      "qwen3-32b": {
+        "runs": 30,
+        "done": 1050,
+        "planned": 1050,
+        "stopped": 0,
+        "cost_known": 0.23686555999999998,
+        "n_cost_unknown": 0
+      }
+    },
+    "panel_total_known": 9.266571366,
+    "outside_panel": {
+      "nemotron-3-super-120b": 0.0182021
+    }
+  }
+}

@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth, height=5.8cm, xlabel={per-model $\Delta$ (B $-$ A)}, ytick={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17},
+  yticklabels={P1 claude-haiku-5.5,P1 deepseek-v4-flash,P1 gpt-6.2-sol,P1 gpt-oss-120b,P1 llama-4-scout,P1 qwen3-32b,P2 claude-haiku-5.5,P2 deepseek-v4-flash,P2 gpt-6.2-sol,P2 gpt-oss-120b,P2 llama-4-scout,P2 qwen3-32b,P3 claude-haiku-5.5,P3 deepseek-v4-flash,P3 gpt-6.2-sol,P3 gpt-oss-120b,P3 llama-4-scout,P3 qwen3-32b},
+  y tick label style={font=\tiny}, xmin=-0.5, xmax=0.5, extra x ticks={0}, extra x tick style={grid=major}]
+\addplot[only marks, mark=*] coordinates {(-0.017,0) (-0.081,1) (-0.033,2) (-0.178,3) (0.028,4) (-0.079,5) (-0.033,6) (-0.033,7) (-0.025,8) (-0.169,9) (-0.000,10) (-0.015,11) (-0.020,12) (0.002,13) (-0.010,14) (0.041,15) (0.012,16) (0.040,17)};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,48 @@
+# REAL-MODEL DEVELOPMENT RUN (proposed; NOT executed). UNREVIEWED labels => provisional scores only.
+# Same 4 core-preliminary examples for every model (Task 2 x1, Task 3 x3); Task 1 is PENDING. Total budget across the 4 model configs: $5 (1.25 each).
+[experiment]
+name = "dev_real_v1_deepseek-v3.2"
+dataset_dir = "data/recon/v1_draft"
+dataset_version = "v1_draft"
+mode = "development"
+tasks = ["task2", "task3"]
+example_ids = [
+  "ex_case_sncr_aaer4302_t2",
+  "ex_case_sncr_aaer4302_t3",
+  "ex_case_cmp_aaer4340_t3",
+  "ex_case_khc_aaer4248_t3",
+]
+selection_seed = 13
+parse_mode = "strict"
+invalid_policy = "count_as_wrong"
+class_universe = "declared"
+rouge_primary_stemmer = false
+output_dir = "runs"
+
+[model]
+model = "deepseek/deepseek-v3.2"
+temperature = 0.0
+max_tokens = 400
+seed = 13
+response_format = "none"        # paper-faithful: JSON requested in the prompt only
+strict_model_match = true
+accepted_returned_models = ["deepseek/deepseek-v3.2-20251201"]
+# no reasoning/effort parameter, tools, web search or extra evidence is sent. Catalog: reasoning not mandatory and default_enabled=false; cheapest DeepSeek endpoint that supports seed.
+[model.provider]
+only = ["gmicloud/fp8"]
+allow_fallbacks = false
+require_parameters = true
+data_collection = "deny"
+
+[pricing]                       # USD per million tokens, endpoint listing for this key, 2026-11-15
+prompt_per_mtok = 0.209
+completion_per_mtok = 0.31
+source = "openrouter /models/deepseek/deepseek-v3.2/endpoints (tag gmicloud/fp8)"
+retrieved_at = "2026-11-15"
+
+[limits]
+max_requests = 4                # includes the smoke test (first example)
+max_cost_usd = 1.25             # 1/4 of the user's $5 total; stop once REPORTED cost reaches it
+
+[repair]
+enabled = false

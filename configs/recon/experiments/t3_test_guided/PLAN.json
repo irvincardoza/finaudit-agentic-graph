@@ -1,0 +1,26 @@
+[
+  {
+    "profile": "deepseek-v4-flash",
+    "config": "configs/experiments/t3_test_guided/t3g__deepseek-v4-flash__t3_guided_v1.toml",
+    "plan_id": "f1c88dd07edc604e",
+    "n_examples": 67,
+    "cost_expected": 0.011402279999999999,
+    "max_cost_usd": 0.06
+  },
+  {
+    "profile": "llama-4-scout",
+    "config": "configs/experiments/t3_test_guided/t3g__llama-4-scout__t3_guided_v1.toml",
+    "plan_id": "0df12984f51622de",
+    "n_examples": 67,
+    "cost_expected": 0.0136742,
+    "max_cost_usd": 0.08
+  },
+  {
+    "profile": "qwen3-32b",
+    "config": "configs/experiments/t3_test_guided/t3g__qwen3-32b__t3_guided_v1.toml",
+    "plan_id": "cb4c7bb39cce17f7",
+    "n_examples": 67,
+    "cost_expected": 0.01134136,
+    "max_cost_usd": 0.08
+  }
+]

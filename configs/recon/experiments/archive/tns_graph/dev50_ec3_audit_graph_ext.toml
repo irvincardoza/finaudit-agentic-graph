@@ -1,0 +1,30 @@
+[experiment]
+name = "tns_dev50_ec3_audit_graph_ext"
+dataset_dir = "data/recon/dev50"
+dataset_version = "dev50_unreviewed"
+tasks = ["task1", "task2", "task3"]
+mode = "development"
+parse_mode = "strict"
+invalid_policy = "count_as_wrong"
+class_universe = "declared"
+output_dir = "runs"
+
+[method]
+name = "audit_graph_ext"
+evidence_augmented = true
+max_context_passages = 3
+max_hypotheses = 6
+max_revision_rounds = 1
+revise = true
+
+[model]
+temperature = 0.0
+max_tokens = 1000
+seed = 13
+
+[model.provider]
+allow_fallbacks = false
+
+[limits]
+max_requests = 180
+max_cost_usd = 3.50

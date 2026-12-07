@@ -1,0 +1,107 @@
+{
+  "counts": {
+    "cases": 5,
+    "sources": 15,
+    "evidence": 53,
+    "examples": 10,
+    "reviews": 0,
+    "split_manifests": 0
+  },
+  "data_origin": [
+    "research"
+  ],
+  "issue_counts": {},
+  "issues": [],
+  "tasks": {
+    "task1": {
+      "n_examples": 2,
+      "eligible_development": 2,
+      "eligible_formal": 0,
+      "review_status": {
+        "unreviewed": 2
+      },
+      "label_distribution_all": {
+        "False": 1,
+        "True": 1
+      },
+      "label_distribution_eligible": {
+        "False": 1,
+        "True": 1
+      },
+      "single_class_eligible": false,
+      "exclusion_reason_counts": {},
+      "excluded_examples": {}
+    },
+    "task2": {
+      "n_examples": 3,
+      "eligible_development": 3,
+      "eligible_formal": 0,
+      "review_status": {
+        "unreviewed": 3
+      },
+      "label_distribution_all": {
+        "True": 3
+      },
+      "label_distribution_eligible": {
+        "True": 3
+      },
+      "single_class_eligible": true,
+      "exclusion_reason_counts": {},
+      "excluded_examples": {}
+    },
+    "task3": {
+      "n_examples": 5,
+      "eligible_development": 5,
+      "eligible_formal": 0,
+      "review_status": {
+        "unreviewed": 5
+      },
+      "label_distribution_all": {
+        "REVENUE_TIMING": 1,
+        "NARRATIVE_DISTORTION": 1,
+        "ACCOUNTING_ESTIMATE": 1,
+        "EXPENSE_DEFERRAL": 1,
+        "EARNINGS_SMOOTHING": 1
+      },
+      "label_distribution_eligible": {
+        "REVENUE_TIMING": 1,
+        "NARRATIVE_DISTORTION": 1,
+        "ACCOUNTING_ESTIMATE": 1,
+        "EXPENSE_DEFERRAL": 1,
+        "EARNINGS_SMOOTHING": 1
+      },
+      "single_class_eligible": false,
+      "exclusion_reason_counts": {},
+      "excluded_examples": {}
+    }
+  },
+  "case_task_coverage": {
+    "case_sncr_aaer4302": {
+      "task1": "usable",
+      "task2": "usable",
+      "task3": "usable"
+    },
+    "case_cmp_aaer4340": {
+      "task1": "not_constructed: No supported comparison for management's cost-savings explanation: the AAER's only restatement concerns interim salt-inventory costing (quarterly segment results Q1 2019-Q1 2021), for which no management attribution of a performance change was collected and the restated 10-Q/A or later-period documents were not downloaded in this pass. Not constructed (nothing invented); could be revisited by collecting those filings.",
+      "task2": "not_constructed: The statements charged by the AAER were made on earnings calls (May 2017, Feb 2018, May 2018), which are not SEC filings and were not collected; the FY2017 10-K passage that was downloaded is hedged and is not identified in the AAER as a charged statement. Labeling it misleading merely because of the enforcement action would be unsupported.",
+      "task3": "usable"
+    },
+    "case_mat_aaer4355": {
+      "task1": "usable",
+      "task2": "usable",
+      "task3": "usable"
+    },
+    "case_khc_aaer4248": {
+      "task1": "not_constructed: PENDING, not constructed. The restated FY2017 cost of products sold combines several corrections: supplier rebates (+$94M, the AAER's subject) and a customer-incentive misclassification (-$139M), giving a net -$44M. A clean 'management's explanation vs corrected driver' comparison needs the original MD&A cost explanation (none found in the original 10-K text by keyword search) and a decomposition the collected evidence does not isolate. Comparable original/restated rows are collected as explanation_support evidence for a later decision.",
+      "task2": "not_constructed: Not constructed: no specific misleading disclosure passage identified in the order or located in the filings in this pass.",
+      "task3": "usable"
+    },
+    "case_rol_aaer4294": {
+      "task1": "not_constructed: Not constructed: the order does not describe a restatement or corrected financial statements, so there is no corrected financial evidence to compare with management's explanation; none was collected.",
+      "task2": "usable",
+      "task3": "usable"
+    }
+  },
+  "splits": {},
+  "any_formal_ready": false
+}

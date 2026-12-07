@@ -1,0 +1,40 @@
+case_id,issuer_name,cik,aaer_number,tasks_in_dev50,rule
+case_axesstel_aaer3945,"Axesstel, Inc.",,AAER-3945,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_baxterin_aaer4283,BAXTER INTERNATIONAL INC,0000010456,AAER-4283,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_borgwarn_aaer4164,BORGWARNER INC,0000908255,AAER-4164,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_brixmorp_aaer4061,Brixmor Property Group Inc.,0001581068,AAER-4061,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_chsinc_aaer4330,CHS INC,0000823277,AAER-4330,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_cmp_aaer4340,"Compass Minerals International, Inc.",0001227654,AAER-4340,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_cmp_aaer4340_x,"Compass Minerals International, Inc.",0001227654,AAER-4340,task2,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_diamondf_aaer3527,Diamond Foods Inc,0001320947,AAER-3527,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_elancoan_aaer4537,Elanco Animal Health Inc,0001739104,AAER-4537,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_fifththi_aaer3514,FIFTH THIRD BANCORP,0000035527,AAER-3514,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_firstnat_aaer3622,First National Community Bancorp Inc.,,AAER-3622,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_gentexco_aaer4373,GENTEX CORP,0000355811,AAER-4373,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_gttcommu_aaer4459,"GTT Communications, Inc.",,AAER-4459,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_hertzglo_aaer4012,"HERTZ GLOBAL HOLDINGS, INC",0001657853,AAER-4012,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_hillinte_aaer4185,"Hill International, Inc. et al.",,AAER-4185,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_ideanomi_aaer4512,"IDEANOMICS, INC.",0000837852,AAER-4512,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_interfac_aaer4175,INTERFACE INC,0000715787,AAER-4175,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_khc_aaer4248,The Kraft Heinz Company,0001637459,AAER-4248,"task1,task2,task3",DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_khc_aaer4248_x,The Kraft Heinz Company,0001637459,AAER-4248,task2,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_malvernb_aaer4441,"Malvern Bancorp, Inc.",,AAER-4441,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_mat_aaer4355,"Mattel, Inc.",0000063276,AAER-4355,"task1,task2,task3",DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_mdcpartn_aaer3849,MDC Partners Inc.,,AAER-3849,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_newellbr_aaer4469,NEWELL BRANDS INC.,0000814453,AAER-4469,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_ppgindus_aaer4094,PPG INDUSTRIES INC,0000079879,AAER-4094,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_revoluti_aaer4170,"Revolution Lighting Technologies, Inc.",,AAER-4170,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_roadrunn_aaer4375,"Roadrunner Transportation Systems, Inc.",0001440024,AAER-4375,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_rol_aaer4294,"Rollins, Inc.",0000084839,AAER-4294,"task2,task3",DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_rol_aaer4294_x,"Rollins, Inc.",0000084839,AAER-4294,task2,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_santande_aaer4002,Santander Consumer USA Holdings Inc.,,AAER-4002,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_sncr_aaer4302,"Synchronoss Technologies, Inc.",0001131554,AAER-4302,"task1,task2,task3",DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_sncr_aaer4302_x,"Synchronoss Technologies, Inc.",0001131554,AAER-4302,task2,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_surgalig_aaer4318,"Surgalign Holdings, Inc.",,AAER-4318,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_swisherh_aaer3775,Swisher Hygiene Inc.,,AAER-3775,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_taronist_aaer4328,"Taronis Technologies, Inc.",,AAER-4328,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_trinityc_aaer3706,Trinity Capital Inc.,0001786108,AAER-3706,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_tupperwa_aaer4343,Tupperware Brands Corporation,,AAER-4343,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_vitesses_aaer3495,"Vitesse Semiconductor Corporation, Louis R. Tomasetta, Eugene F. Hovanec, Yatin D. Mody",,AAER-3495,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_vmware_aaer4333,"VMware, Inc.",,AAER-4333,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET
+case_voltinfo_aaer3439,"Volt Information Sciences, Inc.",,AAER-3439,task3,DEV_ONLY — DO NOT USE THIS ISSUER IN TEST SET

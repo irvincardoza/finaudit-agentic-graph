@@ -1,4 +1,9 @@
+import importlib.util
+
 import pytest
+
+# tests/recon/ test the afbrecon reconstruction (src/finaudit/recon); they need the optional `recon` packages
+collect_ignore = [] if all(importlib.util.find_spec(m) for m in ("pydantic", "httpx", "bs4", "pypdf", "rouge_score")) else ["recon"]
 
 from finaudit.graph.build import build_docgraph
 

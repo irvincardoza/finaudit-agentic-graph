@@ -1,0 +1,1307 @@
+{
+  "generated_at": "2026-11-21T22:59:48+00:00",
+  "dataset": "data\\versions\\dev50",
+  "n_examples": 51,
+  "findings_author": null,
+  "rows": [
+    {
+      "example_id": "ex_case_axesstel_aaer3945_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "REVENUE_TIMING",
+      "gold_label": null,
+      "checks": [],
+      "n_errors": 0,
+      "n_warnings": 0,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_baxterin_aaer4283_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "EARNINGS_SMOOTHING",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "proposed_category_without_cues",
+          "severity": "warning",
+          "message": "no EARNINGS_SMOOTHING definition cue occurs in the input"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_borgwarn_aaer4164_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "gold_label": null,
+      "checks": [],
+      "n_errors": 0,
+      "n_warnings": 0,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_brixmorp_aaer4061_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "EARNINGS_SMOOTHING",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "proposed_category_without_cues",
+          "severity": "warning",
+          "message": "no EARNINGS_SMOOTHING definition cue occurs in the input"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_chsinc_aaer4330_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "proposed_category_without_cues",
+          "severity": "warning",
+          "message": "no ACCOUNTING_ESTIMATE definition cue occurs in the input"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_cmp_aaer4340_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "multi_mechanism_order",
+          "severity": "warning",
+          "message": "ev_case_cmp_aaer4340_cmp_alt describes an ADDITIONAL finding of the same order that is not in the input; the excerpt choice decides the label (guideline T3-R5)",
+          "evidence_id": "ev_case_cmp_aaer4340_cmp_alt"
+        },
+        {
+          "code": "multi_mechanism_order",
+          "severity": "warning",
+          "message": "ev_case_cmp_aaer4340_cmp_interim describes an ADDITIONAL finding of the same order that is not in the input; the excerpt choice decides the label (guideline T3-R5)",
+          "evidence_id": "ev_case_cmp_aaer4340_cmp_interim"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 2,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_cmp_aaer4340_x_t2_cap_fy2017",
+      "task": "task2",
+      "review_status": "unreviewed",
+      "proposed_label": true,
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "enforcement_record_quotes_passage",
+          "severity": "info",
+          "message": "label-support evidence repeats wording of the passage (ev_case_cmp_aaer4340_x_cmp_aaer_cap: ['a normal amount of schedul', 'amount of schedul down time', 'assum a normal amount of']): the enforcement record addresses THIS statement (strong support for 'misleading', guideline T2-R1)",
+          "cites": [
+            "ev_case_cmp_aaer4340_x_cmp_aaer_cap"
+          ]
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 0,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_cmp_aaer4340_x_t2_ctrl_cap_fy2020",
+      "task": "task2",
+      "review_status": "unreviewed",
+      "proposed_label": false,
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "explanation_amount_unsupported",
+          "severity": "warning",
+          "message": "proposed explanation states amount(s) ['10'] that match no number in the inputs, cited evidence or computed facts (possible arithmetic/period error)",
+          "amounts": [
+            "10"
+          ]
+        },
+        {
+          "code": "matched_control",
+          "severity": "info",
+          "message": "matched control 'corrected_narrative' (negative); reviewer confirms the control condition holds in the original document (T1-R7 / T2-R4)"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_diamondf_aaer3527_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "EXPENSE_DEFERRAL",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "category_cue_overlap",
+          "severity": "warning",
+          "message": "input contains definition cues for several categories: ACCOUNTING_ESTIMATE: ['estimat']; EARNINGS_SMOOTHING: [\"analysts' estimates\", 'meet estimates', 'meet or exceed the earnings estimates']",
+          "cues": {
+            "ACCOUNTING_ESTIMATE": [
+              "estimat"
+            ],
+            "EARNINGS_SMOOTHING": [
+              "analysts' estimates",
+              "meet estimates",
+              "meet or exceed the earnings estimates"
+            ]
+          }
+        },
+        {
+          "code": "proposed_category_without_cues",
+          "severity": "warning",
+          "message": "no EXPENSE_DEFERRAL definition cue occurs in the input"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 2,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_elancoan_aaer4537_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "category_cue_overlap",
+          "severity": "warning",
+          "message": "input contains definition cues for several categories: EARNINGS_SMOOTHING: ['eps']; EXPENSE_DEFERRAL: ['rebates']; NARRATIVE_DISTORTION: ['failed to disclose', 'materially misleading']",
+          "cues": {
+            "EARNINGS_SMOOTHING": [
+              "eps"
+            ],
+            "EXPENSE_DEFERRAL": [
+              "rebates"
+            ],
+            "NARRATIVE_DISTORTION": [
+              "failed to disclose",
+              "materially misleading"
+            ]
+          }
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_fifththi_aaer3514_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "EXPENSE_DEFERRAL",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "proposed_category_without_cues",
+          "severity": "warning",
+          "message": "no EXPENSE_DEFERRAL definition cue occurs in the input"
+        },
+        {
+          "code": "definition_keyword_trap",
+          "severity": "info",
+          "message": "'impairment' present: appears in BOTH ACCOUNTING_ESTIMATE ('impairment judgments') and EXPENSE_DEFERRAL ('delayed impairment recognition'); guideline T3-R3"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_firstnat_aaer3622_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "definition_keyword_trap",
+          "severity": "info",
+          "message": "'impairment' present: appears in BOTH ACCOUNTING_ESTIMATE ('impairment judgments') and EXPENSE_DEFERRAL ('delayed impairment recognition'); guideline T3-R3"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 0,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_gentexco_aaer4373_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "EARNINGS_SMOOTHING",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "category_cue_overlap",
+          "severity": "warning",
+          "message": "input contains definition cues for several categories: ACCOUNTING_ESTIMATE: ['estimat', 'judgment', 'reserve']; EARNINGS_SMOOTHING: ['consensus', 'eps']",
+          "cues": {
+            "ACCOUNTING_ESTIMATE": [
+              "estimat",
+              "judgment",
+              "reserve"
+            ],
+            "EARNINGS_SMOOTHING": [
+              "consensus",
+              "eps"
+            ]
+          }
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_gttcommu_aaer4459_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "EXPENSE_DEFERRAL",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "proposed_category_without_cues",
+          "severity": "warning",
+          "message": "no EXPENSE_DEFERRAL definition cue occurs in the input"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_hertzglo_aaer4012_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "category_cue_overlap",
+          "severity": "warning",
+          "message": "input contains definition cues for several categories: ACCOUNTING_ESTIMATE: ['allowance', 'depreciation', 'estimat']; NARRATIVE_DISTORTION: ['omission']",
+          "cues": {
+            "ACCOUNTING_ESTIMATE": [
+              "allowance",
+              "depreciation",
+              "estimat"
+            ],
+            "NARRATIVE_DISTORTION": [
+              "omission"
+            ]
+          }
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_hillinte_aaer4185_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "EARNINGS_SMOOTHING",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "proposed_category_without_cues",
+          "severity": "warning",
+          "message": "no EARNINGS_SMOOTHING definition cue occurs in the input"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_ideanomi_aaer4512_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "gold_label": null,
+      "checks": [],
+      "n_errors": 0,
+      "n_warnings": 0,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_interfac_aaer4175_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "EARNINGS_SMOOTHING",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "category_cue_overlap",
+          "severity": "warning",
+          "message": "input contains definition cues for several categories: ACCOUNTING_ESTIMATE: ['estimat']; EARNINGS_SMOOTHING: ['analyst estimates', 'consensus', 'eps']; NARRATIVE_DISTORTION: ['materially misleading', 'press release']",
+          "cues": {
+            "ACCOUNTING_ESTIMATE": [
+              "estimat"
+            ],
+            "EARNINGS_SMOOTHING": [
+              "analyst estimates",
+              "consensus",
+              "eps"
+            ],
+            "NARRATIVE_DISTORTION": [
+              "materially misleading",
+              "press release"
+            ]
+          }
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_khc_aaer4248_t1",
+      "task": "task1",
+      "review_status": "unreviewed",
+      "proposed_label": false,
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "unmatched_items",
+          "severity": "warning",
+          "message": "1 item(s) appear on one side only; reported vs restated are not item-aligned"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_khc_aaer4248_t2",
+      "task": "task2",
+      "review_status": "unreviewed",
+      "proposed_label": true,
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "misleading_inferred_from_case",
+          "severity": "warning",
+          "message": "no label-support evidence repeats the passage; 'misleading' is inferred from the case as a whole, not from a finding about this statement (guideline T2-R2)"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_khc_aaer4248_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "EXPENSE_DEFERRAL",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "category_cue_overlap",
+          "severity": "warning",
+          "message": "input contains definition cues for several categories: REVENUE_TIMING: ['premature']; ACCOUNTING_ESTIMATE: ['amortiz', 'depreciation']; EXPENSE_DEFERRAL: ['cost of goods sold', 'cost savings']; NARRATIVE_DISTORTION: ['key performance', 'touted']",
+          "cues": {
+            "REVENUE_TIMING": [
+              "premature"
+            ],
+            "ACCOUNTING_ESTIMATE": [
+              "amortiz",
+              "depreciation"
+            ],
+            "EXPENSE_DEFERRAL": [
+              "cost of goods sold",
+              "cost savings"
+            ],
+            "NARRATIVE_DISTORTION": [
+              "key performance",
+              "touted"
+            ]
+          }
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_khc_aaer4248_x_t2_ctrl_us_fy2021",
+      "task": "task2",
+      "review_status": "unreviewed",
+      "proposed_label": false,
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "matched_control",
+          "severity": "info",
+          "message": "matched control 'clean_period' (negative); reviewer confirms the control condition holds in the original document (T1-R7 / T2-R4)"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 0,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_khc_aaer4248_x_t2_ebitda_fy2017",
+      "task": "task2",
+      "review_status": "unreviewed",
+      "proposed_label": true,
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "misleading_inferred_from_case",
+          "severity": "warning",
+          "message": "no label-support evidence repeats the passage; 'misleading' is inferred from the case as a whole, not from a finding about this statement (guideline T2-R2)"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_malvernb_aaer4441_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "EXPENSE_DEFERRAL",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "proposed_category_without_cues",
+          "severity": "warning",
+          "message": "no EXPENSE_DEFERRAL definition cue occurs in the input"
+        },
+        {
+          "code": "definition_keyword_trap",
+          "severity": "info",
+          "message": "'impairment' present: appears in BOTH ACCOUNTING_ESTIMATE ('impairment judgments') and EXPENSE_DEFERRAL ('delayed impairment recognition'); guideline T3-R3"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_mat_aaer4355_t1",
+      "task": "task1",
+      "review_status": "unreviewed",
+      "proposed_label": true,
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "mixed_period_granularity",
+          "severity": "warning",
+          "message": "financial items mix period lengths ['nine_months', 'quarter']; deltas across them are not comparable"
+        },
+        {
+          "code": "explanation_relies_on_hidden_bridge",
+          "severity": "warning",
+          "message": "the restatement bridge (adjustment by cause) is only in label-support evidence; the model sees totals, so a gold explanation naming the causes cannot be derived from the input (keep it, but expect low ROUGE; guideline T1-R4)"
+        },
+        {
+          "code": "restatement_bridge",
+          "severity": "info",
+          "message": "ev_case_mat_aaer4355_mat_rest_prov group 1/2 (Provision for income taxes): reported 664,510 -> restated 777,308; components: Adjustments +112,798",
+          "bridge": {
+            "evidence_id": "ev_case_mat_aaer4355_mat_rest_prov",
+            "label": "Provision for income taxes",
+            "group": 1,
+            "n_groups": 2,
+            "reported": 664510.0,
+            "restated": 777308.0,
+            "components": [
+              {
+                "name": "Adjustments",
+                "value": 112798.0
+              }
+            ],
+            "sum_check_ok": true,
+            "computed_restated": 777308.0
+          }
+        },
+        {
+          "code": "restatement_bridge",
+          "severity": "info",
+          "message": "ev_case_mat_aaer4355_mat_rest_prov group 2/2 (Provision for income taxes): reported 614,402 -> restated 728,835; components: Adjustments +114,433",
+          "bridge": {
+            "evidence_id": "ev_case_mat_aaer4355_mat_rest_prov",
+            "label": "Provision for income taxes",
+            "group": 2,
+            "n_groups": 2,
+            "reported": 614402.0,
+            "restated": 728835.0,
+            "components": [
+              {
+                "name": "Adjustments",
+                "value": 114433.0
+              }
+            ],
+            "sum_check_ok": true,
+            "computed_restated": 728835.0
+          }
+        },
+        {
+          "code": "restatement_bridge",
+          "severity": "info",
+          "message": "ev_case_mat_aaer4355_mat_rest_nl group 1/2 (Net Loss): reported -603,247 -> restated -713,445; components: Adjustments -110,198",
+          "bridge": {
+            "evidence_id": "ev_case_mat_aaer4355_mat_rest_nl",
+            "label": "Net Loss",
+            "group": 1,
+            "n_groups": 2,
+            "reported": -603247.0,
+            "restated": -713445.0,
+            "components": [
+              {
+                "name": "Adjustments",
+                "value": -110198.0
+              }
+            ],
+            "sum_check_ok": true,
+            "computed_restated": -713445.0
+          }
+        },
+        {
+          "code": "restatement_bridge",
+          "severity": "info",
+          "message": "ev_case_mat_aaer4355_mat_rest_nl group 2/2 (Net Loss): reported -772,553 -> restated -879,286; components: Adjustments -106,733",
+          "bridge": {
+            "evidence_id": "ev_case_mat_aaer4355_mat_rest_nl",
+            "label": "Net Loss",
+            "group": 2,
+            "n_groups": 2,
+            "reported": -772553.0,
+            "restated": -879286.0,
+            "components": [
+              {
+                "name": "Adjustments",
+                "value": -106733.0
+              }
+            ],
+            "sum_check_ok": true,
+            "computed_restated": -879286.0
+          }
+        },
+        {
+          "code": "restatement_bridge",
+          "severity": "info",
+          "message": "ev_case_mat_aaer4355_mat_rest_va (Valuation allowance on deferred tax assets): reported 561,915 -> restated 670,873; components: Adjustments +108,958",
+          "bridge": {
+            "evidence_id": "ev_case_mat_aaer4355_mat_rest_va",
+            "label": "Valuation allowance on deferred tax assets",
+            "group": 1,
+            "n_groups": 1,
+            "reported": 561915.0,
+            "restated": 670873.0,
+            "components": [
+              {
+                "name": "Adjustments",
+                "value": 108958.0
+              }
+            ],
+            "sum_check_ok": true,
+            "computed_restated": 670873.0
+          }
+        },
+        {
+          "code": "negative_without_control_type",
+          "severity": "info",
+          "message": "negative example without extra.control; record how it was constructed (T1-R3 / T1-R7 / T2-R4)"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 2,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_mat_aaer4355_t1_ctrl",
+      "task": "task1",
+      "review_status": "unreviewed",
+      "proposed_label": true,
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "unmatched_items",
+          "severity": "warning",
+          "message": "1 item(s) appear on one side only; reported vs restated are not item-aligned"
+        },
+        {
+          "code": "explanation_relies_on_hidden_bridge",
+          "severity": "warning",
+          "message": "the restatement bridge (adjustment by cause) is only in label-support evidence; the model sees totals, so a gold explanation naming the causes cannot be derived from the input (keep it, but expect low ROUGE; guideline T1-R4)"
+        },
+        {
+          "code": "restatement_bridge",
+          "severity": "info",
+          "message": "ev_case_mat_aaer4355_mat_sales_rest group 1/2 (Net Sales): reported 1,560,983 -> restated 1,560,983; components: ",
+          "bridge": {
+            "evidence_id": "ev_case_mat_aaer4355_mat_sales_rest",
+            "label": "Net Sales",
+            "group": 1,
+            "n_groups": 2,
+            "reported": 1560983.0,
+            "restated": 1560983.0,
+            "components": [
+              {
+                "name": "Adjustments",
+                "value": null
+              }
+            ],
+            "sum_check_ok": true,
+            "computed_restated": 1560983.0
+          }
+        },
+        {
+          "code": "restatement_bridge",
+          "severity": "info",
+          "message": "ev_case_mat_aaer4355_mat_sales_rest group 2/2 (Net Sales): reported 3,271,078 -> restated 3,274,578; components: Adjustments +3,500",
+          "bridge": {
+            "evidence_id": "ev_case_mat_aaer4355_mat_sales_rest",
+            "label": "Net Sales",
+            "group": 2,
+            "n_groups": 2,
+            "reported": 3271078.0,
+            "restated": 3274578.0,
+            "components": [
+              {
+                "name": "Adjustments",
+                "value": 3500.0
+              }
+            ],
+            "sum_check_ok": true,
+            "computed_restated": 3274578.0
+          }
+        },
+        {
+          "code": "matched_control",
+          "severity": "info",
+          "message": "matched control 'unrelated_restatement' (negative); reviewer confirms the control condition holds in the original document (T1-R7 / T2-R4)"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 2,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_mat_aaer4355_t2",
+      "task": "task2",
+      "review_status": "unreviewed",
+      "proposed_label": true,
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "misleading_inferred_from_case",
+          "severity": "warning",
+          "message": "no label-support evidence repeats the passage; 'misleading' is inferred from the case as a whole, not from a finding about this statement (guideline T2-R2)"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_mat_aaer4355_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "no_fraud_finding",
+          "severity": "warning",
+          "message": "evidence ev_case_mat_aaer4355_mat_aaer_nofraud states that no fraud was found; the case may be an error rather than fraudulent misreporting (guideline G4: boundary or exclude)",
+          "evidence_id": "ev_case_mat_aaer4355_mat_aaer_nofraud"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_mdcpartn_aaer3849_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "gold_label": null,
+      "checks": [],
+      "n_errors": 0,
+      "n_warnings": 0,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_newellbr_aaer4469_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "category_cue_overlap",
+          "severity": "warning",
+          "message": "input contains definition cues for several categories: REVENUE_TIMING: ['pull forward']; NARRATIVE_DISTORTION: ['misleading statements', 'non-gaap']",
+          "cues": {
+            "REVENUE_TIMING": [
+              "pull forward"
+            ],
+            "NARRATIVE_DISTORTION": [
+              "misleading statements",
+              "non-gaap"
+            ]
+          }
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_ppgindus_aaer4094_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "EXPENSE_DEFERRAL",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "category_cue_overlap",
+          "severity": "warning",
+          "message": "input contains definition cues for several categories: ACCOUNTING_ESTIMATE: ['estimat']; EARNINGS_SMOOTHING: ['consensus']; NARRATIVE_DISTORTION: ['press release']",
+          "cues": {
+            "ACCOUNTING_ESTIMATE": [
+              "estimat"
+            ],
+            "EARNINGS_SMOOTHING": [
+              "consensus"
+            ],
+            "NARRATIVE_DISTORTION": [
+              "press release"
+            ]
+          }
+        },
+        {
+          "code": "proposed_category_without_cues",
+          "severity": "warning",
+          "message": "no EXPENSE_DEFERRAL definition cue occurs in the input"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 2,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_revoluti_aaer4170_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "REVENUE_TIMING",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "category_cue_overlap",
+          "severity": "warning",
+          "message": "input contains definition cues for several categories: REVENUE_TIMING: ['bill and hold', 'recognized revenue']; NARRATIVE_DISTORTION: ['failed to disclose']",
+          "cues": {
+            "REVENUE_TIMING": [
+              "bill and hold",
+              "recognized revenue"
+            ],
+            "NARRATIVE_DISTORTION": [
+              "failed to disclose"
+            ]
+          }
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_roadrunn_aaer4375_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "EXPENSE_DEFERRAL",
+      "gold_label": null,
+      "checks": [],
+      "n_errors": 0,
+      "n_warnings": 0,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_rol_aaer4294_t2",
+      "task": "task2",
+      "review_status": "unreviewed",
+      "proposed_label": true,
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "enforcement_record_quotes_passage",
+          "severity": "info",
+          "message": "label-support evidence repeats wording of the passage (ev_case_rol_aaer4294_rol_a7: ['40th consecutive quarter of improv', 'its 40th consecutive quarter of']): the enforcement record addresses THIS statement (strong support for 'misleading', guideline T2-R1)",
+          "cites": [
+            "ev_case_rol_aaer4294_rol_a7"
+          ]
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 0,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_rol_aaer4294_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "EARNINGS_SMOOTHING",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "category_cue_overlap",
+          "severity": "warning",
+          "message": "input contains definition cues for several categories: ACCOUNTING_ESTIMATE: ['estimat', 'reserve', 'reserves']; EARNINGS_SMOOTHING: ['consensus', 'earnings management', 'eps']",
+          "cues": {
+            "ACCOUNTING_ESTIMATE": [
+              "estimat",
+              "reserve",
+              "reserves"
+            ],
+            "EARNINGS_SMOOTHING": [
+              "consensus",
+              "earnings management",
+              "eps"
+            ]
+          }
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_rol_aaer4294_x_t2_ctrl_q1_2019",
+      "task": "task2",
+      "review_status": "unreviewed",
+      "proposed_label": false,
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "matched_control",
+          "severity": "info",
+          "message": "matched control 'clean_period' (negative); reviewer confirms the control condition holds in the original document (T1-R7 / T2-R4)"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 0,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_rol_aaer4294_x_t2_q2_2017",
+      "task": "task2",
+      "review_status": "unreviewed",
+      "proposed_label": true,
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "enforcement_record_quotes_passage",
+          "severity": "info",
+          "message": "label-support evidence repeats wording of the passage (ev_case_rol_aaer4294_x_rol_aaer_streak: ['45th consecutive quarter of improv', 'consecutive quarter of improv revenue', 'its 45th consecutive quarter of']): the enforcement record addresses THIS statement (strong support for 'misleading', guideline T2-R1)",
+          "cites": [
+            "ev_case_rol_aaer4294_x_rol_aaer_streak"
+          ]
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 0,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_santande_aaer4002_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "definition_keyword_trap",
+          "severity": "info",
+          "message": "'impairment' present: appears in BOTH ACCOUNTING_ESTIMATE ('impairment judgments') and EXPENSE_DEFERRAL ('delayed impairment recognition'); guideline T3-R3"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 0,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_sncr_aaer4302_t1",
+      "task": "task1",
+      "review_status": "unreviewed",
+      "proposed_label": false,
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "growth_survives_restatement",
+          "severity": "warning",
+          "message": "net_revenues_usd_thousands: the reported FY2015->FY2016 direction survives restatement (reported 48,633, restated 53,733). A 'misleading' label must rest on the stated drivers, not on the direction of change (guideline T1-R2)."
+        },
+        {
+          "code": "explanation_relies_on_hidden_bridge",
+          "severity": "warning",
+          "message": "the restatement bridge (adjustment by cause) is only in label-support evidence; the model sees totals, so a gold explanation naming the causes cannot be derived from the input (keep it, but expect low ROUGE; guideline T1-R4)"
+        },
+        {
+          "code": "restatement_bridge",
+          "severity": "info",
+          "message": "ev_case_sncr_aaer4302_sncr_rest16 (Net revenues): reported 476,750 -> restated 426,294; components: Revenue - Hosting -39,492, Revenue - Evidence of Arrangement and Other Revenue +9,435, Acquisitions & Divestiture -20,399",
+          "bridge": {
+            "evidence_id": "ev_case_sncr_aaer4302_sncr_rest16",
+            "label": "Net revenues",
+            "group": 1,
+            "n_groups": 1,
+            "reported": 476750.0,
+            "restated": 426294.0,
+            "components": [
+              {
+                "name": "Revenue - Hosting",
+                "value": -39492.0
+              },
+              {
+                "name": "Revenue - Evidence of Arrangement and Other Revenue",
+                "value": 9435.0
+              },
+              {
+                "name": "Acquisitions & Divestiture",
+                "value": -20399.0
+              },
+              {
+                "name": "Capitalized Software and Other",
+                "value": null
+              },
+              {
+                "name": "Income Taxes",
+                "value": null
+              }
+            ],
+            "sum_check_ok": true,
+            "computed_restated": 426294.0
+          }
+        },
+        {
+          "code": "restatement_bridge",
+          "severity": "info",
+          "message": "ev_case_sncr_aaer4302_sncr_rest15 (Net revenues): reported 428,117 -> restated 372,561; components: Revenue - Hosting -26,908, Revenue - Evidence of Arrangement and Other Revenue +1,442, Acquisitions & Divestiture -30,090",
+          "bridge": {
+            "evidence_id": "ev_case_sncr_aaer4302_sncr_rest15",
+            "label": "Net revenues",
+            "group": 1,
+            "n_groups": 1,
+            "reported": 428117.0,
+            "restated": 372561.0,
+            "components": [
+              {
+                "name": "Revenue - Hosting",
+                "value": -26908.0
+              },
+              {
+                "name": "Revenue - Evidence of Arrangement and Other Revenue",
+                "value": 1442.0
+              },
+              {
+                "name": "Acquisitions & Divestiture",
+                "value": -30090.0
+              },
+              {
+                "name": "Capitalized Software and Other",
+                "value": null
+              },
+              {
+                "name": "Income Taxes",
+                "value": null
+              }
+            ],
+            "sum_check_ok": true,
+            "computed_restated": 372561.0
+          }
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 2,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_sncr_aaer4302_t2",
+      "task": "task2",
+      "review_status": "unreviewed",
+      "proposed_label": true,
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "misleading_inferred_from_case",
+          "severity": "warning",
+          "message": "no label-support evidence repeats the passage; 'misleading' is inferred from the case as a whole, not from a finding about this statement (guideline T2-R2)"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_sncr_aaer4302_t2_ctrl",
+      "task": "task2",
+      "review_status": "unreviewed",
+      "proposed_label": false,
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "explanation_amount_unsupported",
+          "severity": "warning",
+          "message": "proposed explanation states amount(s) ['10'] that match no number in the inputs, cited evidence or computed facts (possible arithmetic/period error)",
+          "amounts": [
+            "10"
+          ]
+        },
+        {
+          "code": "matched_control",
+          "severity": "info",
+          "message": "matched control 'corrected_narrative' (negative); reviewer confirms the control condition holds in the original document (T1-R7 / T2-R4)"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_sncr_aaer4302_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "REVENUE_TIMING",
+      "gold_label": null,
+      "checks": [],
+      "n_errors": 0,
+      "n_warnings": 0,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_sncr_aaer4302_x_t2_ctrl_rev_fy2021",
+      "task": "task2",
+      "review_status": "unreviewed",
+      "proposed_label": false,
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "matched_control",
+          "severity": "info",
+          "message": "matched control 'clean_period' (negative); reviewer confirms the control condition holds in the original document (T1-R7 / T2-R4)"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 0,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_surgalig_aaer4318_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "REVENUE_TIMING",
+      "gold_label": null,
+      "checks": [],
+      "n_errors": 0,
+      "n_warnings": 0,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_swisherh_aaer3775_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "EARNINGS_SMOOTHING",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "proposed_category_without_cues",
+          "severity": "warning",
+          "message": "no EARNINGS_SMOOTHING definition cue occurs in the input"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_taronist_aaer4328_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "category_cue_overlap",
+          "severity": "warning",
+          "message": "input contains definition cues for several categories: REVENUE_TIMING: ['recognizing revenue', 'revenue recogni']; EXPENSE_DEFERRAL: ['cost of goods sold']; NARRATIVE_DISTORTION: ['press release']",
+          "cues": {
+            "REVENUE_TIMING": [
+              "recognizing revenue",
+              "revenue recogni"
+            ],
+            "EXPENSE_DEFERRAL": [
+              "cost of goods sold"
+            ],
+            "NARRATIVE_DISTORTION": [
+              "press release"
+            ]
+          }
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_trinityc_aaer3706_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "ACCOUNTING_ESTIMATE",
+      "gold_label": null,
+      "checks": [],
+      "n_errors": 0,
+      "n_warnings": 0,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_tupperwa_aaer4343_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "REVENUE_TIMING",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "category_cue_overlap",
+          "severity": "warning",
+          "message": "input contains definition cues for several categories: ACCOUNTING_ESTIMATE: ['reserve', 'reserves']; EARNINGS_SMOOTHING: ['meet its financial targets']",
+          "cues": {
+            "ACCOUNTING_ESTIMATE": [
+              "reserve",
+              "reserves"
+            ],
+            "EARNINGS_SMOOTHING": [
+              "meet its financial targets"
+            ]
+          }
+        },
+        {
+          "code": "proposed_category_without_cues",
+          "severity": "warning",
+          "message": "no REVENUE_TIMING definition cue occurs in the input"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 2,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_vitesses_aaer3495_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "REVENUE_TIMING",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "category_cue_overlap",
+          "severity": "warning",
+          "message": "input contains definition cues for several categories: REVENUE_TIMING: ['channel stuffing', 'recognize revenue']; ACCOUNTING_ESTIMATE: ['judgment']",
+          "cues": {
+            "REVENUE_TIMING": [
+              "channel stuffing",
+              "recognize revenue"
+            ],
+            "ACCOUNTING_ESTIMATE": [
+              "judgment"
+            ]
+          }
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_vmware_aaer4333_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "NARRATIVE_DISTORTION",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "category_cue_overlap",
+          "severity": "warning",
+          "message": "input contains definition cues for several categories: REVENUE_TIMING: ['revenue recogni']; ACCOUNTING_ESTIMATE: ['estimat']; EXPENSE_DEFERRAL: ['delayed the recogni', 'delaying revenue recogni']; NARRATIVE_DISTORTION: ['omission', 'omit']",
+          "cues": {
+            "REVENUE_TIMING": [
+              "revenue recogni"
+            ],
+            "ACCOUNTING_ESTIMATE": [
+              "estimat"
+            ],
+            "EXPENSE_DEFERRAL": [
+              "delayed the recogni",
+              "delaying revenue recogni"
+            ],
+            "NARRATIVE_DISTORTION": [
+              "omission",
+              "omit"
+            ]
+          }
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    },
+    {
+      "example_id": "ex_case_voltinfo_aaer3439_t3",
+      "task": "task3",
+      "review_status": "unreviewed",
+      "proposed_label": "REVENUE_TIMING",
+      "gold_label": null,
+      "checks": [
+        {
+          "code": "proposed_category_without_cues",
+          "severity": "warning",
+          "message": "no REVENUE_TIMING definition cue occurs in the input"
+        }
+      ],
+      "n_errors": 0,
+      "n_warnings": 1,
+      "audit": {}
+    }
+  ],
+  "verdicts": {
+    "not_audited": 51
+  },
+  "check_codes": {
+    "proposed_category_without_cues": 12,
+    "multi_mechanism_order": 2,
+    "explanation_amount_unsupported": 2,
+    "category_cue_overlap": 14,
+    "unmatched_items": 2,
+    "misleading_inferred_from_case": 4,
+    "mixed_period_granularity": 1,
+    "explanation_relies_on_hidden_bridge": 3,
+    "no_fraud_finding": 1,
+    "growth_survives_restatement": 1
+  }
+}

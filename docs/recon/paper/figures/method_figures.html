@@ -1,0 +1,467 @@
+<title>AuditGraph Method Figures</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column for text, figures run wider and scroll sideways on phones. Code = cool blue, LLM call = amber, answer key / boundaries = red. */
+:root {
+  --bg: #f5f6f8; --fg: #1b2330; --muted: #5a6677; --line: #8e99a8; --panel: #ffffff;
+  --code-bg: #e9f0f7; --code: #3f6386; --llm-bg: #fff1d6; --llm: #a86a12; --key: #b42318; --key-bg: #fdecea;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11151b; --fg: #e5e9ef; --muted: #9ba6b5; --line: #6b7686; --panel: #19202a;
+  --code-bg: #172331; --code: #86abd0; --llm-bg: #35290f; --llm: #e3a645; --key: #f2786d; --key-bg: #3a1c1a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11151b; --fg: #e5e9ef; --muted: #9ba6b5; --line: #6b7686; --panel: #19202a;
+  --code-bg: #172331; --code: #86abd0; --llm-bg: #35290f; --llm: #e3a645; --key: #f2786d; --key-bg: #3a1c1a; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 56px; }
+main { max-width: 1240px; margin: 0 auto; display: grid; gap: 40px; }
+header { max-width: 68ch; display: grid; gap: 8px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 30px; line-height: 1.2; margin: 0; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 20px; margin: 0; font-weight: 600; text-wrap: balance; }
+p { margin: 0; max-width: 68ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.sw { width: 18px; height: 12px; border-radius: 2px; border: 1.5px solid; display: inline-block; }
+.sw.code { background: var(--code-bg); border-color: var(--code); }
+.sw.llm { background: var(--llm-bg); border-color: var(--llm); }
+.sw.key { background: var(--key-bg); border-color: var(--key); border-style: dashed; }
+figure { margin: 0; display: grid; gap: 12px; }
+.scroll { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+svg { display: block; width: 100%; min-width: 980px; height: auto; color: var(--line); font-family: var(--sans); }
+figcaption { font-size: 14px; color: var(--muted); max-width: 90ch; }
+figcaption b { color: var(--fg); font-weight: 600; }
+/* svg classes */
+.b-code { fill: var(--code-bg); stroke: var(--code); stroke-width: 1.4; }
+.b-llm { fill: var(--llm-bg); stroke: var(--llm); stroke-width: 1.4; }
+.b-key { fill: var(--key-bg); stroke: var(--key); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.b-src { fill: var(--panel); stroke: var(--fg); stroke-width: 1.2; }
+.b-group { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 3; }
+.band { fill: var(--panel); stroke: var(--line); stroke-width: 1; }
+.t { fill: var(--fg); font-size: 13px; font-weight: 600; }
+.s { fill: var(--muted); font-size: 11.5px; }
+.m { fill: var(--muted); font-size: 11px; font-family: var(--mono); }
+.h { fill: var(--muted); font-size: 11px; font-family: var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.lbl { fill: var(--muted); font-size: 11px; }
+.lbl-key { fill: var(--key); font-size: 11px; font-weight: 500; }
+.ar { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.ar-key { fill: none; stroke: var(--key); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.bound { stroke: var(--key); stroke-width: 1.4; stroke-dasharray: 6 4; }
+.keyfill { fill: var(--key); }
+.codefill { fill: var(--code); }
+.llmfill { fill: var(--llm); }
+.ar-code { fill: none; stroke: var(--code); stroke-width: 1.3; }
+.ar-llm { fill: none; stroke: var(--llm); stroke-width: 1.3; stroke-dasharray: 4 3; }
+.ar-cite { fill: none; stroke: var(--key); stroke-width: 1.4; }
+.ink { fill: currentColor; }
+</style>
+
+<main>
+  <header>
+    <div class="eyebrow">AuditFraudBench reconstruction · method figures · 2026-11-23</div>
+    <h1>How we build, separate and test the evidence</h1>
+    <p>Two figures for the paper's method section. The first shows where each piece of data comes from and which pieces a model is allowed to see. The second shows how TNS-AuditGraph turns that input into a decision it can only justify with verified facts.</p>
+    <div class="legend" aria-label="Legend">
+      <span><i class="sw code"></i>deterministic code (no LLM)</span>
+      <span><i class="sw llm"></i>LLM call</span>
+      <span><i class="sw key"></i>answer key or boundary the model never crosses</span>
+    </div>
+  </header>
+
+  <!-- FIGURE 1 -->
+  <figure>
+    <h2>Figure 1 · Approach overview</h2>
+    <div class="scroll">
+    <svg viewBox="0 0 1120 580" role="img" aria-label="Pipeline from SEC filings to evaluation. The original filing feeds the model inputs and the document context; restated filings and SEC orders feed the answer key, except the restated numbers in Task 1 and the misconduct description in Task 3. Two tracks, passage-only and document-grounded, are scored on the same gold labels.">
+      <defs>
+        <marker id="f1a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="ink"/></marker>
+        <marker id="f1k" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="keyfill"/></marker>
+      </defs>
+      <!-- column headers -->
+      <text class="h" x="105" y="30" text-anchor="middle">SEC sources</text>
+      <text class="h" x="335" y="30" text-anchor="middle">Ingest and verify</text>
+      <text class="h" x="580" y="30" text-anchor="middle">Examples and labels</text>
+      <text class="h" x="835" y="30" text-anchor="middle">Conditions</text>
+      <text class="h" x="1050" y="30" text-anchor="middle">Evaluation</text>
+
+      <!-- A: sources -->
+      <rect class="b-src" x="20" y="60" width="170" height="70" rx="4"/>
+      <text class="t" x="105" y="88" text-anchor="middle">Original 10-K / 10-Q</text>
+      <text class="s" x="105" y="106" text-anchor="middle">as first filed</text>
+      <text class="s" x="105" y="121" text-anchor="middle">(before any restatement)</text>
+
+      <rect class="b-src" x="20" y="250" width="170" height="70" rx="4"/>
+      <text class="t" x="105" y="278" text-anchor="middle">Restated filing</text>
+      <text class="s" x="105" y="296" text-anchor="middle">10-K/A or later 10-K</text>
+
+      <rect class="b-src" x="20" y="430" width="170" height="70" rx="4"/>
+      <text class="t" x="105" y="458" text-anchor="middle">SEC order (AAER)</text>
+      <text class="s" x="105" y="476" text-anchor="middle">or restatement 8-K</text>
+
+      <!-- B: ingest container -->
+      <rect class="b-group" x="240" y="50" width="190" height="460" rx="6"/>
+      <rect class="b-code" x="252" y="62" width="166" height="96" rx="4"/>
+      <text class="t" x="335" y="86" text-anchor="middle">Fetch (SEC client)</text>
+      <text class="s" x="335" y="104" text-anchor="middle">declared UA, ≤ 1 req/s</text>
+      <text class="s" x="335" y="120" text-anchor="middle">cache + SHA-256</text>
+      <text class="s" x="335" y="136" text-anchor="middle">accession, filing date</text>
+
+      <rect class="b-code" x="252" y="212" width="166" height="96" rx="4"/>
+      <text class="t" x="335" y="236" text-anchor="middle">Extract text</text>
+      <text class="s" x="335" y="254" text-anchor="middle">HTML / PDF text layer</text>
+      <text class="s" x="335" y="270" text-anchor="middle">tables → one row per line</text>
+      <text class="s" x="335" y="286" text-anchor="middle">PART / ITEM section map</text>
+
+      <rect class="b-code" x="252" y="362" width="166" height="136" rx="4"/>
+      <text class="t" x="335" y="386" text-anchor="middle">Verify every quote</text>
+      <text class="s" x="335" y="404" text-anchor="middle">character offsets stored</text>
+      <text class="s" x="335" y="420" text-anchor="middle">every word, in order</text>
+      <text class="s" x="335" y="436" text-anchor="middle">(page breaks tolerated)</text>
+      <text class="s" x="335" y="460" text-anchor="middle">model-visible quote fails</text>
+      <text class="s" x="335" y="476" text-anchor="middle">→ example excluded</text>
+
+      <path class="ar" d="M335 158 V210" marker-end="url(#f1a)"/>
+      <path class="ar" d="M335 308 V360" marker-end="url(#f1a)"/>
+      <path class="ar" d="M190 95 H250" marker-end="url(#f1a)"/>
+      <path class="ar" d="M190 285 H238" marker-end="url(#f1a)"/>
+      <path class="ar" d="M190 465 H238" marker-end="url(#f1a)"/>
+
+      <!-- C: examples -->
+      <rect class="b-src" x="480" y="60" width="200" height="80" rx="4"/>
+      <text class="t" x="580" y="84" text-anchor="middle">Task 1 input</text>
+      <text class="s" x="580" y="102" text-anchor="middle">management sentence (original)</text>
+      <text class="s" x="580" y="118" text-anchor="middle">+ reported vs restated numbers</text>
+      <text class="s" x="580" y="132" text-anchor="middle">for that one line</text>
+
+      <rect class="b-src" x="480" y="156" width="200" height="60" rx="4"/>
+      <text class="t" x="580" y="180" text-anchor="middle">Task 2 input</text>
+      <text class="s" x="580" y="198" text-anchor="middle">one passage (original), nothing else</text>
+
+      <rect class="b-src" x="480" y="232" width="200" height="60" rx="4"/>
+      <text class="t" x="580" y="256" text-anchor="middle">Task 3 input</text>
+      <text class="s" x="580" y="274" text-anchor="middle">misconduct description (order)</text>
+
+      <rect class="b-key" x="480" y="360" width="200" height="140" rx="4"/>
+      <text class="t" x="580" y="384" text-anchor="middle">Answer key</text>
+      <text class="s" x="580" y="404" text-anchor="middle">LLM drafts a proposal</text>
+      <text class="s" x="580" y="420" text-anchor="middle">↓</text>
+      <text class="s" x="580" y="436" text-anchor="middle">human decision recorded</text>
+      <text class="s" x="580" y="452" text-anchor="middle">(reviewer + timestamp)</text>
+      <text class="s" x="580" y="468" text-anchor="middle">↓</text>
+      <text class="t" x="580" y="488" text-anchor="middle">gold label</text>
+
+      <path class="ar" d="M430 100 H478" marker-end="url(#f1a)"/>
+      <path class="ar" d="M430 186 H478" marker-end="url(#f1a)"/>
+      <path class="ar" d="M430 262 H478" marker-end="url(#f1a)"/>
+      <path class="ar-key" d="M430 430 H478" marker-end="url(#f1k)"/>
+      <text class="lbl-key" x="455" y="452" text-anchor="middle">order +</text>
+      <text class="lbl-key" x="455" y="465" text-anchor="middle">restated</text>
+      <text class="lbl-key" x="455" y="478" text-anchor="middle">quotes</text>
+
+      <!-- D: conditions -->
+      <rect class="b-group" x="730" y="50" width="210" height="190" rx="6"/>
+      <text class="t" x="835" y="74" text-anchor="middle">Passage-only track</text>
+      <text class="s" x="835" y="90" text-anchor="middle">paper-comparable</text>
+      <rect class="b-llm" x="745" y="102" width="180" height="128" rx="4"/>
+      <text class="m" x="760" y="124">baseline</text><text class="m" x="910" y="124" text-anchor="end">1 call</text>
+      <text class="m" x="760" y="148">rules</text><text class="m" x="910" y="148" text-anchor="end">1 call</text>
+      <text class="m" x="760" y="172">graph_facts</text><text class="m" x="910" y="172" text-anchor="end">1 call</text>
+      <text class="m" x="760" y="196">audit_graph</text><text class="m" x="910" y="196" text-anchor="end">2–3 calls</text>
+      <text class="s" x="835" y="220" text-anchor="middle">same input, paper JSON schema</text>
+
+      <rect class="b-code" x="745" y="268" width="180" height="96" rx="4"/>
+      <text class="t" x="835" y="292" text-anchor="middle">Document context</text>
+      <text class="s" x="835" y="310" text-anchor="middle">Items 7, 8 notes, 9A, 1A, 3, 9</text>
+      <text class="s" x="835" y="326" text-anchor="middle">XBRL ratios, own accession</text>
+      <text class="s" x="835" y="342" text-anchor="middle">leakage-audited, frozen</text>
+      <text class="s" x="835" y="356" text-anchor="middle">(hash in the run plan)</text>
+
+      <rect class="b-group" x="730" y="392" width="210" height="118" rx="6"/>
+      <text class="t" x="835" y="414" text-anchor="middle">Document-grounded track</text>
+      <rect class="b-llm" x="745" y="424" width="180" height="56" rx="4"/>
+      <text class="m" x="760" y="446">rules_doc</text><text class="m" x="910" y="446" text-anchor="end">1 call</text>
+      <text class="m" x="760" y="470">audit_graph_doc</text><text class="m" x="910" y="470" text-anchor="end">2–3 calls</text>
+      <text class="s" x="835" y="500" text-anchor="middle">bannered, never pooled</text>
+
+      <!-- task-input bus -->
+      <path class="ar" d="M680 100 H705" /><path class="ar" d="M680 186 H705" /><path class="ar" d="M680 262 H705" />
+      <path class="ar" d="M705 100 V452" />
+      <path class="ar" d="M705 166 H743" marker-end="url(#f1a)"/>
+      <path class="ar" d="M705 452 H743" marker-end="url(#f1a)"/>
+      <text class="lbl" x="712" y="158">task input</text>
+      <!-- original filing to doc context -->
+      <path class="ar" d="M430 330 H700" />
+      <path class="ar" d="M710 330 H743" marker-end="url(#f1a)"/>
+      <text class="lbl" x="565" y="324" text-anchor="middle">original filing only (other sections)</text>
+      <path class="ar" d="M835 364 V422" marker-end="url(#f1a)"/>
+      <text class="lbl" x="843" y="384">routed excerpts</text>
+      <text class="lbl" x="843" y="397">+ checks</text>
+
+      <!-- E: evaluation -->
+      <rect class="b-code" x="990" y="60" width="120" height="440" rx="4"/>
+      <text class="t" x="1050" y="86" text-anchor="middle">Scoring</text>
+      <text class="s" x="1050" y="114" text-anchor="middle">balanced accuracy</text>
+      <text class="s" x="1050" y="138" text-anchor="middle">MCC</text>
+      <text class="s" x="1050" y="162" text-anchor="middle">TPR / TNR</text>
+      <text class="s" x="1050" y="186" text-anchor="middle">ROC-AUC, PR-AUC</text>
+      <text class="s" x="1050" y="222" text-anchor="middle">per-example</text>
+      <text class="s" x="1050" y="236" text-anchor="middle">sign-flip tests</text>
+      <text class="s" x="1050" y="260" text-anchor="middle">cluster bootstrap</text>
+      <text class="s" x="1050" y="296" text-anchor="middle">constant and</text>
+      <text class="s" x="1050" y="310" text-anchor="middle">shortcut baselines</text>
+      <text class="s" x="1050" y="346" text-anchor="middle">unsupported-claim</text>
+      <text class="s" x="1050" y="360" text-anchor="middle">rate</text>
+      <text class="s" x="1050" y="384" text-anchor="middle">citation precision</text>
+      <text class="s" x="1050" y="420" text-anchor="middle">strict and lenient</text>
+      <text class="s" x="1050" y="434" text-anchor="middle">parsing</text>
+      <text class="s" x="1050" y="458" text-anchor="middle">invalid = wrong</text>
+
+      <path class="ar" d="M940 145 H988" marker-end="url(#f1a)"/>
+      <path class="ar" d="M940 452 H988" marker-end="url(#f1a)"/>
+      <text class="lbl" x="964" y="137" text-anchor="middle">predictions</text>
+      <text class="lbl" x="964" y="444" text-anchor="middle">predictions</text>
+      <path class="ar-key" d="M580 500 V545 H1050 V502" marker-end="url(#f1k)"/>
+      <text class="lbl-key" x="815" y="538" text-anchor="middle">gold labels: the only path from the answer key, and it reaches scoring, never a model</text>
+    </svg>
+    </div>
+    <figcaption><b>The boundary that matters is the red one.</b> Restated filings and SEC orders flow into the answer key, which feeds scoring only. The two deliberate exceptions are the paper's own task definitions: Task 1 shows the restated numbers for the explained line, and Task 3's input is the order's misconduct description. Task 2 never sees either. The document-grounded track reads other sections of the same original filing, never a later document, and its frozen context is part of what a cost plan approves.</figcaption>
+  </figure>
+
+  <!-- FIGURE 2 -->
+  <figure>
+    <h2>Figure 2 · TNS-AuditGraph, the tiered neuro-symbolic method</h2>
+    <div class="scroll">
+    <svg viewBox="0 0 1250 560" role="img" aria-label="TNS-AuditGraph. Deterministic code builds Tier 2 normalized facts. An LLM extraction call proposes quotes and two-sided hypotheses; quote grounding keeps only verbatim quotes as Tier 1 and puts hypotheses in Tier 3, below a citation boundary. A decision call may cite only Tier 1 and Tier 2. A code verifier checks the citations; on defects one revision call runs and is kept only if it has fewer defects.">
+      <defs>
+        <marker id="f2a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="ink"/></marker>
+        <marker id="f2k" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="keyfill"/></marker>
+      </defs>
+
+      <!-- input -->
+      <rect class="b-src" x="20" y="235" width="150" height="110" rx="4"/>
+      <text class="t" x="95" y="262" text-anchor="middle">Task input</text>
+      <text class="s" x="95" y="282" text-anchor="middle">same as baseline</text>
+      <text class="s" x="95" y="306" text-anchor="middle">E-DOC only:</text>
+      <text class="s" x="95" y="322" text-anchor="middle">+ routed excerpts</text>
+      <text class="s" x="95" y="336" text-anchor="middle">+ XBRL checks</text>
+      <path class="ar" d="M170 265 H190 V140 H208" marker-end="url(#f2a)"/>
+      <path class="ar" d="M170 315 H190 V430 H208" marker-end="url(#f2a)"/>
+
+      <!-- builder -->
+      <rect class="b-code" x="210" y="88" width="170" height="104" rx="4"/>
+      <text class="t" x="295" y="112" text-anchor="middle">Deterministic builder</text>
+      <text class="s" x="295" y="130" text-anchor="middle">0 LLM calls</text>
+      <text class="s" x="295" y="150" text-anchor="middle">amounts, periods,</text>
+      <text class="s" x="295" y="166" text-anchor="middle">reported − restated deltas,</text>
+      <text class="s" x="295" y="182" text-anchor="middle">framing and balancing cues</text>
+
+      <!-- extract -->
+      <rect class="b-llm" x="210" y="378" width="170" height="104" rx="4"/>
+      <text class="t" x="295" y="402" text-anchor="middle">Call 1 · Extract</text>
+      <text class="s" x="295" y="422" text-anchor="middle">entities and relations,</text>
+      <text class="s" x="295" y="438" text-anchor="middle">each with a verbatim quote;</text>
+      <text class="s" x="295" y="454" text-anchor="middle">hypotheses for BOTH sides</text>
+      <text class="s" x="295" y="470" text-anchor="middle">(challenge, mitigating), ≤ 6</text>
+
+      <!-- grounding -->
+      <rect class="b-code" x="410" y="388" width="150" height="84" rx="4"/>
+      <text class="t" x="485" y="412" text-anchor="middle">Quote grounding</text>
+      <text class="s" x="485" y="430" text-anchor="middle">keep a quote only if</text>
+      <text class="s" x="485" y="446" text-anchor="middle">it is in the input text;</text>
+      <text class="s" x="485" y="462" text-anchor="middle">drop + log the rest</text>
+      <path class="ar" d="M380 430 H408" marker-end="url(#f2a)"/>
+      <text class="lbl" x="485" y="500" text-anchor="middle">dev50: 265 hallucinated</text>
+      <text class="lbl" x="485" y="514" text-anchor="middle">extractions dropped</text>
+
+      <!-- graph panel -->
+      <rect class="b-group" x="600" y="50" width="280" height="470" rx="6"/>
+      <text class="h" x="740" y="72" text-anchor="middle">Audit graph</text>
+      <rect class="b-code" x="614" y="86" width="252" height="100" rx="4"/>
+      <text class="t" x="740" y="112" text-anchor="middle">Tier 2 · Normalized  N*</text>
+      <text class="s" x="740" y="132" text-anchor="middle">derived by code from the input:</text>
+      <text class="s" x="740" y="148" text-anchor="middle">deltas, ratios, cue counts,</text>
+      <text class="s" x="740" y="164" text-anchor="middle">"all items unadjusted" (Task 1)</text>
+
+      <rect class="b-code" x="614" y="202" width="252" height="100" rx="4"/>
+      <text class="t" x="740" y="228" text-anchor="middle">Tier 1 · Stated  S*</text>
+      <text class="s" x="740" y="248" text-anchor="middle">verbatim quotes with offsets,</text>
+      <text class="s" x="740" y="264" text-anchor="middle">each re-found in the input</text>
+      <text class="s" x="740" y="280" text-anchor="middle">Document › Section › Passage</text>
+
+      <line class="bound" x1="608" y1="322" x2="872" y2="322"/>
+      <text class="lbl-key" x="740" y="316" text-anchor="middle">↑ citable as evidence</text>
+      <text class="lbl-key" x="740" y="338" text-anchor="middle">↓ never citable</text>
+
+      <rect class="b-llm" x="614" y="350" width="252" height="110" rx="4"/>
+      <text class="t" x="740" y="376" text-anchor="middle">Tier 3 · Hypotheses  H*</text>
+      <text class="s" x="740" y="396" text-anchor="middle">challenge  ⇄  mitigating</text>
+      <text class="s" x="740" y="414" text-anchor="middle">must point at S* / N* ids,</text>
+      <text class="s" x="740" y="430" text-anchor="middle">else rejected</text>
+      <text class="s" x="740" y="448" text-anchor="middle">shown to the decision as unverified</text>
+
+      <path class="ar" d="M380 140 H612" marker-end="url(#f2a)"/>
+      <text class="lbl" x="496" y="132" text-anchor="middle">N* facts</text>
+      <path class="ar" d="M485 388 V252 H612" marker-end="url(#f2a)"/>
+      <text class="lbl" x="550" y="244" text-anchor="middle">S* quotes</text>
+      <path class="ar" d="M560 430 H612" marker-end="url(#f2a)"/>
+      <text class="lbl" x="586" y="422" text-anchor="middle">H*</text>
+
+      <!-- decide / verify / revise -->
+      <rect class="b-llm" x="930" y="80" width="170" height="94" rx="4"/>
+      <text class="t" x="1015" y="104" text-anchor="middle">Call 2 · Decide</text>
+      <text class="s" x="1015" y="124" text-anchor="middle">label + explanation,</text>
+      <text class="s" x="1015" y="140" text-anchor="middle">evidence_used: S* / N* only,</text>
+      <text class="s" x="1015" y="156" text-anchor="middle">confidence in [0, 1]</text>
+      <path class="ar" d="M880 127 H928" marker-end="url(#f2a)"/>
+      <text class="lbl" x="904" y="119" text-anchor="middle">all tiers</text>
+
+      <rect class="b-code" x="930" y="246" width="170" height="118" rx="4"/>
+      <text class="t" x="1015" y="270" text-anchor="middle">Verifier (code)</text>
+      <text class="s" x="1015" y="290" text-anchor="middle">H* cited as evidence?</text>
+      <text class="s" x="1015" y="306" text-anchor="middle">cited id exists, right tier?</text>
+      <text class="s" x="1015" y="322" text-anchor="middle">numbers and periods</text>
+      <text class="s" x="1015" y="338" text-anchor="middle">present in the input?</text>
+      <text class="s" x="1015" y="354" text-anchor="middle">label vs Tier-2 facts?</text>
+      <path class="ar" d="M1015 174 V244" marker-end="url(#f2a)"/>
+
+      <rect class="b-llm" x="930" y="436" width="170" height="84" rx="4"/>
+      <text class="t" x="1015" y="460" text-anchor="middle">Call 3 · Revise</text>
+      <text class="s" x="1015" y="480" text-anchor="middle">at most 1 round,</text>
+      <text class="s" x="1015" y="496" text-anchor="middle">given the listed defects</text>
+      <path class="ar-key" d="M985 364 V434" marker-end="url(#f2k)"/>
+      <text class="lbl-key" x="978" y="404" text-anchor="end">defects</text>
+      <path class="ar" d="M1045 436 V366" marker-end="url(#f2a)"/>
+      <text class="lbl" x="1053" y="396">kept only if</text>
+      <text class="lbl" x="1053" y="409">fewer defects</text>
+
+      <rect class="b-src" x="1135" y="255" width="100" height="100" rx="4"/>
+      <text class="t" x="1185" y="282" text-anchor="middle">Final JSON</text>
+      <text class="s" x="1185" y="302" text-anchor="middle">paper schema</text>
+      <text class="s" x="1185" y="322" text-anchor="middle">+ confidence</text>
+      <text class="s" x="1185" y="338" text-anchor="middle">→ ROC-AUC</text>
+      <path class="ar" d="M1100 305 H1133" marker-end="url(#f2a)"/>
+      <text class="lbl" x="1117" y="297" text-anchor="middle">clean</text>
+    </svg>
+    </div>
+    <figcaption><b>The method's claim is the dashed line in the middle.</b> Facts the model may cite (Tier 1 quotes re-found in the input, Tier 2 numbers derived by code) sit above it. Inferences sit below it and can inform the decision but never justify it. Citing one as evidence ("laundering") is a defect the verifier catches, as is citing an id that does not exist or a number that is not in the input. On dev50 the decision call laundered no hypotheses, and revision cut Task 2 unsupported claims from 0.071 to 0.012. In the document-grounded variant, the routed excerpts enter as extra source passages (their quotes become Tier 1 only after grounding) and the XBRL checks as one more passage, so the same citation rules govern them. The ablation ladder removes pieces from right to left: <code>graph_facts</code> is the builder plus one decision call; <code>audit_graph</code> is the whole figure.</figcaption>
+  </figure>
+
+  <!-- FIGURE 3 -->
+  <figure>
+    <h2>Figure 3 · One real graph: Weatherford, Task 1 (gpt-oss-120b, audit_graph)</h2>
+    <div class="scroll">
+    <svg viewBox="0 0 1190 660" role="img" aria-label="The audit graph built for Weatherford's 2009 tax-rate explanation. A document contains three sections and three passages. Eight stated facts are anchored in the passages, five normalized facts are derived from them by code, and four hypotheses below the citation boundary support themselves with stated and normalized facts. The decision cites N1, N2, N4, S5 and S7 and lists all four hypotheses as unsupported.">
+      <defs>
+        <marker id="f3a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="ink"/></marker>
+        <marker id="f3c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="codefill"/></marker>
+        <marker id="f3l" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="llmfill"/></marker>
+        <marker id="f3k" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="keyfill"/></marker>
+      </defs>
+
+      <!-- row labels -->
+      <text class="h" x="16" y="52">doc</text>
+      <text class="h" x="16" y="118">section</text>
+      <text class="h" x="16" y="188">passage</text>
+      <text class="h" x="16" y="232">tier 1</text>
+      <text class="h" x="16" y="402">tier 2</text>
+      <text class="h" x="16" y="548">tier 3</text>
+
+      <!-- hierarchy edges -->
+      <path class="ar" d="M430 64 L151 96"/><path class="ar" d="M430 64 L387 96"/><path class="ar" d="M430 64 L741 96"/>
+      <path class="ar" d="M151 130 V162"/><path class="ar" d="M387 130 V162"/><path class="ar" d="M741 130 V162"/>
+
+      <!-- D, SEC, P -->
+      <rect class="b-src" x="330" y="30" width="200" height="34" rx="4"/>
+      <text class="t" x="430" y="52" text-anchor="middle">D1 · Task 1 input bundle</text>
+      <rect class="band" x="71" y="96" width="160" height="34" rx="4"/><text class="s" x="151" y="117" text-anchor="middle">SEC1 · Reported financials</text>
+      <rect class="band" x="307" y="96" width="160" height="34" rx="4"/><text class="s" x="387" y="117" text-anchor="middle">SEC2 · Restated financials</text>
+      <rect class="band" x="641" y="96" width="200" height="34" rx="4"/><text class="s" x="741" y="117" text-anchor="middle">SEC3 · Management narrative</text>
+      <rect class="b-src" x="81" y="162" width="140" height="44" rx="4"/><text class="t" x="151" y="181" text-anchor="middle">P1</text><text class="s" x="151" y="197" text-anchor="middle">reported table</text>
+      <rect class="b-src" x="317" y="162" width="140" height="44" rx="4"/><text class="t" x="387" y="181" text-anchor="middle">P2</text><text class="s" x="387" y="197" text-anchor="middle">restated table</text>
+      <rect class="b-src" x="661" y="162" width="160" height="44" rx="4"/><text class="t" x="741" y="181" text-anchor="middle">P3</text><text class="s" x="741" y="197" text-anchor="middle">management's sentences</text>
+
+      <!-- entities cluster -->
+      <rect class="band" x="960" y="150" width="215" height="70" rx="4"/>
+      <text class="t" x="1067" y="170" text-anchor="middle">14 entities on P3</text>
+      <text class="s" x="1067" y="187" text-anchor="middle">Amount 6.5% · 14.8% · 23.0%</text>
+      <text class="s" x="1067" y="202" text-anchor="middle">Period 2009 · 2008 · 2007</text>
+      <text class="s" x="1067" y="215" text-anchor="middle">Account "effective tax rate"</text>
+      <path class="ar" d="M958 184 H823" marker-end="url(#f3a)"/>
+      <text class="lbl" x="890" y="177" text-anchor="middle">mentioned in</text>
+
+      <!-- S -> P anchors -->
+      <path class="ar" d="M92 250 L130 208" marker-end="url(#f3a)"/><path class="ar" d="M210 250 L172 208" marker-end="url(#f3a)"/>
+      <path class="ar" d="M328 250 L366 208" marker-end="url(#f3a)"/><path class="ar" d="M446 250 L408 208" marker-end="url(#f3a)"/>
+      <path class="ar" d="M564 250 L700 208" marker-end="url(#f3a)"/><path class="ar" d="M682 250 L728 208" marker-end="url(#f3a)"/>
+      <path class="ar" d="M800 250 L756 208" marker-end="url(#f3a)"/><path class="ar" d="M918 250 L784 208" marker-end="url(#f3a)"/>
+
+      <!-- Tier 1: S nodes (x = 40 + i*118, w 104) -->
+      <rect class="b-code" x="40" y="250" width="104" height="58" rx="4"/><text class="t" x="92" y="268" text-anchor="middle">S1</text><text class="s" x="92" y="284" text-anchor="middle">FY2008</text><text class="s" x="92" y="299" text-anchor="middle">reported 14.8</text>
+      <rect class="b-code" x="158" y="250" width="104" height="58" rx="4"/><text class="t" x="210" y="268" text-anchor="middle">S2</text><text class="s" x="210" y="284" text-anchor="middle">FY2009</text><text class="s" x="210" y="299" text-anchor="middle">reported 6.5</text>
+      <rect class="b-code" x="276" y="250" width="104" height="58" rx="4"/><text class="t" x="328" y="268" text-anchor="middle">S3</text><text class="s" x="328" y="284" text-anchor="middle">FY2008</text><text class="s" x="328" y="299" text-anchor="middle">restated 22.4</text>
+      <rect class="b-code" x="394" y="250" width="104" height="58" rx="4"/><text class="t" x="446" y="268" text-anchor="middle">S4</text><text class="s" x="446" y="284" text-anchor="middle">FY2009</text><text class="s" x="446" y="299" text-anchor="middle">restated 30.8</text>
+      <rect class="b-llm" x="512" y="250" width="104" height="58" rx="4"/><text class="t" x="564" y="268" text-anchor="middle">S5</text><text class="s" x="564" y="284" text-anchor="middle">2009 fall due to</text><text class="s" x="564" y="299" text-anchor="middle">N. Am. earnings</text>
+      <rect class="b-llm" x="630" y="250" width="104" height="58" rx="4"/><text class="t" x="682" y="268" text-anchor="middle">S6</text><text class="s" x="682" y="284" text-anchor="middle">… no matching fall</text><text class="s" x="682" y="299" text-anchor="middle">in deductions</text>
+      <rect class="b-llm" x="748" y="250" width="104" height="58" rx="4"/><text class="t" x="800" y="268" text-anchor="middle">S7</text><text class="s" x="800" y="284" text-anchor="middle">2008 fall due to</text><text class="s" x="800" y="299" text-anchor="middle">intl. tax structure</text>
+      <rect class="b-llm" x="866" y="250" width="104" height="58" rx="4"/><text class="t" x="918" y="268" text-anchor="middle">S8</text><text class="s" x="918" y="284" text-anchor="middle">2008 fall due to</text><text class="s" x="918" y="299" text-anchor="middle">geographic mix</text>
+
+      <!-- cite lanes (decision -> S5, S7 at y=336; -> N1, N2, N4 at y=362) -->
+      <path class="ar-cite" d="M1030 400 V336 H564 V310" marker-end="url(#f3k)"/>
+      <path class="ar-cite" d="M1050 400 V336 H800 V310" marker-end="url(#f3k)"/>
+      <path class="ar-cite" d="M1070 400 V362 H680 V378" marker-end="url(#f3k)"/>
+      <path class="ar-cite" d="M1090 400 V362 H340 V378" marker-end="url(#f3k)"/>
+      <path class="ar-cite" d="M1110 400 V362 H170 V378" marker-end="url(#f3k)"/>
+
+      <!-- derived-from edges N -> S -->
+      <path class="ar-code" d="M150 380 L96 310" marker-end="url(#f3c)"/><path class="ar-code" d="M190 380 L320 310" marker-end="url(#f3c)"/>
+      <path class="ar-code" d="M320 380 L216 310" marker-end="url(#f3c)"/><path class="ar-code" d="M360 380 L440 310" marker-end="url(#f3c)"/>
+
+      <!-- Tier 2: N nodes -->
+      <rect class="b-code" x="100" y="380" width="140" height="62" rx="4"/><text class="t" x="170" y="398" text-anchor="middle">N1 · restatement Δ</text><text class="s" x="170" y="414" text-anchor="middle">FY2008 14.8 → 22.4</text><text class="s" x="170" y="430" text-anchor="middle">+7.6 (+51%)</text>
+      <rect class="b-code" x="270" y="380" width="140" height="62" rx="4"/><text class="t" x="340" y="398" text-anchor="middle">N2 · restatement Δ</text><text class="s" x="340" y="414" text-anchor="middle">FY2009 6.5 → 30.8</text><text class="s" x="340" y="430" text-anchor="middle">+24.3 (+374%)</text>
+      <rect class="b-code" x="440" y="380" width="140" height="62" rx="4"/><text class="t" x="510" y="398" text-anchor="middle">N3 · year-on-year</text><text class="s" x="510" y="414" text-anchor="middle">reported −8.3</text><text class="s" x="510" y="430" text-anchor="middle">restated +8.4 (P1, P2)</text>
+      <rect class="b-code" x="610" y="380" width="140" height="62" rx="4"/><text class="t" x="680" y="398" text-anchor="middle">N4 · direction</text><text class="s" x="680" y="414" text-anchor="middle">fall does NOT survive</text><text class="s" x="680" y="430" text-anchor="middle">restatement (P1, P2)</text>
+      <rect class="b-code" x="780" y="380" width="140" height="62" rx="4"/><text class="t" x="850" y="398" text-anchor="middle">N5 · unit warning</text><text class="s" x="850" y="414" text-anchor="middle">false alarm: key</text><text class="s" x="850" y="430" text-anchor="middle">ends in _pct (bug)</text>
+
+      <!-- boundary -->
+      <line class="bound" x1="40" y1="478" x2="960" y2="478"/>
+      <text class="lbl-key" x="955" y="472" text-anchor="end">↑ citable</text>
+      <text class="lbl-key" x="955" y="492" text-anchor="end">↓ never citable</text>
+
+      <!-- supports edges H -> N (S ids written in the box) -->
+      <path class="ar-llm" d="M190 520 L330 444" marker-end="url(#f3l)"/>
+      <path class="ar-llm" d="M420 520 L665 444" marker-end="url(#f3l)"/>
+      <path class="ar-llm" d="M610 520 L190 444" marker-end="url(#f3l)"/>
+      <path class="ar-llm" d="M840 520 L700 444" marker-end="url(#f3l)"/>
+
+      <!-- Tier 3 -->
+      <rect class="b-llm" x="75" y="520" width="190" height="74" rx="4"/><text class="t" x="170" y="539" text-anchor="middle">H1 · challenge</text><text class="s" x="170" y="556" text-anchor="middle">2009 earnings-fall story is</text><text class="s" x="170" y="571" text-anchor="middle">contradicted by the restatement</text><text class="m" x="170" y="587" text-anchor="middle">supports: S2 S4 N2</text>
+      <rect class="b-llm" x="305" y="520" width="190" height="74" rx="4"/><text class="t" x="400" y="539" text-anchor="middle">H2 · mitigating</text><text class="s" x="400" y="556" text-anchor="middle">reported fall may still reflect</text><text class="s" x="400" y="571" text-anchor="middle">the earnings change</text><text class="m" x="400" y="587" text-anchor="middle">supports: N4 S2 S4</text>
+      <rect class="b-llm" x="535" y="520" width="190" height="74" rx="4"/><text class="t" x="630" y="539" text-anchor="middle">H3 · challenge</text><text class="s" x="630" y="556" text-anchor="middle">2008 tax-structure story is</text><text class="s" x="630" y="571" text-anchor="middle">inconsistent with restated rate</text><text class="m" x="630" y="587" text-anchor="middle">supports: S1 S3 N1</text>
+      <rect class="b-llm" x="765" y="520" width="190" height="74" rx="4"/><text class="t" x="860" y="539" text-anchor="middle">H4 · mitigating</text><text class="s" x="860" y="556" text-anchor="middle">2008 restatement may be</text><text class="s" x="860" y="571" text-anchor="middle">unrelated to the stated driver</text><text class="m" x="860" y="587" text-anchor="middle">supports: S1 S3 N4</text>
+
+      <!-- decision -->
+      <rect class="b-key" x="990" y="400" width="185" height="110" rx="4"/>
+      <text class="t" x="1082" y="422" text-anchor="middle">Decision (call 2)</text>
+      <text class="m" x="1082" y="442" text-anchor="middle">attribution_correct</text>
+      <text class="m" x="1082" y="457" text-anchor="middle">= false (gold: false)</text>
+      <text class="s" x="1082" y="476" text-anchor="middle">confidence 0.85</text>
+      <text class="s" x="1082" y="494" text-anchor="middle">H1–H4 listed unsupported</text>
+
+      <!-- legend -->
+      <g transform="translate(40 625)">
+        <path class="ar" d="M0 0 H34" marker-end="url(#f3a)"/><text class="lbl" x="42" y="4">contains / anchored in</text>
+        <path class="ar-code" d="M200 0 H234" marker-end="url(#f3c)"/><text class="lbl" x="242" y="4">derived from (code)</text>
+        <path class="ar-llm" d="M390 0 H424" marker-end="url(#f3l)"/><text class="lbl" x="432" y="4">supports (hypothesis)</text>
+        <path class="ar-cite" d="M590 0 H624" marker-end="url(#f3k)"/><text class="lbl" x="632" y="4">cited by the decision</text>
+        <rect class="b-code" x="790" y="-7" width="16" height="14" rx="2"/><text class="lbl" x="812" y="4">made by code</text>
+        <rect class="b-llm" x="910" y="-7" width="16" height="14" rx="2"/><text class="lbl" x="932" y="4">proposed by the LLM, then checked</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption><b>The decision's justification is the five red edges, and all of them land above the dashed line.</b> S1–S4 are table cells and N1–N5 are arithmetic, all produced by code. S5–S8 are causal claims the LLM extracted from management's sentences; each was kept only because its quote was found word for word in P3. The four hypotheses argue both sides and are visible to the decision, but the decision cites none of them and lists all four as unsupported. The prediction is correct. Two imperfections are visible in this real output. The 14 entities include 6 duplicates (code and the LLM found the same amounts and years). N5 is a false unit warning, because the builder does not recognise <code>_pct</code> keys. Source: <code>runs/irv_t1_gpt-oss-120b__audit_graph_*/predictions.jsonl</code>, field <code>method.graph</code>.</figcaption>
+  </figure>
+</main>

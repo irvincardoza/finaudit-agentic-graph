@@ -4,5 +4,8 @@ __pycache__/
 .env
 *.egg-info/
 runs/
+data/staging/
+data/recon/*/raw/
 .pytest_cache/
 graph3d.html
+.cache/

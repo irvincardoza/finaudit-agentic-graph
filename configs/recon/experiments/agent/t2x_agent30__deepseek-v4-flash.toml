@@ -1,0 +1,82 @@
+# Agentic full-filing graph (protocol item 9, 2026-12-04): judge + extractor + failure analyst, all deepseek-v4-flash.
+# task2: 30 examples. Context = the ORIGINAL filing only (sources ending _orig / _filing).
+[run]
+dataset_dir = "data/recon/irvin_t2"
+task = "task2"
+example_ids = ["ex_case_irv_t2htz_t2", "ex_case_irv_t2ups_t2", "ex_case_irv_t2vmw_t2", "ex_case_irv_t2gtat_t2", "ex_case_irv_t2ocn_t2", "ex_case_irv_t2elan_t2", "ex_case_irv_t2ua_t2", "ex_case_irv_t2hpq_t2", "ex_case_irv_t2wl_t2", "ex_case_irv_t2myl_t2", "ex_case_irv_t2car_t2", "ex_case_irv_t2fdx_t2", "ex_case_irv_t2ctxs_t2", "ex_case_irv_t2asys_t2", "ex_case_irv_t2zts_t2", "ex_case_irv_t2lulu_t2", "ex_case_irv_t2chd_t2", "ex_case_irv_t2mtb_t2", "ex_case_irv_t2slb_t2", "ex_case_irv_t2idxx_t2", "ex_case_irv_t2wfc_t2", "ex_case_irv_t2yhoo_t2", "ex_case_irv_t2fb_t2", "ex_case_irv_t2blkb_t2", "ex_case_irv_t2admp_t2", "ex_case_irv_t2umpq_t2", "ex_case_irv_t2tzoo_t2", "ex_case_irv_t2wday_t2", "ex_case_irv_t2yeti_t2", "ex_case_irv_t2hrow_t2"]
+threshold = 0.8
+max_rounds = 10
+min_rounds = 2
+max_cost_usd = 0.5
+
+[judge]
+prompt_per_mtok = 0.09
+completion_per_mtok = 0.18
+model = "deepseek/deepseek-v4-flash"
+temperature = 0.0
+omit_temperature = false
+omit_seed = false
+max_tokens = 1500
+seed = 13
+response_format = "none"
+strict_model_match = true
+max_retries = 5
+backoff_base = 4.0
+timeout_s = 600.0
+accepted_returned_models = ["deepseek/deepseek-v4-flash-20260423"]
+[judge.reasoning]
+enabled = false
+[judge.provider]
+only = ["deepinfra/fp8"]
+allow_fallbacks = false
+require_parameters = true
+data_collection = "deny"
+
+
+[extractor]
+prompt_per_mtok = 0.09
+completion_per_mtok = 0.18
+model = "deepseek/deepseek-v4-flash"
+temperature = 0.0
+omit_temperature = false
+omit_seed = false
+max_tokens = 1200
+seed = 13
+response_format = "none"
+strict_model_match = true
+max_retries = 5
+backoff_base = 4.0
+timeout_s = 600.0
+accepted_returned_models = ["deepseek/deepseek-v4-flash-20260423"]
+[extractor.reasoning]
+enabled = false
+[extractor.provider]
+only = ["deepinfra/fp8"]
+allow_fallbacks = false
+require_parameters = true
+data_collection = "deny"
+
+
+[analyst]
+prompt_per_mtok = 0.09
+completion_per_mtok = 0.18
+model = "deepseek/deepseek-v4-flash"
+temperature = 0.0
+omit_temperature = false
+omit_seed = false
+max_tokens = 800
+seed = 13
+response_format = "none"
+strict_model_match = true
+max_retries = 5
+backoff_base = 4.0
+timeout_s = 600.0
+accepted_returned_models = ["deepseek/deepseek-v4-flash-20260423"]
+[analyst.reasoning]
+enabled = false
+[analyst.provider]
+only = ["deepinfra/fp8"]
+allow_fallbacks = false
+require_parameters = true
+data_collection = "deny"
+

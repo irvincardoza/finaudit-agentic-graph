@@ -1,0 +1,38 @@
+# PROPOSED bounded pilot. NOT RUN. Requires: (1) a source packet ingested into data/research,
+# (2) human-reviewed examples (afb review-export / review-import), (3) an explicit model id,
+# (4) current pricing, (5) approval of `afb plan` output. See README "Pilot".
+[experiment]
+name = "pilot_v0"
+dataset_dir = "data/research"
+tasks = ["task1", "task2", "task3"]
+mode = "formal"                 # rejects unreviewed examples
+max_examples_per_task = 3       # 3 tasks x 3 = at most 9 examples (<= 10 total cap for the first pilot)
+selection_seed = 13
+parse_mode = "strict"           # paper: "valid JSON with exactly these keys"
+invalid_policy = "count_as_wrong"
+class_universe = "declared"     # macro-F1 also reported under the other two universes
+rouge_primary_stemmer = false   # stemmed variant always reported alongside
+output_dir = "runs"
+
+[model]
+# model = "<vendor>/<exact-model-id>"   # or env OPENROUTER_MODEL; pick from `afb models-list --live`
+temperature = 0.0
+max_tokens = 400                # strict per-response completion cap (raise only for reasoning models)
+response_format = "none"        # paper-faithful: JSON requested in the prompt only
+strict_model_match = true
+[model.provider]
+allow_fallbacks = false         # no silent provider fallback
+data_collection = "deny"
+
+# [pricing]   # fill from the live catalog (USD per MILLION tokens) before any paid run
+# prompt_per_mtok = 0.0
+# completion_per_mtok = 0.0
+# source = "openrouter /models"
+# retrieved_at = "YYYY-MM-DD"
+
+[limits]
+max_requests = 10
+max_cost_usd = 0.25
+
+[repair]
+enabled = false                 # if enabled, repair calls/cost are reported separately; originals are always kept

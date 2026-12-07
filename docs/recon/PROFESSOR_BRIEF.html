@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>AuditFraudBench: paper and our reconstruction</title>
+<style>
+@page { size: Letter; margin: 0.75in 0.8in; }
+body { font-family: Georgia, "Times New Roman", serif; font-size: 10.6pt; line-height: 1.42; color: #1a1a1a; }
+h1 { font-size: 18pt; margin: 0 0 2pt; }
+.sub { color: #555; font-size: 10pt; margin-bottom: 12pt; }
+h2 { font-size: 13pt; margin: 16pt 0 5pt; border-bottom: 1px solid #bbb; padding-bottom: 2pt; break-after: avoid; }
+h3 { font-size: 11pt; margin: 10pt 0 3pt; break-after: avoid; }
+p { margin: 0 0 7pt; text-align: justify; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 9pt; font-size: 9.4pt; break-inside: avoid; }
+th, td { border: 1px solid #c8c8c8; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #f0f0f0; }
+td.n { text-align: right; white-space: nowrap; }
+.box { border: 1px solid #999; background: #f7f7f7; padding: 6pt 8pt; margin: 6pt 0 9pt; break-inside: avoid; }
+.warn { border-left: 3px solid #a33; padding-left: 7pt; }
+ul { margin: 0 0 7pt 16pt; padding: 0; } li { margin-bottom: 2pt; }
+.small { font-size: 9pt; color: #444; }
+.pb { break-before: page; }
+</style></head><body>
+
+<h1>AuditFraudBench: what the paper does, and what we are doing</h1>
+<div class="sub">Briefing for a non-technical reader &middot; 23 November 2026 &middot; Paper: Liu et&nbsp;al., arXiv:2606.08345v1 &middot; Our project: an independent reconstruction (we do not have the authors' data or code)</div>
+
+<div class="box"><b>In one paragraph.</b> The paper builds an exam for AI language models from real SEC fraud cases and reports that models do poorly. We rebuilt the exam from public SEC documents to check it. We found that the paper's headline numbers are hard to interpret: two of its three tasks contain only &ldquo;misleading&rdquo; examples, so a model that always answers &ldquo;misleading&rdquo; would score 100%. We therefore add clean comparison examples, use measures that cannot be fooled by one-sided data, and require human-checked answers before reporting any formal result. Our current numbers are early and provisional.</div>
+
+<h2>1. What the AuditFraudBench paper does</h2>
+<p>The authors take SEC enforcement cases called AAERs (Accounting and Auditing Enforcement Releases), in which the SEC found that a company misreported its accounts. For each case they collect the company's original annual or quarterly report (10-K / 10-Q), the corrected version filed later (a restatement, 10-K/A), and the SEC's own description of the misconduct. From these they build three tasks that ask whether a model can notice the problem the way an auditor would.</p>
+
+<table>
+<tr><th style="width:18%">Task</th><th style="width:44%">What the model is shown</th><th>What it must answer</th></tr>
+<tr><td><b>1. Profit source attribution</b></td><td>The originally reported figures, the restated figures, and management's explanation of why results changed.</td><td>Is management's explanation <i>correct</i> (true/false)? If not, what really drove the change?</td></tr>
+<tr><td><b>2. Misleading narrative</b></td><td>One paragraph from the company's report, and nothing else.</td><td>Is the paragraph misleading (true/false), and why?</td></tr>
+<tr><td><b>3. Fraud pattern</b></td><td>A description of the misconduct taken from the SEC order.</td><td>Which of five types: Revenue Timing, Accounting Estimate, Earnings Smoothing, Expense Deferral, Narrative Distortion.</td></tr>
+</table>
+
+<p><b>Data and models.</b> The benchmark covers 84 companies and 84 AAER cases: 34 Task 1 items, 294 Task 2 items and 295 Task 3 items. Labels were extracted with the help of an AI model (DeepSeek) and spot-checked; no agreement between independent human annotators is reported. The paper tests eight models from the GPT, DeepSeek and Qwen families (including &ldquo;reasoning&rdquo; versions), each run once at temperature 0.</p>
+
+<p><b>How they evaluate, and why.</b> For the true/false and category answers they use accuracy, precision, recall and F1 (Table 2 shows accuracy and F1). For the written explanation they use ROUGE, which counts words shared between the model's explanation and a reference explanation. They report two versions: <i>conditional</i> ROUGE scores explanations only where the label was right, and <i>gated</i> ROUGE gives zero to any explanation attached to a wrong label. Their stated reason for the gated version is to stop a wrong answer from earning credit through surface word overlap. Their aim is a benchmark showing that current models struggle to combine financial figures, disclosure wording, restatement evidence and known fraud mechanisms, and a testbed for &ldquo;evidence-grounded&rdquo; evaluation in auditing.</p>
+
+<h3>The scores they report (Table 2 of the paper)</h3>
+<table>
+<tr><th>Model</th><th>Task 1 Acc / F1</th><th>Task 2 Acc / F1</th><th>Task 3 Acc / F1</th></tr>
+<tr><td>GPT-5.5</td><td class="n">1.000 / 1.000</td><td class="n">0.041 / 0.039</td><td class="n">0.522 / 0.484</td></tr>
+<tr><td>GPT-4.1</td><td class="n">1.000 / 1.000</td><td class="n">0.061 / 0.058</td><td class="n">0.478 / 0.320</td></tr>
+<tr><td>DeepSeek-V4-flash</td><td class="n">1.000 / 1.000</td><td class="n">0.065 / 0.061</td><td class="n">0.420 / 0.355</td></tr>
+<tr><td>DeepSeek-V4-pro</td><td class="n">0.971 / 0.493</td><td class="n">0.058 / 0.055</td><td class="n">0.495 / 0.319</td></tr>
+<tr><td>Qwen3-8B</td><td class="n">1.000 / 1.000</td><td class="n">0.041 / 0.078</td><td class="n">0.505 / 0.362</td></tr>
+<tr><td>Qwen3-8B (reasoning)</td><td class="n">0.971 / 0.985</td><td class="n">0.095 / 0.174</td><td class="n">0.512 / 0.338</td></tr>
+<tr><td>Qwen3-32B</td><td class="n">1.000 / 1.000</td><td class="n">0.058 / 0.109</td><td class="n">0.434 / 0.271</td></tr>
+<tr><td>Qwen3-32B (reasoning)</td><td class="n">0.971 / 0.985</td><td class="n">0.245 / 0.393</td><td class="n">0.505 / 0.334</td></tr>
+</table>
+<p class="small">Best explanation scores: Task 1 ROUGE-1 0.249 and ROUGE-L 0.172 (GPT-5.5, conditional). Numbers are copied from the paper; we did not re-run their models.</p>
+
+<h3>What these numbers do and do not show</h3>
+<ul>
+<li><b>Task 1 near 100% is not evidence of skill.</b> All 34 items have the same answer (&ldquo;explanation is incorrect&rdquo;), so always giving that answer scores 1.000.</li>
+<li><b>Task 2 &ldquo;accuracy&rdquo; is really recall.</b> All 294 items are misleading, so accuracy is simply the share the model flagged. It says nothing about false alarms, because there are no clean passages to raise a false alarm on.</li>
+<li><b>The F1 column mixes two formulas.</b> On an all-positive set, a plain F1 equals 2a/(1+a), where a is accuracy; the Qwen rows match that. The GPT and DeepSeek rows with accuracy below 1 match a/(1+a) instead (for example 0.065 &rarr; 0.061), which is what you get by averaging in a zero score for the empty &ldquo;not misleading&rdquo; class. Rows computed the two ways are not comparable.</li>
+<li><b>ROUGE rewards wording, not correctness.</b> The paper's own appendix shows a correct Task 3 diagnosis scoring only 0.14, because the reference explanation lists legal statutes while the model described the accounting.</li>
+<li><b>No uncertainty is reported</b>: one run per model, no confidence intervals, no annotator agreement.</li>
+</ul>
+
+<h2 class="pb">2. What we are doing, and our end goals</h2>
+<p>We are rebuilding the three tasks from public SEC documents so that every example can be traced to an exact sentence in an exact filing, and we are fixing the evaluation so that its numbers mean something. Our research goals are: (1) a benchmark whose Tasks 1 and 2 contain both misleading and clean examples, ideally clean examples from the <i>same</i> companies so a model cannot succeed by recognising famous fraud cases; (2) labels checked by humans, with a second independent annotator and a measure of their agreement (Cohen's kappa, target 0.70 or higher); (3) development and test sets split by company, so nothing is tuned on the test data; (4) evaluation measures that cannot be fooled by one-sided data and that report uncertainty; and (5) only then, testing methods that help models genuinely discriminate misleading from clean reporting, compared fairly against the paper's original prompts.</p>
+
+<h3>How the system is built: each layer supports the next</h3>
+<table>
+<tr><th style="width:4%">#</th><th style="width:20%">Layer</th><th style="width:44%">What it does, in plain words</th><th>Why the next layer depends on it</th></tr>
+<tr><td>1</td><td>Sources</td><td>SEC enforcement orders, the original 10-K/10-Q filings, and later corrected filings.</td><td>Every example must come from a real public document.</td></tr>
+<tr><td>2</td><td>Download and storage</td><td>Documents are fetched politely from the SEC (identified, one request per second) and a fingerprint (hash) of the exact file is stored.</td><td>Anyone can later prove the text was not altered.</td></tr>
+<tr><td>3</td><td>Text extraction</td><td>Converts each web page or PDF into plain text.</td><td>Quotes need a fixed text to point into.</td></tr>
+<tr><td>4</td><td>Evidence quotes</td><td>Cuts exact sentences out of that text, records their position, and marks each as either <i>shown to the model</i> or <i>used only for grading</i>.</td><td>Keeps the answer key away from the model.</td></tr>
+<tr><td>5</td><td>Examples</td><td>Packs the shown quotes into one exam question, with a <i>proposed</i> answer drafted by an AI.</td><td>Gives the model a question and the grader a draft key.</td></tr>
+<tr><td>6</td><td>Human review</td><td>A person accepts or corrects each proposed answer. Only then does it become a trusted (&ldquo;gold&rdquo;) answer.</td><td>Without this, all scores are provisional. <b>This is where we are blocked today.</b></td></tr>
+<tr><td>7</td><td>Leak check</td><td>Builds the prompt only from the shown quotes and refuses if any answer, note or hidden text would slip in.</td><td>The model must not see the answer.</td></tr>
+<tr><td>8</td><td>Model call</td><td>Sends the paper's exact prompt to the model. Paid runs need an approved, fingerprinted plan and stop automatically on cost limits or anomalies.</td><td>Produces answers under controlled, repeatable conditions.</td></tr>
+<tr><td>9</td><td>Reading the answer</td><td>Reads the model's reply strictly as the paper does; a malformed reply counts as wrong. A more lenient reading is reported separately, never swapped in silently.</td><td>Turns free text into a true/false or a category.</td></tr>
+<tr><td>10</td><td>Scoring and audits</td><td>Computes the measures in Section 3, and checks that every stored answer traces back to its exact prompt and source document.</td><td>Gives numbers that can be defended and re-checked.</td></tr>
+</table>
+
+<h3>What travels from the filing to the model</h3>
+<table>
+<tr><th style="width:12%">Task</th><th style="width:48%">Shown to the model</th><th>Kept hidden (grader only)</th></tr>
+<tr><td>Task 1</td><td>Management's explanation, quoted word for word from the original filing; and the reported and restated figures as two small tables. The figures are entered by hand but the system refuses to build an example unless every figure appears in a verified quote from the filing.</td><td>The SEC order, the restatement's account of what went wrong, the answer.</td></tr>
+<tr><td>Task 2</td><td>One paragraph, quoted word for word from the original 10-K or 10-Q. Nothing else.</td><td>The SEC order, the restatement, the answer. (This is why Task 2 is hard: a paragraph can read fine on its own.)</td></tr>
+<tr><td>Task 3</td><td>The description of the misconduct, quoted word for word from the SEC order.</td><td>The category and the reference explanation.</td></tr>
+</table>
+<p class="small">The model receives the paper's three prompt templates unchanged; we add no summaries or hints. Some of our team's newer multi-step methods add extra prompt text built from these same inputs; those extra steps are not re-scanned by the leak check, which we have recorded as a known gap.</p>
+
+<h2 class="pb">3. How we evaluate, and why</h2>
+<p><b>The basic problem.</b> When every example has the same answer, accuracy measures how often a model gives that answer, not whether it can tell cases apart. We therefore always show what a model that gives the same answer every time would score, and we use measures that treat the two kinds of mistake (missing a misleading case, and wrongly accusing a clean one) separately. Because our data sets are small, every number carries a range of plausible values.</p>
+
+<table>
+<tr><th style="width:24%">Measure</th><th>What it is, in one sentence</th></tr>
+<tr><td><b>Constant-answer baseline</b></td><td>The score a model would get by always answering &ldquo;misleading&rdquo; (or always &ldquo;not misleading&rdquo;); any real result must beat it.</td></tr>
+<tr><td><b>TPR</b> (true positive rate, also called recall or sensitivity)</td><td>Of all the truly misleading cases, the share the model correctly flagged.</td></tr>
+<tr><td><b>TNR</b> (true negative rate, also called specificity)</td><td>Of all the truly clean cases, the share the model correctly left unflagged.</td></tr>
+<tr><td><b>Balanced accuracy</b></td><td>The average of TPR and TNR, so a model that always gives the same answer scores exactly 0.5 however unbalanced the data.</td></tr>
+<tr><td><b>MCC</b> (Matthews correlation coefficient)</td><td>A single score from &minus;1 to +1 that measures how well the model's answers track the truth, where 0 means no better than chance.</td></tr>
+<tr><td><b>ROC-AUC</b> (area under the ROC curve)</td><td>If the model gives a probability, the chance that a randomly chosen misleading case is ranked above a randomly chosen clean one (0.5 = no ability to rank).</td></tr>
+<tr><td><b>Macro-F1</b> (Task 3)</td><td>The quality score averaged equally over the five fraud types, so a model cannot do well by always guessing the most common type.</td></tr>
+<tr><td><b>Confusion matrix</b> (Task 3)</td><td>A table of which fraud type was mistaken for which, showing where models get confused.</td></tr>
+<tr><td><b>95% confidence interval</b></td><td>The range in which the true score plausibly lies; for balanced accuracy we resample whole companies, because examples from one company are not independent.</td></tr>
+<tr><td><b>Strict vs lenient reading</b></td><td>Strict counts a badly formatted reply as wrong (as the paper does); lenient forgives one formatting wrapper, so formatting failures are not confused with poor judgment.</td></tr>
+<tr><td><b>Unsupported-claim rate</b></td><td>The share of explanations that mention a dollar amount or year that does not appear in, and cannot be calculated from, what the model was shown.</td></tr>
+</table>
+
+<h3>Why we do not rely on ROUGE</h3>
+<p>ROUGE counts how many words a model's explanation shares with a reference explanation (ROUGE-1: single words; ROUGE-L: the longest run of words appearing in the same order). It cannot tell whether an explanation is right: a correct explanation in different words scores low, and a wrong one that reuses the reference's vocabulary scores high. The paper's own appendix shows this, with a correct diagnosis scoring 0.14 because the reference listed legal statutes. In our case the reference explanations are also AI drafts that no human has checked yet, so scoring one model's words against another model's words would be circular. Finally, &ldquo;conditional&rdquo; ROUGE grades each model on a different subset (only the questions it got right), so models cannot be compared. Instead we check whether the facts in an explanation are actually supported by the input, and we plan a short human rating of whether the explanation names the correct accounting mechanism. We still print ROUGE in each run's report only so readers can compare with the paper.</p>
+
+<h2>4. Where we are (all numbers provisional)</h2>
+<div class="box warn">None of our labels has been reviewed by a human yet, and our sets are small (12 to 51 items), so the results below are development checks, not findings, and cannot be compared with the paper's Table 2.</div>
+<ul>
+<li><b>Presenting evidence as structured facts</b> (15 items, one model): no answer changed compared with the paper's prompt; it only made prompts about 2.8 times longer.</li>
+<li><b>A Task 2 prompt asking &ldquo;what is missing?&rdquo;</b> (12 items): the model flagged almost everything, including 4 of 5 clean passages. Balanced accuracy moved from 0.50 to 0.53, a difference of one item.</li>
+<li><b>Asking for a probability</b> (same 12 items): the model gave 0.10 to every passage, so it could not rank them (AUC 0.50).</li>
+<li><b>A teammate's 11-model comparison</b> (51 items): on Tasks 1 and 2 balanced accuracy stayed between about 0.48 and 0.64 for every method (Task 1 had only 4 items); on Task 3 accuracy was roughly 0.68 to 0.74 under lenient reading. The raw model replies for that run are no longer stored, so it cannot be re-checked.</li>
+</ul>
+<p><b>Next steps.</b> We have collected 12 annual reports from years outside each company's enforcement period and drafted 24 candidate clean passages for a human to judge. The priorities are: human review with a second blind annotator; more matched clean examples; a larger development set split by company; then a fair re-run of the paper's original prompts on several models as the honest baseline, before testing any new method.</p>
+
+<h2>Glossary</h2>
+<p class="small"><b>AAER</b> Accounting and Auditing Enforcement Release (SEC enforcement document). <b>10-K / 10-Q</b> annual / quarterly report filed with the SEC. <b>10-K/A</b> amended (often restated) annual report. <b>MD&amp;A</b> Management's Discussion and Analysis, the section where management explains results. <b>XBRL</b> machine-readable financial data filed with reports. <b>LLM</b> large language model. <b>TP / FP / TN / FN</b> true positive / false positive / true negative / false negative. <b>TPR</b> true positive rate (recall). <b>TNR</b> true negative rate (specificity). <b>MCC</b> Matthews correlation coefficient. <b>AUC</b> area under the ROC curve. <b>ROC</b> receiver operating characteristic. <b>F1</b> balance of precision and recall. <b>CI</b> confidence interval. <b>ROUGE</b> Recall-Oriented Understudy for Gisting Evaluation (word-overlap score). <b>Cohen's kappa</b> agreement between two annotators beyond chance.</p>
+
+</body></html>

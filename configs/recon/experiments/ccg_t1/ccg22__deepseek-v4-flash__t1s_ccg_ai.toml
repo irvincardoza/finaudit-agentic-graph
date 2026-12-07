@@ -1,0 +1,52 @@
+# Claim-Check graph (AI-built) on the 22 human-reviewed Task 1 cases (10 doesn't hold / 12 holds): deepseek-v4-flash x t1s_ccg_ai.
+[experiment]
+name = "ccg22_deepseek-v4-flash__t1s_ccg_ai"
+dataset_dir = "data/recon/irvin_t1_v2_refetch"
+dataset_version = "irvin_t1_v2_refetch"
+mode = "formal"
+tasks = ["task1"]
+example_ids = ["ex_case_irv_aaer3806_t1", "ex_case_irv_aaer4283_t1", "ex_case_irv_aaer4247_t1", "ex_case_irv_aaer4510_t1", "ex_case_irv_aaer4264_t1", "ex_case_irv_aaer4091_t1", "ex_case_irv_aaer4169_t1", "ex_case_irv_aaer3932_t1", "ex_case_irv_aaer3527_t1", "ex_case_irv_aaer4161_t1", "ex_case_irv_aaer4452_t1", "ex_case_irv_aaer3600_t1", "ex_case_irv_aaer3593ctrl_t1", "ex_case_irv_aaer4330ctrl_t1", "ex_case_irv_aaer4417ctrl_t1", "ex_case_irv_xdkng_t1", "ex_case_irv_xtwnk_t1", "ex_case_irv_xbbcp_t1", "ex_case_irv_xhtco_t1", "ex_case_irv_xlfus_t1", "ex_case_irv_xalsk_t1", "ex_case_irv_xcabo_t1"]
+method = "t1s_ccg_ai"
+selection_seed = 13
+parse_mode = "lenient"
+invalid_policy = "count_as_wrong"
+class_universe = "declared"
+rouge_primary_stemmer = false
+output_dir = "runs"
+
+[method]
+name = "baseline"
+
+[model]
+model = "deepseek/deepseek-v4-flash"
+temperature = 0.0
+omit_temperature = false
+omit_seed = false
+max_tokens = 3000
+seed = 13
+response_format = "none"
+strict_model_match = true
+max_retries = 5
+backoff_base = 4.0
+timeout_s = 600.0
+accepted_returned_models = ["deepseek/deepseek-v4-flash-20260423"]
+[model.reasoning]
+enabled = false
+[model.provider]
+only = ["deepinfra/fp8"]
+allow_fallbacks = false
+require_parameters = true
+data_collection = "deny"
+
+[pricing]
+prompt_per_mtok = 0.09
+completion_per_mtok = 0.18
+source = "openrouter /models/deepseek/deepseek-v4-flash/endpoints (tag deepinfra/fp8), read 2026-11-21"
+model_id = "deepseek/deepseek-v4-flash"
+
+[limits]
+max_requests = 22
+max_cost_usd = 0.03
+
+[repair]
+enabled = false

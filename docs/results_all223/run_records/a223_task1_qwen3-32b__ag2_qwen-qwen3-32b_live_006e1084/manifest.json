@@ -1,0 +1,181 @@
+{
+  "afbrecon_version": "0.1.0",
+  "created_at": "2026-12-07T03:19:16+00:00",
+  "run_name": "a223_task1_qwen3-32b__ag2",
+  "mode": "development",
+  "banner": [
+    "UNREVIEWED DEVELOPMENT RESULTS",
+    "REAL MODEL / UNREVIEWED DEVELOPMENT DATA / PROVISIONAL SCORES",
+    "EVIDENCE-AUGMENTED CONDITION (E: ag2): uses contemporaneous original-filing context beyond task-visible inputs; NEVER pool into primary comparison"
+  ],
+  "dry_run": false,
+  "plan_id": "006e108471a3e540",
+  "config_hash": "aff69a9cdefc93bdf832c751a59224ab3952e7509757715092b0a1ba2497bbe2",
+  "model_config": {
+    "model": "qwen/qwen3-32b",
+    "temperature": 0.0,
+    "max_tokens": 3000,
+    "seed": 13,
+    "response_format": "none",
+    "provider": {
+      "only": [
+        "deepinfra/fp8"
+      ],
+      "allow_fallbacks": false,
+      "require_parameters": true,
+      "data_collection": "deny"
+    },
+    "reasoning": {
+      "enabled": false
+    },
+    "accepted_returned_models": [
+      "qwen/qwen3-32b-04-28"
+    ],
+    "strict_model_match": true
+  },
+  "model_config_hash": "b621104a6e514e5405a2ae6c37860a087ff723b75d9ea306b1e0dc73c76d8cd1",
+  "prompt_template_hash": "964166d36c0689b42d400fbb09ba2a4789cf553cb219901ca165a50e035576d8",
+  "method": {
+    "name": "ag2",
+    "votes": 1,
+    "vote_temperature": 0.7,
+    "revise": true,
+    "rule_hint": true,
+    "template_hash": "76abb8d973ba926bc0f94c9e404314d2aedc2e1531fdf2dffa8a778a97e513d8",
+    "ag2_version": "auditgraph-v2.0",
+    "ag2_hash": "48a8d6846c45a9e76be12f0715a619248ef9e6eeb5beaaa0e18e6909ee90d54e",
+    "rules_hash": "d1c69db55219db9f7ac0ca9f8ff1670235193fa3956a7ecba218ff0c64e53c59",
+    "t4_hash": "a74b182929eb4ff77b814987bd83ca0d49d25b7972dc5db9e14433429e731a24",
+    "max_revision_rounds": 1,
+    "evidence_augmented": true,
+    "reuse_extraction_run": null
+  },
+  "method_template_hash": "76abb8d973ba926bc0f94c9e404314d2aedc2e1531fdf2dffa8a778a97e513d8",
+  "dataset_selection_sha": "7e5be66b2c944504d234ff6afcc43993b00d1c6250422f70a756c5630c8b3f15",
+  "n_examples": 20,
+  "selection_notes": [
+    "task1: 20 development-eligible (0 excluded by quality checks)"
+  ],
+  "estimate": {
+    "model": "qwen/qwen3-32b",
+    "n_requests_planned": 60,
+    "n_requests_worst_case_with_retries": 360,
+    "prompt_tokens_expected": 234997,
+    "prompt_tokens_conservative": 313153,
+    "completion_tokens_expected": 9000,
+    "completion_tokens_hard_cap": 180000,
+    "token_estimation_method": "chars/4 (expected), chars/3 (conservative) + overhead; NOT a tokenizer count",
+    "pricing": {
+      "prompt_per_mtok": 0.08,
+      "completion_per_mtok": 0.28,
+      "source": "openrouter /models/qwen/qwen3-32b/endpoints (tag deepinfra/fp8), read 2026-11-21",
+      "model_id": "qwen/qwen3-32b"
+    },
+    "cost_usd_expected": 0.021319760000000004,
+    "cost_usd_worst_case_no_retries": 0.07545224,
+    "cost_status": "estimated",
+    "limits": {
+      "max_requests": 60,
+      "max_cost_usd": 0.08,
+      "max_tokens_per_request": 3000
+    },
+    "controls": {
+      "enforced_by_this_client": [
+        "max_tokens=3000 sent with every request (strict per-response completion cap)",
+        "refuses to start if planned requests > max_requests (60)",
+        "refuses to start if worst-case cost estimate > max_cost_usd, or if pricing is unknown",
+        "stops after a response whose reported cost pushes cumulative spend >= max_cost_usd (can overshoot by the in-flight request; cost is only known after the call)",
+        "bounded retries (max_retries=5); 401/402/403 abort the run"
+      ],
+      "NOT_enforceable_client_side": [
+        "provider price changes between estimate and call",
+        "hidden reasoning tokens (counted inside max_tokens by OpenRouter, but billing details vary by provider)",
+        "responses with missing usage.cost (cost then unknown, never assumed zero)"
+      ],
+      "recommended_account_side": [
+        "set a per-key credit limit in the OpenRouter dashboard BEFORE the run (GET /api/v1/key shows limit/limit_remaining)",
+        "use a dedicated, revocable key for the pilot and fund only the amount you accept to lose"
+      ]
+    },
+    "estimate_id": "db913ce5f796b868",
+    "method": {
+      "name": "ag2",
+      "votes": 1,
+      "vote_temperature": 0.7,
+      "revise": true,
+      "rule_hint": true,
+      "template_hash": "76abb8d973ba926bc0f94c9e404314d2aedc2e1531fdf2dffa8a778a97e513d8",
+      "ag2_version": "auditgraph-v2.0",
+      "ag2_hash": "48a8d6846c45a9e76be12f0715a619248ef9e6eeb5beaaa0e18e6909ee90d54e",
+      "rules_hash": "d1c69db55219db9f7ac0ca9f8ff1670235193fa3956a7ecba218ff0c64e53c59",
+      "t4_hash": "a74b182929eb4ff77b814987bd83ca0d49d25b7972dc5db9e14433429e731a24",
+      "max_revision_rounds": 1,
+      "evidence_augmented": true,
+      "reuse_extraction_run": null
+    },
+    "n_examples": 20,
+    "max_calls_per_example": {
+      "task1": 3
+    },
+    "request_count_note": "n_requests_planned is the WORST CASE over all examples (every vote and revision round each)",
+    "ag2_spine_sha256": "67fba824e9ed0b5956cd3a220a9d8dbf0930ea9ddc2a8a064f6620fee4ad8866"
+  },
+  "stop_reason": null,
+  "dataset_version": "reviewed_v2",
+  "code_sha256": "735fc748331b3cea76eea8ce0044eb630235abfb097eb91cad391c9e3e3aee66",
+  "code_identification": "content hash of src/**/*.py + uv.lock",
+  "example_ids": [
+    "ex_case_archerda_aaer4582_b3_t1_adm_01",
+    "ex_case_barrettb_aaer3977_b3_t1_bbsi_01",
+    "ex_case_barrettb_aaer3977_b3_t1_bbsi_02",
+    "ex_case_cpiaeros_aaer4510_b3_t1_cpi_01",
+    "ex_case_cpiaeros_aaer4510_b3_t1_cpi_02",
+    "ex_case_cpiaeros_aaer4510_b3_t1_cpi_03",
+    "ex_case_fluorcor_rel3498292_b3_t1_flr_02",
+    "ex_case_granitec_aaer4325_b3_t1b_gva_2017_materials_revenue",
+    "ex_case_granitec_aaer4325_b3_t1b_gva_2018_transportation_gross_profit",
+    "ex_case_khc_aaer4248_t1",
+    "ex_case_mat_aaer4355_t1",
+    "ex_case_mat_aaer4355_t1_ctrl",
+    "ex_case_maxwellt_aaer3932_b3_t1_mxwl_01",
+    "ex_case_pareteum_aaer4247_b3_t1_pare_01",
+    "ex_case_plugpowe_aaer4452_b3_t1_plug_03",
+    "ex_case_plugpowe_aaer4452_b3_t1_plug_04",
+    "ex_case_powersol_aaer4169_b3_t1_psi_02",
+    "ex_case_pyxusint_aaer3993_b3_t1_pyx_02",
+    "ex_case_singular_aaer4557_b3_t1b_sing_2021_doubtful_accounts",
+    "ex_case_sncr_aaer4302_t1"
+  ],
+  "review_status_of_examples": {
+    "ex_case_cpiaeros_aaer4510_b3_t1_cpi_01": "unreviewed",
+    "ex_case_singular_aaer4557_b3_t1b_sing_2021_doubtful_accounts": "unreviewed",
+    "ex_case_khc_aaer4248_t1": "accepted",
+    "ex_case_sncr_aaer4302_t1": "accepted",
+    "ex_case_powersol_aaer4169_b3_t1_psi_02": "unreviewed",
+    "ex_case_barrettb_aaer3977_b3_t1_bbsi_01": "unreviewed",
+    "ex_case_plugpowe_aaer4452_b3_t1_plug_03": "unreviewed",
+    "ex_case_granitec_aaer4325_b3_t1b_gva_2017_materials_revenue": "unreviewed",
+    "ex_case_pareteum_aaer4247_b3_t1_pare_01": "unreviewed",
+    "ex_case_cpiaeros_aaer4510_b3_t1_cpi_03": "unreviewed",
+    "ex_case_granitec_aaer4325_b3_t1b_gva_2018_transportation_gross_profit": "unreviewed",
+    "ex_case_barrettb_aaer3977_b3_t1_bbsi_02": "unreviewed",
+    "ex_case_pyxusint_aaer3993_b3_t1_pyx_02": "unreviewed",
+    "ex_case_archerda_aaer4582_b3_t1_adm_01": "unreviewed",
+    "ex_case_maxwellt_aaer3932_b3_t1_mxwl_01": "unreviewed",
+    "ex_case_cpiaeros_aaer4510_b3_t1_cpi_02": "unreviewed",
+    "ex_case_mat_aaer4355_t1_ctrl": "accepted",
+    "ex_case_fluorcor_rel3498292_b3_t1_flr_02": "unreviewed",
+    "ex_case_plugpowe_aaer4452_b3_t1_plug_04": "unreviewed",
+    "ex_case_mat_aaer4355_t1": "accepted"
+  },
+  "provider_controls": {
+    "only": [
+      "deepinfra/fp8"
+    ],
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "data_collection": "deny"
+  },
+  "requested_model": "qwen/qwen3-32b",
+  "limit_semantics": "--limit counts examples for method runs"
+}
