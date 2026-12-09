@@ -1,0 +1,55 @@
+# Default model settings. Prices are USD per million tokens: set them to your current price list.
+# Copy this file to change models, the provider ("anthropic" or "openrouter") or the cost cap.
+# With provider = "openrouter" use model ids like "anthropic/claude-opus-5.5".
+
+[run]
+provider = "openrouter"
+max_cost_usd = 6.0          # the run stops when this much has really been spent (cache replays are free)
+temperature = 0.0           # sampling temperature sent to every model; delete the line to use the provider default (1.0 for Anthropic)
+
+# Reasoning roles (planner, judge): the stronger model.
+# Reading roles (explorer, critic, red-flag triage, Task 5 query agent): the cheaper model.
+[models.planner]
+model = "anthropic/claude-opus-5.5"
+max_tokens = 4000
+prompt_per_mtok = 4.0
+completion_per_mtok = 20.0
+
+[models.judge]
+model = "anthropic/claude-opus-5.5"
+max_tokens = 4000
+prompt_per_mtok = 4.0
+completion_per_mtok = 20.0
+
+[models.explorer]
+model = "anthropic/claude-haiku-5.5"
+max_tokens = 2000
+prompt_per_mtok = 0.1
+completion_per_mtok = 0.5
+
+[models.critic]
+model = "anthropic/claude-haiku-5.5"
+max_tokens = 2000
+prompt_per_mtok = 0.1
+completion_per_mtok = 0.5
+
+[models.triage]
+model = "anthropic/claude-haiku-5.5"
+max_tokens = 3000
+prompt_per_mtok = 0.1
+completion_per_mtok = 0.5
+
+[models.query]
+model = "anthropic/claude-haiku-5.5"
+max_tokens = 2000
+prompt_per_mtok = 0.1
+completion_per_mtok = 0.5
+
+# The `dense` baseline (finaudit run ... --method dense): retrieval by meaning with a local embedding model, no API call.
+# Needs the optional package: pip install -e ".[dense]". Vectors are cached per filing in runs/embeddings/.
+[dense]
+model = "Qwen/Qwen3-Embedding-0.6B"
+max_length = 512            # tokens per paragraph or table row; longer ones are cut
+batch_size = 16
+device = ""                 # "" = automatic (GPU if there is one); or "cpu", "cuda", "mps"
+k = 12                      # same number of passages as the BM25 baseline
