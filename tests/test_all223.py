@@ -82,3 +82,24 @@ def test_run_records_gold_source_and_guided_prompt(tmp_path):
 def test_task3_guided_cost_is_not_the_plain_passage_estimate():
     cfg = {"models": {"judge": {"prompt_per_mtok": 1.0, "completion_per_mtok": 1.0}}}
     assert worst_case_usd(cfg, "task3", 10, "passage_guided") > worst_case_usd(cfg, "task3", 10, "passage")
+
+
+def test_batch3_input_source_uses_the_original_10k_and_refuses_the_restated_filing(tmp_path):
+    """Batch 3 source ids end in _d0.._d2. A Task 1 example cites input evidence in the original 10-K (d1) and in the
+    restated filing (d2): only d1 may be used, and an example whose inputs come only from restated filings is refused."""
+    import json
+    import pytest
+    from finaudit.data import input_source_for
+    (tmp_path / "text").mkdir()
+    (tmp_path / "text" / "d1.txt").write_text("original 10-K text")
+    (tmp_path / "text" / "d2.txt").write_text("restated text")
+    srcs = [{"source_id": "src_c_b3_d1", "kind": "10-K", "text_path": "text/d1.txt", "extra": {"form_description": "10-K filed 2015-03-16"}},
+            {"source_id": "src_c_b3_d2", "kind": "other", "text_path": "text/d2.txt", "extra": {"form_description": "restated filing"}}]
+    evs = [{"evidence_id": "e1", "source_id": "src_c_b3_d1", "role": "input_source"},
+           {"evidence_id": "e2", "source_id": "src_c_b3_d2", "role": "input_source"}]
+    (tmp_path / "sources.jsonl").write_text("\n".join(json.dumps(s) for s in srcs))
+    (tmp_path / "evidence.jsonl").write_text("\n".join(json.dumps(e) for e in evs))
+    sid, text = input_source_for(tmp_path, {"example_id": "x", "evidence_ids": ["e1", "e2"]})
+    assert (sid, text) == ("src_c_b3_d1", "original 10-K text")
+    with pytest.raises(ValueError, match="leakage guard"):
+        input_source_for(tmp_path, {"example_id": "y", "evidence_ids": ["e2"]})
