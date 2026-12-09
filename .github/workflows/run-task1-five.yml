@@ -1,0 +1,45 @@
+name: "Run graph agents (Task 1 - the 5 control-filing cases)"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+      IDS: >-
+        ex_case_cpiaeros_aaer4510_b3_t1_cpi_01
+        ex_case_cpiaeros_aaer4510_b3_t1_cpi_02
+        ex_case_cpiaeros_aaer4510_b3_t1_cpi_03
+        ex_case_maxwellt_aaer3932_b3_t1_mxwl_01
+        ex_case_pareteum_aaer4247_b3_t1_pare_01
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e ".[recon]"
+      - name: Restore batch 3 filings from the SEC and extract their text
+        run: |
+          PYTHONPATH=src python scripts/recon/data/restore_raw_from_sec.py data/auditor_sourced_batch3
+          PYTHONPATH=src python scripts/recon/data/extract_text_from_raw.py data/auditor_sourced_batch3
+      - name: Set the cost cap
+        run: sed "s/^max_cost_usd = 6.0 /max_cost_usd = 2.0 /" configs/openrouter.toml > configs/ci.toml
+      - name: Plan (free)
+        run: |
+          finaudit run task1 --dataset all223 --config configs/ci.toml --examples $IDS | tee plan.txt
+          echo "PLAN_ID=$(grep -o 'PLAN ID: [0-9a-f]*' plan.txt | cut -d' ' -f3)" >> "$GITHUB_ENV"
+      - name: Run (paid)
+        run: finaudit run task1 --dataset all223 --config configs/ci.toml --examples $IDS --live --confirm-plan "$PLAN_ID" | tee run.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: task1-five
+          path: |
+            runs/
+            plan.txt
+            run.txt
+            data/staging/restore_report_*.json
