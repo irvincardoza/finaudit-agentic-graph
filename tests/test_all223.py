@@ -103,3 +103,18 @@ def test_batch3_input_source_uses_the_original_10k_and_refuses_the_restated_fili
     assert (sid, text) == ("src_c_b3_d1", "original 10-K text")
     with pytest.raises(ValueError, match="leakage guard"):
         input_source_for(tmp_path, {"example_id": "y", "evidence_ids": ["e2"]})
+
+
+def test_batch3_example_that_also_quotes_a_control_filing_reads_the_filing_under_test(tmp_path):
+    import json
+    from finaudit.data import input_source_for
+    (tmp_path / "text").mkdir()
+    (tmp_path / "text" / "d0.txt").write_text("filing under test")
+    (tmp_path / "text" / "d1.txt").write_text("control")
+    srcs = [{"source_id": "src_c_b3_d0", "kind": "10-K", "text_path": "text/d0.txt", "extra": {"form_description": "10-K filed 2019-04-01 (FY2018, original)"}},
+            {"source_id": "src_c_b3_d1", "kind": "other", "text_path": "text/d1.txt", "extra": {"form_description": "control filing"}}]
+    evs = [{"evidence_id": "e0", "source_id": "src_c_b3_d0", "role": "input_source"},
+           {"evidence_id": "e1", "source_id": "src_c_b3_d1", "role": "input_source"}]
+    (tmp_path / "sources.jsonl").write_text("\n".join(json.dumps(s) for s in srcs))
+    (tmp_path / "evidence.jsonl").write_text("\n".join(json.dumps(e) for e in evs))
+    assert input_source_for(tmp_path, {"example_id": "x", "evidence_ids": ["e0", "e1"]}) == ("src_c_b3_d0", "filing under test")

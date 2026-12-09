@@ -104,6 +104,9 @@ def input_source_for(dataset_dir: str | Path, example: dict[str, Any]) -> tuple[
         return bool(re.search(r"restat|amend", f"{s.get('extra', {}).get('form_description', '')} {s.get('kind', '')}", re.I))
 
     ids = {i for i in all_ids if not _FORBIDDEN.search(i) and not _restated(i)}  # the SEC order or a restated filing can carry input evidence too
+    if len(ids) > 1:  # batch 3 examples can also quote a "control filing" (another year's 10-K): read the filing under test
+        own = {i for i in ids if "control filing" not in src.get(i, {}).get("extra", {}).get("form_description", "").lower()}
+        ids = own or ids
     if all_ids and not ids:  # every source the input came from is a restated filing, order, 8-K ...: never pair it with the original
         raise ValueError(f"{example['example_id']}: input comes only from forbidden sources {sorted(all_ids)} (leakage guard)")
     if len(ids) != 1:
