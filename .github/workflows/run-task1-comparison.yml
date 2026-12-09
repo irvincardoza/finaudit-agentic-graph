@@ -1,0 +1,100 @@
+name: "Task 1 comparison: baselines, ablations and repeats on the same 20 cases"
+
+on:
+  workflow_dispatch:
+    inputs:
+      group:
+        description: "Which runs (worst-case cost): cheap ~$6.5, whole ~$14, walk3 ~$12, all ~$32"
+        type: choice
+        default: cheap
+        options: [cheap, whole, walk3, all]
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        shell: python
+        run: |
+          import json, os
+          group = "${{ inputs.group }}"
+          cheap = [
+            {"name": "passage",          "args": "--method passage",                            "filings": False, "cap": "1.0"},
+            {"name": "passage_rules",    "args": "--method passage_rules",                      "filings": False, "cap": "1.0"},
+            {"name": "bm25",             "args": "--method bm25",                               "filings": True,  "cap": "2.0"},
+            {"name": "walk_shuffle",     "args": "--method walk --ablate shuffle_edges",        "filings": True,  "cap": "5.0"},
+            {"name": "guided_x3",        "args": "--method passage_guided --runs 3",            "filings": False, "cap": "2.0"},
+          ]
+          whole = [{"name": "whole",     "args": "--method whole",                              "filings": True,  "cap": "16.0"}]
+          walk3 = [{"name": "walk_x3",   "args": "--method walk --runs 3",                      "filings": True,  "cap": "13.0"}]
+          inc = {"cheap": cheap, "whole": whole, "walk3": walk3, "all": cheap + whole + walk3}[group]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("matrix=" + json.dumps({"include": inc}) + "\n")
+
+  run:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    env:
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e ".[recon]"
+      - name: Restore batch 3 filings from the SEC and extract their text
+        if: matrix.filings
+        run: |
+          PYTHONPATH=src python scripts/recon/data/restore_raw_from_sec.py data/auditor_sourced_batch3
+          PYTHONPATH=src python scripts/recon/data/extract_text_from_raw.py data/auditor_sourced_batch3
+      - name: Set the cost cap
+        run: sed "s/^max_cost_usd = 6.0 /max_cost_usd = ${{ matrix.cap }} /" configs/openrouter.toml > configs/ci.toml
+      - name: Plan (free)
+        run: |
+          finaudit run task1 ${{ matrix.args }} --dataset all223 --config configs/ci.toml | tee plan.txt
+          echo "PLAN_ID=$(grep -o 'PLAN ID: [0-9a-f]*' plan.txt | cut -d' ' -f3)" >> "$GITHUB_ENV"
+      - name: Run (paid)
+        run: finaudit run task1 ${{ matrix.args }} --dataset all223 --config configs/ci.toml --live --confirm-plan "$PLAN_ID" | tee run.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m-${{ matrix.name }}
+          path: |
+            runs/
+            plan.txt
+            run.txt
+
+  report:
+    needs: run
+    if: always() && needs.run.result != 'cancelled'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e .
+      - uses: actions/download-artifact@v4
+        with:
+          path: arts
+          pattern: m-*
+      - name: finaudit report (the first folder is the reference)
+        run: |
+          dirs=""
+          for pat in "task1_walk_[0-9a-f]*" "task1_passage_guided_*" "task1_passage_rules_*" "task1_passage_[0-9a-f]*" "task1_whole_*" "task1_bm25_*" "task1_walk_shuffle_edges_*"; do
+            for d in $(find arts -maxdepth 3 -type d -name "$pat" | sort); do dirs="$dirs $d"; done
+          done
+          echo "folders: $dirs"
+          finaudit report $dirs | tee report.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report
+          path: report.txt
