@@ -1,0 +1,33 @@
+name: "Run improved prompt (passage_guided) on the same 20 Task 1 cases"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e .
+      - name: Set the cost cap
+        run: sed "s/^max_cost_usd = 6.0 /max_cost_usd = 1.0 /" configs/openrouter.toml > configs/ci.toml
+      - name: Plan (free)
+        run: |
+          finaudit run task1 --method passage_guided --dataset all223 --config configs/ci.toml | tee plan.txt
+          echo "PLAN_ID=$(grep -o 'PLAN ID: [0-9a-f]*' plan.txt | cut -d' ' -f3)" >> "$GITHUB_ENV"
+      - name: Run (paid)
+        run: finaudit run task1 --method passage_guided --dataset all223 --config configs/ci.toml --live --confirm-plan "$PLAN_ID" | tee run.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: task1-guided
+          path: |
+            runs/
+            plan.txt
+            run.txt
