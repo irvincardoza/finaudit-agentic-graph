@@ -9,7 +9,7 @@ on:
         default: task1
         options: [task1, task2, task3]
       group:
-        description: "Which runs (worst-case cost): cheap ~$6.5, whole ~$14, walk3 ~$12, all ~$32"
+        description: "Which runs (worst-case cost): cheap ~$6.5, whole ~$14, walk3 ~$12 (3 parallel jobs), all ~$32"
         type: choice
         default: cheap
         options: [cheap, whole, walk3, all]
@@ -23,6 +23,10 @@ on:
         type: choice
         default: test_t3
         options: [test_t3, all]
+      repeats:
+        description: "walk3 only: which of the 3 graph-agent repeats to run, e.g. 1,2,3 (all) or 3 (top up a repeat that did not finish)"
+        type: string
+        default: "1,2,3"
       models:
         description: "Who plays the roles: opus_haiku (Opus plans/judges, Haiku explores), deepseek_pair (V4 Pro / V4 Flash), qwen_pair (Qwen3-32B / Qwen3.5-9B). Passage methods use the judge model."
         type: choice
@@ -48,7 +52,10 @@ jobs:
             {"name": "guided_x3",        "args": "--method passage_guided --runs 3",            "filings": False, "cap": "2.0"},
           ]
           whole = [{"name": "whole",     "args": "--method whole",                              "filings": True,  "cap": "16.0"}]
-          walk3 = [{"name": "walk_x3",   "args": "--method walk --runs 3",                      "filings": True,  "cap": "13.0"}]
+          # one job per repeat (same plan id and folder run1..run3): three repeats in one job can pass GitHub's 6-hour job limit
+          reps = sorted({int(x) for x in "${{ inputs.repeats }}".replace(" ", "").split(",") if x})
+          assert reps and set(reps) <= {1, 2, 3}, "repeats must be a comma list from 1,2,3"
+          walk3 = [{"name": f"walk_r{k}", "args": f"--method walk --runs 3 --only-run {k}", "filings": True, "cap": "5.0"} for k in reps]
           inc = {"cheap": cheap, "whole": whole, "walk3": walk3, "all": cheap + whole + walk3}[group]
           task = "${{ inputs.task }}"
           if task == "task3":   # graph and retrieval methods do not apply: run the prompt-only ones whatever the group
@@ -87,10 +94,12 @@ jobs:
           sed "s/^max_cost_usd = 6.0 /max_cost_usd = ${{ matrix.cap }} /" "$cfg" > configs/ci.toml
           grep -E "^max_cost_usd|^model" configs/ci.toml
       - name: Plan (free)
+        shell: bash   # bash -eo pipefail: a crash before `| tee` fails the job instead of passing
         run: |
           finaudit run ${{ inputs.task }} ${{ matrix.args }} --dataset ${{ inputs.dataset }} ${{ inputs.task == 'task3' && inputs.t3_split == 'test_t3' && '--split test_t3' || '' }} --config configs/ci.toml | tee plan.txt
           echo "PLAN_ID=$(grep -o 'PLAN ID: [0-9a-f]*' plan.txt | cut -d' ' -f3)" >> "$GITHUB_ENV"
       - name: Run (paid)
+        shell: bash   # bash -eo pipefail: a crash before `| tee` fails the job instead of passing
         run: finaudit run ${{ inputs.task }} ${{ matrix.args }} --dataset ${{ inputs.dataset }} ${{ inputs.task == 'task3' && inputs.t3_split == 'test_t3' && '--split test_t3' || '' }} --config configs/ci.toml --live --confirm-plan "$PLAN_ID" | tee run.txt
       - uses: actions/upload-artifact@v4
         if: always()
@@ -115,6 +124,7 @@ jobs:
         with:
           path: arts
           pattern: m-*
+          merge-multiple: true   # the walk_r1..r3 jobs each hold one runK of the same folder
       - name: finaudit report (the first folder is the reference)
         run: |
           dirs=""

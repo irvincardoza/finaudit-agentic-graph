@@ -80,3 +80,15 @@ def test_web_app_builds_with_flags_rows_and_links(toy_graph, tmp_path):
     info = write_app(toy_graph, out, "Toy company")
     html = out.read_text()
     assert "__DATA__" not in html and "Toy company" in html and info["flags"] == len(d["flags"])
+
+
+def test_only_run_keeps_the_plan_and_checks_its_range(capsys):
+    # --only-run K must not change the plan id (so its runK folder joins the other repeats) and must be in 1..runs
+    assert main(["run", "task3", "--examples", "ex_case_sncr_aaer4302_t3", "--runs", "3"]) == 0
+    full = capsys.readouterr().out
+    assert main(["run", "task3", "--examples", "ex_case_sncr_aaer4302_t3", "--runs", "3", "--only-run", "2"]) == 0
+    one = capsys.readouterr().out
+    pid = lambda s: s.split("PLAN ID: ")[1].split()[0]
+    assert pid(full) == pid(one)
+    with pytest.raises(SystemExit):
+        main(["run", "task3", "--examples", "ex_case_sncr_aaer4302_t3", "--runs", "3", "--only-run", "4"])

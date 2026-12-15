@@ -95,10 +95,14 @@ def cmd_run(a) -> None:
     plan = runner.plan_id(cfg, a.task, ids, {"method": method, "ablate": ablate, "runs": a.runs, "seed": a.seed})
     how = "graph-walking agents" if method == "walk" else ("one generic tool-using agent" if method == "react" else f"baseline '{method}', no graph walking")
     print(f"{a.task}: {len(ex)} examples from {a.dataset}{' split ' + a.split if a.split else ''}, {how}{' with ablation ' + ', '.join(ablate) if ablate else ''}, {a.runs} run(s)")
-    if not _live_gate(a, plan, a.runs * runner.worst_case_usd(cfg, a.task, len(ex), method), cfg["run"]["max_cost_usd"]):
+    only = getattr(a, "only_run", None)
+    if only is not None and not 1 <= only <= a.runs:
+        raise SystemExit(f"--only-run takes 1..{a.runs}")
+    todo = [only] if only else list(range(1, a.runs + 1))   # --only-run: one repeat of a --runs N plan, same folder/cache salt/seed
+    if not _live_gate(a, plan, len(todo) * runner.worst_case_usd(cfg, a.task, len(ex), method), cfg["run"]["max_cost_usd"]):
         return
     base, spent = Path("runs") / f"{a.task}_{method}{'_' + '+'.join(ablate) if ablate else ''}_{plan}", 0.0
-    for k in range(1, a.runs + 1):
+    for k in todo:
         left = dict(cfg, run={**cfg["run"], "max_cost_usd": float(cfg["run"]["max_cost_usd"]) - spent})
         # a different cache salt per run: with one shared cache every repeat would replay the first run's replies
         client = make_client(left, cache_salt=f"{plan}-run{k}", use_cache=not a.no_cache)
@@ -248,6 +252,7 @@ def main(argv: list[str] | None = None) -> int:
                    help="walk = graph agents (default); the rest are baselines (see docs/experiments.md)")
     p.add_argument("--ablate", nargs="*", metavar="PART", help="switch off a part of the walk: shuffle_edges no_same_number no_planner no_critic no_codecheck")
     p.add_argument("--runs", type=int, default=1, help="independent repeats; each gets its own cache namespace")
+    p.add_argument("--only-run", type=int, help="run only repeat K of a --runs N plan (same plan id, folder runK, seed and cache salt); lets repeats run as separate jobs")
     p.add_argument("--seed", type=int, default=0, help="seed for shuffle_edges")
     p.add_argument("--temperature", type=float, help="override the config's sampling temperature (default 0.0)")
     p.add_argument("--no-cache", action="store_true", help="never read or write the disk cache")
