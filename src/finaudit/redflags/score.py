@@ -17,18 +17,21 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-from ..data import DEFAULT_DATASET, graph_source, load_examples
+from ..data import gold_source, graph_source, load_examples
 from ..graph.build import DocGraph, build_docgraph
 from .detectors import _section
 from .localize import localize
 
 
-def reviewed_filings(dataset_dir: str | Path = DEFAULT_DATASET) -> dict[str, DocGraph]:
+def reviewed_filings(dataset_dir: str | Path | None = None) -> dict[str, DocGraph]:
     """The original filings in the data folder, as graphs (restated filings are never included). One graph per distinct
-    TEXT: the same filing can sit in the data under two source ids (Kraft Heinz FY2017 does), and it must count once."""
+    TEXT: the same filing can sit in the data under two source ids (Kraft Heinz FY2017 does), and it must count once.
+    No folder = the auditor-reviewed examples of all task folders (batch 3 is left out, as before)."""
     out: dict[str, DocGraph] = {}
     texts: set[str] = set()
     for ex in load_examples(dataset_dir):
+        if dataset_dir is None and gold_source(ex) != "auditor_reviewed":
+            continue
         if ex["task"] == "task3":
             continue
         try:
@@ -42,7 +45,7 @@ def reviewed_filings(dataset_dir: str | Path = DEFAULT_DATASET) -> dict[str, Doc
     return out
 
 
-def summarize(dataset_dir: str | Path = DEFAULT_DATASET, top_k: int = 10) -> dict[str, Any]:
+def summarize(dataset_dir: str | Path | None = None, top_k: int = 10) -> dict[str, Any]:
     rows = {}
     for sid, g in reviewed_filings(dataset_dir).items():
         loc = localize(g, top_k=1000)

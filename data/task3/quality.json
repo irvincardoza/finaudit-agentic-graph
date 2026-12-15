@@ -1,4 +1,7 @@
 {
+ "ex_case_american_rel2021252_b3_t3_es_03": [
+  "page_residue"
+ ],
  "ex_case_anchorba_aaer3475_t3": [
   "truncated",
   "html_residue"
@@ -32,12 +35,18 @@
  "ex_case_firstnat_aaer3622_t3": [
   "truncated"
  ],
+ "ex_case_granitec_rel2022150_b3_t3_ed_13": [
+  "page_residue"
+ ],
  "ex_case_gttcommu_aaer4459_t3": [
   "truncated"
  ],
  "ex_case_hillinte_aaer4185_t3": [
   "truncated",
   "html_residue"
+ ],
+ "ex_case_huroncon_aaer3394_b3_t3_ed_15": [
+  "truncated"
  ],
  "ex_case_interfac_aaer4175_t3": [
   "truncated",
@@ -64,6 +73,9 @@
  "ex_case_motagrou_aaer3991_t3": [
   "truncated"
  ],
+ "ex_case_mylannv_aaer4096_b3_t3_ed_10": [
+  "page_residue"
+ ],
  "ex_case_newellbr_aaer4469_t3": [
   "truncated",
   "heading_tail"
@@ -85,14 +97,17 @@
  "ex_case_parknati_aaer3804_t3": [
   "truncated"
  ],
+ "ex_case_pennwest_aaer4133_b3_t3_ed_08": [
+  "page_residue"
+ ],
  "ex_case_primoris_aaer3978_t3": [
   "truncated"
  ],
  "ex_case_pyxusint_aaer3993_t3": [
   "truncated"
  ],
- "ex_case_rol_aaer4294_x_t2_ctrl_q1_2019": [
-  "field_residue"
+ "ex_case_rpminter_rel23639_b3_t3_ed_12": [
+  "page_residue"
  ],
  "ex_case_saexplor_aaer4402_t3": [
   "truncated",

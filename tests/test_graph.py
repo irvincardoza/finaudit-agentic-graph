@@ -43,13 +43,15 @@ def test_seed_nodes_find_the_input_paragraph(toy_graph):
 # ---- real data (the auditor's reviewed filings shipped in data/)
 def test_reviewed_filings_build_and_controls_from_restated_filings_are_refused():
     ex = {e["example_id"]: e for e in load_examples(task="task2")}
-    sid, txt = input_source_for("data/auditor_reviewed_v1", ex["ex_case_sncr_aaer4302_t2"])
+    sid, txt = input_source_for("data/task2", ex["ex_case_sncr_aaer4302_t2"])
     assert sid == "src_case_sncr_aaer4302_orig10k"  # the SEC order also carries input evidence: skipped
     g = build_docgraph(txt, sid, input_source=True)
     assert g.stats()["nodes"] > 1500 and seed_nodes(g, ex["ex_case_sncr_aaer4302_t2"]["inputs"])
     with pytest.raises((FileNotFoundError, ValueError)):
-        graph_source("data/auditor_reviewed_v1", ex["ex_case_sncr_aaer4302_t2_ctrl"])  # quoted from the restated 10-K
+        graph_source("data/task2", ex["ex_case_sncr_aaer4302_t2_ctrl"])  # quoted from the restated 10-K
 
 
 def test_dataset_counts():
-    assert (len(load_examples(task="task1")), len(load_examples(task="task2")), len(load_examples(task="task3"))) == (4, 10, 99)
+    from finaudit.data import load_dataset
+    assert tuple(len(load_dataset("reviewed_v1", t)) for t in ("task1", "task2", "task3")) == (4, 10, 99)
+    assert tuple(len(load_examples(task=t)) for t in ("task1", "task2", "task3")) == (20, 68, 129)  # reviewed + batch 3

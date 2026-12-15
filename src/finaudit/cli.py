@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from . import runner
-from .data import DATASETS, DEFAULT_DATASET, graph_source, load_dataset, load_examples
+from .data import DATASETS, graph_source, load_dataset, load_examples
 from .graph.build import DocGraph, build_docgraph
 from .llm import CostCapReached, make_client
 
@@ -23,7 +23,7 @@ def load_graph(arg: str) -> DocGraph:
         ex = next((e for e in load_examples(reviewed_only=False) if e["example_id"] == arg[8:]), None)
         if not ex:
             raise SystemExit(f"no example {arg[8:]!r} (see: finaudit data)")
-        sid, txt = graph_source(DEFAULT_DATASET, ex)
+        sid, txt = graph_source(None, ex)
         return build_docgraph(txt, sid, input_source=True)
     p = Path(arg)
     if not p.exists():
@@ -49,7 +49,7 @@ def _live_gate(a, plan: str, worst: float, cap: float) -> bool:
 # ------------------------------------------------------------------------------------------------ commands
 def cmd_data(a) -> None:
     from .data import gold_source, quality_flags
-    bad = {k for d in DATASETS[a.dataset] for k in quality_flags(d)}
+    bad = set(quality_flags())
     for task in ("task1", "task2", "task3"):
         rows = load_dataset(a.dataset, task)
         src = Counter(gold_source(r) for r in rows)

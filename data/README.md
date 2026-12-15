@@ -1,54 +1,45 @@
 # Data
 
-Everything here is **reviewed, labeled data from an auditor**: `data/auditor_reviewed_v1/` holds the examples the
-auditor checked and accepted, together with the evidence and the filing texts they rest on. Each label was drafted
-first and then reviewed against the SEC record: the auditor accepted, corrected or rejected it, and that decision is the
-final label. The auditor reviewed individual passages and examples, not whole 10-Ks, and did not tag red flags or
-questions.
+One folder per task: `task1/`, `task2/`, `task3/`. Each folder holds every example of that task, with the evidence, sources,
+cases and filing texts it needs. Two kinds of gold label sit side by side and are told apart by `review_status` (every
+run record carries it as `gold_source`); they are never pooled silently:
+
+- `accepted` (`gold_source = auditor_reviewed`): drafted first, then reviewed by the auditor against the SEC record, who
+  accepted, corrected or rejected it; that decision is the final label. `rejected` / `escalated` rows have no
+  `gold_label` and are never run.
+- `auditor_sourced` (batch 3): the auditor found the case, named the filing passage or restatement table and wrote the
+  label himself. The model-visible input was then cut from the filing by code and checked word for word against it; the
+  auditor did **not** check those cut passages. `label_note` says where the label came from.
+
+| Folder | Reviewed (`accepted`) | Batch 3 (`auditor_sourced`) | No gold (rejected / escalated) | Input | Label |
+|---|---|---|---|---|---|
+| `task1/` | 4 | 16 | 0 | management's explanation + reported figures + restated figures | `attribution_correct` true/false |
+| `task2/` | 10 | 58 | 2 | one passage from a filing | `is_misleading` true/false |
+| `task3/` | 99 | 30 | 4 | an SEC enforcement description | one of 5 fraud categories |
+
+Each folder has the same files:
 
 | File | What it holds |
 |---|---|
 | `task_examples.jsonl` | one row per example: `task`, `example_id`, `inputs` (exactly what the model sees), `gold_label`, `review_status` |
-| `reviews.jsonl` | the auditor's 119 review decisions (`accept` / `revise` / `reject` / `escalate`), with `label_override` and comments |
+| `reviews.jsonl` | the auditor's review decisions (`accept` / `revise` / `reject` / `escalate`) for the reviewed examples, with `label_override` and comments (119 in all; batch 3 has none) |
 | `evidence.jsonl` | the quotes the examples are built from, with `role` (`input_source` = where the input text sits in a filing, `label_support` = support for the label) and character offsets |
-| `sources.jsonl` | one row per source document (original 10-K/10-Q, restated filing, SEC order, ...) with hashes and `text_path` |
-| `cases.jsonl` | one row per enforcement case (company, SEC release). `fiscal_periods` is filled for only 5 of the 107 cases (the ones behind Tasks 1-2); the other 102 are empty, not missing by mistake |
-| `quality.json` | example ids whose model-visible input has a known extraction defect, with the defect names (`truncated`, `html_residue`, `field_residue`, `heading_tail`); made by `scripts/audit_data_quality.py` from plain rules. The inputs themselves are not edited |
-| `text/*.txt` | 13 plain-text files: 10 original filings (the ones the graph agents read) and 3 SEC orders. `sources.jsonl` has 123 rows and most `text_path` values point at files that are NOT shipped (Task 3's SEC orders, and the restated filings, which are left out on purpose so they cannot leak) |
+| `sources.jsonl` | one row per source document (original 10-K/10-Q, restated filing, SEC order, ...) with hashes, `url`, `raw_path` and `text_path` |
+| `cases.jsonl` | one row per enforcement case (company, SEC release) used by the folder's examples. `fiscal_periods` is filled only for the 5 cases behind the reviewed Task 1-2 examples |
+| `quality.json` | example ids whose model-visible input has a known extraction defect (`truncated`, `html_residue`, `field_residue`, `heading_tail`, `page_residue`). The inputs themselves are not edited |
+| `text/*.txt` | the shipped plain-text filings: the original filings of the reviewed Task 1-2 cases (the ones the graph agents read) and 3 SEC orders. Restated filings are not shipped. Batch 3 filings are not shipped either: `scripts/recon/data/restore_raw_from_sec.py data/task1` fetches them from the SEC (checking each SHA-256) and `scripts/recon/data/extract_text_from_raw.py data/task1` writes their text, as the CI workflows do |
 
-## What is in it
+`SPLIT.json` (here, not per task) lists the splits used in `docs/results_all223/`, including `test_t3`, the frozen Task 3
+test of 67 reviewed items, and `test_t1_b3` / `test_t2_b3` / `test_t3_b3` for batch 3.
 
-| Task | Reviewed examples (gold present) | Input | Label |
-|---|---|---|---|
-| 1 | 4 | management's explanation + reported figures + restated figures | `attribution_correct` true/false |
-| 2 | 10 | one passage from a filing | `is_misleading` true/false |
-| 3 | 99 | an SEC enforcement description | one of 5 fraud categories |
+`finaudit data` lists the examples. `--dataset reviewed_v1` (default) loads the reviewed examples, `--dataset
+sourced_batch3` batch 3, `--dataset all223` both. Where a review used `label_override`, the label in
+`task_examples.jsonl` is already the auditor's final label.
 
-`finaudit data` lists them. Examples the auditor rejected or escalated have no `gold_label` and are not run
-(`load_examples(reviewed_only=True)`).
-
-Where a review used `label_override`, the label in `task_examples.jsonl` is already the auditor's final label.
-
-## Batch 3: `auditor_sourced_batch3/` (kept apart)
-
-104 more examples (Task 1: 16, Task 2: 58, Task 3: 30) that the auditor **sourced and labelled himself**: he named the
-SEC enforcement record and the filing passage or restatement table, and wrote the label and a note. The model-visible
-input was then cut from the filing by code (`input_assembly` in `provenance`) and checked word for word against it. The
-auditor did **not** check those cut passages, so these are not reviewed examples and are never pooled silently with
-`auditor_reviewed_v1/`:
-
-- `review_status` is `auditor_sourced` and `gold_label` is his label (`proposed_label` keeps it too; `label_note` says
-  where it came from). `finaudit run --dataset sourced_batch3` or `--dataset all223` loads them, and every record carries
-  `gold_source` (`auditor_reviewed` / `auditor_sourced`).
-- `quality.json`: 11 inputs with an automated flag (a PDF page header inside the passage, `page_residue`; or a passage
-  that stops mid-sentence, `truncated`).
-- `SPLIT.json`: the splits used in `docs/results_all223/`, including `test_t3`, the frozen Task 3 test of 67 items from
-  `auditor_reviewed_v1/`.
-- No filing texts are in this folder (the source ids do not follow the `_orig` / `_rest` naming the graph's leakage
-  guard needs), so `walk`, `react`, `whole`, `bm25` and `dense` skip these examples; only the passage methods run on them.
-  The texts are in `recon/batch_03/text/` and `recon/reviewed_v2/text/`, where AG2 reads them.
-- Built by `scripts/import_afbrecon_batch3.py` from the afbrecon reconstruction; Task 3 has no `ACCOUNTING_ESTIMATE`
-  item and one `REVENUE_TIMING` item here.
+The folders were made from the former `auditor_reviewed_v1/` and `auditor_sourced_batch3/` by
+`scripts/merge_data_by_task.py`; no example, label, input or quote was changed (every example, review and quality flag
+landed in exactly one task folder, and the loader returns the same examples and filings as before for every dataset, task
+and split).
 
 ## `recon/`: the afbrecon datasets
 

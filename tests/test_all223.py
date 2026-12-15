@@ -1,4 +1,4 @@
-"""passage_guided, the batch 3 folder (auditor_sourced_batch3) and --dataset / --split. Offline."""
+"""passage_guided, the batch 3 examples (review_status auditor_sourced, inside data/task*) and --dataset / --split. Offline."""
 import json
 
 import pytest

@@ -9,3 +9,4 @@ data/recon/*/raw/
 .pytest_cache/
 graph3d.html
 .cache/
+data/task*/raw/

@@ -2,8 +2,8 @@
 
 **Development results.** Two kinds of gold are pooled here and every table says which items it uses:
 
-- `auditor_reviewed`: the 119 examples of `data/auditor_reviewed_v1/` (113 with gold), reviewed by the auditor.
-- `auditor_sourced`: the 104 examples of `data/auditor_sourced_batch3/`. The auditor found the cases and wrote the labels
+- `auditor_reviewed`: the 119 examples with `review_status` `accepted` / `rejected` / `escalated` in `data/task*/` (113 with gold; until the per-task merge this was `data/auditor_reviewed_v1/`), reviewed by the auditor.
+- `auditor_sourced`: the 104 examples with `review_status = auditor_sourced` in `data/task*/` (formerly `data/auditor_sourced_batch3/`). The auditor found the cases and wrote the labels
   himself; the model-visible passages were cut from the filings by code and checked word for word against them, but the
   auditor did not check the cut passages. Never describe these as reviewed.
 
