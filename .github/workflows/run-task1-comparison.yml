@@ -1,8 +1,13 @@
-name: "Task 1 comparison: baselines, ablations and repeats (20, 30 or 50 cases)"
+name: "Comparison: baselines, ablations and repeats (Task 1, 2 or 3)"
 
 on:
   workflow_dispatch:
     inputs:
+      task:
+        description: "task1, task2 (passage + its original filing), or task3 (frozen 67-item test split; prompt-only methods, since its input is not part of any filing)"
+        type: choice
+        default: task1
+        options: [task1, task2, task3]
       group:
         description: "Which runs (worst-case cost): cheap ~$6.5, whole ~$14, walk3 ~$12, all ~$32"
         type: choice
@@ -40,7 +45,10 @@ jobs:
           whole = [{"name": "whole",     "args": "--method whole",                              "filings": True,  "cap": "16.0"}]
           walk3 = [{"name": "walk_x3",   "args": "--method walk --runs 3",                      "filings": True,  "cap": "13.0"}]
           inc = {"cheap": cheap, "whole": whole, "walk3": walk3, "all": cheap + whole + walk3}[group]
-          scale = {"all223": 1.0, "irvin_t1": 1.5, "task1_all": 2.5}["${{ inputs.dataset }}"]
+          task = "${{ inputs.task }}"
+          if task == "task3":   # graph and retrieval methods do not apply: run the prompt-only ones whatever the group
+              inc = [m for m in cheap if not m["filings"]]
+          scale = {"all223": 1.0, "irvin_t1": 1.5, "task1_all": 2.5}["${{ inputs.dataset }}"] if task == "task1" else 3.5
           for m in inc:
               m["cap"] = f"{float(m['cap']) * scale:.1f}"
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
@@ -65,8 +73,8 @@ jobs:
       - name: Restore the Task 1 filings from the SEC and extract their text
         if: matrix.filings
         run: |
-          PYTHONPATH=src python scripts/recon/data/restore_raw_from_sec.py data/task1
-          PYTHONPATH=src python scripts/recon/data/extract_text_from_raw.py data/task1
+          PYTHONPATH=src python scripts/recon/data/restore_raw_from_sec.py data/${{ inputs.task }}
+          PYTHONPATH=src python scripts/recon/data/extract_text_from_raw.py data/${{ inputs.task }}
       - name: Set the cost cap
         run: |
           cfg=$(python -c "print({'opus_haiku': 'configs/openrouter.toml', 'deepseek_pair': 'configs/openrouter_deepseek_pair.toml', 'qwen_pair': 'configs/openrouter_qwen_pair.toml'}['${{ inputs.models }}'])")
@@ -75,10 +83,10 @@ jobs:
           grep -E "^max_cost_usd|^model" configs/ci.toml
       - name: Plan (free)
         run: |
-          finaudit run task1 ${{ matrix.args }} --dataset ${{ inputs.dataset }} --config configs/ci.toml | tee plan.txt
+          finaudit run ${{ inputs.task }} ${{ matrix.args }} --dataset ${{ inputs.dataset }} ${{ inputs.task == 'task3' && '--split test_t3' || '' }} --config configs/ci.toml | tee plan.txt
           echo "PLAN_ID=$(grep -o 'PLAN ID: [0-9a-f]*' plan.txt | cut -d' ' -f3)" >> "$GITHUB_ENV"
       - name: Run (paid)
-        run: finaudit run task1 ${{ matrix.args }} --dataset ${{ inputs.dataset }} --config configs/ci.toml --live --confirm-plan "$PLAN_ID" | tee run.txt
+        run: finaudit run ${{ inputs.task }} ${{ matrix.args }} --dataset ${{ inputs.dataset }} ${{ inputs.task == 'task3' && '--split test_t3' || '' }} --config configs/ci.toml --live --confirm-plan "$PLAN_ID" | tee run.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -105,7 +113,7 @@ jobs:
       - name: finaudit report (the first folder is the reference)
         run: |
           dirs=""
-          for pat in "task1_walk_[0-9a-f]*" "task1_passage_guided_*" "task1_passage_rules_*" "task1_passage_[0-9a-f]*" "task1_whole_*" "task1_bm25_*" "task1_walk_shuffle_edges_*"; do
+          for pat in "${{ inputs.task }}_walk_[0-9a-f]*" "${{ inputs.task }}_passage_guided_*" "${{ inputs.task }}_passage_rules_*" "${{ inputs.task }}_passage_[0-9a-f]*" "${{ inputs.task }}_whole_*" "${{ inputs.task }}_bm25_*" "${{ inputs.task }}_walk_shuffle_edges_*"; do
             for d in $(find arts -maxdepth 3 -type d -name "$pat" | sort); do dirs="$dirs $d"; done
           done
           echo "folders: $dirs"
