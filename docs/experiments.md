@@ -17,6 +17,7 @@ with the afbrecon reconstruction, which is in this repository (`finaudit recon`,
 | `whole` | the rules prompt plus the whole original filing (cut at 700,000 characters; the record says if it was cut) | yes |
 | `bm25` | the rules prompt plus the 12 paragraphs / table rows with the best BM25 score for the passage | yes |
 | `dense` | the same, ranked by meaning: cosine similarity of local embeddings (Qwen3-Embedding-0.6B by default) | yes |
+| `graph` | the same prompt and the same 12 passages, chosen by the graph: the input's own nodes (layer 0), then breadth first over `same_number`, `refers_to`, `next` and `mentions`/`about` edges (BM25 only breaks ties); add `--ablate shuffle_edges` for the shuffled-graph control | yes |
 
 Task 3 has no filing, so it only runs `passage`, `passage_rules` (adds the Task 3 rules) and `passage_guided`.
 
@@ -40,7 +41,20 @@ The record lists the retrieved node ids and the embedding model. The embedding s
 stand-in embedder; run it once on a real filing before relying on it. The model is part of the plan ID, so changing it
 changes what `--confirm-plan` expects.
 
-## Ablations (`--ablate`, for `walk` and `react`)
+### The `graph` baseline: does structure pick better evidence at a fixed budget?
+
+The agents rarely call `traverse` (in the December runs about 7% of explorer steps, and under 2% of kept notes cite a
+node first reached through an edge), so `walk` against `walk --ablate shuffle_edges` mostly tests search, not edges.
+`graph` removes the agent: one call, the `bm25` prompt and budget, but the 12 passages are layer 0 and its graph
+neighbourhood. Three comparisons on the same examples answer the question directly:
+
+- `graph` vs `graph --ablate shuffle_edges`: the edges, with layer 0 and the budget held fixed;
+- `graph` vs `bm25`: graph neighbourhood against lexical retrieval;
+- `graph --ablate no_same_number`: the tie-out edge alone.
+
+Each record lists the passages (`retrieved`) and how many the graph chose before any BM25 fill (`from_graph`).
+
+## Ablations (`--ablate`, for `walk` and `react`; `graph` takes `shuffle_edges` and `no_same_number`)
 
 | Name | What changes |
 |---|---|

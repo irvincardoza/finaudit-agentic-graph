@@ -9,7 +9,7 @@ on:
         default: task1
         options: [task1, task2, task3]
       group:
-        description: "Which runs (worst-case cost): cheap ~$6.5, whole ~$14, walk3 ~$12 (3 parallel jobs), all ~$32"
+        description: "Which runs (worst-case cost): cheap ~$17.5 (includes anchor-only graph and walk without code check), whole ~$14, walk3 ~$12 (3 parallel jobs), all ~$32"
         type: choice
         default: cheap
         options: [cheap, whole, walk3, all]
@@ -48,6 +48,10 @@ jobs:
             {"name": "passage",          "args": "--method passage",                            "filings": False, "cap": "1.0"},
             {"name": "passage_rules",    "args": "--method passage_rules",                      "filings": False, "cap": "1.0"},
             {"name": "bm25",             "args": "--method bm25",                               "filings": True,  "cap": "2.0"},
+            {"name": "graph",            "args": "--method graph",                              "filings": True,  "cap": "2.0"},
+            {"name": "graph_shuffle",    "args": "--method graph --ablate shuffle_edges",       "filings": True,  "cap": "2.0"},
+            {"name": "graph_anchors",    "args": "--method graph --ablate anchors_only",        "filings": True,  "cap": "2.0"},
+            {"name": "walk_nocheck",     "args": "--method walk --ablate no_codecheck",         "filings": True,  "cap": "5.0"},
             {"name": "walk_shuffle",     "args": "--method walk --ablate shuffle_edges",        "filings": True,  "cap": "5.0"},
             {"name": "guided_x3",        "args": "--method passage_guided --runs 3",            "filings": False, "cap": "2.0"},
           ]
@@ -128,7 +132,7 @@ jobs:
       - name: finaudit report (the first folder is the reference)
         run: |
           dirs=""
-          for pat in "${{ inputs.task }}_walk_[0-9a-f]*" "${{ inputs.task }}_passage_guided_*" "${{ inputs.task }}_passage_rules_*" "${{ inputs.task }}_passage_[0-9a-f]*" "${{ inputs.task }}_whole_*" "${{ inputs.task }}_bm25_*" "${{ inputs.task }}_walk_shuffle_edges_*"; do
+          for pat in "${{ inputs.task }}_walk_[0-9a-f]*" "${{ inputs.task }}_passage_guided_*" "${{ inputs.task }}_passage_rules_*" "${{ inputs.task }}_passage_[0-9a-f]*" "${{ inputs.task }}_whole_*" "${{ inputs.task }}_bm25_*" "${{ inputs.task }}_graph_[0-9a-f]*" "${{ inputs.task }}_graph_shuffle_edges_*" "${{ inputs.task }}_graph_anchors_only_*" "${{ inputs.task }}_walk_shuffle_edges_*" "${{ inputs.task }}_walk_no_codecheck_*"; do
             for d in $(find arts -maxdepth 3 -type d -name "$pat" | sort); do dirs="$dirs $d"; done
           done
           echo "folders: $dirs"

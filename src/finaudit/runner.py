@@ -1,7 +1,7 @@
 """Run Tasks 1-3 over the auditor's reviewed examples, with a free plan first and a cost cap (see docs/tasks.md).
 
 `method` picks what answers each example: the graph walk (`walk`), the same walk cut down to one generic agent (`react`),
-or a baseline with no walking (`passage`, `passage_rules`, `passage_guided`, `whole`, `bm25`, `dense`; see baselines.py). `ablate` switches off parts of
+or a baseline with no walking (`passage`, `passage_rules`, `passage_guided`, `whole`, `bm25`, `dense`, `graph`; see baselines.py). `ablate` switches off parts of
 the walk (agents/walk.py ABLATIONS). Every record carries its method, ablations, latency and the model's stated confidence."""
 from __future__ import annotations
 
@@ -15,7 +15,8 @@ from typing import Any
 
 from .agents import walk as W
 from .data import gold_source, graph_source, load_examples
-from .baselines import METHODS, NEEDS_FILING, PASSAGE_ONLY, WHOLE_MAX_CHARS, build_prompt
+from .baselines import GRAPH_MAX_HOPS, METHODS, NEEDS_FILING, PASSAGE_ONLY, WHOLE_MAX_CHARS, build_prompt
+from .graph.ablate import shuffled, without
 from .graph.build import build_docgraph
 from .graph.seeds import seed_nodes
 from .llm import Client
@@ -26,7 +27,7 @@ ROLES = ("planner", "explorer", "judge", "critic")
 EST = {"planner": (1, 9000, 800), "explorer": (W.MAX_SUBQ * W.MAX_STEPS + W.MAX_CHALLENGES * W.MAX_FOLLOW_STEPS, 6000, 250),
        "judge": (2, 9000, 900), "critic": (1, 7000, 400)}
 EST_TASK3 = (1, 900, 300)
-EST_ONE_CALL = {"passage": (1, 1500, 400), "passage_rules": (1, 2200, 400), "passage_guided": (1, 2600, 500), "bm25": (1, 8000, 400), "dense": (1, 8000, 400),
+EST_ONE_CALL = {"passage": (1, 1500, 400), "passage_rules": (1, 2200, 400), "passage_guided": (1, 2600, 500), "bm25": (1, 8000, 400), "dense": (1, 8000, 400), "graph": (1, 8000, 400),
                 "whole": (1, WHOLE_MAX_CHARS // 4, 400)}   # (calls, prompt tokens, completion tokens) per example, worst case
 REACT_ABLATE = frozenset({"no_planner", "no_critic", "no_codecheck"})
 
@@ -92,7 +93,15 @@ def run_task(task: str, examples: list[dict[str, Any]], client: Client, out_dir:
                 final = res["final"] or {}
                 rec = {**base, "pred": final.get(key), "confidence": final.get("confidence"), **res}
             else:
-                prompt, extra = build_prompt(method, task, ex["inputs"], g, txt, embedder, dense_cfg)
+                seeds = None
+                if method == "graph":
+                    seeds = seed_nodes(g, ex["inputs"])          # layer 0 comes from text matching, not from edges
+                    if "shuffle_edges" in ablate:
+                        g = shuffled(g, seed)
+                    if "no_same_number" in ablate:
+                        g = without(g, ("same_number",))
+                hops = 0 if "anchors_only" in ablate else GRAPH_MAX_HOPS   # anchor-only control: layer 0 + BM25 fill
+                prompt, extra = build_prompt(method, task, ex["inputs"], g, txt, embedder, dense_cfg, seeds=seeds, hops=hops)
                 raw = client.ask("judge", prompt)
                 parsed = _parse(raw, key)
                 rec = {**base, "pred": parsed.get(key), "confidence": parsed.get("confidence"), "raw": raw, **extra}
@@ -112,7 +121,7 @@ def summarize(task: str, recs: list[dict[str, Any]], skipped: list[dict[str, Any
               method: str = "walk", ablate: frozenset[str] | set[str] = frozenset()) -> str:
     n = len(recs)
     ok = sum(r["pred"] == r["gold"] for r in recs)
-    how = method + (f" with ablation {', '.join(sorted(ablate))}" if ablate and method == "walk" else "")
+    how = method + (f" with ablation {', '.join(sorted(ablate))}" if ablate and method in ("walk", "graph") else "")
     L = [f"# {task} run ({how})", "",
          f"Money spent ${spent:.4f}" + (f" (plus ${replayed:.4f} of cache replays, not charged)" if replayed else "") +
          f". Examples run {n}; skipped {len(skipped)} (see skipped.json).", "",

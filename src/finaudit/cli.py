@@ -85,9 +85,13 @@ def cmd_run(a) -> None:
         cfg["run"]["temperature"] = a.temperature
     method = "passage" if a.task == "task3" and a.method == "walk" else a.method
     ablate = sorted(set(a.ablate or []))
-    bad = [x for x in ablate if x not in ABLATIONS]
-    if bad or (ablate and method not in ("walk", "react")):
-        raise SystemExit(f"--ablate takes {', '.join(ABLATIONS)} and only applies to --method walk or react")
+    bad = [x for x in ablate if x not in ABLATIONS + ("anchors_only",)]
+    if bad or (ablate and method not in ("walk", "react", "graph")):
+        raise SystemExit(f"--ablate takes {', '.join(ABLATIONS)}, anchors_only and only applies to --method walk, react or graph")
+    if method == "graph" and set(ablate) - {"shuffle_edges", "no_same_number", "anchors_only"}:
+        raise SystemExit("--method graph takes only shuffle_edges, no_same_number and anchors_only")
+    if "anchors_only" in ablate and method != "graph":
+        raise SystemExit("anchors_only applies only to --method graph (layer 0, then BM25; no edge is followed)")
     if a.task == "task3" and method not in ("passage", "passage_rules", "passage_guided"):
         raise SystemExit("Task 3 has no filing: use --method passage, passage_rules or passage_guided")
     ex = load_dataset(a.dataset, a.task, a.examples or None, skip_flagged=a.skip_flagged, split=a.split)
@@ -248,9 +252,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--dataset", choices=sorted(DATASETS), default="reviewed_v1",
                    help="reviewed_v1 (default, the auditor-reviewed set), sourced_batch3 (auditor-sourced batch 3) or all223 (both)")
     p.add_argument("--split", help="keep one split from SPLIT.json, e.g. test_t3 (the frozen Task 3 test), test_t2_b3")
-    p.add_argument("--method", choices=["walk", "react", "passage", "passage_rules", "passage_guided", "whole", "bm25", "dense"], default="walk",
+    p.add_argument("--method", choices=["walk", "react", "passage", "passage_rules", "passage_guided", "whole", "bm25", "dense", "graph"], default="walk",
                    help="walk = graph agents (default); the rest are baselines (see docs/experiments.md)")
-    p.add_argument("--ablate", nargs="*", metavar="PART", help="switch off a part of the walk: shuffle_edges no_same_number no_planner no_critic no_codecheck")
+    p.add_argument("--ablate", nargs="*", metavar="PART", help="switch off a part of the walk: shuffle_edges no_same_number no_planner no_critic no_codecheck; with --method graph: shuffle_edges no_same_number anchors_only")
     p.add_argument("--runs", type=int, default=1, help="independent repeats; each gets its own cache namespace")
     p.add_argument("--only-run", type=int, help="run only repeat K of a --runs N plan (same plan id, folder runK, seed and cache salt); lets repeats run as separate jobs")
     p.add_argument("--seed", type=int, default=0, help="seed for shuffle_edges")
