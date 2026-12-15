@@ -230,7 +230,7 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--confirm-plan", help="the PLAN ID printed by the free plan")
 
     p = sub.add_parser("data", help="list the auditor's reviewed examples"); p.add_argument("--all", action="store_true")
-    p.add_argument("--dataset", choices=sorted(DATASETS), default="reviewed_v1", help="reviewed_v1 (default), sourced_batch3 or all223"); p.set_defaults(f=cmd_data)
+    p.add_argument("--dataset", choices=sorted(DATASETS), default="reviewed_v1", help="reviewed_v1 (default), sourced_batch3, all223, irvin_t1 or task1_all"); p.set_defaults(f=cmd_data)
     sub.add_parser("recon", help="the afbrecon toolkit behind docs/results_all223 (same as `afb`; needs the recon extra)")
     p = sub.add_parser("demo", help="no-key demo on one real filing"); p.add_argument("--out", default="graph3d.html"); p.set_defaults(f=cmd_demo)
     p = sub.add_parser("app", help="one-file web app for Tasks 4 and 5 on a filing (open it in a browser)")

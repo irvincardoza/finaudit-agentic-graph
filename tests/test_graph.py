@@ -54,4 +54,6 @@ def test_reviewed_filings_build_and_controls_from_restated_filings_are_refused()
 def test_dataset_counts():
     from finaudit.data import load_dataset
     assert tuple(len(load_dataset("reviewed_v1", t)) for t in ("task1", "task2", "task3")) == (4, 10, 99)
-    assert tuple(len(load_examples(task=t)) for t in ("task1", "task2", "task3")) == (20, 68, 129)  # reviewed + batch 3
+    assert tuple(len(load_examples(task=t)) for t in ("task1", "task2", "task3")) == (50, 68, 129)  # reviewed + batch 3 + Irvin's 30
+    assert tuple(len(load_dataset("irvin_t1", t)) for t in ("task1", "task2", "task3")) == (30, 0, 0)
+    assert len(load_dataset("task1_all", "task1")) == 50 and len(load_dataset("all223", "task1")) == 20

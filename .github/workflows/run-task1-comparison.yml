@@ -1,4 +1,4 @@
-name: "Task 1 comparison: baselines, ablations and repeats on the same 20 cases"
+name: "Task 1 comparison: baselines, ablations and repeats (20, 30 or 50 cases)"
 
 on:
   workflow_dispatch:
@@ -8,6 +8,16 @@ on:
         type: choice
         default: cheap
         options: [cheap, whole, walk3, all]
+      dataset:
+        description: "Task 1 cases: all223 = the 20 auditor cases; irvin_t1 = Irvin's 30; task1_all = all 50 (caps scale with the case count)"
+        type: choice
+        default: all223
+        options: [all223, irvin_t1, task1_all]
+      models:
+        description: "Who plays the roles: opus_haiku (Opus plans/judges, Haiku explores), deepseek_pair (V4 Pro / V4 Flash), qwen_pair (Qwen3-32B / Qwen3.5-9B). Passage methods use the judge model."
+        type: choice
+        default: opus_haiku
+        options: [opus_haiku, deepseek_pair, qwen_pair]
 
 jobs:
   prepare:
@@ -30,6 +40,9 @@ jobs:
           whole = [{"name": "whole",     "args": "--method whole",                              "filings": True,  "cap": "16.0"}]
           walk3 = [{"name": "walk_x3",   "args": "--method walk --runs 3",                      "filings": True,  "cap": "13.0"}]
           inc = {"cheap": cheap, "whole": whole, "walk3": walk3, "all": cheap + whole + walk3}[group]
+          scale = {"all223": 1.0, "irvin_t1": 1.5, "task1_all": 2.5}["${{ inputs.dataset }}"]
+          for m in inc:
+              m["cap"] = f"{float(m['cap']) * scale:.1f}"
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write("matrix=" + json.dumps({"include": inc}) + "\n")
 
@@ -55,17 +68,21 @@ jobs:
           PYTHONPATH=src python scripts/recon/data/restore_raw_from_sec.py data/task1
           PYTHONPATH=src python scripts/recon/data/extract_text_from_raw.py data/task1
       - name: Set the cost cap
-        run: sed "s/^max_cost_usd = 6.0 /max_cost_usd = ${{ matrix.cap }} /" configs/openrouter.toml > configs/ci.toml
+        run: |
+          cfg=$(python -c "print({'opus_haiku': 'configs/openrouter.toml', 'deepseek_pair': 'configs/openrouter_deepseek_pair.toml', 'qwen_pair': 'configs/openrouter_qwen_pair.toml'}['${{ inputs.models }}'])")
+          grep -q "^max_cost_usd = 6.0 " "$cfg"
+          sed "s/^max_cost_usd = 6.0 /max_cost_usd = ${{ matrix.cap }} /" "$cfg" > configs/ci.toml
+          grep -E "^max_cost_usd|^model" configs/ci.toml
       - name: Plan (free)
         run: |
-          finaudit run task1 ${{ matrix.args }} --dataset all223 --config configs/ci.toml | tee plan.txt
+          finaudit run task1 ${{ matrix.args }} --dataset ${{ inputs.dataset }} --config configs/ci.toml | tee plan.txt
           echo "PLAN_ID=$(grep -o 'PLAN ID: [0-9a-f]*' plan.txt | cut -d' ' -f3)" >> "$GITHUB_ENV"
       - name: Run (paid)
-        run: finaudit run task1 ${{ matrix.args }} --dataset all223 --config configs/ci.toml --live --confirm-plan "$PLAN_ID" | tee run.txt
+        run: finaudit run task1 ${{ matrix.args }} --dataset ${{ inputs.dataset }} --config configs/ci.toml --live --confirm-plan "$PLAN_ID" | tee run.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: m-${{ matrix.name }}
+          name: m-${{ inputs.models }}-${{ matrix.name }}
           path: |
             runs/
             plan.txt

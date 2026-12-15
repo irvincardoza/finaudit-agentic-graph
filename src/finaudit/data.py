@@ -18,10 +18,12 @@ TASK_DIRS = {t: DATA_DIR / t for t in TASKS}
 SPLIT_FILE = DATA_DIR / "SPLIT.json"
 # --dataset names: which gold sources to load. The reviewed set alone (default), batch 3 alone, or both (the 223 examples
 # of docs/results_all223/)
+# `irvin_t1` = Irvin's own Task 1 labels (author_labelled, not checked by the auditor); `task1_all` = every Task 1 label source.
 DATASETS = {"reviewed_v1": ("auditor_reviewed",), "sourced_batch3": ("auditor_sourced",),
-            "all223": ("auditor_reviewed", "auditor_sourced")}
+            "all223": ("auditor_reviewed", "auditor_sourced"), "irvin_t1": ("author_labelled",),
+            "task1_all": ("auditor_reviewed", "auditor_sourced", "author_labelled")}
 # review_status values whose gold_label is a label from the auditor: accepted or corrected in review, or his own sourcing label
-GOLD_STATUSES = ("accepted", "auditor_sourced")
+GOLD_STATUSES = ("accepted", "auditor_sourced", "author_labelled")
 
 
 def task_dir(task: str) -> Path:
@@ -67,8 +69,10 @@ def load_examples(dataset_dir: str | Path | None = None, task: str | None = None
 
 def gold_source(example: dict[str, Any]) -> str:
     """Where an example's gold label comes from: `auditor_reviewed` (accepted or corrected in review) or `auditor_sourced`
-    (batch 3: the auditor's own label; the passage was cut by code and not checked by him). Reports keep the two apart."""
-    return "auditor_sourced" if example.get("review_status") == "auditor_sourced" else "auditor_reviewed"
+    (batch 3: the auditor's own label; the passage was cut by code and not checked by him) or `author_labelled` (Irvin's
+    own Task 1 cases, scripts/import_irvin_t1.py; not checked by the auditor). Reports keep them apart."""
+    status = example.get("review_status")
+    return status if status in ("auditor_sourced", "author_labelled") else "auditor_reviewed"
 
 
 def load_dataset(name: str = "reviewed_v1", task: str | None = None, ids: list[str] | None = None,
