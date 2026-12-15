@@ -54,6 +54,27 @@ def test_reviewed_filings_build_and_controls_from_restated_filings_are_refused()
 def test_dataset_counts():
     from finaudit.data import load_dataset
     assert tuple(len(load_dataset("reviewed_v1", t)) for t in ("task1", "task2", "task3")) == (4, 10, 99)
-    assert tuple(len(load_examples(task=t)) for t in ("task1", "task2", "task3")) == (50, 68, 129)  # reviewed + batch 3 + Irvin's 30
+    assert tuple(len(load_examples(task=t)) for t in ("task1", "task2", "task3")) == (100, 68, 129)  # + Irvin's 30 + batch 4
     assert tuple(len(load_dataset("irvin_t1", t)) for t in ("task1", "task2", "task3")) == (30, 0, 0)
     assert len(load_dataset("task1_all", "task1")) == 50 and len(load_dataset("all223", "task1")) == 20
+    assert len(load_dataset("sourced_batch4", "task1")) == 50 and len(load_dataset("task1_100", "task1")) == 100
+
+
+def test_batch4_original_filings_and_guard():
+    from finaudit.data import gold_source, load_dataset
+    rows = load_dataset("sourced_batch4", "task1")
+    assert all(gold_source(r) == "auditor_sourced_b4" and r["gold_label"] == r["proposed_label"] for r in rows)
+    import json
+    restating = {json.loads(l)["source_id"] for l in open("data/task1/sources.jsonl")
+                 if json.loads(l).get("extra", {}).get("form_description") == "restating filing"}
+    refused, ok = [], 0
+    for r in rows:
+        try:
+            sid, txt = graph_source(None, r)
+            ok += 1
+            assert sid not in restating and txt
+        except ValueError:
+            refused.append(r["example_id"])
+    # original filings that also restated EARLIER years say so in their description; the guard skips them
+    assert ok == 47 and sorted(x.split("_nt1_")[1] for x in refused) == [
+        "weatherford_2010_tax_reorganization_boundary", "weatherford_2011_tax_provision", "xerox_2000_revenue_boundary"]

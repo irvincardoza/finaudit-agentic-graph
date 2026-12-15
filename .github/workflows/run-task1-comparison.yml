@@ -14,10 +14,15 @@ on:
         default: cheap
         options: [cheap, whole, walk3, all]
       dataset:
-        description: "Task 1 cases: all223 = the 20 auditor cases; irvin_t1 = Irvin's 30; task1_all = all 50 (caps scale with the case count)"
+        description: "Task 1 cases: all223 = the 20 auditor cases; irvin_t1 = Irvin's 30; task1_all = those 50; sourced_batch4 = the auditor's 50 new cases; task1_100 = all 100 (caps scale with the case count)"
         type: choice
         default: all223
-        options: [all223, irvin_t1, task1_all]
+        options: [all223, irvin_t1, task1_all, sourced_batch4, task1_100]
+      t3_split:
+        description: "Task 3 only: test_t3 = the frozen 67-item test split; all = all 129 Task 3 cases (report test_t3, test_t3_b3 and the rest apart: the rest includes dev items the rules were written on)"
+        type: choice
+        default: test_t3
+        options: [test_t3, all]
       models:
         description: "Who plays the roles: opus_haiku (Opus plans/judges, Haiku explores), deepseek_pair (V4 Pro / V4 Flash), qwen_pair (Qwen3-32B / Qwen3.5-9B). Passage methods use the judge model."
         type: choice
@@ -48,7 +53,7 @@ jobs:
           task = "${{ inputs.task }}"
           if task == "task3":   # graph and retrieval methods do not apply: run the prompt-only ones whatever the group
               inc = [m for m in cheap if not m["filings"]]
-          scale = {"all223": 1.0, "irvin_t1": 1.5, "task1_all": 2.5}["${{ inputs.dataset }}"] if task == "task1" else 3.5
+          scale = {"all223": 1.0, "irvin_t1": 1.5, "task1_all": 2.5, "sourced_batch4": 2.5, "task1_100": 5.0}["${{ inputs.dataset }}"] if task == "task1" else (7.0 if task == "task3" and "${{ inputs.t3_split }}" == "all" else 3.5)
           for m in inc:
               m["cap"] = f"{float(m['cap']) * scale:.1f}"
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
@@ -83,10 +88,10 @@ jobs:
           grep -E "^max_cost_usd|^model" configs/ci.toml
       - name: Plan (free)
         run: |
-          finaudit run ${{ inputs.task }} ${{ matrix.args }} --dataset ${{ inputs.dataset }} ${{ inputs.task == 'task3' && '--split test_t3' || '' }} --config configs/ci.toml | tee plan.txt
+          finaudit run ${{ inputs.task }} ${{ matrix.args }} --dataset ${{ inputs.dataset }} ${{ inputs.task == 'task3' && inputs.t3_split == 'test_t3' && '--split test_t3' || '' }} --config configs/ci.toml | tee plan.txt
           echo "PLAN_ID=$(grep -o 'PLAN ID: [0-9a-f]*' plan.txt | cut -d' ' -f3)" >> "$GITHUB_ENV"
       - name: Run (paid)
-        run: finaudit run ${{ inputs.task }} ${{ matrix.args }} --dataset ${{ inputs.dataset }} ${{ inputs.task == 'task3' && '--split test_t3' || '' }} --config configs/ci.toml --live --confirm-plan "$PLAN_ID" | tee run.txt
+        run: finaudit run ${{ inputs.task }} ${{ matrix.args }} --dataset ${{ inputs.dataset }} ${{ inputs.task == 'task3' && inputs.t3_split == 'test_t3' && '--split test_t3' || '' }} --config configs/ci.toml --live --confirm-plan "$PLAN_ID" | tee run.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:

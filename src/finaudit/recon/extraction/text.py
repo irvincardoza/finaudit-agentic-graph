@@ -87,21 +87,37 @@ def extract_html(raw: bytes, encoding_hint: str | None = None) -> ExtractedText:
     for table in soup.find_all("table"):
         if table.find("table"):  # nested layout table: leave inner ones to be rendered separately
             continue
+        if table.find("tr") is None:  # SEC plain-text (.txt) filings: <TABLE> holds preformatted lines, not rows
+            table.replace_with(NavigableString("\n" + table.get_text() + "\n"))
+            continue
         table.replace_with(NavigableString("\n" + _render_table(table) + "\n"))
 
     chunks: list[str] = []
 
-    def walk(node: Any) -> None:
-        for child in node.children:
-            if isinstance(child, NavigableString):
+    def walk(root: Any) -> None:
+        # Iterative depth-first walk (same output as the recursive one): EDGAR .txt filings never close their SGML
+        # <S>/<C> tags, so html.parser can nest a document deeper than Python's recursion limit.
+        close = object()
+
+        def kids(tag: Any, block: bool):
+            yield from tag.children
+            if block:
+                yield close
+
+        stack = [kids(root, False)]
+        while stack:
+            child = next(stack[-1], None)
+            if child is None:
+                stack.pop()
+            elif child is close:
+                chunks.append("\n")
+            elif isinstance(child, NavigableString):
                 chunks.append(str(child))
             elif isinstance(child, Tag):
                 is_block = child.name in _BLOCK_TAGS
                 if is_block:
                     chunks.append("\n")
-                walk(child)
-                if is_block:
-                    chunks.append("\n")
+                stack.append(kids(child, is_block))
 
     walk(soup)
     text = "".join(chunks).replace("\xa0", " ")

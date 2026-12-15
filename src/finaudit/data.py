@@ -21,9 +21,11 @@ SPLIT_FILE = DATA_DIR / "SPLIT.json"
 # `irvin_t1` = Irvin's own Task 1 labels (author_labelled, not checked by the auditor); `task1_all` = every Task 1 label source.
 DATASETS = {"reviewed_v1": ("auditor_reviewed",), "sourced_batch3": ("auditor_sourced",),
             "all223": ("auditor_reviewed", "auditor_sourced"), "irvin_t1": ("author_labelled",),
-            "task1_all": ("auditor_reviewed", "auditor_sourced", "author_labelled")}
+            "task1_all": ("auditor_reviewed", "auditor_sourced", "author_labelled"),
+            "sourced_batch4": ("auditor_sourced_b4",),
+            "task1_100": ("auditor_reviewed", "auditor_sourced", "author_labelled", "auditor_sourced_b4")}
 # review_status values whose gold_label is a label from the auditor: accepted or corrected in review, or his own sourcing label
-GOLD_STATUSES = ("accepted", "auditor_sourced", "author_labelled")
+GOLD_STATUSES = ("accepted", "auditor_sourced", "author_labelled", "auditor_sourced_b4")
 
 
 def task_dir(task: str) -> Path:
@@ -70,9 +72,10 @@ def load_examples(dataset_dir: str | Path | None = None, task: str | None = None
 def gold_source(example: dict[str, Any]) -> str:
     """Where an example's gold label comes from: `auditor_reviewed` (accepted or corrected in review) or `auditor_sourced`
     (batch 3: the auditor's own label; the passage was cut by code and not checked by him) or `author_labelled` (Irvin's
-    own Task 1 cases, scripts/import_irvin_t1.py; not checked by the auditor). Reports keep them apart."""
+    own Task 1 cases, scripts/import_irvin_t1.py; not checked by the auditor) or `auditor_sourced_b4` (batch 4: 50 new
+    Task 1 cases, the auditor's own label, input cut by code; scripts/import_afbrecon_batch4.py). Reports keep them apart."""
     status = example.get("review_status")
-    return status if status in ("auditor_sourced", "author_labelled") else "auditor_reviewed"
+    return status if status in ("auditor_sourced", "author_labelled", "auditor_sourced_b4") else "auditor_reviewed"
 
 
 def load_dataset(name: str = "reviewed_v1", task: str | None = None, ids: list[str] | None = None,

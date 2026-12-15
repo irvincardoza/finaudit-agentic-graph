@@ -25,6 +25,23 @@ def test_html_extraction_tables_sections_and_scripts():
     assert e.parser_version and len(e.text_sha256) == 64
 
 
+def test_sec_plain_text_table_is_kept():
+    # Pre-2001 EDGAR .txt filings wrap preformatted tables in SGML <TABLE>/<S>/<C> tags with no <tr> rows.
+    raw = (b"<DOCUMENT>\n<TEXT>\nRESULTS OF OPERATIONS\n<TABLE>\n<CAPTION>\n                 1999        1998\n"
+           b"<S>              <C>         <C>\nRevenues        $1,624,038  $1,172,731\nOperating       1,246,942     865,373\n"
+           b"</TABLE>\nRevenues increased due to acquisitions.\n</TEXT>\n</DOCUMENT>\n")
+    e = extract_html(raw)
+    assert "Revenues $1,624,038 $1,172,731" in e.text and "Operating 1,246,942 865,373" in e.text
+    assert "Revenues increased due to acquisitions." in e.text
+
+
+def test_deeply_nested_markup_does_not_overflow():
+    # Unclosed SGML <C> tags nest one level per cell; a long .txt filing goes past Python's recursion limit.
+    raw = b"<TABLE>" + b"<C>1,234 " * 5000 + b"</TABLE><p>Total.</p>"
+    e = extract_html(raw)
+    assert e.text.count("1,234") == 5000 and "Total." in e.text
+
+
 def test_empty_html_is_flagged():
     e = extract_html(b"<html><body><script>1</script></body></html>")
     assert e.status == ExtractionStatus.empty and "no_extractable_text" in e.flags
