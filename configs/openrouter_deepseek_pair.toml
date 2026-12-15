@@ -12,40 +12,42 @@ max_cost_usd = 6.0          # the run stops when this much has really been spent
 temperature = 0.0           # sampling temperature sent to every model; delete the line to use the provider default (1.0 for Anthropic)
 
 # Reasoning roles (planner, judge): the stronger model.
+# max_tokens is high because these are reasoning models: hidden thinking counts against it, and at 4000 some answers
+# came back empty (2026-12-15, DeepSeek Task 3). Cost is charged on tokens used; only the worst-case plan grows.
 # Reading roles (explorer, critic, red-flag triage, Task 5 query agent): the cheaper model.
 [models.planner]
 model = "deepseek/deepseek-v4-pro"
-max_tokens = 4000
+max_tokens = 16000
 prompt_per_mtok = 0.888
 completion_per_mtok = 1.508
 
 [models.judge]
 model = "deepseek/deepseek-v4-pro"
-max_tokens = 4000
+max_tokens = 16000
 prompt_per_mtok = 0.888
 completion_per_mtok = 1.508
 
 [models.explorer]
 model = "deepseek/deepseek-v4-flash"
-max_tokens = 2000
+max_tokens = 8000
 prompt_per_mtok = 0.09
 completion_per_mtok = 0.18
 
 [models.critic]
 model = "deepseek/deepseek-v4-flash"
-max_tokens = 2000
+max_tokens = 8000
 prompt_per_mtok = 0.09
 completion_per_mtok = 0.18
 
 [models.triage]
 model = "deepseek/deepseek-v4-flash"
-max_tokens = 3000
+max_tokens = 8000
 prompt_per_mtok = 0.09
 completion_per_mtok = 0.18
 
 [models.query]
 model = "deepseek/deepseek-v4-flash"
-max_tokens = 2000
+max_tokens = 8000
 prompt_per_mtok = 0.09
 completion_per_mtok = 0.18
 
