@@ -9,10 +9,10 @@ on:
         default: task1
         options: [task1, task2, task3]
       group:
-        description: "Which runs (worst-case cost): cheap ~$22.5 (includes anchor-only graph, walk without code check, walk without critic), whole ~$14, walk3 ~$12 (3 parallel jobs), all ~$32"
+        description: "Which runs (worst-case cost): cheap ~$22.5 (includes anchor-only graph, walk without code check, walk without critic); new ~$16 = only graph, graph_shuffle, graph_anchors, walk_nocheck, walk_nocritic; onecall ~$9 = the one-call methods (use for opus_haiku on held-out); seeds ~$14 = shuffled edges with seeds 1 and 2 (graph and walk); whole ~$14, walk3 ~$12 (3 parallel jobs), all ~$32"
         type: choice
         default: cheap
-        options: [cheap, whole, walk3, all]
+        options: [cheap, new, onecall, seeds, whole, walk3, all]
       dataset:
         description: "Task 1 cases: all223 = the 20 auditor cases; irvin_t1 = Irvin's 30; task1_all = those 50; sourced_batch4 = the auditor's 50 new cases; task1_100 = all 100 (caps scale with the case count)"
         type: choice
@@ -61,7 +61,11 @@ jobs:
           reps = sorted({int(x) for x in "${{ inputs.repeats }}".replace(" ", "").split(",") if x})
           assert reps and set(reps) <= {1, 2, 3}, "repeats must be a comma list from 1,2,3"
           walk3 = [{"name": f"walk_r{k}", "args": f"--method walk --runs 3 --only-run {k}", "filings": True, "cap": "5.0"} for k in reps]
-          inc = {"cheap": cheap, "whole": whole, "walk3": walk3, "all": cheap + whole + walk3}[group]
+          new = [m for m in cheap if m["name"] in ("graph", "graph_shuffle", "graph_anchors", "walk_nocheck", "walk_nocritic")]
+          onecall = [m for m in cheap if not m["args"].startswith("--method walk") and m["name"] != "guided_x3"]
+          seeds = [{"name": f"{w}_shuffle_s{k}", "args": f"--method {w} --ablate shuffle_edges --seed {k}", "filings": True, "cap": c}
+                   for w, c in (("graph", "2.0"), ("walk", "5.0")) for k in (1, 2)]
+          inc = {"cheap": cheap, "new": new, "onecall": onecall, "seeds": seeds, "whole": whole, "walk3": walk3, "all": cheap + whole + walk3}[group]
           task = "${{ inputs.task }}"
           if task == "task3":   # graph and retrieval methods do not apply: run the prompt-only ones whatever the group
               inc = [m for m in cheap if not m["filings"]]
