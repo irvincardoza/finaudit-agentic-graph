@@ -9,10 +9,10 @@ on:
         default: task1
         options: [task1, task2, task3]
       group:
-        description: "Which runs (worst-case cost): cheap ~$6.5, whole ~$14, walk3 ~$12 (3 parallel jobs), all ~$32"
+        description: "Which runs (worst-case cost): prompts = paper, rules and improved prompts only (plus bm25 on Task 1; no graph) ~$4.5, cheap ~$6.5, whole ~$14, walk3 ~$12 (3 parallel jobs), all ~$32"
         type: choice
         default: cheap
-        options: [cheap, whole, walk3, all]
+        options: [prompts, cheap, whole, walk3, all]
       dataset:
         description: "Task 1 cases: all223 = the 20 auditor cases; irvin_t1 = Irvin's 30; task1_all = those 50; sourced_batch4 = the auditor's 50 new cases; task1_100 = all 100 (caps scale with the case count)"
         type: choice
@@ -65,7 +65,9 @@ jobs:
           reps = sorted({int(x) for x in "${{ inputs.repeats }}".replace(" ", "").split(",") if x})
           assert reps and set(reps) <= {1, 2, 3}, "repeats must be a comma list from 1,2,3"
           walk3 = [{"name": f"walk_r{k}", "args": f"--method walk --runs 3 --only-run {k}", "filings": True, "cap": "5.0"} for k in reps]
-          inc = {"cheap": cheap, "whole": whole, "walk3": walk3, "all": cheap + whole + walk3}[group]
+          # prompts: no graph agent; bm25 only on Task 1 (Tasks 2-3 stay passage-only)
+          prompts = [m for m in cheap if not m["args"].startswith("--method walk") and (m["name"] != "bm25" or "${{ inputs.task }}" == "task1")]
+          inc = {"prompts": prompts, "cheap": cheap, "whole": whole, "walk3": walk3, "all": cheap + whole + walk3}[group]
           fixes = "${{ inputs.fixes }}".replace(",", " ").split()
           known = {"all", "filing_context", "forced_finish", "gated_critic", "bm25_search", "absence_rule"}
           assert set(fixes) <= known, f"unknown fixes {sorted(set(fixes) - known)}"
