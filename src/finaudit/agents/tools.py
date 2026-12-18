@@ -71,7 +71,9 @@ class GraphTools:
         return out
 
     def traverse(self, ids: list[str], edges: list[str] | None = None, k: int = 12) -> list[dict]:
-        want = set(edges or EDGE_TYPES)
+        # models sometimes send edges as one string or as objects: keep the edge-type names, else use every type
+        edges = [edges] if isinstance(edges, str) else edges if isinstance(edges, list) else []
+        want = {e for e in edges if isinstance(e, str)} or set(EDGE_TYPES)
         out: dict[str, dict] = {}
 
         def add(nid: str, how: str, src: str) -> None:

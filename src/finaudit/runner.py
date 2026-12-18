@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from .agents import walk as W
-from .data import DEFAULT_DATASET, gold_source, graph_source, load_examples
+from .data import gold_source, graph_source, load_examples
 from .baselines import METHODS, NEEDS_FILING, PASSAGE_ONLY, WHOLE_MAX_CHARS, build_prompt
 from .graph.build import build_docgraph
 from .graph.seeds import seed_nodes
@@ -58,7 +58,7 @@ def _parse(raw: str, key: str) -> dict[str, Any]:
 
 
 def run_task(task: str, examples: list[dict[str, Any]], client: Client, out_dir: Path,
-             dataset_dir: str | Path = DEFAULT_DATASET, method: str = "walk", ablate: frozenset[str] | set[str] = frozenset(),
+             dataset_dir: str | Path | None = None, method: str = "walk", ablate: frozenset[str] | set[str] = frozenset(),
              seed: int = 0, embedder: Any = None, dense_cfg: dict[str, Any] | None = None) -> dict[str, Any]:
     if method not in METHODS:
         raise ValueError(f"unknown method {method!r}; choose from {METHODS}")

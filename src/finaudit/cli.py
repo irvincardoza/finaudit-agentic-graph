@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from . import runner
-from .data import DATASETS, DEFAULT_DATASET, graph_source, load_dataset, load_examples
+from .data import DATASETS, graph_source, load_dataset, load_examples
 from .graph.build import DocGraph, build_docgraph
 from .llm import CostCapReached, make_client
 
@@ -23,7 +23,7 @@ def load_graph(arg: str) -> DocGraph:
         ex = next((e for e in load_examples(reviewed_only=False) if e["example_id"] == arg[8:]), None)
         if not ex:
             raise SystemExit(f"no example {arg[8:]!r} (see: finaudit data)")
-        sid, txt = graph_source(DEFAULT_DATASET, ex)
+        sid, txt = graph_source(None, ex)
         return build_docgraph(txt, sid, input_source=True)
     p = Path(arg)
     if not p.exists():
@@ -49,7 +49,7 @@ def _live_gate(a, plan: str, worst: float, cap: float) -> bool:
 # ------------------------------------------------------------------------------------------------ commands
 def cmd_data(a) -> None:
     from .data import gold_source, quality_flags
-    bad = {k for d in DATASETS[a.dataset] for k in quality_flags(d)}
+    bad = set(quality_flags())
     for task in ("task1", "task2", "task3"):
         rows = load_dataset(a.dataset, task)
         src = Counter(gold_source(r) for r in rows)
@@ -95,10 +95,14 @@ def cmd_run(a) -> None:
     plan = runner.plan_id(cfg, a.task, ids, {"method": method, "ablate": ablate, "runs": a.runs, "seed": a.seed})
     how = "graph-walking agents" if method == "walk" else ("one generic tool-using agent" if method == "react" else f"baseline '{method}', no graph walking")
     print(f"{a.task}: {len(ex)} examples from {a.dataset}{' split ' + a.split if a.split else ''}, {how}{' with ablation ' + ', '.join(ablate) if ablate else ''}, {a.runs} run(s)")
-    if not _live_gate(a, plan, a.runs * runner.worst_case_usd(cfg, a.task, len(ex), method), cfg["run"]["max_cost_usd"]):
+    only = getattr(a, "only_run", None)
+    if only is not None and not 1 <= only <= a.runs:
+        raise SystemExit(f"--only-run takes 1..{a.runs}")
+    todo = [only] if only else list(range(1, a.runs + 1))   # --only-run: one repeat of a --runs N plan, same folder/cache salt/seed
+    if not _live_gate(a, plan, len(todo) * runner.worst_case_usd(cfg, a.task, len(ex), method), cfg["run"]["max_cost_usd"]):
         return
     base, spent = Path("runs") / f"{a.task}_{method}{'_' + '+'.join(ablate) if ablate else ''}_{plan}", 0.0
-    for k in range(1, a.runs + 1):
+    for k in todo:
         left = dict(cfg, run={**cfg["run"], "max_cost_usd": float(cfg["run"]["max_cost_usd"]) - spent})
         # a different cache salt per run: with one shared cache every repeat would replay the first run's replies
         client = make_client(left, cache_salt=f"{plan}-run{k}", use_cache=not a.no_cache)
@@ -230,7 +234,7 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--confirm-plan", help="the PLAN ID printed by the free plan")
 
     p = sub.add_parser("data", help="list the auditor's reviewed examples"); p.add_argument("--all", action="store_true")
-    p.add_argument("--dataset", choices=sorted(DATASETS), default="reviewed_v1", help="reviewed_v1 (default), sourced_batch3 or all223"); p.set_defaults(f=cmd_data)
+    p.add_argument("--dataset", choices=sorted(DATASETS), default="reviewed_v1", help="reviewed_v1 (default), sourced_batch3, all223, irvin_t1 or task1_all"); p.set_defaults(f=cmd_data)
     sub.add_parser("recon", help="the afbrecon toolkit behind docs/results_all223 (same as `afb`; needs the recon extra)")
     p = sub.add_parser("demo", help="no-key demo on one real filing"); p.add_argument("--out", default="graph3d.html"); p.set_defaults(f=cmd_demo)
     p = sub.add_parser("app", help="one-file web app for Tasks 4 and 5 on a filing (open it in a browser)")
@@ -248,6 +252,7 @@ def main(argv: list[str] | None = None) -> int:
                    help="walk = graph agents (default); the rest are baselines (see docs/experiments.md)")
     p.add_argument("--ablate", nargs="*", metavar="PART", help="switch off a part of the walk: shuffle_edges no_same_number no_planner no_critic no_codecheck")
     p.add_argument("--runs", type=int, default=1, help="independent repeats; each gets its own cache namespace")
+    p.add_argument("--only-run", type=int, help="run only repeat K of a --runs N plan (same plan id, folder runK, seed and cache salt); lets repeats run as separate jobs")
     p.add_argument("--seed", type=int, default=0, help="seed for shuffle_edges")
     p.add_argument("--temperature", type=float, help="override the config's sampling temperature (default 0.0)")
     p.add_argument("--no-cache", action="store_true", help="never read or write the disk cache")

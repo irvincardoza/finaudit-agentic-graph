@@ -98,7 +98,7 @@ class Client:
 
 
 def _post(url: str, headers: dict[str, str], body: dict[str, Any], timeout: float = 600.0, retries: int = 4) -> dict[str, Any]:
-    import time
+    import http.client, time
     data = json.dumps(body).encode()
     for attempt in range(retries + 1):
         req = urllib.request.Request(url, data=data, headers={"content-type": "application/json", **headers})
@@ -110,7 +110,7 @@ def _post(url: str, headers: dict[str, str], body: dict[str, Any], timeout: floa
                 time.sleep(4 * 2 ** attempt)
                 continue
             raise RuntimeError(f"{url} returned HTTP {e.code}: {e.read()[:300]!r}") from None
-        except (urllib.error.URLError, TimeoutError):
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException):  # e.g. IncompleteRead: a reply cut off mid-stream
             if attempt < retries:
                 time.sleep(4 * 2 ** attempt)
                 continue

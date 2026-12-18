@@ -1,4 +1,4 @@
-"""Offline tests for BA handoff packet/CSV generation and Cohen's kappa agreement script."""
+"""Offline tests for BA handoff packet/CSV generation."""
 from __future__ import annotations
 
 import csv
@@ -95,49 +95,6 @@ def test_ba_blind_packet_hides_proposals_and_refuses_import(syn_ds, tmp_path):
     assert new == [] and errs and "BLIND" in errs[0]
 
 
-def test_compute_agreement_kappa_and_calibration_filter(tmp_path):
-    agr = _load_script("analysis/compute_agreement")
-    assert agr.cohen_kappa(["a", "b", "a", "b"], ["a", "b", "a", "b"]) == pytest.approx(1.0)
-    # 3 of 4 agree, marginals (2,2) vs (3,1) -> p_o=0.75, p_e=0.5 -> kappa=0.5
-    assert agr.cohen_kappa(["true", "true", "false", "false"], ["true", "true", "true", "false"]) == pytest.approx(0.5)
-
-    cols = ["example_id", "task", "issuer", "calibration_group", "reviewer_label",
-            "input_evidence_sufficient", "task_fit", "reviewer_comment", "reviewer_name"]
-    rows_a = [
-        {"example_id": "e_cal", "task": "task2", "issuer": "CalCo", "calibration_group": "LIVE_CALIBRATION_5",
-         "reviewer_label": "true", "input_evidence_sufficient": "no", "task_fit": "core", "reviewer_comment": "cal", "reviewer_name": "BA_1"},
-        {"example_id": "e1", "task": "task3", "issuer": "Co1", "calibration_group": "INDEPENDENT_BLIND_KAPPA",
-         "reviewer_label": "REVENUE_TIMING", "input_evidence_sufficient": "yes", "task_fit": "core", "reviewer_comment": "ok", "reviewer_name": "BA_1"},
-        {"example_id": "e2", "task": "task3", "issuer": "Co2", "calibration_group": "INDEPENDENT_BLIND_KAPPA",
-         "reviewer_label": "EXPENSE_DEFERRAL", "input_evidence_sufficient": "yes", "task_fit": "core", "reviewer_comment": "T3-R6", "reviewer_name": "BA_1"},
-        {"example_id": "e3", "task": "task3", "issuer": "Co3", "calibration_group": "INDEPENDENT_BLIND_KAPPA",
-         "reviewer_label": "EARNINGS_SMOOTHING", "input_evidence_sufficient": "yes", "task_fit": "core", "reviewer_comment": "T3-R2", "reviewer_name": "BA_1"},
-    ]
-    rows_b = [
-        {**rows_a[0], "reviewer_name": "ANN_2"},
-        {**rows_a[1], "reviewer_name": "ANN_2"},
-        {**rows_a[2], "reviewer_name": "ANN_2"},
-        {**rows_a[3], "reviewer_label": "ACCOUNTING_ESTIMATE", "reviewer_comment": "thought estimate", "reviewer_name": "ANN_2"},
-    ]
-    pa, pb = tmp_path / "a.csv", tmp_path / "b.csv"
-    for p, rs in ((pa, rows_a), (pb, rows_b)):
-        with open(p, "w", newline="", encoding="utf-8") as fh:
-            w = csv.DictWriter(fh, fieldnames=cols)
-            w.writeheader()
-            w.writerows(rs)
-
-    rep = agr.compute_agreement_report(pa, pb, exclude_calibration=True)
-    assert rep["n_shared_examples"] == 3
-    assert rep["fields"]["reviewer_label"]["n_scored_by_both"] == 3
-    assert rep["fields"]["reviewer_label"]["raw_agreement"] == pytest.approx(2 / 3, abs=1e-3)
-    assert len(rep["label_disagreements"]) == 1
-    assert rep["label_disagreements"][0]["example_id"] == "e3"
-
-
-@pytest.mark.skipif(
-    not (ROOT / "data" / "recon" / "review" / "ba_handoff" / "batch_1_dev50" / "review_sheet_adjudication.csv").is_file(),
-    reason="BA handoff bundle not generated",
-)
 def test_generated_ba_handoff_invariants():
     handoff = ROOT / "data" / "recon" / "review" / "ba_handoff"
     b1_adj = list(csv.DictReader((handoff / "batch_1_dev50" / "review_sheet_adjudication.csv").open(newline="", encoding="utf-8")))

@@ -1,5 +1,8 @@
 """Build data/auditor_sourced_batch3/ from the afbrecon reconstruction's batch 3 (the 104 cases the auditor sourced).
 
+HISTORICAL: that folder was merged into data/task1, data/task2, data/task3 by scripts/merge_data_by_task.py; running
+this again recreates the old folder, which the loader no longer reads.
+
     python scripts/import_afbrecon_batch3.py /path/to/AuditFraudBench
 
 Reads, from the afbrecon checkout: data/versions/batch_03/{task_examples,cases,evidence,sources}.jsonl,

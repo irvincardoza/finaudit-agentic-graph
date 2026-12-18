@@ -23,11 +23,11 @@ Task 3 has no filing, so it only runs `passage`, `passage_rules` (adds the Task 
 ### Datasets (`--dataset`, `--split`)
 
 `--dataset reviewed_v1` (default) is the auditor-reviewed set. `sourced_batch3` is the 104 cases the auditor sourced and
-labelled himself (`data/auditor_sourced_batch3/`; passages cut by code, not checked by him), and `all223` is both. Every
+labelled himself (`review_status = auditor_sourced` in `data/task*/`; passages cut by code, not checked by him), and `all223` is both. Every
 record carries `gold_source` (`auditor_reviewed` or `auditor_sourced`) so the two can be reported apart. `--split` keeps
-one list from `data/auditor_sourced_batch3/SPLIT.json`: `test_t3` (the frozen Task 3 test, 67 reviewed items), `dev`,
+one list from `data/SPLIT.json`: `test_t3` (the frozen Task 3 test, 67 reviewed items), `dev`,
 `test_t3_b3`, `test_t1_b3`, `test_t2_b3`. Batch 3 ships no filing texts, so graph and retrieval methods skip its
-examples (listed in `skipped.json`).
+examples (listed in `skipped.json`) unless they are restored first (`scripts/recon/data/restore_raw_from_sec.py data/task1`, then `extract_text_from_raw.py`).
 
 ### The `dense` baseline
 

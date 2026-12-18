@@ -1,0 +1,61 @@
+# DeepSeek pair: V4 Pro plans and judges, V4 Flash explores and critiques.
+# Same agent team, prompts and graph as configs/openrouter.toml; only the models change (Opus/Haiku -> one
+# open-weight family). Prices from OpenRouter's public model list, 2026-12-15; check `finaudit run` (free plan)
+# before a live run.
+# Default model settings. Prices are USD per million tokens: set them to your current price list.
+# Copy this file to change models, the provider ("anthropic" or "openrouter") or the cost cap.
+# With provider = "openrouter" use model ids like "anthropic/claude-opus-5.5".
+
+[run]
+provider = "openrouter"
+max_cost_usd = 6.0          # the run stops when this much has really been spent (cache replays are free)
+temperature = 0.0           # sampling temperature sent to every model; delete the line to use the provider default (1.0 for Anthropic)
+
+# Reasoning roles (planner, judge): the stronger model.
+# max_tokens is high because these are reasoning models: hidden thinking counts against it, and at 4000 some answers
+# came back empty (2026-12-15, DeepSeek Task 3). Cost is charged on tokens used; only the worst-case plan grows.
+# Reading roles (explorer, critic, red-flag triage, Task 5 query agent): the cheaper model.
+[models.planner]
+model = "deepseek/deepseek-v4-pro"
+max_tokens = 16000
+prompt_per_mtok = 0.888
+completion_per_mtok = 1.508
+
+[models.judge]
+model = "deepseek/deepseek-v4-pro"
+max_tokens = 16000
+prompt_per_mtok = 0.888
+completion_per_mtok = 1.508
+
+[models.explorer]
+model = "deepseek/deepseek-v4-flash"
+max_tokens = 8000
+prompt_per_mtok = 0.09
+completion_per_mtok = 0.18
+
+[models.critic]
+model = "deepseek/deepseek-v4-flash"
+max_tokens = 8000
+prompt_per_mtok = 0.09
+completion_per_mtok = 0.18
+
+[models.triage]
+model = "deepseek/deepseek-v4-flash"
+max_tokens = 8000
+prompt_per_mtok = 0.09
+completion_per_mtok = 0.18
+
+[models.query]
+model = "deepseek/deepseek-v4-flash"
+max_tokens = 8000
+prompt_per_mtok = 0.09
+completion_per_mtok = 0.18
+
+# The `dense` baseline (finaudit run ... --method dense): retrieval by meaning with a local embedding model, no API call.
+# Needs the optional package: pip install -e ".[dense]". Vectors are cached per filing in runs/embeddings/.
+[dense]
+model = "Qwen/Qwen3-Embedding-0.6B"
+max_length = 512            # tokens per paragraph or table row; longer ones are cut
+batch_size = 16
+device = ""                 # "" = automatic (GPU if there is one); or "cpu", "cuda", "mps"
+k = 12                      # same number of passages as the BM25 baseline

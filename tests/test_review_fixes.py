@@ -13,7 +13,7 @@ import pytest
 from finaudit import baselines, dense, report, runner
 from finaudit.agents.tools import GraphTools
 from finaudit.agents.walk import ABLATIONS, run_walk
-from finaudit.data import DEFAULT_DATASET, graph_source, input_source_for, load_examples
+from finaudit.data import TASK_DIRS, graph_source, input_source_for, load_dataset, load_examples
 from finaudit.graph import build as B
 from finaudit.graph.ablate import shuffled, without
 from finaudit.graph.build import build_docgraph
@@ -55,9 +55,9 @@ def test_short_words_like_tax_and_fee_are_content_words():
 def test_restated_filing_control_is_refused_not_paired_with_the_original():
     ex = next(e for e in load_examples(task="task2", reviewed_only=False) if e["example_id"].endswith("sncr_aaer4302_t2_ctrl"))
     with pytest.raises(ValueError, match="forbidden"):
-        input_source_for(DEFAULT_DATASET, ex)
+        input_source_for(TASK_DIRS["task2"], ex)
     with pytest.raises(ValueError, match="forbidden"):
-        graph_source(DEFAULT_DATASET, ex)  # used to fall back to the original filing (and only failed by a file-name accident)
+        graph_source(None, ex)  # used to fall back to the original filing (and only failed by a file-name accident)
 
 
 def test_builder_refuses_forbidden_source_ids():
@@ -359,12 +359,13 @@ def test_quality_flags_match_the_data_and_can_be_skipped():
     spec = importlib.util.spec_from_file_location("auditq", Path(__file__).resolve().parents[1] / "scripts" / "audit_data_quality.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    rows = [json.loads(l) for l in open(DEFAULT_DATASET / "task_examples.jsonl")]
+    rows = [json.loads(l) for d in TASK_DIRS.values() for l in open(d / "task_examples.jsonl")]
     found = mod.audit(rows)
     from finaudit.data import quality_flags
-    assert found == quality_flags()                     # quality.json is up to date with the rule script
+    reviewed = {r["example_id"] for r in rows if r.get("review_status") == "accepted"}
+    assert found == {k: v for k, v in quality_flags().items() if k in reviewed}  # quality.json is up to date with the rule script
     assert sum("truncated" in v for v in found.values()) == 35 and "ex_case_rol_aaer4294_x_t2_ctrl_q1_2019" in found
-    all3, clean3 = load_examples(task="task3"), load_examples(task="task3", skip_flagged=True)
+    all3, clean3 = load_dataset("reviewed_v1", "task3"), load_dataset("reviewed_v1", "task3", skip_flagged=True)
     assert len(all3) == 99 and len(clean3) == 99 - sum(1 for e in all3 if e["example_id"] in found)
     assert not any(str(r.get("gold_explanation") or "").startswith("DRAFT:") for r in rows)
     assert mod.audit([{"task": "task3", "review_status": "accepted", "gold_label": "X", "example_id": "e",

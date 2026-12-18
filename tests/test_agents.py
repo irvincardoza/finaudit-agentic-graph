@@ -62,3 +62,31 @@ def test_full_walk_with_a_scripted_model(toy_graph):
     assert out["layers"][row] == 1
     assert out["challenges"][0]["id"] == "C1" and out["final"]["attribution_correct"] is True
     assert calls[0] == "planner" and calls.count("judge") == 2 and calls.count("critic") == 1
+
+
+def test_traverse_tolerates_malformed_edges(toy_graph):
+    # a model once sent edges as a list of objects, which crashed a whole run: keep string names, else use every type
+    seeds = seed_nodes(toy_graph, Q)
+    t = GraphTools(toy_graph, seeds)
+    assert t.traverse(seeds, "same_number") == t.traverse(seeds, ["same_number"])
+    assert t.traverse(seeds, [{"type": "same_number"}]) == t.traverse(seeds, None)
+
+
+def test_post_retries_a_cut_off_reply(monkeypatch):
+    import http.client, time
+    from finaudit import llm
+    calls = []
+
+    class Reply:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self): return b'{"ok": 1}'
+
+    def fake(req, timeout):
+        calls.append(1)
+        if len(calls) == 1:
+            raise http.client.IncompleteRead(b"")
+        return Reply()
+    monkeypatch.setattr(llm.urllib.request, "urlopen", fake)
+    monkeypatch.setattr(time, "sleep", lambda s: None)
+    assert llm._post("https://example.invalid", {}, {}) == {"ok": 1} and len(calls) == 2
