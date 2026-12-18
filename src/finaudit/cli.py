@@ -78,7 +78,7 @@ def cmd_graph(a) -> None:
 
 
 def cmd_run(a) -> None:
-    from .agents.walk import ABLATIONS
+    from .agents.walk import ABLATIONS, FIXES
     from .baselines import METHODS
     cfg = _cfg(a.config)
     if a.temperature is not None:
@@ -88,20 +88,28 @@ def cmd_run(a) -> None:
     bad = [x for x in ablate if x not in ABLATIONS]
     if bad or (ablate and method not in ("walk", "react")):
         raise SystemExit(f"--ablate takes {', '.join(ABLATIONS)} and only applies to --method walk or react")
+    fixes = sorted(set(FIXES) if "all" in (a.fixes or []) else set(a.fixes or []))
+    bad = [x for x in fixes if x not in FIXES]
+    if bad or (fixes and method != "walk"):
+        raise SystemExit(f"--fixes takes all or any of {', '.join(FIXES)} and only applies to --method walk")
     if a.task == "task3" and method not in ("passage", "passage_rules", "passage_guided"):
         raise SystemExit("Task 3 has no filing: use --method passage, passage_rules or passage_guided")
     ex = load_dataset(a.dataset, a.task, a.examples or None, skip_flagged=a.skip_flagged, split=a.split)
     ids = [e["example_id"] for e in ex]
-    plan = runner.plan_id(cfg, a.task, ids, {"method": method, "ablate": ablate, "runs": a.runs, "seed": a.seed})
+    extra = {"method": method, "ablate": ablate, "runs": a.runs, "seed": a.seed}
+    if fixes:   # only when set, so plans without fixes keep their earlier IDs
+        extra["fixes"] = fixes
+    plan = runner.plan_id(cfg, a.task, ids, extra)
     how = "graph-walking agents" if method == "walk" else ("one generic tool-using agent" if method == "react" else f"baseline '{method}', no graph walking")
-    print(f"{a.task}: {len(ex)} examples from {a.dataset}{' split ' + a.split if a.split else ''}, {how}{' with ablation ' + ', '.join(ablate) if ablate else ''}, {a.runs} run(s)")
+    print(f"{a.task}: {len(ex)} examples from {a.dataset}{' split ' + a.split if a.split else ''}, {how}{' with ablation ' + ', '.join(ablate) if ablate else ''}{' with fixes ' + ', '.join(fixes) if fixes else ''}, {a.runs} run(s)")
     only = getattr(a, "only_run", None)
     if only is not None and not 1 <= only <= a.runs:
         raise SystemExit(f"--only-run takes 1..{a.runs}")
     todo = [only] if only else list(range(1, a.runs + 1))   # --only-run: one repeat of a --runs N plan, same folder/cache salt/seed
-    if not _live_gate(a, plan, len(todo) * runner.worst_case_usd(cfg, a.task, len(ex), method), cfg["run"]["max_cost_usd"]):
+    if not _live_gate(a, plan, len(todo) * runner.worst_case_usd(cfg, a.task, len(ex), method, set(fixes)), cfg["run"]["max_cost_usd"]):
         return
-    base, spent = Path("runs") / f"{a.task}_{method}{'_' + '+'.join(ablate) if ablate else ''}_{plan}", 0.0
+    fix_tag = "" if not fixes else "_fixall" if set(fixes) == set(FIXES) else "_fix-" + "+".join(fixes)
+    base, spent = Path("runs") / f"{a.task}_{method}{'_' + '+'.join(ablate) if ablate else ''}{fix_tag}_{plan}", 0.0
     for k in todo:
         left = dict(cfg, run={**cfg["run"], "max_cost_usd": float(cfg["run"]["max_cost_usd"]) - spent})
         # a different cache salt per run: with one shared cache every repeat would replay the first run's replies
@@ -109,7 +117,7 @@ def cmd_run(a) -> None:
         out = base / f"run{k}" if a.runs > 1 else base
         try:
             r = runner.run_task(a.task, ex, client, out, method=method, ablate=ablate, seed=a.seed + k,
-                                 dense_cfg=cfg.get("dense"))
+                                 dense_cfg=cfg.get("dense"), fixes=set(fixes))
         except CostCapReached as e:
             raise SystemExit(str(e))
         spent += client.spent
@@ -251,6 +259,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--method", choices=["walk", "react", "passage", "passage_rules", "passage_guided", "whole", "bm25", "dense"], default="walk",
                    help="walk = graph agents (default); the rest are baselines (see docs/experiments.md)")
     p.add_argument("--ablate", nargs="*", metavar="PART", help="switch off a part of the walk: shuffle_edges no_same_number no_planner no_critic no_codecheck")
+    p.add_argument("--fixes", nargs="*", metavar="FIX", help="walk only: switch on fixes (all, or any of filing_context forced_finish gated_critic bm25_search absence_rule; see docs/agents.md)")
     p.add_argument("--runs", type=int, default=1, help="independent repeats; each gets its own cache namespace")
     p.add_argument("--only-run", type=int, help="run only repeat K of a --runs N plan (same plan id, folder runK, seed and cache salt); lets repeats run as separate jobs")
     p.add_argument("--seed", type=int, default=0, help="seed for shuffle_edges")

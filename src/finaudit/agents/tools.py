@@ -17,7 +17,10 @@ EDGE_TYPES = ("same_number", "refers_to", "about", "mentions", "same_table", "ne
 class GraphTools:
     """The three tools the explorers use. Pure code over the graph; also tracks what was read and each node's layer."""
 
-    def __init__(self, g: DocGraph, seeds: list[str]):
+    def __init__(self, g: DocGraph, seeds: list[str], search: str = "words"):
+        if search not in ("words", "bm25"):
+            raise ValueError(f"search must be 'words' or 'bm25', not {search!r}")
+        self.search_mode = search
         self.g = g
         self.read_ids: set[str] = set(seeds)
         self.layer: dict[str, int | None] = {s: 0 for s in seeds}
@@ -52,20 +55,27 @@ class GraphTools:
         return "\n".join(lines)
 
     def search(self, query: str, k: int = 6) -> list[dict]:
-        words = [w for w in re.findall(r"[a-z0-9&]+", str(query).lower()) if len(w) > 2]
-        if not words:
-            return []
-        need = max(1, (len(words) + 1) // 2)
-        scored = []
-        for n in self.g.nodes.values():
-            if n.type not in ("PARAGRAPH", "ROW"):
-                continue
-            t = _norm(n.text)
-            hits = sum(1 for w in set(words) if w in t)
-            if hits >= need:
-                scored.append((-hits, n.id))
+        if self.search_mode == "bm25":
+            # fix `bm25_search`: rank by BM25 (rare words count more, ties do not fall back to document order) and
+            # ignore quotes, which made 19-26% of word-count searches return nothing
+            from ..baselines import bm25_top
+            ids = bm25_top(self.g, str(query), k)
+        else:
+            words = [w for w in re.findall(r"[a-z0-9&]+", str(query).lower()) if len(w) > 2]
+            if not words:
+                return []
+            need = max(1, (len(words) + 1) // 2)
+            scored = []
+            for n in self.g.nodes.values():
+                if n.type not in ("PARAGRAPH", "ROW"):
+                    continue
+                t = _norm(n.text)
+                hits = sum(1 for w in set(words) if w in t)
+                if hits >= need:
+                    scored.append((-hits, n.id))
+            ids = [nid for _, nid in sorted(scored)[:k]]
         out = []
-        for _, nid in sorted(scored)[:k]:
+        for nid in ids:
             self._seen(nid, None)
             out.append({"id": nid, "how": f"search '{query}'", "section": self._section(nid), "text": self._preview(nid)})
         return out

@@ -20,13 +20,16 @@ VERDICT_KEY = {"task1": "attribution_correct", "task2": "is_misleading"}
 MAX_SUBQ, MAX_STEPS, MAX_FOLLOW_STEPS, MAX_CHALLENGES = 4, 8, 6, 2
 # Ablations (see run_walk): each switches off or damages ONE part of the pipeline so its contribution can be measured.
 ABLATIONS = ("shuffle_edges", "no_same_number", "no_planner", "no_critic", "no_codecheck")
+# Fixes (see run_walk): each changes ONE part of the pipeline, found by reading the traces of the DeepSeek / Qwen runs.
+# All are off by default, so earlier runs, their plan IDs and their caches stay exactly reproducible.
+FIXES = ("filing_context", "forced_finish", "gated_critic", "bm25_search", "absence_rule")
 
 # ----------------------------------------------------------------------------------------------------------- prompts
 PLANNER = """You plan how to answer a question using ONE company filing that has been turned into a graph of nodes
 (sections, paragraphs, table rows) linked by edges (same number, cross-reference, note about a topic, same table, next
 paragraph, shared topic or name).
 
-QUESTION
+{context}QUESTION
 {question}
 
 FILING OUTLINE (section ID | title | size)
@@ -44,7 +47,7 @@ At most {k} sub-questions. Each must be answerable from a filing (no outside fac
 
 EXPLORER = """You explore ONE company filing, represented as a graph, to answer a sub-question. Work step by step.
 
-MAIN QUESTION (context only, do not answer it): {question}
+{context}MAIN QUESTION (context only, do not answer it): {question}
 YOUR SUB-QUESTION: {subq}
 START HERE: {start}
 
@@ -71,7 +74,7 @@ JUDGE = """{task_text}
 {rule}
 EVIDENCE: a notebook of facts other agents found in the ORIGINAL filing. Every fact cites node IDs, and code has
 checked that the IDs were read and that the fact's numbers appear in them. Use only this evidence and the input above.
-{notebook}
+{absence}{notebook}
 {challenges}
 Return valid JSON with exactly these keys:
 {{{answer_spec}, "reasoning": ["step 1 citing notes like N3", "step 2", "..."],
@@ -81,7 +84,7 @@ Keep "reasoning" to at most 6 short steps. "replies" is empty when there are no 
 """
 
 CRITIC = """You are a critic. Argue against the judge's draft answer as strongly as the evidence honestly allows.
-QUESTION
+{context}QUESTION
 {question}
 NOTEBOOK
 {notebook}
@@ -91,6 +94,46 @@ Return JSON only: {{"challenges": [{{"id": "C1", "text": "the objection, under 5
                                       "start": ["node IDs or search terms"]}}]}}
 At most {k} challenges. Return an empty list if you find no real objection.
 """
+
+# fix `filing_context`: told to planner, explorers and critic. The traces showed 81-89% of sub-questions asking about the
+# restatement, which the original filing (where the input was published) does not contain, so most explorers ran out of steps.
+FILING_CONTEXT = {
+    "task1": ("FILING CONTEXT: the graph is the filing in which management's explanation was first published, before the "
+              "numbers were restated. It normally says nothing about the restatement, its cause or the corrected amounts; "
+              "the restated figures are already in the question. Do not look for the restatement in it. Use it for what it "
+              "does hold: the tables, segment or product breakdowns and notes behind each driver management names, the "
+              "amounts the filing gives for those drivers, and whether they match the amounts in management's text.\n\n"),
+    "task2": ("FILING CONTEXT: the graph is the filing in which the passage was published. It does not contain the SEC's "
+              "later findings. Use it for what the rest of the filing says that bears on the passage: figures elsewhere "
+              "that support or contradict its claims, offsets, one-off items, risk factors, accounting-policy notes and "
+              "disclosures the passage leaves out.\n\n"),
+}
+# fix `absence_rule`: told to the judge. The traces showed true facts such as "this line was not adjusted" read as
+# evidence against management's explanation.
+ABSENCE_RULE = {
+    "task1": ("The facts come from the filing published before the restatement, so they normally do not mention the "
+              "restatement or show any adjustment. That a fact does not mention the restatement, or that a line shows no "
+              "adjustment, is expected and is not evidence against management's explanation. Decide by the decision rule: "
+              "do the stated drivers still account for the change in the restated figures?\n"),
+    "task2": ("The facts come from the filing itself, which cannot contain the SEC's later findings, so the absence of any "
+              "mention of wrongdoing is expected and is not evidence either way. Decide by the decision rule, from what the "
+              "passage says and what the facts show it leaves out.\n"),
+}
+# fix `forced_finish`: an explorer that used every step without `finish` gets one last call to report what it found.
+# The traces showed 62% (DeepSeek) and 89% (Qwen) of explorations ending this way, their reading lost.
+WRAP_UP = """You explored ONE company filing, represented as a graph, to answer a sub-question, and you have no steps left.
+
+MAIN QUESTION (context only, do not answer it): {question}
+YOUR SUB-QUESTION: {subq}
+
+STEPS YOU TOOK (thought, action, result):
+{history}
+
+Answer the sub-question from what you read. If the filing did not answer it, say so. Cite only node IDs you read.
+Return JSON only: {{"answer": "short answer to your sub-question", "ids": ["cited node IDs"]}}
+"""
+GATE_NOTE = ("Keep your draft answer unless a fact added after the draft (from N{first} on) supports changing it; "
+             "code keeps the draft if no such fact exists.\n")
 
 
 def _json(text: str) -> dict[str, Any]:
@@ -135,14 +178,30 @@ def _check_note(note: dict, tools: GraphTools, verify: bool = True) -> str | Non
     return f"number {bad} is not in the cited text" if bad else None
 
 
+def _finish(args: dict, subq: dict, tools: GraphTools, notebook: list[dict], who: str, verify: bool,
+            result: dict, rec: dict) -> None:
+    """Record an explorer's answer and save it to the notebook as a sub-question answer if its citations pass the check."""
+    result["answer"] = {"text": str(args.get("answer", ""))[:600], "ids": args.get("ids") or []}
+    concl = {"id": f"N{len(notebook) + 1}", "fact": f"[{subq.get('id')} answer] {result['answer']['text']}",
+             "ids": result["answer"]["ids"], "by": who, "subq": subq.get("id"), "kind": "sub-question answer"}
+    why = _check_note(concl, tools, verify) if concl["ids"] else None
+    if concl["ids"] and not why and len(notebook) < NOTE_CAP:
+        concl["layers"] = {i: tools.layer.get(i) for i in concl["ids"]}
+        notebook.append(concl)
+        rec["observation"] = f"finished; answer saved as {concl['id']}"
+    else:
+        rec["observation"] = "finished; answer not saved"
+        rec["dropped_note"] = {**concl, "why": why or "no cited node"}
+
+
 def _explore(subq: dict, question: str, tools: GraphTools, ask: Ask, max_steps: int, notebook: list[dict],
-             who: str, verify: bool = True) -> dict:
+             who: str, verify: bool = True, context: str = "", forced_finish: bool = False) -> dict:
     history: list[str] = []
     trace = []
     result = {"subq": subq, "steps": trace, "answer": None}
     for step in range(max_steps):
         p = EXPLORER.format(question=question[:2500], subq=subq.get("q", ""), start=json.dumps(subq.get("start") or []),
-                            history="\n".join(history[-10:]) or "(none yet)", left=max_steps - step)
+                            history="\n".join(history[-10:]) or "(none yet)", left=max_steps - step, context=context)
         reply = ask("explorer", p)
         try:
             x = _json(reply)
@@ -170,17 +229,7 @@ def _explore(subq: dict, question: str, tools: GraphTools, ask: Ask, max_steps: 
                 notebook.append(note)
                 obs = {"saved": note["id"]}
         elif action == "finish":
-            result["answer"] = {"text": str(args.get("answer", ""))[:600], "ids": args.get("ids") or []}
-            concl = {"id": f"N{len(notebook) + 1}", "fact": f"[{subq.get('id')} answer] {result['answer']['text']}",
-                     "ids": result["answer"]["ids"], "by": who, "subq": subq.get("id"), "kind": "sub-question answer"}
-            why = _check_note(concl, tools, verify) if concl["ids"] else None
-            if concl["ids"] and not why and len(notebook) < NOTE_CAP:
-                concl["layers"] = {i: tools.layer.get(i) for i in concl["ids"]}
-                notebook.append(concl)
-                rec["observation"] = f"finished; answer saved as {concl['id']}"
-            else:
-                rec["observation"] = "finished; answer not saved"
-                rec["dropped_note"] = {**concl, "why": why or "no cited node"}
+            _finish(args, subq, tools, notebook, who, verify, result, rec)
             trace.append(rec)
             break
         else:
@@ -189,6 +238,17 @@ def _explore(subq: dict, question: str, tools: GraphTools, ask: Ask, max_steps: 
         trace.append(rec)
         shown = json.dumps(obs, ensure_ascii=False)
         history.append(f"[{step}] thought: {thought} | {action} {json.dumps(args)[:200]} -> {shown[:1800]}")
+    if forced_finish and result["answer"] is None:
+        reply = ask("explorer", WRAP_UP.format(question=question[:2500], subq=subq.get("q", ""),
+                                               history="\n".join(history[-10:]) or "(none)"))
+        rec = {"step": max_steps, "action": "finish", "forced": True}
+        try:
+            x = _json(reply)
+            rec["args"] = {"answer": x.get("answer", ""), "ids": x.get("ids") or []}
+            _finish(rec["args"], subq, tools, notebook, who, verify, result, rec)
+        except (ValueError, json.JSONDecodeError):
+            rec.update(error="unparseable reply", raw=reply[:500])
+        trace.append(rec)
     return result
 
 
@@ -202,32 +262,48 @@ def _notebook_text(notebook: list[dict], g: DocGraph) -> str:
 
 
 def run_walk(task: str, inputs: dict[str, Any], g: DocGraph, seeds: list[str], ask: Ask,
-             ablate: frozenset[str] | set[str] = frozenset(), seed: int = 0) -> dict[str, Any]:
+             ablate: frozenset[str] | set[str] = frozenset(), seed: int = 0,
+             fixes: frozenset[str] | set[str] = frozenset()) -> dict[str, Any]:
     """The full pipeline, or the pipeline with parts switched off (`ablate`, any of ABLATIONS):
     shuffle_edges  content edges re-paired at random, node degrees kept (graph/ablate.py)
     no_same_number the narrative-to-table edges removed
     no_planner     one sub-question from the input's own nodes instead of a plan
     no_critic      no critic and no follow-up explorers: the draft is the final answer
-    no_codecheck   notes are saved without the check that their numbers are in the cited text"""
+    no_codecheck   notes are saved without the check that their numbers are in the cited text
+    and with any of FIXES switched on (`fixes`; all off = the pipeline as first published):
+    filing_context planner, explorers and critic are told what the filing does and does not hold (FILING_CONTEXT)
+    forced_finish  an explorer that runs out of steps gets one last call to report what it found (WRAP_UP)
+    gated_critic   after the critic, the judge may change its answer only if a new checked fact was found
+    bm25_search    the search tool ranks paragraphs and rows by BM25 instead of counting matched words
+    absence_rule   the judge is told that the filing's silence about the restatement is not evidence (ABSENCE_RULE)"""
     unknown = set(ablate) - set(ABLATIONS)
     if unknown:
         raise ValueError(f"unknown ablation {sorted(unknown)}; choose from {ABLATIONS}")
+    bad_fix = set(fixes) - set(FIXES)
+    if bad_fix:
+        raise ValueError(f"unknown fix {sorted(bad_fix)}; choose from {FIXES}")
     if "shuffle_edges" in ablate:
         g = shuffled(g, seed)
     if "no_same_number" in ablate:
         g = without(g, ("same_number",))
     verify = "no_codecheck" not in ablate
-    tools = GraphTools(g, seeds)
+    tools = GraphTools(g, seeds, search="bm25" if "bm25_search" in fixes else "words")
     task_text, rule = _task_text(task, inputs)
     question = task_text + ("\n" + rule if rule else "")
     out: dict[str, Any] = {"seeds": seeds, "graph_stats": g.stats(), "ablate": sorted(ablate)}
+    if fixes:
+        out["fixes"] = sorted(fixes)
+    context = FILING_CONTEXT.get(task, "") if "filing_context" in fixes else ""
+    absence = ABSENCE_RULE.get(task, "") if "absence_rule" in fixes else ""
+    forced = "forced_finish" in fixes
 
     # 1. plan
     seed_text = "\n".join(f"[{s}] {tools._preview(s, 600)}" for s in seeds) or "(not found)"
     if "no_planner" in ablate:
         plan, subqs = {"skipped": "no_planner ablation"}, []
     else:
-        pr = ask("planner", PLANNER.format(question=question, outline=tools.outline()[:6000], seeds=seed_text, k=MAX_SUBQ))
+        pr = ask("planner", PLANNER.format(question=question, outline=tools.outline()[:6000], seeds=seed_text, k=MAX_SUBQ,
+                                           context=context))
         try:
             plan = _json(pr)
             subqs = [q for q in plan.get("subquestions") or [] if isinstance(q, dict) and q.get("q")][:MAX_SUBQ]
@@ -240,8 +316,8 @@ def run_walk(task: str, inputs: dict[str, Any], g: DocGraph, seeds: list[str], a
 
     # 2-3. explore, with code-checked notes
     notebook: list[dict] = []
-    out["explorations"] = [_explore(q, question, tools, ask, MAX_STEPS, notebook, f"explorer_{q.get('id', i)}", verify)
-                           for i, q in enumerate(subqs)]
+    out["explorations"] = [_explore(q, question, tools, ask, MAX_STEPS, notebook, f"explorer_{q.get('id', i)}", verify,
+                                    context, forced) for i, q in enumerate(subqs)]
 
     # 4. judge draft
     vk = VERDICT_KEY.get(task)
@@ -249,7 +325,7 @@ def run_walk(task: str, inputs: dict[str, Any], g: DocGraph, seeds: list[str], a
 
     def judge(challenges: str) -> tuple[dict, str]:
         jr = ask("judge", JUDGE.format(task_text=task_text, rule=rule, notebook=_notebook_text(notebook, g),
-                                       challenges=challenges, answer_spec=spec))
+                                       challenges=challenges, answer_spec=spec, absence=absence))
         try:
             return _json(jr), jr
         except (ValueError, json.JSONDecodeError):
@@ -263,7 +339,7 @@ def run_walk(task: str, inputs: dict[str, Any], g: DocGraph, seeds: list[str], a
     if "no_critic" not in ablate:
         cr = ask("critic", CRITIC.format(question=question, notebook=_notebook_text(notebook, g),
                                          draft=json.dumps({k: draft.get(k) for k in (vk or "answer", "explanation")})[:1500],
-                                         k=MAX_CHALLENGES))
+                                         k=MAX_CHALLENGES, context=context))
         try:
             chs = [c for c in _json(cr).get("challenges") or [] if isinstance(c, dict) and c.get("text")][:MAX_CHALLENGES]
         except (ValueError, json.JSONDecodeError):
@@ -271,14 +347,26 @@ def run_walk(task: str, inputs: dict[str, Any], g: DocGraph, seeds: list[str], a
     for i, c in enumerate(chs):
         c["id"] = f"C{i + 1}"
     out["challenges"] = chs
+    n_draft = len(notebook)
     out["follow_ups"] = [_explore({"id": c["id"], "q": c.get("subq") or c["text"], "start": c.get("start") or seeds},
-                                  question, tools, ask, MAX_FOLLOW_STEPS, notebook, f"explorer_{c['id']}", verify) for c in chs]
+                                  question, tools, ask, MAX_FOLLOW_STEPS, notebook, f"explorer_{c['id']}", verify,
+                                  context, forced) for c in chs]
 
     # 6. final judge: only when the critic raised something. With no challenge the draft IS the final answer
     # (a second identical judge call would cost money and, at temperature 0, return the same text).
     if chs:
         ch_text = "CHALLENGES (reply to every one):\n" + "\n".join(f"{c['id']}: {c['text']}" for c in chs)
+        gated = "gated_critic" in fixes and vk is not None
+        if gated:
+            ch_text += "\n" + GATE_NOTE.format(first=n_draft + 1)
         final, raw = judge(ch_text)
+        if gated:
+            # the traces showed DeepSeek's judge flipping half its drafts on the critic's word alone (36 broken, 20 fixed)
+            new = len(notebook) - n_draft
+            changed = isinstance(draft.get(vk), bool) and isinstance(final.get(vk), bool) and final[vk] != draft[vk]
+            out["critic_gate"] = {"new_facts": new, "judge_changed_answer": changed, "kept_draft": changed and new == 0}
+            if changed and new == 0:
+                final = {**draft, "replies": final.get("replies") or []}
     else:
         final = draft
     valid = (isinstance(final.get(vk), bool) if vk else bool(final.get("answer")))

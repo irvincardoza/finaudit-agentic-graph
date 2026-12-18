@@ -92,3 +92,21 @@ def test_only_run_keeps_the_plan_and_checks_its_range(capsys):
     assert pid(full) == pid(one)
     with pytest.raises(SystemExit):
         main(["run", "task3", "--examples", "ex_case_sncr_aaer4302_t3", "--runs", "3", "--only-run", "4"])
+
+
+def test_fixes_change_the_plan_only_when_set(capsys):
+    # no --fixes keeps the earlier plan id; --fixes gives a new one, is checked, and only applies to the walk
+    ex = ["run", "task1", "--examples", "ex_case_sncr_aaer4302_t1", "--method", "walk"]
+    pid = lambda s: s.split("PLAN ID: ")[1].split()[0]
+    assert main(ex) == 0
+    plain = capsys.readouterr().out
+    assert main(ex + ["--fixes"]) == 0
+    assert pid(capsys.readouterr().out) == pid(plain)
+    assert main(ex + ["--fixes", "all"]) == 0
+    out = capsys.readouterr().out
+    assert pid(out) != pid(plain) and "with fixes absence_rule, bm25_search, filing_context, forced_finish, gated_critic" in out
+    assert main(ex + ["--fixes", "forced_finish"]) == 0
+    assert pid(capsys.readouterr().out) not in (pid(plain), pid(out))
+    for bad in (["--fixes", "nope"], ["--method", "bm25", "--fixes", "all"]):
+        with pytest.raises(SystemExit):
+            main(ex[:4] + bad if bad[0] == "--method" else ex + bad)

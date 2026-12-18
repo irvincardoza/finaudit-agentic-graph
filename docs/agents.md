@@ -69,3 +69,22 @@ raises no challenge the draft is the final answer (the judge is not called a sec
 
 `ask(role, prompt) -> text` is any function, so tests run the whole pipeline with a scripted fake
 (`tests/test_agents.py`).
+
+## Fixes (`run_walk(..., fixes={...})`, `finaudit run ... --fixes`)
+
+Five changes, each a switch that is off by default: with no fix on, every prompt is byte-identical to the agent as first
+published, so earlier runs, their plan IDs and their caches are unchanged. Each fix comes from reading the traces of the
+DeepSeek V4 and Qwen3 Task 1 runs (150 runs of the earlier 50 cases per model pair). `--fixes all` switches on all five;
+switching one on at a time measures what each contributes.
+
+| Fix | What changes | What the traces showed |
+|---|---|---|
+| `filing_context` | planner, explorers and critic are told the filing is where the input was first published, before the restatement, and what to look for in it (`FILING_CONTEXT`) | 81-89% of sub-questions asked about the restatement, which that filing does not contain; those finished 33% of the time (DeepSeek) against 70% for the rest, and most that finished said the filing did not say |
+| `forced_finish` | an explorer that used every step without `finish` gets one last call to report what it read, cited and code-checked like any answer (`WRAP_UP`) | 62% (DeepSeek) and 89% (Qwen) of explorations ended at the step limit with no answer; explorers used `note` in only 4-5% of explorations |
+| `gated_critic` | after the critic, the judge may change its answer only if the follow-up explorers saved a new checked fact; otherwise code keeps the draft and records it in `critic_gate` | DeepSeek's judge changed 60 of 121 challenged drafts: 20 fixed, 36 broken (draft right 107/150, final 91/150) |
+| `bm25_search` | the `search` tool ranks paragraphs and rows by BM25 (the `bm25` baseline's ranking) instead of counting matched words; quotes are ignored | 19-26% of searches returned nothing (quoted multi-word queries); ties fell back to document order |
+| `absence_rule` | the judge is told that a fact not mentioning the restatement, or a line with no adjustment, is expected and is not evidence against the explanation (`ABSENCE_RULE`) | true facts such as "this line was not adjusted" were read as evidence that the attribution fails |
+
+The fixes apply to Tasks 1 and 2 (Task 3's input is not part of a filing). `forced_finish` adds at most one explorer call
+per exploration; the worst-case cost estimate counts it. Tune the fixes on development cases and report them on cases
+they were not tuned on.

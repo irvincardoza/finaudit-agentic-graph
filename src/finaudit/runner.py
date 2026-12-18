@@ -39,14 +39,18 @@ def plan_id(cfg: dict[str, Any], task: str, ids: list[str], extra: Any = None) -
     return hashlib.sha256(blob.encode()).hexdigest()[:16]
 
 
-def worst_case_usd(cfg: dict[str, Any], task: str, n: int, method: str = "walk") -> float:
+def worst_case_usd(cfg: dict[str, Any], task: str, n: int, method: str = "walk", fixes: frozenset[str] | set[str] = frozenset()) -> float:
     m = cfg["models"]
     if task == "task3" and method not in PASSAGE_ONLY:
         method = "passage"
     if method in EST_ONE_CALL:
         c, pi, po = EST_ONE_CALL[method]
         return n * c * (pi * m["judge"]["prompt_per_mtok"] + po * m["judge"]["completion_per_mtok"]) / 1e6
-    return sum(n * c * (pi * m[r]["prompt_per_mtok"] + po * m[r]["completion_per_mtok"]) / 1e6 for r, (c, pi, po) in EST.items())
+    est = dict(EST)
+    if "forced_finish" in fixes:   # at most one wrap-up call per exploration
+        c, pi, po = est["explorer"]
+        est["explorer"] = (c + W.MAX_SUBQ + W.MAX_CHALLENGES, pi, po)
+    return sum(n * c * (pi * m[r]["prompt_per_mtok"] + po * m[r]["completion_per_mtok"]) / 1e6 for r, (c, pi, po) in est.items())
 
 
 def _parse(raw: str, key: str) -> dict[str, Any]:
@@ -59,7 +63,8 @@ def _parse(raw: str, key: str) -> dict[str, Any]:
 
 def run_task(task: str, examples: list[dict[str, Any]], client: Client, out_dir: Path,
              dataset_dir: str | Path | None = None, method: str = "walk", ablate: frozenset[str] | set[str] = frozenset(),
-             seed: int = 0, embedder: Any = None, dense_cfg: dict[str, Any] | None = None) -> dict[str, Any]:
+             seed: int = 0, embedder: Any = None, dense_cfg: dict[str, Any] | None = None,
+             fixes: frozenset[str] | set[str] = frozenset()) -> dict[str, Any]:
     if method not in METHODS:
         raise ValueError(f"unknown method {method!r}; choose from {METHODS}")
     if task == "task3":
@@ -77,6 +82,8 @@ def run_task(task: str, examples: list[dict[str, Any]], client: Client, out_dir:
             t0 = time.time()
             base = {"example_id": ex["example_id"], "case_id": ex.get("case_id"), "gold": ex["gold_label"], "method": method,
                     "ablate": sorted(ablate), "gold_source": gold_source(ex)}
+            if fixes:
+                base["fixes"] = sorted(fixes)
             g = None
             sid = txt = ""
             if method in NEEDS_FILING:
@@ -88,7 +95,8 @@ def run_task(task: str, examples: list[dict[str, Any]], client: Client, out_dir:
                     continue
                 base["source_id"] = sid
             if method in ("walk", "react"):
-                res = W.run_walk(task, ex["inputs"], g, seed_nodes(g, ex["inputs"]), client.ask, ablate, seed)
+                res = W.run_walk(task, ex["inputs"], g, seed_nodes(g, ex["inputs"]), client.ask, ablate, seed,
+                                 fixes if method == "walk" else frozenset())
                 final = res["final"] or {}
                 rec = {**base, "pred": final.get(key), "confidence": final.get("confidence"), **res}
             else:
