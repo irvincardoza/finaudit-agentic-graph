@@ -36,6 +36,10 @@ on:
         description: "Graph agent only (walk, walk_shuffle, walk_r*): fixes to switch on. Empty = the agent as first published; all = every fix; or a space list of filing_context forced_finish gated_critic bm25_search absence_rule"
         type: string
         default: ""
+      examples:
+        description: "Optional: run only these example ids (space-separated); empty = every item of the dataset"
+        type: string
+        default: ""
       models:
         description: "Who plays the roles: opus_haiku (Opus plans/judges, Haiku explores), deepseek_pair (V4 Pro / V4 Flash), qwen_pair (Qwen3-32B / Qwen3.5-9B), gptoss_pair (gpt-oss-120b / gpt-oss-20b), gemma_pair (Gemma-4-31B / Gemma-4-26B-A4B). Passage methods use the judge model."
         type: choice
@@ -77,6 +81,12 @@ jobs:
               for m in inc:
                   if "--method walk" in m["args"]:
                       m["args"] += " --fixes " + " ".join(fixes)
+          ex = " ".join("${{ inputs.examples }}".replace(",", " ").split())
+          import re
+          assert re.fullmatch(r"[A-Za-z0-9_ ]*", ex), "example ids: letters, digits, underscores"
+          if ex:   # a fixed item list (e.g. the items earlier runs reached), same for every job
+              for m in inc:
+                  m["args"] += " --examples " + ex
           task = "${{ inputs.task }}"
           if task == "task3":   # graph and retrieval methods do not apply: run the prompt-only ones whatever the group
               inc = [m for m in cheap if not m["filings"]]
