@@ -9,10 +9,10 @@ on:
         default: task1
         options: [task1, task2, task3]
       group:
-        description: "Which runs (worst-case cost): prompts = paper, rules and improved prompts only (plus bm25 on Task 1; no graph) ~$4.5, paper = the paper prompt only, graph = graph agent x3 + shuffled links (4 parallel jobs) ~$17, cheap ~$6.5, whole ~$14, walk3 ~$12 (3 parallel jobs), all ~$32"
+        description: "Which runs (worst-case cost): prompts = paper, rules and improved prompts only (plus bm25 on Task 1; no graph) ~$4.5, paper = the paper prompt only, graph = graph agent x3 + shuffled links (4 parallel jobs) ~$17, shuffle = shuffled links only, cheap ~$6.5, whole ~$14, walk3 ~$12 (3 parallel jobs), all ~$32"
         type: choice
         default: cheap
-        options: [paper, prompts, graph, cheap, whole, walk3, all]
+        options: [paper, prompts, graph, shuffle, cheap, whole, walk3, all]
       dataset:
         description: "Task 1 cases: all223 = the 20 auditor cases; irvin_t1 = Irvin's 30; task1_all = those 50; sourced_batch4 = the auditor's 50 new cases; task1_100 = all 100 (caps scale with the case count)"
         type: choice
@@ -73,7 +73,8 @@ jobs:
           prompts = [m for m in cheap if not m["args"].startswith("--method walk") and (m["name"] != "bm25" or "${{ inputs.task }}" == "task1")]
           graph = [m for m in cheap if m["name"] == "walk_shuffle"] + walk3   # graph agent only: shuffled links + 3 repeats
           paper = [m for m in cheap if m["name"] == "passage"]   # the paper (AuditFraudBench) prompt alone
-          inc = {"paper": paper, "prompts": prompts, "graph": graph, "cheap": cheap, "whole": whole, "walk3": walk3, "all": cheap + whole + walk3}[group]
+          shuffle = [m for m in cheap if m["name"] == "walk_shuffle"]   # shuffled-links graph agent alone
+          inc = {"paper": paper, "prompts": prompts, "graph": graph, "shuffle": shuffle, "cheap": cheap, "whole": whole, "walk3": walk3, "all": cheap + whole + walk3}[group]
           fixes = "${{ inputs.fixes }}".replace(",", " ").split()
           known = {"all", "filing_context", "forced_finish", "gated_critic", "bm25_search", "absence_rule"}
           assert set(fixes) <= known, f"unknown fixes {sorted(set(fixes) - known)}"
